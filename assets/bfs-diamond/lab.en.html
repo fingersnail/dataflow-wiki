@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuild the shortest-path graph after editing an edge</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>Rebuild the shortest-path graph after editing an edge</h1><p>Keep s→a, s→b and a→t. Connect b→t or add a shortcut s→t, then choose the source. Read the discovery order, predecessors and reverse contributions.</p><form><label>Graph edges<select id="route"><option value="diamond">Diamond</option><option value="shortcut">Add s→t</option><option value="single">Remove b→t</option></select></label>
+<label>Source<select id="source"><option value="s">s</option><option value="a">a</option><option value="b">b</option><option value="t">t</option></select></label>
+<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><h2>Rebuild the shortest-path graph after editing an edge</h2><p>Keep s→a, s→b and a→t. Connect b→t or add a shortcut s→t, then choose the source. Read the discovery order, predecessors and reverse contributions.</p><table><thead><tr><th scope="col">Source</th><th scope="col">Edges</th><th scope="col">d[t]</th><th scope="col">σ[t]</th><th scope="col">δ[a], δ[b]</th></tr></thead><tbody><tr><td>s</td><td>Diamond</td><td>2</td><td>2</td><td>0.5, 0.5</td></tr><tr><td>s</td><td>Add s→t</td><td>1</td><td>1</td><td>0, 0</td></tr><tr><td>s</td><td>Remove b→t</td><td>2</td><td>1</td><td>1, 0</td></tr><tr><td>b</td><td>Remove b→t</td><td>∞</td><td>0</td><td>0, 0</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const mode = value("route"), source = value("source");
+  const adj = {s:["a","b"], a:["t"], b:[], t:[]};
+  if (mode !== "single") adj.b.push("t");
+  if (mode === "shortcut") adj.s.push("t");
+  const vertices = Object.keys(adj);
+  const dist = {}, paths = {}, pred = {}, dep = {};
+  for (const v of vertices) { dist[v]=Infinity; paths[v]=0; pred[v]=[]; dep[v]=0; }
+  dist[source]=0; paths[source]=1;
+  const queue=[source];
+  for (const v of queue) {
+    for (const w of adj[v]) {
+      if (dist[w] === Infinity) { dist[w]=dist[v]+1; queue.push(w); }
+      if (dist[w] === dist[v]+1) { pred[w].push(v); paths[w]+=paths[v]; }
+    }
+  }
+  for (const w of [...queue].reverse()) {
+    for (const v of pred[w]) dep[v]+=paths[v]/paths[w]*(1+dep[w]);
+  }
+  const lines = [vertices.flatMap(v=>adj[v].map(w=>v+"→"+w)).join(" · "),
+    tr("出队","Dequeue")+"  "+queue.join(" → ")];
+  for (const v of vertices) lines.push(v+"   d="+(Number.isFinite(dist[v])?dist[v]:"∞")+"   σ="+paths[v]+"   P={"+pred[v].join(",")+"}");
+  lines.push(tr("非源点回传","Non-source dependencies")+"   "+vertices.filter(v=>v!==source).map(v=>"δ["+v+"]="+dep[v]).join("   "));
+  output.textContent=lines.join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
