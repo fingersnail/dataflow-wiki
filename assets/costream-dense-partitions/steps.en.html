@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heterogeneous Compilation in COStream</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="graph" aria-labelledby="title-graph" tabindex="-1">
+    <h2 id="title-graph">Fix the computation graph</h2>
+<dl><div><dt>Cluster cumulative</dt><dd>0 B</dd></div><div><dt>Host/GPU cumulative</dt><dd>0 B</dd></div><div><dt>Row values</dt><dd>—</dd></div></dl>
+    <p>Use input [1,2,3,4], rows [1,0,1,0] and [0,1,0,−1], and zero bias. Count a dense implementation.</p>
+    <nav><a href="#inputs">Next step</a></nav>
+  </section>
+  <section class="state" id="inputs" aria-labelledby="title-inputs" tabindex="-1">
+    <h2 id="title-inputs">Transfer input</h2>
+<dl><div><dt>Cluster cumulative</dt><dd>16 B</dd></div><div><dt>Host/GPU cumulative</dt><dd>16 B</dd></div><div><dt>Row values</dt><dd>—</dd></div></dl>
+    <p>Node 1 and the GPU both need all four inputs in the respective mappings, each receiving 16 bytes.</p>
+    <nav><a href="#dense">Next step</a>
+<a href="#graph">Reset</a></nav>
+  </section>
+  <section class="state" id="dense" aria-labelledby="title-dense" tabindex="-1">
+    <h2 id="title-dense">Compute the two rows</h2>
+<dl><div><dt>Cluster cumulative</dt><dd>16 B</dd></div><div><dt>Host/GPU cumulative</dt><dd>16 B</dd></div><div><dt>Row values</dt><dd>4, −2</dd></div></dl>
+    <p>The cluster puts both rows on node 1. The hybrid mapping puts row 0 on the CPU and row 1 on the GPU.</p>
+    <nav><a href="#relu">Next step</a>
+<a href="#graph">Reset</a></nav>
+  </section>
+  <section class="state" id="relu" aria-labelledby="title-relu" tabindex="-1">
+    <h2 id="title-relu">Activate each row</h2>
+<dl><div><dt>Cluster cumulative</dt><dd>16 B</dd></div><div><dt>Host/GPU cumulative</dt><dd>16 B</dd></div><div><dt>Row values</dt><dd>4, 0</dd></div></dl>
+    <p>Apply ReLU where each result is produced. Both mappings obtain the same pair.</p>
+    <nav><a href="#return">Next step</a>
+<a href="#graph">Reset</a></nav>
+  </section>
+  <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
+    <h2 id="title-return">Gather on the host</h2>
+<dl><div><dt>Cluster cumulative</dt><dd>24 B</dd></div><div><dt>Host/GPU cumulative</dt><dd>20 B</dd></div><div><dt>Row values</dt><dd>4, 0</dd></div></dl>
+    <p>Node 1 returns two rows (8 B). The GPU returns one (4 B); the CPU’s first row is already on the host.</p>
+    <nav>
+<a href="#graph">Reset</a></nav>
+  </section>
+</body>
+</html>

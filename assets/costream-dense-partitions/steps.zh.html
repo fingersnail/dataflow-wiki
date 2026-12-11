@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COStream 的异构编译</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="graph" aria-labelledby="title-graph" tabindex="-1">
+    <h2 id="title-graph">固定计算图</h2>
+<dl><div><dt>集群网络累计</dt><dd>0 B</dd></div><div><dt>主机/GPU 累计</dt><dd>0 B</dd></div><div><dt>行值</dt><dd>—</dd></div></dl>
+    <p>输入 [1,2,3,4]，两行权重为 [1,0,1,0] 和 [0,1,0,−1]，偏置为 0。按稠密实现计数。</p>
+    <nav><a href="#inputs">下一步</a></nav>
+  </section>
+  <section class="state" id="inputs" aria-labelledby="title-inputs" tabindex="-1">
+    <h2 id="title-inputs">传输入</h2>
+<dl><div><dt>集群网络累计</dt><dd>16 B</dd></div><div><dt>主机/GPU 累计</dt><dd>16 B</dd></div><div><dt>行值</dt><dd>—</dd></div></dl>
+    <p>集群节点 1 和 GPU 都需要全部四个输入，各收到 16 字节。</p>
+    <nav><a href="#dense">下一步</a>
+<a href="#graph">复位</a></nav>
+  </section>
+  <section class="state" id="dense" aria-labelledby="title-dense" tabindex="-1">
+    <h2 id="title-dense">计算两行</h2>
+<dl><div><dt>集群网络累计</dt><dd>16 B</dd></div><div><dt>主机/GPU 累计</dt><dd>16 B</dd></div><div><dt>行值</dt><dd>4, −2</dd></div></dl>
+    <p>集群在节点 1 算两行；异构映射由 CPU 算第一行、GPU 算第二行。</p>
+    <nav><a href="#relu">下一步</a>
+<a href="#graph">复位</a></nav>
+  </section>
+  <section class="state" id="relu" aria-labelledby="title-relu" tabindex="-1">
+    <h2 id="title-relu">各行激活</h2>
+<dl><div><dt>集群网络累计</dt><dd>16 B</dd></div><div><dt>主机/GPU 累计</dt><dd>16 B</dd></div><div><dt>行值</dt><dd>4, 0</dd></div></dl>
+    <p>各结果产生地应用 ReLU。两种划分得到相同的两个数。</p>
+    <nav><a href="#return">下一步</a>
+<a href="#graph">复位</a></nav>
+  </section>
+  <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
+    <h2 id="title-return">在主机汇合</h2>
+<dl><div><dt>集群网络累计</dt><dd>24 B</dd></div><div><dt>主机/GPU 累计</dt><dd>20 B</dd></div><div><dt>行值</dt><dd>4, 0</dd></div></dl>
+    <p>节点 1 返回两行 8 B；GPU 只返回第二行 4 B，CPU 的第一行已在主机。</p>
+    <nav>
+<a href="#graph">复位</a></nav>
+  </section>
+</body>
+</html>
