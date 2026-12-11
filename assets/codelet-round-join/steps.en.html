@@ -9,37 +9,99 @@
 <body>
   <section class="state" id="split" aria-labelledby="title-split" tabindex="-1">
     <h2 id="title-split">Fork at entry</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>Events needed</dt><dd>2</dd></div></dl>
-    <p>The entry for round k=0 sends events to A and B. The TP has separate result locations.</p>
-    <nav><a href="#b">Next step</a></nav>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>Valid A, B</dt><dd>—, —</dd></div>
+      <div><dt>Events needed</dt><dd>2</dd></div>
+      <div><dt>J state</dt><dd>Waiting</dd></div>
+      <div><dt>J output this round</dt><dd>—</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>The entry activates A and B. Both dependencies are outstanding.</p>
+    <nav><a href="#b">Finish B</a></nav>
   </section>
   <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
-    <h2 id="title-b">B completes</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>1</dd></div></dl>
-    <p>B writes 3 before its completion event. J cannot yet sum the results.</p>
-    <nav><a href="#a">Next step</a>
-<a href="#split">Reset</a></nav>
+    <h2 id="title-b">B publishes 3</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>Valid A, B</dt><dd>—, 3</dd></div>
+      <div><dt>Events needed</dt><dd>1</dd></div>
+      <div><dt>J state</dt><dd>Waiting for A</dd></div>
+      <div><dt>J output this round</dt><dd>—</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>B writes its data slot, then signals J. The dependence on A is still outstanding.</p>
+    <nav><a href="#a">Finish A</a>
+         <a href="#split">Reset</a></nav>
   </section>
   <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
-    <h2 id="title-a">A completes</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>0</dd></div></dl>
-    <p>A writes 2 before its event. J is enabled but has not executed.</p>
-    <nav><a href="#join">Next step</a>
-<a href="#split">Reset</a></nav>
+    <h2 id="title-a">A publishes 2</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
+      <div><dt>Events needed</dt><dd>0</dd></div>
+      <div><dt>J state</dt><dd>Enabled, unexecuted</dd></div>
+      <div><dt>J output this round</dt><dd>—</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>A writes its slot and signals J. Both values are valid. J has no processing resource yet and its output is empty.</p>
+    <nav><a href="#join">Assign resources and dispatch J</a>
+         <a href="#split">Reset</a></nav>
   </section>
   <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
-    <h2 id="title-join">J fires once</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>0</dd></div></dl>
-    <p>J consumes both events, reads this round’s results and emits 5. A decision follows.</p>
-    <nav><a href="#next">Next step</a>
-<a href="#split">Reset</a></nav>
+    <h2 id="title-join">Dispatch J</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
+      <div><dt>Events needed</dt><dd>0</dd></div>
+      <div><dt>J state</dt><dd>Fired once</dd></div>
+      <div><dt>J output this round</dt><dd>5</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>A processing resource is available and the scheduler selects J. J reads both slots and computes 2+3=5. Choose whether to start another round.</p>
+    <nav><a href="#next">Continue to round 1</a>
+         <a href="#exit">Exit and notify caller</a>
+         <a href="#split">Reset</a></nav>
   </section>
   <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
-    <h2 id="title-next">Enter the next round</h2>
-<dl><div><dt>k</dt><dd>1</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>Events needed</dt><dd>2</dd></div></dl>
-    <p>On continue, the entry prepares slots and dependencies for k=1. On exit it sends one completion event.</p>
-    <nav>
-<a href="#split">Reset</a></nav>
+    <h2 id="title-next">Continue: fork round 1</h2>
+    <dl>
+      <div><dt>k</dt><dd>1</dd></div>
+      <div><dt>Valid A, B</dt><dd>—, —</dd></div>
+      <div><dt>Events needed</dt><dd>2</dd></div>
+      <div><dt>J state</dt><dd>Waiting</dd></div>
+      <div><dt>J output this round</dt><dd>—</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>The entry activates A and B for a new round. Storage may retain the old bits for 2 and 3; neither slot is valid for this round. Both events are required again.</p>
+    <nav><a href="#next-b">Deliver B’s new event</a>
+         <a href="#split">Reset</a></nav>
+  </section>
+  <section class="state" id="next-b" aria-labelledby="title-next-b" tabindex="-1">
+    <h2 id="title-next-b">Only B publishes 4 in round 1</h2>
+    <dl>
+      <div><dt>k</dt><dd>1</dd></div>
+      <div><dt>Valid A, B</dt><dd>—, 4</dd></div>
+      <div><dt>Events needed</dt><dd>1</dd></div>
+      <div><dt>J state</dt><dd>Waiting for A</dd></div>
+      <div><dt>J output this round</dt><dd>—</dd></div>
+      <div><dt>Caller events received</dt><dd>0</dd></div>
+    </dl>
+    <p>B writes a new value, 4, satisfying only B’s dependence. Last round’s 2 cannot participate. J still needs this round’s A event.</p>
+    <nav><a href="#split">Reset</a></nav>
+  </section>
+  <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
+    <h2 id="title-exit">Exit: notify caller</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
+      <div><dt>Events needed</dt><dd>0</dd></div>
+      <div><dt>J state</dt><dd>Fired once</dd></div>
+      <div><dt>J output this round</dt><dd>5</dd></div>
+      <div><dt>Caller events received</dt><dd>1</dd></div>
+    </dl>
+    <p>Round 0 is the final round. The exit edge sends one completion event to the caller. The result is 5 and the procedure ends.</p>
+    <nav><a href="#split">Reset</a></nav>
   </section>
 </body>
 </html>

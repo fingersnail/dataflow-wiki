@@ -8,6 +8,6 @@
 <button type="button" data-action="reset">Reset</button></nav>
 <dl><div><dt>TP 1 state</dt><dd id="v-one"></dd></div>
 <div><dt>TP 2 state</dt><dd id="v-two"></dd></div>
-<div><dt>Eligible joins</dt><dd id="v-queue"></dd></div>
+<div><dt>Enabled joins</dt><dd id="v-queue"></dd></div>
 <div><dt>Actual delivery order</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>A1 publishes 2 and B2 publishes 4; no join is ready. A2 publishes 4, allowing J2 to deliver 8. B1 then publishes 3 and J1 delivers 5.</p></noscript></body></html>
+<noscript><p>A1 publishes 2 and B2 publishes 4. Each join still lacks one event. A2 then publishes 4, enabling J2. Dispatch J2 to obtain 8. After B1 publishes 3, dispatch J1 to obtain 5.</p></noscript></body></html>

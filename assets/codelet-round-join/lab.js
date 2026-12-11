@@ -6,11 +6,11 @@ const value = (id, text) => { document.getElementById("v-" + id).textContent = t
 const empty = "—";
 let calls,out;
 function reset(){calls=[{},{}];out=[];}
-function ready(c){return c.A!==undefined&&c.B!==undefined&&!c.done;}
+function enabled(c){return c.A!==undefined&&c.B!==undefined&&!c.done;}
 function advance(a){const id=input("tp"),c=calls[id-1];
-if(a==="J"){if(!ready(c))return word("此实例的 J 尚不可选。","This join is not eligible.");c.done=true;out.push(id+"="+(c.A+c.B));}
+if(a==="J"){if(!enabled(c))return word("此实例的 J 尚不可选。","This join is not eligible.");c.done=true;out.push(id+"="+(c.A+c.B));}
 else if(c[a]===undefined)c[a]=a==="A"?id*2:id+2;}
-function render(){calls.forEach((c,i)=>value(i?"two":"one","A="+(c.A??empty)+" B="+(c.B??empty)+" J="+(c.done?"✓":ready(c)?word("就绪","ready"):word("等待","waiting"))));value("queue",calls.flatMap((c,i)=>ready(c)?[i+1]:[]).join(", ")||empty);value("out",out.join(", ")||empty);}
+function render(){calls.forEach((c,i)=>value(i?"two":"one","A="+(c.A??empty)+" B="+(c.B??empty)+" J="+(c.done?"✓":enabled(c)?word("已使能","enabled"):word("等待","waiting"))));value("queue",calls.flatMap((c,i)=>enabled(c)?[i+1]:[]).join(", ")||empty);value("out",out.join(", ")||empty);}
 function update(action) {
     const invalid = [...document.querySelectorAll("input")].find(el => !el.validity.valid || !Number.isSafeInteger(el.valueAsNumber));
     if (invalid && action !== "reset") { invalid.reportValidity(); return; }

@@ -9,37 +9,99 @@
 <body>
   <section class="state" id="split" aria-labelledby="title-split" tabindex="-1">
     <h2 id="title-split">入口分叉</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>缺少事件数</dt><dd>2</dd></div></dl>
-    <p>本轮 k=0 的入口给 A、B 各一个事件。TP 为两个结果留独立位置。</p>
-    <nav><a href="#b">下一步</a></nav>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>有效 A、B</dt><dd>—, —</dd></div>
+      <div><dt>缺少事件数</dt><dd>2</dd></div>
+      <div><dt>J 状态</dt><dd>等待</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>—</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>入口分别激活 A 和 B，两项依赖都尚未满足。</p>
+    <nav><a href="#b">B 完成</a></nav>
   </section>
   <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
-    <h2 id="title-b">B 完成</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>1</dd></div></dl>
-    <p>B 写入 3，再发完成事件。J 仍不能算和。</p>
-    <nav><a href="#a">下一步</a>
-<a href="#split">复位</a></nav>
+    <h2 id="title-b">B 发布 3</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>有效 A、B</dt><dd>—, 3</dd></div>
+      <div><dt>缺少事件数</dt><dd>1</dd></div>
+      <div><dt>J 状态</dt><dd>等待 A</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>—</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>B 写自己的数据槽，随后通知 J。A 的依赖仍未满足。</p>
+    <nav><a href="#a">A 完成</a>
+         <a href="#split">复位</a></nav>
   </section>
   <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
-    <h2 id="title-a">A 完成</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>0</dd></div></dl>
-    <p>A 写入 2，再发完成事件。J 已就绪，尚未执行。</p>
-    <nav><a href="#join">下一步</a>
-<a href="#split">复位</a></nav>
+    <h2 id="title-a">A 发布 2</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>有效 A、B</dt><dd>2, 3</dd></div>
+      <div><dt>缺少事件数</dt><dd>0</dd></div>
+      <div><dt>J 状态</dt><dd>已使能，未执行</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>—</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>A 写槽后通知 J。两个值现在都有效；处理资源尚未分给 J，输出仍空。</p>
+    <nav><a href="#join">取得资源并调度 J</a>
+         <a href="#split">复位</a></nav>
   </section>
   <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
-    <h2 id="title-join">J 触发一次</h2>
-<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>0</dd></div></dl>
-    <p>J 消耗两份事件，读本轮结果，输出 5。随后判断是否继续。</p>
-    <nav><a href="#next">下一步</a>
-<a href="#split">复位</a></nav>
+    <h2 id="title-join">调度 J</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>有效 A、B</dt><dd>2, 3</dd></div>
+      <div><dt>缺少事件数</dt><dd>0</dd></div>
+      <div><dt>J 状态</dt><dd>已执行一次</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>5</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>处理资源可用，调度器选中 J。J 读取本轮两槽，计算 2+3=5。现在选择是否开始新一轮。</p>
+    <nav><a href="#next">继续至第 1 轮</a>
+         <a href="#exit">退出并通知调用方</a>
+         <a href="#split">复位</a></nav>
   </section>
   <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
-    <h2 id="title-next">进入下一轮</h2>
-<dl><div><dt>k</dt><dd>1</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>缺少事件数</dt><dd>2</dd></div></dl>
-    <p>若继续，入口为 k=1 准备新一轮结果槽和依赖计数。若退出，则发送一次结束事件。</p>
-    <nav>
-<a href="#split">复位</a></nav>
+    <h2 id="title-next">继续：分叉第 1 轮</h2>
+    <dl>
+      <div><dt>k</dt><dd>1</dd></div>
+      <div><dt>有效 A、B</dt><dd>—, —</dd></div>
+      <div><dt>缺少事件数</dt><dd>2</dd></div>
+      <div><dt>J 状态</dt><dd>等待</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>—</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>入口为新一轮重新激活 A、B。即使存储仍含旧位模式 2、3，两槽对本轮都无效。新的依赖计数为 2。</p>
+    <nav><a href="#next-b">递送 B 的新事件</a>
+         <a href="#split">复位</a></nav>
+  </section>
+  <section class="state" id="next-b" aria-labelledby="title-next-b" tabindex="-1">
+    <h2 id="title-next-b">第 1 轮仅 B 发布 4</h2>
+    <dl>
+      <div><dt>k</dt><dd>1</dd></div>
+      <div><dt>有效 A、B</dt><dd>—, 4</dd></div>
+      <div><dt>缺少事件数</dt><dd>1</dd></div>
+      <div><dt>J 状态</dt><dd>等待 A</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>—</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>0</dd></div>
+    </dl>
+    <p>B 写入新值 4，只满足 B 的依赖。上轮 A 的 2 不能参与本轮加法，J 仍等待本轮 A 的事件。</p>
+    <nav><a href="#split">复位</a></nav>
+  </section>
+  <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
+    <h2 id="title-exit">退出：通知调用方</h2>
+    <dl>
+      <div><dt>k</dt><dd>0</dd></div>
+      <div><dt>有效 A、B</dt><dd>2, 3</dd></div>
+      <div><dt>缺少事件数</dt><dd>0</dd></div>
+      <div><dt>J 状态</dt><dd>已执行一次</dd></div>
+      <div><dt>本轮 J 输出</dt><dd>5</dd></div>
+      <div><dt>调用方已收事件数</dt><dd>1</dd></div>
+    </dl>
+    <p>第 0 轮是最后一轮。退出边只向调用方发送一份完成事件，结果是 5；过程结束。</p>
+    <nav><a href="#split">复位</a></nav>
   </section>
 </body>
 </html>

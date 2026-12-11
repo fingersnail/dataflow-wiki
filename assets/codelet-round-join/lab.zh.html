@@ -8,6 +8,6 @@
 <button type="button" data-action="reset">复位</button></nav>
 <dl><div><dt>TP 1 状态</dt><dd id="v-one"></dd></div>
 <div><dt>TP 2 状态</dt><dd id="v-two"></dd></div>
-<div><dt>可选的 J</dt><dd id="v-queue"></dd></div>
+<div><dt>已使能的 J</dt><dd id="v-queue"></dd></div>
 <div><dt>实际交付顺序</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>TP1 的 A 发布 2，TP2 的 B 发布 4，此时无 J 就绪。TP2 的 A 再发布 4，选择 J2 得 8。最后 TP1 的 B 发布 3，J1 得 5。</p></noscript></body></html>
+<noscript><p>TP1 的 A 发布 2，TP2 的 B 发布 4，两边的 J 各缺一份事件。TP2 的 A 发布 4 后，J2 已使能；调度 J2 才得到 8。TP1 的 B 发布 3 后再调度 J1，得到 5。</p></noscript></body></html>
