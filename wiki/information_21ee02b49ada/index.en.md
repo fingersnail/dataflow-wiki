@@ -72,6 +72,8 @@ The shared model adds a place F, initially holding two tokens for the two free s
 
 At the initial marking the two starts together would require three free-slot tokens. Only two are present. The two alternatives capture uncertainty about which request gets the slots first. If a machine always grants priority to A, the model needs an arbitration rule or additional structure to enforce that decision. The two input arcs carry no such priority. Return to the [two-task experiment](#concurrency), choose “Shared permits” and raise the initial F from two to three. Does the state with both tasks running reappear?
 
+![J synchronizes the two cycles. The state machine also satisfies free choice. In the bottom net, the transitions share only the input place on the left. Firing the upper transition puts one token in each of its two output places.](@asset/place-transition-firing/structural-classes.en.svg)
+
 ## From a trace to a reachability graph {#reachability}
 
 A firing **trace** shows what can happen along one set of choices. To ask whether *some other choice* can leave work stuck, start at the initial marking and enumerate all enabled transitions and their successor markings. Draw one vertex per distinct marking and a directed edge labeled with the firing between each pair. The result is the **reachability graph**. A circle in the Petri net stands for one place. A vertex in the reachability graph describes all the places at once. If the exploration reaches a known marking again, its outgoing edges can be reused. [Murata, §IV, behavioral properties and reachability](https://disco.ethz.ch/courses/hs15/des/lectures/murata.pdf)
@@ -122,7 +124,7 @@ Introduce a place f for the complementary, empty slot. Initially f has one token
 | Downstream c takes the result | 1 | 1 | 0 | 1 | All conditions hold; both inputs remain in place |
 | Producer t fires | 0 | 0 | 1 | 0 | Inputs and an empty slot |
 
-![Operate the same adder with unrestricted and single-slot outputs to see how consuming a result enables the next addition.](@asset/place-transition-firing/steps.en.html?instance=place-transition-firing)
+![Watch two input pairs arrive. Inspect the full output and the returned free slot.](@asset/place-transition-firing/steps.en.html?instance=place-transition-firing)
 
 This is one model of **backpressure**. An occupied result slot stops production even when the operands have arrived. A hardware acknowledgement of free capacity travels from consumer back to producer. It grants permission to reuse a slot; the computed value travels forward. If several cycles must pass before the acknowledgement arrives, a faithful timing model also needs a state for the permission in transit. [Empty-slot acknowledgement in a static dataflow model](../information_15c41029b68a/index.en.md)
 

@@ -50,7 +50,9 @@
       pair();
       if (time < 11.35) dot(move(R,C,(time-10.6)/.75));
       else dot(move(C,F,(time-11.35)/.75),true);
-      note = text("下游取走第一个结果，把空位还给 f。两枚输入仍在等待。","The consumer takes the first result and returns a free slot to f. Both inputs are still waiting.");
+      note = time < 12.1
+        ? text("c 取走第一个结果，正把空位还给 f。第二对输入留在 p、q。", "The consumer takes the first result and sends the free slot back to f. The second pair stays in p and q.")
+        : text("空位已回到 f。t 已使能，两枚输入标记留在 p、q 中，直到 t 触发。", "The free slot is back in f. Transition t is enabled. The input tokens stay in p and q until t fires.");
     } else {
       if (time < 13.65) consumePair((time-12.9)/.75);
       else dot(move(T,R,(time-13.65)/.8));
