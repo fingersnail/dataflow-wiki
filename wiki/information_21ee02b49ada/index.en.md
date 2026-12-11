@@ -4,11 +4,11 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:19:10Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:21:31Z'
-  updated_by: {user: '', agent: '/root/petri_article'}
+  updated_at: '2026-12-11T12:26:47Z'
+  updated_by: {user: '', agent: resident_99d8c0d65e6d}
 importance: 5
 ai_generated: true
 links:
