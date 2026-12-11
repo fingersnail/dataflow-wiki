@@ -12,7 +12,7 @@
 <div><small>写 DMA</small><b>—</b></div></div><p>A 入槽 0。</p><a href="#p1">下一步 →</a></section>
 <section id="p1" tabindex="-1"><h2>2 · 时段 2</h2><div class="route"><div><small>读 DMA</small><b>B</b></div>
 <div><small>本地计算</small><b>A</b></div>
-<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p><a href="#p2">下一步 →</a></section>
+<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p><a href="#p2">B 已读完</a> <a href="#late3">让 B 多读一个时段</a></section>
 <section id="p2" tabindex="-1"><h2>3 · 时段 3</h2><div class="route"><div><small>读 DMA</small><b>C</b></div>
 <div><small>本地计算</small><b>B</b></div>
 <div><small>写 DMA</small><b>A</b></div></div><p>C 复用输入槽 0，B 用槽 1，A 的输出离开。</p><a href="#p3">下一步 →</a></section>
@@ -21,4 +21,7 @@
 <div><small>写 DMA</small><b>B</b></div></div><p>C 计算，B 的结果离开。</p><a href="#p4">下一步 →</a></section>
 <section id="p4" tabindex="-1"><h2>5 · 时段 5</h2><div class="route"><div><small>读 DMA</small><b>—</b></div>
 <div><small>本地计算</small><b>—</b></div>
-<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p><a href="#p0">回到起点</a></section></main></html>
+<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p><a href="#p0">回到起点</a></section><section id="late3" tabindex="-1"><h2>B 延迟 · 时段 3</h2><div class="route"><div><small>读 DMA</small><b>B（续读）</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>A</b></div></div><p>输入槽 1 仍在填充。读端仍搬 B，C 必须等；三个块中没有可算的块，独立写端写 A。</p><a href="#late4">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
+<section id="late4" tabindex="-1"><h2>B 延迟 · 时段 4</h2><div class="route"><div><small>读 DMA</small><b>C</b></div><div><small>计算</small><b>B</b></div><div><small>写 DMA</small><b>—</b></div></div><p>B 已在时段 3 末读完。计算端取槽 1 的 B，读端用槽 0 搬 C。</p><a href="#late5">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
+<section id="late5" tabindex="-1"><h2>B 延迟 · 时段 5</h2><div class="route"><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>C</b></div><div><small>写 DMA</small><b>B</b></div></div><p>B 算完后交给写端。C 现已就绪，可与写 B 同时计算。</p><a href="#late6">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
+<section id="late6" tabindex="-1"><h2>B 延迟 · 时段 6</h2><div class="route"><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>C</b></div></div><p>写端写 C，最后一块离开流水。</p><a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section></main></html>

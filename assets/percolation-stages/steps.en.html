@@ -12,7 +12,7 @@
 <div><small>Write DMA</small><b>—</b></div></div><p>A enters slot 0.</p><a href="#p1">Next step →</a></section>
 <section id="p1" tabindex="-1"><h2>2 · Interval 2</h2><div class="route"><div><small>Read DMA</small><b>B</b></div>
 <div><small>Local compute</small><b>A</b></div>
-<div><small>Write DMA</small><b>—</b></div></div><p>B enters slot 1 as A reads slot 0.</p><a href="#p2">Next step →</a></section>
+<div><small>Write DMA</small><b>—</b></div></div><p>B enters slot 1 as A reads slot 0.</p><a href="#p2">B finishes on time</a> <a href="#late3">Let B read for one more interval</a></section>
 <section id="p2" tabindex="-1"><h2>3 · Interval 3</h2><div class="route"><div><small>Read DMA</small><b>C</b></div>
 <div><small>Local compute</small><b>B</b></div>
 <div><small>Write DMA</small><b>A</b></div></div><p>C reuses input 0, B reads input 1, A drains.</p><a href="#p3">Next step →</a></section>
@@ -21,4 +21,7 @@
 <div><small>Write DMA</small><b>B</b></div></div><p>C computes while B drains.</p><a href="#p4">Next step →</a></section>
 <section id="p4" tabindex="-1"><h2>5 · Interval 5</h2><div class="route"><div><small>Read DMA</small><b>—</b></div>
 <div><small>Local compute</small><b>—</b></div>
-<div><small>Write DMA</small><b>C</b></div></div><p>C drains and the pipeline empties.</p><a href="#p0">Start again</a></section></main></html>
+<div><small>Write DMA</small><b>C</b></div></div><p>C drains and the pipeline empties.</p><a href="#p0">Start again</a></section><section id="late3" tabindex="-1"><h2>B delayed · interval 3</h2><div class="route"><div><small>Read DMA</small><b>B (finish)</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>A</b></div></div><p>Input slot 1 is still filling. B occupies the reader and C waits. No block is ready to compute. The independent writer writes A.</p><a href="#late4">Next step →</a> <a href="#p0">Start again</a> <a href="#p1">Choose B’s duration again</a></section>
+<section id="late4" tabindex="-1"><h2>B delayed · interval 4</h2><div class="route"><div><small>Read DMA</small><b>C</b></div><div><small>Compute</small><b>B</b></div><div><small>Write DMA</small><b>—</b></div></div><p>B finished loading at the end of interval 3. Compute takes B from slot 1 while the reader loads C into slot 0.</p><a href="#late5">Next step →</a> <a href="#p0">Start again</a> <a href="#p1">Choose B’s duration again</a></section>
+<section id="late5" tabindex="-1"><h2>B delayed · interval 5</h2><div class="route"><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>C</b></div><div><small>Write DMA</small><b>B</b></div></div><p>B has finished computing and can be written. C is ready and computes alongside that write.</p><a href="#late6">Next step →</a> <a href="#p0">Start again</a> <a href="#p1">Choose B’s duration again</a></section>
+<section id="late6" tabindex="-1"><h2>B delayed · interval 6</h2><div class="route"><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>C</b></div></div><p>The writer drains C, the last block.</p><a href="#p0">Start again</a> <a href="#p1">Choose B’s duration again</a></section></main></html>
