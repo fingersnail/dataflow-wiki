@@ -3,18 +3,71 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>流式神经网络的软件映射</h1><nav aria-label="选择状态"><a href="#fill">1 · 首窗</a>
-<a href="#slide">2 · 留一取一</a>
-<a href="#drain">3 · 消费再写</a></nav>
-<section id="fill" tabindex="-1"><h2>1 · 首窗</h2><div class="route"><div><small>窗口</small><b>[1,2]</b></div>
-<div><small>权重</small><b>[2,3]</b></div>
+</style><main><h1>流式神经网络的软件映射</h1>
+<p>窗口算子 → 一个双样本窗口 → 乘加算子 → 一个标量 z → ReLU → 一个激活标量 → 单槽 FIFO → 下一层</p><p>ReLU(z)=max(0,z)。FIFO 是先进先出队列，这里只有一个标量槽。— 表示空；0 是占槽的有效值。</p><p>核 [2,3] 按窗口顺序配对。</p>
+<section id="fill" tabindex="-1"><h2>[1,2,4] · 首窗写入</h2><div class="route"><div><small>发出的窗口</small><b>[1,2]</b></div>
+<div><small>乘加输出 z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>8</b></div>
-<div><small>待写</small><b>—</b></div></div><p>首窗消耗两个像素，计算 1×2+2×3。</p><a href="#slide">下一步 →</a></section>
-<section id="slide" tabindex="-1"><h2>2 · 留一取一</h2><div class="route"><div><small>窗口</small><b>[2,4]</b></div>
-<div><small>权重</small><b>[2,3]</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p><a href="#early">提前取首项</a>
+<a href="#slide">保留首项，计算第二窗</a>
+<a href="#neg-fill">切换输入并复位 · [1,-2,4]</a></section>
+<section id="early" tabindex="-1"><h2>[1,2,4] · 提前路径 · 首项已取</h2><div class="route"><div><small>发出的窗口</small><b>[1,2]</b></div>
+<div><small>乘加输出 z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>层间 FIFO</small><b>—</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[8]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p><a href="#drain">计算第二窗，直接写入</a></section>
+<section id="slide" tabindex="-1"><h2>[1,2,4] · 延迟路径 · 第二项待写</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>乘加输出 z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
 <div><small>层间 FIFO</small><b>8</b></div>
-<div><small>待写</small><b>16</b></div></div><p>保留像素 2，计算 2×2+4×3。第一项尚未被取走。</p><a href="#drain">下一步 →</a></section>
-<section id="drain" tabindex="-1"><h2>3 · 消费再写</h2><div class="route"><div><small>窗口</small><b>[2,4]</b></div>
-<div><small>权重</small><b>[2,3]</b></div>
+<div><small>ReLU 待写</small><b>16</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 16。</p><a href="#drain">取首项，让 ReLU 写入待写值</a></section>
+<section id="drain" tabindex="-1"><h2>[1,2,4] · 两路汇合 · 第二项在槽</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>乘加输出 z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
 <div><small>层间 FIFO</small><b>16</b></div>
-<div><small>待写</small><b>—</b></div></div><p>下游取 8 后上游提交 16。</p><a href="#fill">回到起点</a></section></main></html>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[8]</b></div></div><p>下游已取 8，ReLU 已把 16 写入唯一的槽。</p><a href="#done">取第二项</a></section>
+<section id="done" tabindex="-1"><h2>[1,2,4] · 两项已按序交付</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>乘加输出 z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
+<div><small>层间 FIFO</small><b>—</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[8,16]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p><a href="#fill">复位并重选消费时机</a>
+<a href="#neg-fill">切换输入并复位 · [1,-2,4]</a></section>
+<section id="neg-fill" tabindex="-1"><h2>[1,-2,4] · 首窗写入</h2><div class="route"><div><small>发出的窗口</small><b>[1,-2]</b></div>
+<div><small>乘加输出 z</small><b>-4</b></div>
+<div><small>ReLU(z)</small><b>0</b></div>
+<div><small>层间 FIFO</small><b>0</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p><a href="#neg-early">提前取首项</a>
+<a href="#neg-slide">保留首项，计算第二窗</a>
+<a href="#fill">切换输入并复位 · [1,2,4]</a></section>
+<section id="neg-early" tabindex="-1"><h2>[1,-2,4] · 提前路径 · 首项已取</h2><div class="route"><div><small>发出的窗口</small><b>[1,-2]</b></div>
+<div><small>乘加输出 z</small><b>-4</b></div>
+<div><small>ReLU(z)</small><b>0</b></div>
+<div><small>层间 FIFO</small><b>—</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[0]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p><a href="#neg-drain">计算第二窗，直接写入</a></section>
+<section id="neg-slide" tabindex="-1"><h2>[1,-2,4] · 延迟路径 · 第二项待写</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>乘加输出 z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>层间 FIFO</small><b>0</b></div>
+<div><small>ReLU 待写</small><b>8</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 -2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 8。</p><a href="#neg-drain">取首项，让 ReLU 写入待写值</a></section>
+<section id="neg-drain" tabindex="-1"><h2>[1,-2,4] · 两路汇合 · 第二项在槽</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>乘加输出 z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>层间 FIFO</small><b>8</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[0]</b></div></div><p>下游已取 0，ReLU 已把 8 写入唯一的槽。</p><a href="#neg-done">取第二项</a></section>
+<section id="neg-done" tabindex="-1"><h2>[1,-2,4] · 两项已按序交付</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>乘加输出 z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>层间 FIFO</small><b>—</b></div>
+<div><small>ReLU 待写</small><b>—</b></div>
+<div><small>下游已取</small><b>[0,8]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p><a href="#neg-fill">复位并重选消费时机</a>
+<a href="#fill">切换输入并复位 · [1,2,4]</a></section></main></html>

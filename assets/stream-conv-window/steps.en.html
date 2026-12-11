@@ -3,18 +3,71 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Mapping a streaming neural network in software</h1><nav aria-label="Select state"><a href="#fill">1 · First window</a>
-<a href="#slide">2 · Slide</a>
-<a href="#drain">3 · Consume and write</a></nav>
-<section id="fill" tabindex="-1"><h2>1 · First window</h2><div class="route"><div><small>Window</small><b>[1,2]</b></div>
-<div><small>Weights</small><b>[2,3]</b></div>
+</style><main><h1>Mapping a streaming neural network in software</h1>
+<p>Window stage → one two-sample window → multiply-accumulate stage → one scalar z → ReLU → one activation scalar → one-slot FIFO → next layer</p><p>ReLU(z)=max(0,z). The first-in, first-out queue (FIFO) has one scalar slot. A dash means empty. Zero is an item that occupies the slot.</p><p>Apply kernel [2,3] in window order.</p>
+<section id="fill" tabindex="-1"><h2>[1,2,4] · First window written</h2><div class="route"><div><small>Window emitted</small><b>[1,2]</b></div>
+<div><small>Multiply-accumulate output z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
 <div><small>Inter-layer FIFO</small><b>8</b></div>
-<div><small>Pending write</small><b>—</b></div></div><p>Read two pixels and compute 1×2+2×3.</p><a href="#slide">Next step →</a></section>
-<section id="slide" tabindex="-1"><h2>2 · Slide</h2><div class="route"><div><small>Window</small><b>[2,4]</b></div>
-<div><small>Weights</small><b>[2,3]</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[]</b></div></div><p>The first window takes two samples. ReLU has written the first item to the FIFO.</p><a href="#early">Take the first item early</a>
+<a href="#slide">Keep the first item and compute window two</a>
+<a href="#neg-fill">Change input and restart · [1,-2,4]</a></section>
+<section id="early" tabindex="-1"><h2>[1,2,4] · Early path · first item consumed</h2><div class="route"><div><small>Window emitted</small><b>[1,2]</b></div>
+<div><small>Multiply-accumulate output z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>Inter-layer FIFO</small><b>—</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[8]</b></div></div><p>The consumer has freed the slot. Once computed, the second activation can be written immediately.</p><a href="#drain">Compute window two and write directly</a></section>
+<section id="slide" tabindex="-1"><h2>[1,2,4] · Late path · second write pending</h2><div class="route"><div><small>Window emitted</small><b>[2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
 <div><small>Inter-layer FIFO</small><b>8</b></div>
-<div><small>Pending write</small><b>16</b></div></div><p>Retain pixel 2 and compute 2×2+4×3. The first result still occupies the slot.</p><a href="#drain">Next step →</a></section>
-<section id="drain" tabindex="-1"><h2>3 · Consume and write</h2><div class="route"><div><small>Window</small><b>[2,4]</b></div>
-<div><small>Weights</small><b>[2,3]</b></div>
+<div><small>ReLU pending</small><b>16</b></div>
+<div><small>Consumed</small><b>[]</b></div></div><p>The window retains 2 and reads 4. The first item still owns the slot. The ReLU output register holds 16.</p><a href="#drain">Take the first item and let ReLU write the pending value</a></section>
+<section id="drain" tabindex="-1"><h2>[1,2,4] · Paths join · second item in slot</h2><div class="route"><div><small>Window emitted</small><b>[2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
 <div><small>Inter-layer FIFO</small><b>16</b></div>
-<div><small>Pending write</small><b>—</b></div></div><p>After the consumer takes 8, the producer publishes 16.</p><a href="#fill">Start again</a></section></main></html>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[8]</b></div></div><p>The next layer has taken 8. ReLU has written 16 into the only slot.</p><a href="#done">Take the second item</a></section>
+<section id="done" tabindex="-1"><h2>[1,2,4] · Both items delivered in order</h2><div class="route"><div><small>Window emitted</small><b>[2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>16</b></div>
+<div><small>ReLU(z)</small><b>16</b></div>
+<div><small>Inter-layer FIFO</small><b>—</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[8,16]</b></div></div><p>The FIFO and ReLU pending register are both empty.</p><a href="#fill">Reset and choose timing again</a>
+<a href="#neg-fill">Change input and restart · [1,-2,4]</a></section>
+<section id="neg-fill" tabindex="-1"><h2>[1,-2,4] · First window written</h2><div class="route"><div><small>Window emitted</small><b>[1,-2]</b></div>
+<div><small>Multiply-accumulate output z</small><b>-4</b></div>
+<div><small>ReLU(z)</small><b>0</b></div>
+<div><small>Inter-layer FIFO</small><b>0</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[]</b></div></div><p>The first window takes two samples. ReLU has written the first item to the FIFO.</p><a href="#neg-early">Take the first item early</a>
+<a href="#neg-slide">Keep the first item and compute window two</a>
+<a href="#fill">Change input and restart · [1,2,4]</a></section>
+<section id="neg-early" tabindex="-1"><h2>[1,-2,4] · Early path · first item consumed</h2><div class="route"><div><small>Window emitted</small><b>[1,-2]</b></div>
+<div><small>Multiply-accumulate output z</small><b>-4</b></div>
+<div><small>ReLU(z)</small><b>0</b></div>
+<div><small>Inter-layer FIFO</small><b>—</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[0]</b></div></div><p>The consumer has freed the slot. Once computed, the second activation can be written immediately.</p><a href="#neg-drain">Compute window two and write directly</a></section>
+<section id="neg-slide" tabindex="-1"><h2>[1,-2,4] · Late path · second write pending</h2><div class="route"><div><small>Window emitted</small><b>[-2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>Inter-layer FIFO</small><b>0</b></div>
+<div><small>ReLU pending</small><b>8</b></div>
+<div><small>Consumed</small><b>[]</b></div></div><p>The window retains -2 and reads 4. The first item still owns the slot. The ReLU output register holds 8.</p><a href="#neg-drain">Take the first item and let ReLU write the pending value</a></section>
+<section id="neg-drain" tabindex="-1"><h2>[1,-2,4] · Paths join · second item in slot</h2><div class="route"><div><small>Window emitted</small><b>[-2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>Inter-layer FIFO</small><b>8</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[0]</b></div></div><p>The next layer has taken 0. ReLU has written 8 into the only slot.</p><a href="#neg-done">Take the second item</a></section>
+<section id="neg-done" tabindex="-1"><h2>[1,-2,4] · Both items delivered in order</h2><div class="route"><div><small>Window emitted</small><b>[-2,4]</b></div>
+<div><small>Multiply-accumulate output z</small><b>8</b></div>
+<div><small>ReLU(z)</small><b>8</b></div>
+<div><small>Inter-layer FIFO</small><b>—</b></div>
+<div><small>ReLU pending</small><b>—</b></div>
+<div><small>Consumed</small><b>[0,8]</b></div></div><p>The FIFO and ReLU pending register are both empty.</p><a href="#neg-fill">Reset and choose timing again</a>
+<a href="#fill">Change input and restart · [1,2,4]</a></section></main></html>
