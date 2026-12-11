@@ -5,13 +5,13 @@
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><div id="lab-figure"></div>
-<form><label>C 的列数<select id="w"><option value="5">5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
-<label>子积 BC<select id="ready"><option value="1">已就绪</option><option value="0">延迟</option></select></label>
+<form><label>C 的列数<select id="w"><option value="5">5</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
+<label>子积 BC<select id="ready"><option value="1">已就绪</option><option value="0" selected>延迟</option></select></label>
 <button type="reset">复位</button></form>
 <details class="lab-notes"><summary>模型与数值</summary>
 <p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p>
 <output aria-live="polite"></output></details>
-<noscript><style>form,.lab-notes{display:none}</style><p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p><table><thead><tr><th scope="col">列数</th><th scope="col">BC 就绪</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">结论</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>最终 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>最终 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>暂取 30</td></tr></tbody></table></noscript></main>
+<noscript><style>form,.lab-notes{display:none}</style><p>子格 AB 的代价为 2×4×3=24，BC 的代价由形状可推为 4×3×w，w 是 C 的列数。延迟 BC 时，右路只给出由维度推算的代价；它的子格尚未交付，A(BC) 不能参加比较。沿最小值格的返回箭头读 k：k=1 选 [0,1] 与 [2,2]，先算 AB；k=0 选 [0,0] 与 [1,2]，先算 BC。</p><table><thead><tr><th scope="col">列数 w</th><th scope="col">BC 子格</th><th scope="col">k=1 · (AB)C</th><th scope="col">k=0 · A(BC)</th><th scope="col">目标格与切分</th></tr></thead><tbody><tr><td>1</td><td>待交付</td><td>24+6=30</td><td>等 BC</td><td>暂取 30 · k=1</td></tr><tr><td>1</td><td>就绪</td><td>24+6=30</td><td>12+8=20</td><td>最终 20 · k=0</td></tr><tr><td>2</td><td>就绪</td><td>24+12=36</td><td>24+16=40</td><td>最终 36 · k=1</td></tr><tr><td>5</td><td>就绪</td><td>24+30=54</td><td>60+40=100</td><td>最终 54 · k=1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -26,11 +26,11 @@ const w = Number(value("w"));
   const ab = 2*4*3, bc = 4*3*w;
   const left = ab + 2*3*w, right = bc + 2*4*w;
   const best = ready ? Math.min(left,right) : left;
-  drawLabFigure({w,ready,ab,bc,left,right,best});
+  const decision = drawLabFigure({w,ready,ab,bc,left,right,best});
   output.textContent = [
     `AB: 2×3 → (AB)C: ${ab} + ${2*3*w} = ${left}`,
     ready ? `BC: 4×${w} → A(BC): ${bc} + ${2*4*w} = ${right}` : tr("BC 等待 → A(BC) 尚不可算","BC pending → A(BC) waits"),
-    (ready ? tr("最终最小值","Final minimum") : tr("暂取最小值","Provisional minimum")) + " = " + best
+    decision
   ].join("\n");
 }
 form.addEventListener("change", calculate);

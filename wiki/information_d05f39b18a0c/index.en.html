@@ -1,5 +1,73 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nonserial polyadic dynamic programming</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><h1>Nonserial polyadic dynamic programming</h1><p>Use diagonal entries m[0,0]=2, m[1,1]=5 and m[2,2]=1. The short intervals m[0,1]=2+5 and m[1,2]=5+1 can be precomputed in parallel. They overlap at index 1. For target m[0,2], splitting at 0 pairs [0,0] with [1,2], while splitting at 1 pairs [0,1] with [2,2]. Columns 0 and 1 are remote and column 2 is local. The figure delays local m[1,2] by one step.</p><p>Remote values 2 and 7 have arrived. The local 6 is delayed. Which split can run first, and when is m[0,2] final?</p><table><thead><tr><th scope="col">Stage</th><th scope="col">k=0 · [0,0] + [1,2]</th><th scope="col">k=1 · [0,1] + [2,2]</th><th scope="col">Comparisons for target [0,2]</th></tr></thead><tbody>
-<tr><td>Precompute short intervals</td><td>Untested</td><td>Untested</td><td>∞ · 0/2</td></tr>
-<tr><td>Wait for local input</td><td>2 + ?, waiting for [1,2]</td><td>7 + 1, ready</td><td>∞ · 0/2</td></tr>
-<tr><td>Evaluate k=1</td><td>2 + ?, waiting for [1,2]</td><td>7 + 1 = 8</td><td>Best so far 8 · 1/2</td></tr>
-<tr><td>Evaluate k=0 and finish</td><td>2 + 6 = 8</td><td>7 + 1 = 8</td><td>Tie, final value 8 · 2/2</td></tr></tbody></table><ol><li>Intervals [0,1] and [1,2] both use the diagonal value 5. Neither needs the other’s result, so they can be precomputed in parallel. No split of the target has been selected.</li><li>Values 2 and 7 have reached local storage, and [2,2]=1 is ready. The right operand for k=0 is missing. Both operands for k=1 are ready.</li><li>Compare the ready split k=1 first. The running minimum is 8. The pending split k=0 still has to be compared.</li><li>Once [1,2]=6 is ready, k=0 also gives 8. Both candidates tie. With both compared, store 8 in the target cell.</li></ol><p><a href="index.en.md">Full article (Markdown)</a> · <a href="index.html">中文</a></p><h2>Change the matrix shape and readiness of a subproduct</h2><p>A is 2×4, B is 4×3 and C has three rows. Vary the width of C, then delay BC. Compare the multiplication counts, running minimum and finality.</p><table><thead><tr><th scope="col">Width</th><th scope="col">BC ready</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>Final 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>Final 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>Provisional 30</td></tr></tbody></table></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nonserial polyadic dynamic programming</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><main><h1>Nonserial polyadic dynamic programming</h1>
+<p>Given matrices A (2×4), B (4×3) and C (3×1), compute their product ABC. Matrix multiplication is associative in exact arithmetic. The two parenthesizations nevertheless produce different intermediate shapes and can require different numbers of scalar multiplications.</p>
+<h2>Choosing the first product</h2>
+<p>Ordinary dense multiplication takes one scalar multiplication per output position per shared dimension. AB costs 2×4×3=24 and has shape 2×3. Multiplying it by C costs another 2×3×1=6. The order (AB)C therefore costs 30. BC costs 4×3×1=12 and has shape 4×1. A times that column costs 2×4×1=8. Both orders produce a 2×1 column, but A(BC) costs only 20. <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/">MIT 6.006, parenthesization</a></p>
+<p>Number the matrices from zero. Cell [i,j] holds the minimum cost from matrix i through matrix j. The split k is the last matrix on the left. A singleton costs zero.</p>
+<p>For the length-three chain ABC, the split k=1 gives (AB)C. It reads two predecessor costs, m[0,1]=24 for AB (length two) and m[2,2]=0 for C (length one). Combining both in one candidate makes the update <strong>polyadic</strong>. If each chain length is a stage, the edge from C goes directly from length one to length three, skipping length two. That dependency makes the recurrence <strong>nonserial</strong>. The edge carries the cost 0. The extra 6 comes from multiplying the 2×3 result AB by the 3×1 matrix C. <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan et al., §§1–2</a></p>
+<p>In the experiment, leave BC pending. AB is available, so the left path gives a provisional 30 at k=1. Deliver BC and follow the arrow from the updated target back to the selected child.</p>
+<p><a href="../../assets/interval-dp/lab.en.html?instance=experiment">Change the width of C and inspect the winning split.</a></p>
+<p>Change C from 3×1 to 3×2. The k=1 candidate becomes 24+12=36 and k=0 becomes 24+16=40. The saved split switches to 1, so AB is multiplied first.</p>
+<h2>Two routes into the same target cell</h2>
+<p>Fill the upper triangle by subchain length. The diagonal contains the singleton entries A, B and C. AB and BC lie on the next diagonal. Although they share matrix B, their cost entries can be computed independently. Each candidate for [0,2] reads the two cells listed below and adds the cost of the final multiplication.</p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/interval-dp/triangle-split.en.svg" alt="Locate AB, BC and the target. Which dependency jumps from length one to length three?"><figcaption>Locate AB, BC and the target. Which dependency jumps from length one to length three?</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Last multiplication</th>
+<th>Left cell and cost</th>
+<th>Right cell and cost</th>
+<th>Join cost</th>
+<th>Total once both arrive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k=1, (AB)C</td>
+<td>[0,1] AB = 24</td>
+<td>[2,2] C = 0</td>
+<td>2×3×1=6</td>
+<td>24+0+6=30</td>
+</tr>
+<tr>
+<td>k=0, A(BC)</td>
+<td>[0,0] A = 0</td>
+<td>[1,2] BC = 12</td>
+<td>2×4×1=8</td>
+<td>0+12+8=20</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the BC cost entry is delayed at the worker evaluating m[0,2]. The worker already has m[0,1]=24 and the singleton costs. It compares k=1 against ∞ and records 30 as a provisional minimum. The dimensions predict the cost of BC, but this schedule waits for the child entry before comparing k=0. Once 12 arrives, 12+8 replaces 30 and the split changes to 0. The moving numbers in the diagram are costs, measured in scalar multiplications.</p>
+<p><a href="../../assets/interval-dp/steps.en.html?instance=interval-dp">Compare (AB)C while BC is pending. Which split is saved after BC arrives?</a></p>
+<table>
+<thead>
+<tr>
+<th>BC entry</th>
+<th>k=1, (AB)C</th>
+<th>k=0, A(BC)</th>
+<th>m[0,2] and split</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending</td>
+<td>24+6=30</td>
+<td>Wait for m[1,2]</td>
+<td>Provisional 30, k=1</td>
+</tr>
+<tr>
+<td>Delivered, 12</td>
+<td>24+6=30</td>
+<td>12+8=20</td>
+<td>Final 20, k=0</td>
+</tr>
+</tbody>
+</table>
+<p>To recover a subchain [i,j], emit its matrix if i=j. Otherwise read k=s[i,j], recursively recover [i,k] and [k+1,j], and enclose their product in parentheses. Save s[0,2]=0 when the comparison is final. It points to [0,0] and [1,2]. Reading s[1,2]=1 then selects [1,1] and [2,2]. Replacing the leaves by their matrix names gives A(BC). Stopping at the provisional 30 would recover (AB)C and spend ten additional scalar multiplications.</p>
+<h2>Recurrence, parallel candidates and tiled storage</h2>
+<p>Let d be the dimension sequence, here (2,4,3,1). Set m[i,i]=0. For i&lt;j start at ∞ and compare each candidate <strong>m[i,k]+m[k+1,j]+d[i]×d[k+1]×d[j+1]</strong> for i≤k&lt;j against the running minimum. Save the winning cost and k. A subchain’s endpoints fix its output shape. Replacing either child by a cheaper order for that shape leaves the final multiplication valid. This is the optimal substructure. <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan, Sun and Bu, §2, equations 1–2</a></p>
+<p>For n matrices there are n(n+1)/2 cost cells. Each length ℓ tries ℓ−1 splits per cell, so the total candidate count is (n³−n)/6. Even the single top cell has independently evaluable splits once the children are ready.</p>
+<p>Suppose column 2 is local and columns 0 and 1 are remote. The left child for k=1 is m[0,1]=24. If the singleton cost at [0,0] is also fetched explicitly, the two remote eight-byte cost entries total 16 bytes. Generating the known zero locally reduces the input payload to 8 bytes. Dimensions are already local. This counts cost-table traffic, separate from the later matrix products. A tile can reuse a fetched cell for several parents while its entries fit in local storage. <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan et al., §§2–3</a></p>
+<h2>The same dependencies in polygon triangulation</h2>
+<p>For a convex quadrilateral numbered 0 to 3, minimizing the sum of triangle costs also requires a choice of diagonal. With cost equal to the product of vertex weights (2,4,3,1), diagonal 0–2 yields triangles 012 and 023 costing 24+6. Diagonal 1–3 yields 123 and 013 costing 12+8. The children are subpolygons and the join adds a triangle cost. The dependency pattern survives a change of objects.</p>
+</main></html>

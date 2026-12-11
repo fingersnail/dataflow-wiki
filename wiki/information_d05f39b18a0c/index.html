@@ -1,5 +1,73 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非串行多元动态规划</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><h1>非串行多元动态规划</h1><p>取对角项 m[0,0]=2、m[1,1]=5、m[2,2]=1。预计算 m[0,1]=2+5 和 m[1,2]=5+1 可以并行，这两个短区间在下标 1 处重叠。求目标格 m[0,2] 时，切在 0 要将 [0,0] 和 [1,2] 配对，切在 1 则要将 [0,1] 和 [2,2] 配对。按列存放，列 0、1 在远端，列 2 在本地。下图让本地 m[1,2] 晚一步就绪。</p><p>远端的 2 和 7 已到，本地的 6 还没就绪。哪个切分可以先算？何时能确定 m[0,2]？</p><table><thead><tr><th scope="col">阶段</th><th scope="col">k=0 · [0,0] + [1,2]</th><th scope="col">k=1 · [0,1] + [2,2]</th><th scope="col">目标 [0,2] 的比较进度</th></tr></thead><tbody>
-<tr><td>预计算短区间</td><td>未比较</td><td>未比较</td><td>∞ · 0/2</td></tr>
-<tr><td>等本地输入</td><td>2 + ?，等 [1,2]</td><td>7 + 1，可算</td><td>∞ · 0/2</td></tr>
-<tr><td>计算 k=1</td><td>2 + ?，等 [1,2]</td><td>7 + 1 = 8</td><td>暂取 8 · 1/2</td></tr>
-<tr><td>计算 k=0，比较完毕</td><td>2 + 6 = 8</td><td>7 + 1 = 8</td><td>平局，最终值 8 · 2/2</td></tr></tbody></table><ol><li>[0,1] 与 [1,2] 都用到对角项 5，但互不依赖，可以并行预计算。此时尚未选择目标格的切分。</li><li>2 和 7 已送到本地，[2,2]=1 已就绪。k=0 的右子项还不可读，k=1 的左右子项均可读。</li><li>先比较就绪的 k=1。当前最小值为 8，未完成的 k=0 仍需参与比较。</li><li>[1,2]=6 就绪后，k=0 也得到 8。两个候选相等，全部比较完毕后把 8 写入目标格。</li></ol><p><a href="index.md">词条全文（Markdown）</a> · <a href="index.en.html">English</a></p><h2>改变矩阵形状和子积的就绪时间</h2><p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p><table><thead><tr><th scope="col">列数</th><th scope="col">BC 就绪</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">结论</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>最终 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>最终 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>暂取 30</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非串行多元动态规划</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><main><h1>非串行多元动态规划</h1>
+<p>给定矩阵 A（2×4）、B（4×3）、C（3×1），要求同一个乘积 ABC。矩阵乘法在精确算术下满足结合律，但两种括号化产生的中间矩阵形状不同。因此，得到相同的数值结果可能需要不同数量的标量乘法。</p>
+<h2>先乘哪两个矩阵</h2>
+<p>普通稠密乘法在每个输出位置沿公共维度逐项相乘。先乘 AB 要 2×4×3=24 次标量乘法，得到 2×3；再乘 C 花 2×3×1=6 次，合计 30。改为先乘 BC，花 4×3×1=12 次得到 4×1，再由 A 乘这一列，花 2×4×1=8 次。因此 (AB)C 和 A(BC) 都得到 2×1，后者只花 20 次。<a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/">MIT 6.006，括号化</a></p>
+<p>从 0 编号，子格 [i,j] 保存从第 i 到第 j 个矩阵的最小代价，切分 k 是左子链的末矩阵。一个矩阵单独成链时成本为 0。</p>
+<p>长度 3 的 ABC 在 k=1 处切开，得到 (AB)C。长度 2 的子链 AB 给出 m[0,1]=24，长度 1 的 C 给出 m[2,2]=0。一个候选要用两个前驱，这就是<strong>多元</strong>。按链长分阶段，从 C 到这个候选的边直接从长度 1 到达长度 3，跨过长度 2，这就是<strong>非串行</strong>。这条边传来的是代价 0，另加的 6 来自 2×3 的 AB 与 3×1 的 C 相乘。 <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan 等，§§1–2</a></p>
+<p>先让实验中的 BC 保持“待交付”：左路的 AB 已到，可以暂记 30、k=1。再交付 BC，观察目标格和从它返回子格的箭头。</p>
+<p><a href="../../assets/interval-dp/lab.zh.html?instance=experiment">改变 C 的列数，检查最优切分会不会改变。</a></p>
+<p>将 C 从 3×1 改成 3×2。k=1 的代价变为 24+12=36，k=0 为 24+16=40，最终切分换回 1，应先乘 AB。</p>
+<h2>同一目标格的两条输入路径</h2>
+<p>按子链长度填上三角表。主对角线的 A、B、C 各有一个矩阵。右上一条对角线上的 AB 和 BC 虽然共用 B，但两个代价格互不依赖，可以分开算。目标 [0,2] 有两个候选，各自读取下表的两个子格，再加上最后一次乘法的成本。</p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/interval-dp/triangle-split.zh.svg" alt="按列找出 AB、BC 和目标格。哪条边从长度 1 直接进入长度 3？"><figcaption>按列找出 AB、BC 和目标格。哪条边从长度 1 直接进入长度 3？</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>最后一次乘法</th>
+<th>左子格及成本</th>
+<th>右子格及成本</th>
+<th>合并成本</th>
+<th>两个子格到齐后的总计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k=1，(AB)C</td>
+<td>[0,1] AB：24</td>
+<td>[2,2] C：0</td>
+<td>2×3×1=6</td>
+<td>24+0+6=30</td>
+</tr>
+<tr>
+<td>k=0，A(BC)</td>
+<td>[0,0] A：0</td>
+<td>[1,2] BC：12</td>
+<td>2×4×1=8</td>
+<td>0+12+8=20</td>
+</tr>
+</tbody>
+</table>
+<p>设负责 m[0,2] 的计算单元迟一步收到 BC 的代价。它已有 m[0,1]=24 和单矩阵的代价，可以先把 k=1 与初值 ∞ 比较，暂记 30。虽然尺寸足以预测 BC 的代价，这个排程仍等子格交付后才比较 k=0。收到 12 后，12+8 取代 30，切分随之从 1 换成 0。图中传递的数字是代价，单位为标量乘法次数。</p>
+<p><a href="../../assets/interval-dp/steps.zh.html?instance=interval-dp">先比较 (AB)C，停在 BC 未到的一帧。交付 BC 后哪一个切分被保存？</a></p>
+<table>
+<thead>
+<tr>
+<th>BC 表项</th>
+<th>k=1，(AB)C</th>
+<th>k=0，A(BC)</th>
+<th>m[0,2] 与切分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未到</td>
+<td>24+6=30</td>
+<td>等 m[1,2]</td>
+<td>暂取 30，k=1</td>
+</tr>
+<tr>
+<td>已到 12</td>
+<td>24+6=30</td>
+<td>12+8=20</td>
+<td>最终 20，k=0</td>
+</tr>
+</tbody>
+</table>
+<p>回溯一个区间 [i,j] 时，若 i=j，输出该单矩阵；否则取 k=s[i,j]，依次递归恢复 [i,k] 和 [k+1,j]，把两侧的乘积括起来。最终保存 s[0,2]=0。回溯时按它得到左子格 [0,0] 和右子格 [1,2]；读 s[1,2]=1，又得到 [1,1] 与 [2,2]。叶子放回原次序便是 A(BC)。若在暂取 30 时就结束搜索，恢复出的则是 (AB)C，多花 10 次乘法。</p>
+<h2>一般递推、并行候选与分块</h2>
+<p>以 d 表示维度序列，此例 d=(2,4,3,1)。对任一闭区间，m[i,i]=0。对 i&lt;j，从 ∞ 开始，将每个 i≤k&lt;j 的候选 <strong>m[i,k]+m[k+1,j]+d[i]×d[k+1]×d[j+1]</strong> 与当前最小值比较，保存胜者的代价与 k。子链结果的形状只由区间端点决定；把任一子链换成同形状、代价更低的乘法次序，父格即可沿用同一次最后乘法。这给出了最优子结构。 <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan、Sun、Bu §2 式 1–2</a></p>
+<p>n 个矩阵共有 n(n+1)/2 个代价格。每个长度 ℓ 的区间试 ℓ−1 个切分，候选共 (n³−n)/6 个。即使最顶层只有一格，子格齐备后仍可并行评价不同切分。</p>
+<p>设第 2 列在本地，第 0、1 列在远端。k=1 的左子格 m[0,1]=24 要跨界到达。若 k=0 的单矩阵代价 m[0,0]=0 也从表里读，两个八字节代价项共搬 16 字节；若在本地直接生成已知的 0，输入只搬 8 字节。尺寸已在本地。这个口径只数代价表，矩阵元素在执行选中的乘法顺序时另行搬运。分块可以让多个父格共用搬来的子格，块内活跃表项须放得进本地存储。<a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2">Tan 等 §§2–3</a></p>
+<h2>多边形剖分中的同一组依赖</h2>
+<p>给凸四边形的顶点 0 至 3 赋权 2、4、3、1，以三个顶点权的乘积作为三角形代价。对角线 0–2 生成 012 和 023 两个三角形，合计 24+6；对角线 1–3 生成 123 和 013，合计 12+8。子问题换成子多边形，合并项换成三角形代价，按切分组合子解再比较的依赖关系仍然成立。</p>
+</main></html>
