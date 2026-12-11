@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:34:07Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:34:07Z'
+  updated_at: '2026-12-11T12:29:31Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -25,6 +25,18 @@ links:
 # SISAL 与单赋值语言
 
 给三个索引各算一次平方。假如第三次乘法最先完成，数组的第一个元素是多少？SISAL（Streams and Iteration in a Single Assignment Language）用一次迭代的索引确定它对结果的贡献。先得到的 9 属于第三个位置，第一个位置的值仍由第一轮产生。单赋值的含义是一次绑定在其作用域内给名字一个值。循环可以多次使用同一段表达式，每次迭代都有自己的绑定。[SISAL 1.2 语言报告，§6.2、§7.4](https://kestrel.nmt.edu/~raymond/software/sisal/SisalManual.pdf)
+
+## 生成、收集与循环携带的绑定
+
+并行 for 的生成部分规定索引集合，循环体对每个索引使用局部绑定，返回部分规定如何收集这些贡献。构造数组时，索引确定元素位置。把问题换成“每一步都要记录截至该项的总和”后，最直接的实现是迭代循环：初值 0，下一轮取前一轮的和再加本项。这个具体依赖链限制了启动次序。另写平行前缀算法可以改变依赖图，但须显式组织中间和与组合步骤。[SISAL 教程，第 8 节](https://kestrel.nmt.edu/~raymond/software/sisal/tutorial/08.Loops.par.html)
+
+## 单赋值、物理存储与分工粒度
+
+源语言的绑定描述可观察的值。实现可以把互不重叠的迭代块交给不同工作者；也可以在旧值最后一次使用以后复用存储，只要仍存活的引用读到原来的值。把每次乘法都派成一个任务会增加创建与收集开销；把连续多项分成一块则减少派发次数，却可能使工作量不均。是否值得并行要结合循环规模和每项代价。OSC 手册描述其循环并行化与内存管理优化。[优化编译器手册](https://kestrel.nmt.edu/~raymond/software/sisal/compiler_manual.pdf)
+
+![实验：独立映射与跨轮前缀和](@asset/sisal-loop-order/lab.zh.html?instance=sisal-loop-order-lab)
+
+输入 [1,2,3,4,5]，先选 J=3：平方第 3 项为 9，前缀第 3 项仍空。选 1、2 后前缀为 [1,3,—,—,—]；重选 3 得 3+3=6。再选 4、5，平方数组为 [1,4,9,16,25]，前缀为 [1,3,6,10,15]。首次计算 J=3 的平方无需重做，显示的两个数组分别属于两种程序。
 
 ## 两种语言怎样写同一个循环？
 

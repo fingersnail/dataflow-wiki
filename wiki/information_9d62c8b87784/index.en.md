@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:34:07Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:34:07Z'
+  updated_at: '2026-12-11T12:29:31Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -25,6 +25,18 @@ links:
 # SISAL and single-assignment languages
 
 Suppose the third of three squares finishes first. Which value belongs at the start of the array? In SISAL (Streams and Iteration in a Single Assignment Language), the iteration index determines each square's position. The early 9 belongs in position 3. A single assignment binds a name to one value in its scope. Each iteration instantiates its own binding, so the same expression can run many times. [SISAL 1.2 reference manual, §§6.2 and 7.4](https://kestrel.nmt.edu/~raymond/software/sisal/SisalManual.pdf)
+
+## Generation, collection and loop-carried bindings
+
+A parallel for generates an index set, gives each body evaluation local bindings and specifies how to collect its contributions. For an array result the index determines the destination. To record every running sum, a direct iterative loop starts at zero and uses the preceding sum plus the current item. That particular dependency chain constrains execution order. A parallel prefix algorithm requires a different graph that explicitly builds and combines intermediate sums. [SISAL tutorial, section 8](https://kestrel.nmt.edu/~raymond/software/sisal/tutorial/08.Loops.par.html)
+
+## Single assignment, physical storage and task size
+
+Source bindings describe observable values. An implementation can assign disjoint iteration blocks to workers and reuse storage after its last use if live references retain their values. Dispatching each multiply separately incurs task and collection overhead. Grouping adjacent indices reduces dispatches but may distribute work unevenly. The useful grain size depends on the trip count and work per element. The OSC manual documents loop parallelization and memory-management optimizations. [Optimizing SISAL Compiler manual](https://kestrel.nmt.edu/~raymond/software/sisal/compiler_manual.pdf)
+
+![Experiment: independent map and a loop-carried prefix](@asset/sisal-loop-order/lab.en.html?instance=sisal-loop-order-lab)
+
+For input [1,2,3,4,5], choose J=3 first. Square 3 is 9; prefix 3 is empty. Choose 1 and 2 to get prefix [1,3,—,—,—]. Retry 3 to obtain 3+3=6, then choose 4 and 5. The square array is [1,4,9,16,25] and the prefix array [1,3,6,10,15]. The square obtained at J=3 was already available. The two arrays are results of different programs.
 
 ## How do VAL and SISAL express the same loop?
 
