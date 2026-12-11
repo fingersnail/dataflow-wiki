@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:17:29.775Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:22:32.074Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -65,3 +65,17 @@ With F(2) as root, B saves the argument 2−1 supplied by A. C later returns the
 **McGill’s invocation frame.** The memory overlay manager allocates a frame and sends its base address to the dataflow instruction scheduling unit (DISU). Tokens for that invocation carry the base address. The frame holds synchronization counts and local variables. The shared instruction M specifies a fixed offset for n. The pipelined instruction processing unit (PIPU) adds the token’s base address to that offset. Using B’s base reads 1. Using A’s base reads 2. DISU tracks dependencies and fires ready instructions. PIPU receives the scheduling signal and executes the instruction. [Monti, master’s thesis, ch. 2, PDF p. 28 and Figs. 2.6–2.7](https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf#page=28)
 
 **The Super-Actor Machine.** The compiler groups several nodes into a super-actor that runs sequentially, reducing synchronization across its boundary. The bracket in the graph illustrates a possible grouping. Once the child result arrives, one scheduling decision can launch the local read, multiply and return. [SAM execution units](https://engineering.unt.edu/cse/research/labs/csrl/files/IEEE-PDT-1996.pdf#page=10)
+
+## Why can many activations use a single program graph?
+
+### Different lifetimes for scheduling information, code and local values
+
+In the McGill architecture the DISU holds dependence information and identifies enabled nodes. The PIPU executes corresponding instructions when signalled. Code and dependencies can be represented once, but a suspended parent still needs its argument, synchronization state and continuation. A single global n would let F(1) overwrite the 2 saved by F(2), losing a factor of the outer product. Activation records let one instruction offset resolve to different local data in different frames. [Monti, §2.3, abstract machine and program representation](https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf#page=28)
+
+### Space to retain a call
+
+The example allocates one frame per F, including the base case that performs no multiply. F(n) needs n+1 simultaneously live frames at maximum depth and executes n multiplies. Every ancestor on this linear chain awaits its child. More processors alone cannot shorten it. If a fixed frame pool runs out, those parents cannot return early to free space. The experiment stops at the unfulfilled request, illustrating a limit of that allocation policy. A larger store or different code transformation can change the outcome. Super-actor grouping addresses another cost: the amount of work scheduled as one unit within an activation.
+
+![Execute recursion under a frame budget](@asset/recursive-frame-return/experiment.en.html?instance=recursive-frame-return-lab)
+
+Without scripts: F(3) occupies four frames for 3, 2, 1 and 0, then returns 1→1→2→6. With only three frames it cannot enter F(0) and no multiply has executed.
