@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:53:48.903Z"
+  updated_at: "2026-12-11T12:25:42.704Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -54,3 +54,17 @@ DARTS（Delaware Adaptive Run-Time System）在普通多核上调度短小、运
 采用**动态策略**时，粗粒度路径中 B 在 Q1，W1 从 Q1 直接领取。细粒度路径中 B 在 Q0，W0′ 从 Q0 领取。在工作线程实际取走 B 之前，B 由本簇共享队列持有。粗粒度路径前面的跨簇操作发生在 TP 层，此时簇 1 取走的是 PB 的构造请求，B 随后才在簇 1 出现。[动态策略与共享队列，§4.2.1.4.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [工作线程从所属 TP 调度器的队列取 codelet](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/MSchedPolicy.cpp#L143-L185)
 
 论文还列出两种不同的 codelet 调度策略。**静态策略**将就绪节点送到指定调度器。**工作窃取策略**允许本地队列已空的调度器从其他调度器的队列取走等待中的 codelet。两种映射在上图中都选用动态策略，并采用共享队列的入队路径。B 写好 20 后发出最后一份通知，J 进入发出通知的线程所在簇的队列。只有线程取走并执行 J 时，输出才变成 26。[Suetterlein，§4.2.1.4.1–3](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [依赖计数归零时的入队代码](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/threading/Codelet.cpp#L65-L80)
+
+## 工作量不均时，队列所有权如何影响可用并行度？
+
+### 分派地点与可运行性不是一个条件
+
+一个 TP 有自己的帧，codelet 可以直接访问该帧保存的参数和中间值。移动尚未构造的 TP 请求只需传递构造信息；构造后才选中簇作为工作的起点。另一层决策发生在同一簇内：就绪说明逻辑依赖已满足，但并不保证恰巧有可为该队列服务的空闲线程。静态目标可以保持局部性；若分配失衡，一些线程无事可做而另一些队列仍有积压。动态共享池允许空闲线程领取下一个就绪节点，也使多个线程在同一队列上竞争。[Suetterlein，§4.2.1.4、§4.2.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54)
+
+### 一个较长任务对汇合的影响
+
+实验不移动 TP，在同一簇同时提交 A、B、C、D 四项独立工作。除 A 外各需一拍。每个线程运行领取的工作至完成，闲时才再领取。静态策略按下标轮流指定线程；动态策略按 A 至 D 的顺序放入共享队列，同拍有多个空闲者时按线程号领取。所有工作完成的那一拍才可能启动一个依赖四项的汇合。这是一种规定了服务时间的排队模型，不包含缓存迁移、锁竞争、TP 调度线程帮忙执行或跨簇窃取。
+
+![给同一簇分配长短不同的 codelet](@asset/darts-ready-pools/experiment.zh.html?instance=darts-ready-pools-lab)
+
+无脚本读数：两个线程、A 耗五拍时，静态队列为 AC 和 BD，C 直到拍 6 才完成。共享队列让另一线程在前三拍做完 B、C、D，A 在拍 5 完成，汇合早一拍具备条件。

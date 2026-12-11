@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:53:48.903Z"
+  updated_at: "2026-12-11T12:25:42.704Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -54,3 +54,17 @@ Q0 and Q1 denote the shared ready queues of clusters 0 and 1. W0 and W0′ are t
 With the **dynamic policy**, B waits in Q1 on the coarse path until W1 takes it. On the fine path B waits in Q0 until W0′ takes it. The cluster’s shared queue holds B until a worker claims it. The earlier cross-cluster transfer on the coarse path takes place at the TP layer. Cluster 1 takes the request to construct PB. Only then does B enter Q1. [Dynamic policy and shared queues, §4.2.1.4.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [Worker fetching a codelet from its TP scheduler’s queue](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/MSchedPolicy.cpp#L143-L185)
 
 The thesis describes two other codelet scheduling policies. The **static policy** sends each ready codelet to its designated scheduler. Under **work stealing**, a scheduler with an empty local queue can claim a waiting codelet from another scheduler’s queue. Both traces above use dynamic scheduling and the shared-queue enqueue path. When B writes 20 and sends the last signal, J enters the queue of the signalling worker’s cluster. The output becomes 26 only when a worker claims and executes J. [Suetterlein, §§4.2.1.4.1–3](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [Enqueueing a codelet when its dependency count reaches zero](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/threading/Codelet.cpp#L65-L80)
+
+## How does queue ownership affect usable parallelism under imbalance?
+
+### Placement and eligibility are different decisions
+
+A TP frame holds arguments and intermediate values used by its codelets. A pending TP request can move as construction information before its frame is created on the chosen cluster. Another choice occurs within that cluster. Readiness satisfies logical dependencies, but an idle worker must also be able to serve the relevant queue. Static targeting can preserve locality while leaving a worker idle beside another queue’s backlog. A shared pool lets an idle worker claim the next ready item at the expense of contention on the same queue. [Suetterlein, §§4.2.1.4 and 4.2.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54)
+
+### The effect of a long task on a join
+
+Keep one TP stationary and submit independent A, B, C and D together. Every task except A takes one tick. Each worker runs its claimed task to completion. Static assignment distributes tasks round robin by index. Dynamic assignment places A through D on one queue, with worker ID breaking simultaneous claims. A join depending on all four cannot run until the last one finishes. These assigned service times illustrate queue behavior. They omit cache migration, locking, execution help from the TP scheduler and cross-cluster stealing.
+
+![Assign unequal codelets within one cluster](@asset/darts-ready-pools/experiment.en.html?instance=darts-ready-pools-lab)
+
+Without scripts: With two workers and five-tick A, static queues AC and BD leave C to finish at tick 6. A shared queue lets the other worker complete B, C and D in ticks 1–3. A finishes at tick 5 and the join becomes eligible a tick earlier.
