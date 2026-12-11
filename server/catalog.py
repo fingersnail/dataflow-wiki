@@ -29,12 +29,13 @@ def records(root):
     for path in sorted((root / "wiki").glob("*/index.md")):
         rid = path.parent.name
         zh, zh_summary, meta = read_entry(path)
-        en, en_summary, _ = read_entry(path.with_name("index.en.md"))
+        en, en_summary, en_meta = read_entry(path.with_name("index.en.md"))
         related = list(meta.get("links", {}).get("related") or [])
         related.extend(row["id"] for row in rows if rid in row.get("related", []))
         rows.append(dict(id=rid, type=meta["type"], title_zh=zh, title_en=en,
                          summary_zh=zh_summary, summary_en=en_summary,
-                         section=meta.get("section", "概念与原理"), links=[],
+                         section=meta.get("section", "概念与原理"),
+                         section_en=en_meta.get("section", "Concepts and principles"), links=[],
                          related=list(dict.fromkeys(related))))
     output = {}
     for row in rows:
@@ -43,6 +44,7 @@ def records(root):
             raise ValueError(f"Invalid or duplicate ID: {rid}")
         row.setdefault("section", "")
         is_wiki = (root / "wiki" / rid / "index.md").is_file()
+        row["is_wiki"] = is_wiki
         output[rid] = dict(resource_id=rid, resource_type=kind, title=row["title_zh"],
                            summary=row["summary_zh"], facets=[kind], attributes=row,
                            source=dict(adapter="knowledge" if is_wiki else "catalog",
