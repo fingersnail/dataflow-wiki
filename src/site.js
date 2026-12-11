@@ -13,11 +13,47 @@ export const pageUrl = (page, id) => {
   if (id) parts.set("id", id);
   return "?" + parts;
 };
+// Transfer a widget's current state only to the next translation of this page.
+const viewStorageKey = "dataflow.translation";
+function takeTranslation() {
+  try {
+    const value = sessionStorage.getItem(viewStorageKey);
+    sessionStorage.removeItem(viewStorageKey);
+    const saved = JSON.parse(value);
+    if (saved?.url === location.href) return saved.view;
+  } catch { /* Storage may be disabled. */ }
+  const state = history.state;
+  if (!state?.dataflowTranslation) return {};
+  const {dataflowTranslation, ...rest} = state;
+  history.replaceState(rest, "");
+  return dataflowTranslation;
+}
+const translatedView = takeTranslation();
+export function translatedWidget(element, key, capture) {
+  element.dataset.translationKey = key;
+  element.addEventListener("dataflow:capture", event => {
+    event.detail.view[key] = capture(event.detail.url);
+  });
+  const saved = translatedView[key];
+  delete translatedView[key];
+  return saved;
+}
 export function switchLanguage() {
   const next = t("en", "zh");
   try { localStorage.setItem("dataflow.lang", next); } catch {}
   const url = new URL(location.href);
   url.searchParams.set("lang", next);
+  const view = {};
+  for (const element of document.querySelectorAll("[data-translation-key]")) {
+    element.dispatchEvent(new CustomEvent("dataflow:capture", {detail:{view, url}}));
+  }
+  try {
+    sessionStorage.setItem(viewStorageKey, JSON.stringify({url:url.href, view}));
+  } catch {
+    history.pushState({dataflowTranslation:view}, "", url);
+    location.reload();
+    return;
+  }
   location.assign(url);
 }
 export const typeNames = {

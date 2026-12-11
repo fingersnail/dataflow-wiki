@@ -9,7 +9,7 @@ export async function previewDocument(id) {
   return {record,title:title(record),kind:isWiki(record) ? "markdown" : "text",source:isWiki(record) ? await articleSource(record) : null};
 }
 export async function preview(root, doc) {
-  const body = el("article",null,"prose"); root.append(body);
+  const body = el("article",null,"prose"); root.replaceChildren(body);
   if (doc.source) await renderArticle(body,doc.source,"preview-");
   else body.append(el("p",summary(doc.record)));
   root.append(link(t("打开完整页面","Open full page"),resourceUrl(doc.record)));
