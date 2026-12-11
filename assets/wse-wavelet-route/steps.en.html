@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Wavelets and tasks on the Cerebras WSE</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="bind" data-scene="scene-0" data-time="0"></span>
 <span class="anchor" id="ramp-config" data-scene="scene-0" data-time="0.3"></span>
@@ -17,10 +17,7 @@
 <span class="anchor" id="east" data-scene="scene-1" data-time="5"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">WEST → RAMP</a>
-<a href="#mode-1">WEST → EAST</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="8.2">
 <svg viewBox="0 0 502 210" role="img" aria-label="WEST sends payload 42 to RAMP. Once it is delivered, the bound task can run and write global.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -96,6 +93,10 @@
 </svg>
 
 <figcaption>WEST forwards the same payload through EAST. The local task receives nothing.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">WEST → RAMP</a>
+<a href="#mode-1">WEST → EAST</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#bind">Choose the right route before injection</a></dt>
 <dd class="record"><div><div><small>Payload location</small><b>Not injected</b></div>

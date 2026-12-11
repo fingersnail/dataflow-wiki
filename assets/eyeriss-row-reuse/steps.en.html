@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Eyeriss and row-stationary dataflow</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="row" data-scene="scene-0" data-time="8.15"></span>
 <span class="anchor" id="weight" data-scene="scene-1" data-time="7.95"></span>
@@ -11,11 +11,7 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">Row stationary</a>
-<a href="#mode-1">Weight stationary</a>
-<a href="#mode-2">Output stationary</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9">
 <svg viewBox="0 0 485 205" role="img" aria-label="One PE retains weights 2,3 and sample 2 as its window slides. Only the new sample 4 must arrive for the second window.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -162,6 +158,11 @@
 <div><dt>Partial-sum hops</dt><dd data-readings="[[0,&quot;0&quot;]]">0</dd></div>
 </dl>
 <figcaption>PE0 holds the first output and PE1 the second. Each PE receives both weights to finish its own sum.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">Row stationary</a>
+<a href="#mode-1">Weight stationary</a>
+<a href="#mode-2">Output stationary</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#row">Row stationary</a></dt>
 <dd class="record"><div><div><small>Weight deliveries</small><b>2</b></div>

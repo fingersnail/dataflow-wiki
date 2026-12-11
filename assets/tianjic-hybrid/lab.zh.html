@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="600"><meta name="dataflow-figure-height-narrow" content="450">
 <title>切换胞体读出，追踪接收边</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>两步输入均为 x，初始电位 0。分别读出每步路由负载与步末状态。数值读出使用无状态恒等激活。</p><form><label>x<select id="x"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
-<label>胞体读出<select id="mode"><option value="event">积分发放</option><option value="value">数值</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>两步输入均为 x，初始电位 0。分别读出每步路由负载与步末状态。数值读出使用无状态恒等激活。</p><table><thead><tr><th scope="col">x</th><th scope="col">胞体读出</th><th scope="col">加权和</th><th scope="col">发送值或事件位</th><th scope="col">保存的电位</th></tr></thead><tbody><tr><td>2</td><td>积分发放</td><td>2,2</td><td>0,1</td><td>2,0</td></tr><tr><td>2</td><td>数值</td><td>2,2</td><td>2,2</td><td>—</td></tr><tr><td>1</td><td>积分发放</td><td>1,1</td><td>0,0</td><td>1,2</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>x<select id="x"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
+<label>胞体读出<select id="mode"><option value="event">积分发放</option><option value="value">数值</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>两步输入均为 x，初始电位 0。分别读出每步路由负载与步末状态。数值读出使用无状态恒等激活。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>两步输入均为 x，初始电位 0。分别读出每步路由负载与步末状态。数值读出使用无状态恒等激活。</p><table><thead><tr><th scope="col">x</th><th scope="col">胞体读出</th><th scope="col">加权和</th><th scope="col">发送值或事件位</th><th scope="col">保存的电位</th></tr></thead><tbody><tr><td>2</td><td>积分发放</td><td>2,2</td><td>0,1</td><td>2,0</td></tr><tr><td>2</td><td>数值</td><td>2,2</td><td>2,2</td><td>—</td></tr><tr><td>1</td><td>积分发放</td><td>1,1</td><td>0,0</td><td>1,2</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -33,4 +39,4 @@ const x=Number(value("x")), event=value("mode")==="event";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

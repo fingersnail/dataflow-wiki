@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="680"><meta name="dataflow-figure-height-narrow" content="540">
 <title>更换取值目标与算子设备</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>CPU 上的 x=[2,3] 为两个 float32。u=2x 与 v=x+1 可独立运算，z=u+v。选定设备只放置 v，其他算子均在 CPU。按显式边逐条计张量传输，忽略融合与常量开销。</p><form><label>取值目标<select id="fetch"><option value="z">z</option><option value="u">u</option></select></label>
-<label>v 的设备<select id="dev"><option value="GPU">GPU</option><option value="CPU">CPU</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>CPU 上的 x=[2,3] 为两个 float32。u=2x 与 v=x+1 可独立运算，z=u+v。选定设备只放置 v，其他算子均在 CPU。按显式边逐条计张量传输，忽略融合与常量开销。</p><table><thead><tr><th scope="col">取值目标</th><th scope="col">v 的设备</th><th scope="col">参与的节点</th><th scope="col">跨设备数据边</th><th scope="col">传输字节</th><th scope="col">取值</th></tr></thead><tbody><tr><td>z</td><td>GPU</td><td>x,u,v,z</td><td>2</td><td>16</td><td>[7,10]</td></tr><tr><td>u</td><td>GPU</td><td>x,u</td><td>0</td><td>0</td><td>[4,6]</td></tr><tr><td>z</td><td>CPU</td><td>x,u,v,z</td><td>0</td><td>0</td><td>[7,10]</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>取值目标<select id="fetch"><option value="z">z</option><option value="u">u</option></select></label>
+<label>v 的设备<select id="dev"><option value="GPU">GPU</option><option value="CPU">CPU</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>CPU 上的 x=[2,3] 为两个 float32。u=2x 与 v=x+1 可独立运算，z=u+v。选定设备只放置 v，其他算子均在 CPU。按显式边逐条计张量传输，忽略融合与常量开销。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>CPU 上的 x=[2,3] 为两个 float32。u=2x 与 v=x+1 可独立运算，z=u+v。选定设备只放置 v，其他算子均在 CPU。按显式边逐条计张量传输，忽略融合与常量开销。</p><table><thead><tr><th scope="col">取值目标</th><th scope="col">v 的设备</th><th scope="col">参与的节点</th><th scope="col">跨设备数据边</th><th scope="col">传输字节</th><th scope="col">取值</th></tr></thead><tbody><tr><td>z</td><td>GPU</td><td>x,u,v,z</td><td>2</td><td>16</td><td>[7,10]</td></tr><tr><td>u</td><td>GPU</td><td>x,u</td><td>0</td><td>0</td><td>[4,6]</td></tr><tr><td>z</td><td>CPU</td><td>x,u,v,z</td><td>0</td><td>0</td><td>[7,10]</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -34,4 +40,4 @@ const parents={x:[],u:["x"],v:["x"],z:["u","v"]}, target=value("fetch");
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

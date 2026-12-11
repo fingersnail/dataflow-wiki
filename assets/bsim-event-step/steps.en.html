@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>BSim and spiking-network simulation on GPUs</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="emit" data-scene="scene-0" data-time="1.65"></span>
 <span class="anchor" id="due" data-scene="scene-0" data-time="4.1"></span>
@@ -11,10 +11,7 @@
 <span class="anchor" id="silent" data-scene="scene-1" data-time="6.55"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">Input spike</a>
-<a href="#mode-1">Silent source</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="7.5">
 <svg viewBox="0 0 490 174" role="img" aria-label="The spike crosses one delay slot. At delivery the potential reaches 1.1, crosses threshold 1, and resets to zero.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -76,6 +73,10 @@
 </svg>
 
 <figcaption>Without the scheduled spike the target remains at 0.6 and emits no event.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">Input spike</a>
+<a href="#mode-1">Silent source</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#emit">Source fires</a></dt>
 <dd class="record"><div><div><small>Pending</small><b>s→q @ t+1</b></div>

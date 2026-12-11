@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="730"><meta name="dataflow-figure-height-narrow" content="690">
 <title>Derive due inputs from spike history</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>All six neurons update each step. At step zero s can send weight 0.5 to q, u and v with delay one, and r can send 0.3 to q with delay two. Choose firing sources and observation step. Start q at 0.6 with no leak, threshold one and reset to zero.</p><form><label>Firing sources<select id="sources"><option value="s+r">s+r</option><option value="s">s</option><option value="r">r</option><option value="∅">∅</option></select></label>
-<label>Observe step<select id="step"><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>All six neurons update each step. At step zero s can send weight 0.5 to q, u and v with delay one, and r can send 0.3 to q with delay two. Choose firing sources and observation step. Start q at 0.6 with no leak, threshold one and reset to zero.</p><table><thead><tr><th scope="col">Firing sources</th><th scope="col">Observe step</th><th scope="col">Neuron updates</th><th scope="col">Due contributions</th><th scope="col">End potential of q</th><th scope="col">Spike from q</th></tr></thead><tbody><tr><td>s+r</td><td>1</td><td>6</td><td>3</td><td>0</td><td>1</td></tr><tr><td>s+r</td><td>2</td><td>6</td><td>1</td><td>0.3</td><td>0</td></tr><tr><td>r</td><td>2</td><td>6</td><td>1</td><td>0.9</td><td>0</td></tr><tr><td>∅</td><td>1</td><td>6</td><td>0</td><td>0.6</td><td>0</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Firing sources<select id="sources"><option value="s+r">s+r</option><option value="s">s</option><option value="r">r</option><option value="∅">∅</option></select></label>
+<label>Observe step<select id="step"><option value="1">1</option><option value="2">2</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>All six neurons update each step. At step zero s can send weight 0.5 to q, u and v with delay one, and r can send 0.3 to q with delay two. Choose firing sources and observation step. Start q at 0.6 with no leak, threshold one and reset to zero.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>All six neurons update each step. At step zero s can send weight 0.5 to q, u and v with delay one, and r can send 0.3 to q with delay two. Choose firing sources and observation step. Start q at 0.6 with no leak, threshold one and reset to zero.</p><table><thead><tr><th scope="col">Firing sources</th><th scope="col">Observe step</th><th scope="col">Neuron updates</th><th scope="col">Due contributions</th><th scope="col">End potential of q</th><th scope="col">Spike from q</th></tr></thead><tbody><tr><td>s+r</td><td>1</td><td>6</td><td>3</td><td>0</td><td>1</td></tr><tr><td>s+r</td><td>2</td><td>6</td><td>1</td><td>0.3</td><td>0</td></tr><tr><td>r</td><td>2</td><td>6</td><td>1</td><td>0.9</td><td>0</td></tr><tr><td>∅</td><td>1</td><td>6</td><td>0</td><td>0.6</td><td>0</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -36,4 +42,4 @@ const sources=value("sources"), step=Number(value("step"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Data movement in blocked DGEMM</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="load" data-scene="scene-0" data-time="1.65"></span>
 <span class="anchor" id="overlap" data-scene="scene-0" data-time="4.85"></span>
@@ -15,10 +15,7 @@
 <span class="anchor" id="separate-store" data-scene="scene-1" data-time="8.35"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">Shared A panel</a>
-<a href="#mode-1">Separate A reads</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9.4">
 <svg viewBox="0 0 500 223" role="img" aria-label="One A read feeds both tiles per round. Two rounds read 192 bytes in total; both tiles together write 64.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -133,6 +130,10 @@
 </svg>
 
 <figcaption>Reading A separately for each tile adds one 32-byte read per round. The two output writes are identical.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">Shared A panel</a>
+<a href="#mode-1">Separate A reads</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#load">Load · Joint</a></dt>
 <dd class="record"><p>Global reads this round · 3 × 32 = 96 bytes</p>

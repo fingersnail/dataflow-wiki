@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="620"><meta name="dataflow-figure-height-narrow" content="550">
 <title>Switch the soma readout and trace the receiving edge</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p><form><label>x<select id="x"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
-<label>Soma readout<select id="mode"><option value="event">Integrate and fire</option><option value="value">Numeric</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p><table><thead><tr><th scope="col">x</th><th scope="col">Soma readout</th><th scope="col">Weighted sums</th><th scope="col">Values or event bits</th><th scope="col">Saved potentials</th></tr></thead><tbody><tr><td>2</td><td>Integrate and fire</td><td>2,2</td><td>0,1</td><td>2,0</td></tr><tr><td>2</td><td>Numeric</td><td>2,2</td><td>2,2</td><td>—</td></tr><tr><td>1</td><td>Integrate and fire</td><td>1,1</td><td>0,0</td><td>1,2</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>x<select id="x"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
+<label>Soma readout<select id="mode"><option value="event">Integrate and fire</option><option value="value">Numeric</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p><table><thead><tr><th scope="col">x</th><th scope="col">Soma readout</th><th scope="col">Weighted sums</th><th scope="col">Values or event bits</th><th scope="col">Saved potentials</th></tr></thead><tbody><tr><td>2</td><td>Integrate and fire</td><td>2,2</td><td>0,1</td><td>2,0</td></tr><tr><td>2</td><td>Numeric</td><td>2,2</td><td>2,2</td><td>—</td></tr><tr><td>1</td><td>Integrate and fire</td><td>1,1</td><td>0,0</td><td>1,2</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -33,4 +39,4 @@ const x=Number(value("x")), event=value("mode")==="event";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

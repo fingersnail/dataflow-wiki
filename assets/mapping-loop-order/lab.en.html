@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="660"><meta name="dataflow-figure-height-narrow" content="530">
 <title>Change batch tiling and local capacity</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Fix four samples. Inspect the planned groups, array-wide weight reads and peak accumulator demand, then check feasibility without spills.</p><form><label>Tile size<select id="t"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
-<label>Slots per PE<select id="cap"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Fix four samples. Inspect the planned groups, array-wide weight reads and peak accumulator demand, then check feasibility without spills.</p><table><thead><tr><th scope="col">Tile size</th><th scope="col">Slots per PE</th><th scope="col">Group sizes</th><th scope="col">Planned W reads</th><th scope="col">Peak slots / capacity</th><th scope="col">Fits without spills (1=yes)</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>1+1+1+1</td><td>16</td><td>1/2</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2+2</td><td>8</td><td>2/2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>3+1</td><td>8</td><td>3/2</td><td>0</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>4/4</td><td>1</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Tile size<select id="t"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Slots per PE<select id="cap"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Fix four samples. Inspect the planned groups, array-wide weight reads and peak accumulator demand, then check feasibility without spills.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Fix four samples. Inspect the planned groups, array-wide weight reads and peak accumulator demand, then check feasibility without spills.</p><table><thead><tr><th scope="col">Tile size</th><th scope="col">Slots per PE</th><th scope="col">Group sizes</th><th scope="col">Planned W reads</th><th scope="col">Peak slots / capacity</th><th scope="col">Fits without spills (1=yes)</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>1+1+1+1</td><td>16</td><td>1/2</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2+2</td><td>8</td><td>2/2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>3+1</td><td>8</td><td>3/2</td><td>0</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>4/4</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -30,4 +36,4 @@ const size=Number(value("t")), capacity=Number(value("cap")), groups=[];
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

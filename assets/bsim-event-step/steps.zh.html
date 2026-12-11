@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>BSIM 与 GPU 上的脉冲网络仿真</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="emit" data-scene="scene-0" data-time="1.65"></span>
 <span class="anchor" id="due" data-scene="scene-0" data-time="4.1"></span>
@@ -11,10 +11,7 @@
 <span class="anchor" id="silent" data-scene="scene-1" data-time="6.55"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">有输入脉冲</a>
-<a href="#mode-1">输入静默</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="7.5">
 <svg viewBox="0 0 490 174" role="img" aria-label="脉冲经过一个延迟槽。到达时膜电位升至 1.1，超过阈值 1，发放后归零。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -76,6 +73,10 @@
 </svg>
 
 <figcaption>没有待送达的脉冲，目标膜电位停在 0.6，不会发放。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">有输入脉冲</a>
+<a href="#mode-1">输入静默</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#emit">源发放</a></dt>
 <dd class="record"><div><div><small>待投递</small><b>s→q @ t+1</b></div>

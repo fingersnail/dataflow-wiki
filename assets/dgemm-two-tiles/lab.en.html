@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="690"><meta name="dataflow-figure-height-narrow" content="600">
 <title>Vary the horizontal tile count and old-C reads</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p><form><label>Adjacent tiles<select id="g"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
-<label>β<select id="beta"><option value="0">0</option><option value="1">1</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p><table><thead><tr><th scope="col">Adjacent tiles</th><th scope="col">β</th><th scope="col">Joint reads (bytes)</th><th scope="col">Separate reads (bytes)</th><th scope="col">Stores (bytes)</th><th scope="col">Two slots + accumulators (bytes)</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>192</td><td>256</td><td>64</td><td>256</td></tr><tr><td>2</td><td>1</td><td>256</td><td>320</td><td>64</td><td>256</td></tr><tr><td>3</td><td>0</td><td>256</td><td>384</td><td>96</td><td>352</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Adjacent tiles<select id="g"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>β<select id="beta"><option value="0">0</option><option value="1">1</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p><table><thead><tr><th scope="col">Adjacent tiles</th><th scope="col">β</th><th scope="col">Joint reads (bytes)</th><th scope="col">Separate reads (bytes)</th><th scope="col">Stores (bytes)</th><th scope="col">Two slots + accumulators (bytes)</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>192</td><td>256</td><td>64</td><td>256</td></tr><tr><td>2</td><td>1</td><td>256</td><td>320</td><td>64</td><td>256</td></tr><tr><td>3</td><td>0</td><td>256</td><td>384</td><td>96</td><td>352</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -29,4 +35,4 @@ const g=Number(value("g")), beta=Number(value("beta"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Mapping a streaming neural network in software</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="fill" data-scene="scene-0" data-time="3.2"></span>
 <span class="anchor" id="slide" data-scene="scene-0" data-time="5.2"></span>
@@ -19,12 +19,7 @@
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
 <span class="anchor" id="mode-3" data-scene="scene-3"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">x=[1,2,4] · late</a>
-<a href="#mode-1">x=[1,2,4] · early</a>
-<a href="#mode-2">x=[1,−2,4] · late</a>
-<a href="#mode-3">x=[1,−2,4] · early</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="10">
 <svg viewBox="0 0 514 200" role="img" aria-label="The one-slot FIFO stays full when the second result is ready. ReLU holds that result until the consumer frees the slot.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -165,6 +160,12 @@
 </svg>
 
 <figcaption>The consumer removes the first item early; the second activation can enter the empty FIFO directly.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">x=[1,2,4] · late</a>
+<a href="#mode-1">x=[1,2,4] · early</a>
+<a href="#mode-2">x=[1,−2,4] · late</a>
+<a href="#mode-3">x=[1,−2,4] · early</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#fill">[1,2,4] · First window written</a></dt>
 <dd class="record"><div><div><small>Window emitted</small><b>[1,2]</b></div>

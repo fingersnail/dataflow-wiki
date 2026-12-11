@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="670"><meta name="dataflow-figure-height-narrow" content="670">
 <title>Change callback behavior and feedback consumption</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Input is closed with one (0,1) feedback record. The old callback can still be running, return silently or emit one more record before return. The receiver produces no further feedback. Choose how many records it can consume and check the (0,1) notification.</p><form><label>Earlier callback<select id="old"><option value="open">Running</option><option value="quiet">Returned silently</option><option value="emit">Returned after send</option></select></label>
-<label>Consumption budget<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Input is closed with one (0,1) feedback record. The old callback can still be running, return silently or emit one more record before return. The receiver produces no further feedback. Choose how many records it can consume and check the (0,1) notification.</p><table><thead><tr><th scope="col">Earlier callback</th><th scope="col">Consumption budget</th><th scope="col">Earlier callback finished</th><th scope="col">Pending feedback</th><th scope="col">(0,1) deliverable</th></tr></thead><tbody><tr><td>Running</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Returned silently</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Returned after send</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>Returned after send</td><td>2</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Earlier callback<select id="old"><option value="open">Running</option><option value="quiet">Returned silently</option><option value="emit">Returned after send</option></select></label>
+<label>Consumption budget<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Input is closed with one (0,1) feedback record. The old callback can still be running, return silently or emit one more record before return. The receiver produces no further feedback. Choose how many records it can consume and check the (0,1) notification.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Input is closed with one (0,1) feedback record. The old callback can still be running, return silently or emit one more record before return. The receiver produces no further feedback. Choose how many records it can consume and check the (0,1) notification.</p><table><thead><tr><th scope="col">Earlier callback</th><th scope="col">Consumption budget</th><th scope="col">Earlier callback finished</th><th scope="col">Pending feedback</th><th scope="col">(0,1) deliverable</th></tr></thead><tbody><tr><td>Running</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Returned silently</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Returned after send</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>Returned after send</td><td>2</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -30,4 +36,4 @@ const old=value("old"), completed=old!=="open";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

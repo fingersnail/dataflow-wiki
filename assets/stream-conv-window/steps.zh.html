@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>流式神经网络的软件映射</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="fill" data-scene="scene-0" data-time="3.2"></span>
 <span class="anchor" id="slide" data-scene="scene-0" data-time="5.2"></span>
@@ -19,12 +19,7 @@
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
 <span class="anchor" id="mode-3" data-scene="scene-3"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">x=[1,2,4] · 晚取</a>
-<a href="#mode-1">x=[1,2,4] · 早取</a>
-<a href="#mode-2">x=[1,−2,4] · 晚取</a>
-<a href="#mode-3">x=[1,−2,4] · 早取</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="10">
 <svg viewBox="0 0 514 200" role="img" aria-label="第二个结果就绪时，单槽 FIFO 仍满。ReLU 暂存该结果，等消费者取走第一项再写入。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -165,6 +160,12 @@
 </svg>
 
 <figcaption>消费者提前取走第一项；第二个激活值可以直接进入空槽。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">x=[1,2,4] · 晚取</a>
+<a href="#mode-1">x=[1,2,4] · 早取</a>
+<a href="#mode-2">x=[1,−2,4] · 晚取</a>
+<a href="#mode-3">x=[1,−2,4] · 早取</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#fill">[1,2,4] · 首窗写入</a></dt>
 <dd class="record"><div><div><small>发出的窗口</small><b>[1,2]</b></div>

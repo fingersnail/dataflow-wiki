@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="640"><meta name="dataflow-figure-height-narrow" content="530">
 <title>Vary the transfer time for B and the slot count</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Read, compute and write A, B and C in order. Release each slot on write completion. Triples give read, compute and write finish times, starting at time zero.</p><form><label>Slots<select id="slots"><option value="3">3</option><option value="1">1</option><option value="2">2</option></select></label>
-<label>Read time for B<select id="delay"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Read, compute and write A, B and C in order. Release each slot on write completion. Triples give read, compute and write finish times, starting at time zero.</p><table><thead><tr><th scope="col">Slots</th><th scope="col">Read time for B</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Makespan</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>1,2,3</td><td>2,3,4</td><td>3,4,5</td><td>5</td></tr><tr><td>3</td><td>2</td><td>1,2,3</td><td>3,4,5</td><td>4,5,6</td><td>6</td></tr><tr><td>1</td><td>2</td><td>1,2,3</td><td>5,6,7</td><td>8,9,10</td><td>10</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Slots<select id="slots"><option value="3">3</option><option value="1">1</option><option value="2">2</option></select></label>
+<label>Read time for B<select id="delay"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Read, compute and write A, B and C in order. Release each slot on write completion. Triples give read, compute and write finish times, starting at time zero.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Read, compute and write A, B and C in order. Release each slot on write completion. Triples give read, compute and write finish times, starting at time zero.</p><table><thead><tr><th scope="col">Slots</th><th scope="col">Read time for B</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Makespan</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>1,2,3</td><td>2,3,4</td><td>3,4,5</td><td>5</td></tr><tr><td>3</td><td>2</td><td>1,2,3</td><td>3,4,5</td><td>4,5,6</td><td>6</td></tr><tr><td>1</td><td>2</td><td>1,2,3</td><td>5,6,7</td><td>8,9,10</td><td>10</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -35,4 +41,4 @@ const slots=Number(value("slots")), rb=Number(value("delay"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

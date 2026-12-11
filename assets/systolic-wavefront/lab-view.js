@@ -1,7 +1,7 @@
 function drawLabFigure({grid,beat,gap,cut}) {
   const L=LabPlot.name,R=grid.length,S=grid[0].length,w=314/S,h=64;
   const g=new LabPlot(L("Processing-element mesh at the selected beat; A moves right and B moves down","选定节拍的计算单元阵列，A 向右，B 向下"),65+R*h);
-  const x=j=>50+(j+.5)*w,y=i=>53+i*h, width=Math.min(92,w-16);
+  const x=j=>50+(j+.5)*w,y=i=>53+i*h, width=Math.min(117,w-16);
   for(let i=0;i<R;i++)for(let j=0;j<S;j++){
     const c=grid[i][j],cx=x(j),cy=y(i);
     g.arrow(j===0?23:x(j-1)+width/2,cy,cx-width/2-1,cy,c.active?"#a16a3c":"#b5bac2");

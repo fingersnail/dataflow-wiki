@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>The percolation execution model</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="p0" data-scene="scene-0" data-time="0.15"></span>
 <span class="anchor" id="p1" data-scene="scene-0" data-time="1.65"></span>
@@ -16,10 +16,7 @@
 <span class="anchor" id="late6" data-scene="scene-1" data-time="7.65"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">Regular input</a>
-<a href="#mode-1">B arrives late</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9.5">
 <svg viewBox="0 0 489 175" role="img" aria-label="Different blocks occupy the reader, compute unit and writer concurrently. C reuses the input slot after A.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -78,6 +75,10 @@
 </svg>
 
 <figcaption>B occupies the reader for an extra interval. A can still drain while the compute stage waits for B.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">Regular input</a>
+<a href="#mode-1">B arrives late</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#p0">Interval 1</a></dt>
 <dd class="record"><div><div><small>Read DMA</small><b>A</b></div>

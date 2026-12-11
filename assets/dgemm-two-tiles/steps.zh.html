@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>分块 DGEMM 的数据搬运</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="load" data-scene="scene-0" data-time="1.65"></span>
 <span class="anchor" id="overlap" data-scene="scene-0" data-time="4.85"></span>
@@ -15,10 +15,7 @@
 <span class="anchor" id="separate-store" data-scene="scene-1" data-time="8.35"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">共享 A 面板</a>
-<a href="#mode-1">分别读取 A</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9.4">
 <svg viewBox="0 0 500 223" role="img" aria-label="每轮读一次 A，可供两块输出使用。两轮共读 192 字节，最后两块输出共写 64 字节。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -133,6 +130,10 @@
 </svg>
 
 <figcaption>左右两块各自读取 A，每轮多读 32 字节。最后写出的两个输出块相同。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">共享 A 面板</a>
+<a href="#mode-1">分别读取 A</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#load">装首片 · 联合</a></dt>
 <dd class="record"><p>本轮全局读取 · 3 × 32 = 96 字节</p>

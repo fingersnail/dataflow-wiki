@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="610"><meta name="dataflow-figure-height-narrow" content="490">
 <title>改变热词频率并合并局部计数</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><form><label>输入 0 的红数<select id="n"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></label>
-<label>发送策略<select id="combine"><option value="raw">逐条</option><option value="local">局部和</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><table><thead><tr><th scope="col">输入 0 的红数</th><th scope="col">发送策略</th><th scope="col">K0 队列长度</th><th scope="col">全部消息数</th><th scope="col">最终红,蓝</th></tr></thead><tbody><tr><td>4</td><td>逐条</td><td>6</td><td>7</td><td>6,1</td></tr><tr><td>4</td><td>局部和</td><td>2</td><td>3</td><td>6,1</td></tr><tr><td>8</td><td>局部和</td><td>2</td><td>3</td><td>10,1</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>输入 0 的红数<select id="n"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></label>
+<label>发送策略<select id="combine"><option value="raw">逐条</option><option value="local">局部和</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><table><thead><tr><th scope="col">输入 0 的红数</th><th scope="col">发送策略</th><th scope="col">K0 队列长度</th><th scope="col">全部消息数</th><th scope="col">最终红,蓝</th></tr></thead><tbody><tr><td>4</td><td>逐条</td><td>6</td><td>7</td><td>6,1</td></tr><tr><td>4</td><td>局部和</td><td>2</td><td>3</td><td>6,1</td></tr><tr><td>8</td><td>局部和</td><td>2</td><td>3</td><td>10,1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -35,4 +41,4 @@ const n=Number(value("n")), combine=value("combine")==="local";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

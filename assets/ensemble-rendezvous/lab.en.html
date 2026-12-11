@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="620"><meta name="dataflow-figure-height-narrow" content="620">
 <title>Change branch duration and inspect the join time</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Request A=[1,3,2] is ready at time zero. Mean takes two intervals, peak takes p and joining takes one. On a shared resource mean runs first. The output order is [mean,peak].</p><form><label>Peak duration<select id="p"><option value="3">3</option><option value="1">1</option><option value="5">5</option></select></label>
-<label>Execution resources<select id="resource"><option value="two">Independent</option><option value="one">Shared</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Request A=[1,3,2] is ready at time zero. Mean takes two intervals, peak takes p and joining takes one. On a shared resource mean runs first. The output order is [mean,peak].</p><table><thead><tr><th scope="col">Peak duration</th><th scope="col">Execution resources</th><th scope="col">Mean done</th><th scope="col">Peak done</th><th scope="col">Join interval</th><th scope="col">Response</th></tr></thead><tbody><tr><td>3</td><td>Independent</td><td>2</td><td>3</td><td>3→4</td><td>[2,3]</td></tr><tr><td>3</td><td>Shared</td><td>2</td><td>5</td><td>5→6</td><td>[2,3]</td></tr><tr><td>1</td><td>Independent</td><td>2</td><td>1</td><td>2→3</td><td>[2,3]</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Peak duration<select id="p"><option value="3">3</option><option value="1">1</option><option value="5">5</option></select></label>
+<label>Execution resources<select id="resource"><option value="two">Independent</option><option value="one">Shared</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Request A=[1,3,2] is ready at time zero. Mean takes two intervals, peak takes p and joining takes one. On a shared resource mean runs first. The output order is [mean,peak].</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Request A=[1,3,2] is ready at time zero. Mean takes two intervals, peak takes p and joining takes one. On a shared resource mean runs first. The output order is [mean,peak].</p><table><thead><tr><th scope="col">Peak duration</th><th scope="col">Execution resources</th><th scope="col">Mean done</th><th scope="col">Peak done</th><th scope="col">Join interval</th><th scope="col">Response</th></tr></thead><tbody><tr><td>3</td><td>Independent</td><td>2</td><td>3</td><td>3→4</td><td>[2,3]</td></tr><tr><td>3</td><td>Shared</td><td>2</td><td>5</td><td>5→6</td><td>[2,3]</td></tr><tr><td>1</td><td>Independent</td><td>2</td><td>1</td><td>2→3</td><td>[2,3]</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -31,4 +37,4 @@ const samples=[1,3,2], mean=samples.reduce((a,b)=>a+b)/samples.length;
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

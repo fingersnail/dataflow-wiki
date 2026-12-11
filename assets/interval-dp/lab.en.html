@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="670"><meta name="dataflow-figure-height-narrow" content="570">
 <title>Change the matrix shape and readiness of a subproduct</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>A is 2×4, B is 4×3 and C has three rows. Vary the width of C, then delay BC. Compare the multiplication counts, running minimum and finality.</p><form><label>Columns of C<select id="w"><option value="5">5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
-<label>Child BC<select id="ready"><option value="1">Ready</option><option value="0">Delayed</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>A is 2×4, B is 4×3 and C has three rows. Vary the width of C, then delay BC. Compare the multiplication counts, running minimum and finality.</p><table><thead><tr><th scope="col">Width</th><th scope="col">BC ready</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>Final 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>Final 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>Provisional 30</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Columns of C<select id="w"><option value="5">5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
+<label>Child BC<select id="ready"><option value="1">Ready</option><option value="0">Delayed</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>A is 2×4, B is 4×3 and C has three rows. Vary the width of C, then delay BC. Compare the multiplication counts, running minimum and finality.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>A is 2×4, B is 4×3 and C has three rows. Vary the width of C, then delay BC. Compare the multiplication counts, running minimum and finality.</p><table><thead><tr><th scope="col">Width</th><th scope="col">BC ready</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>Final 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>Final 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>Provisional 30</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -30,4 +36,4 @@ const w = Number(value("w"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

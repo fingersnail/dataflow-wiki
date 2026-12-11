@@ -1,9 +1,34 @@
 * { box-sizing: border-box; }
-body { margin: auto; padding: 12px; max-width: 56rem; color: #252730; background: white; font: 1rem/1.5 system-ui, sans-serif; }
-h1 { margin: 0; font-size: 1.15rem; }
-form { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
-label { display: grid; gap: .25rem; }
-select, button { max-width: 100%; padding: .35rem; border: 1px solid #9398a2; border-radius: 4px; color: inherit; background: white; font: inherit; }
-output { display: block; white-space: pre-line; padding: .6rem 0; margin: .6rem 0; border-block: 1px solid #d7d9df; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+body { margin: 0; color: #252730; background: white; font: 14px/1.4 system-ui, sans-serif; }
+main { max-width: 52rem; margin: auto; padding: 2px 4px 7px; }
+form, .fields { display: flex; flex-wrap: wrap; align-items: end; gap: 5px 12px; margin: 5px 0; }
+label { display: grid; gap: 2px; min-width: 0; font-size: 13px; }
+input, select, button { max-width: 100%; min-width: 0; min-height: 30px; border: 1px solid #929aa6; border-radius: 4px; padding: 3px 5px; color: inherit; background: white; font: inherit; }
+select { text-overflow: ellipsis; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+form label { max-width: 100%; }
+form button { margin-left: auto; }
+.fields label { flex: 1 1 132px; }
+.fields .narrow { flex: 0 1 90px; }
+.probe { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 2px 0 7px; }
+.probe label { display: flex; flex: 1 1 112px; align-items: center; gap: 5px; }
+.probe input[type=range] { flex: 1 1 80px; max-width: 19rem; min-width: 40px; margin: 0; }
+.inline-option label { display: inline-flex; align-items: center; gap: 5px; }
+.inline-option input { min-height: auto; }
+.lab-notes { margin: 6px 0 0; }
+.lab-notes summary { width: fit-content; cursor: pointer; color: #454e5e; }
+.lab-notes p { margin: 7px 0; }
+output { display: block; white-space: pre-line; padding-block: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 table { width: 100%; border-collapse: collapse; }
-td, th { padding: .3rem; border-bottom: 1px solid #d7d9df; text-align: start; overflow-wrap: anywhere; }
+td,th { padding: .3rem; border-bottom: 1px solid #d7d9df; text-align: start; overflow-wrap: anywhere; }
+td.active { background: #e3edf8; }
+.error { margin: 0 0 4px; color: #923a2c; }
+.error:empty { display: none; }
+@media (max-width:440px) {
+  form, .fields { gap: 4px 8px; }
+  .fields label { flex: 1 1 40%; }
+  .fields .narrow { flex: 1 1 31%; }
+  input:not([type=range]), select, button { font-size: 14px; }
+  form button { margin-left: 0; }
+}

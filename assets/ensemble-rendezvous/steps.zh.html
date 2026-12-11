@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>组合推理中的数据依赖</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="input" data-scene="scene-0" data-time="0"></span>
 <span class="anchor" id="fork" data-scene="scene-0" data-time="1.75"></span>
@@ -16,11 +16,7 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">均值先到</a>
-<a href="#mode-1">峰值先到</a>
-<a href="#mode-2">两个请求</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9.5">
 <svg viewBox="0 0 486 217" role="img" aria-label="均值与峰值可独立计算。两者齐备后，汇合节点才按均值、峰值的顺序输出。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -124,6 +120,11 @@
 <div><dt>B · 均值 / 峰值</dt><dd data-readings="[[0,&quot;— / —&quot;],[3.1,&quot;5 / —&quot;],[8,&quot;5 / 5&quot;]]">5 / 5</dd></div>
 </dl>
 <figcaption>B 的均值不能与 A 的峰值配对。两项结果的请求 ID 相同时才能答复。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">均值先到</a>
+<a href="#mode-1">峰值先到</a>
+<a href="#mode-2">两个请求</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#input">输入</a></dt>
 <dd class="record"><dl><div><dt>请求</dt><dd>[1, 3, 2]</dd></div><div><dt>均值</dt><dd>—</dd></div><div><dt>峰值</dt><dd>—</dd></div><div><dt>响应</dt><dd>—</dd></div></dl><p>一条请求提供三个样本。</p><div></div></dd>

@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Graph representation and compilation for neuromorphic computing</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="graph" data-scene="scene-0" data-time="5.6"></span>
 <span class="anchor" id="place" data-scene="scene-1" data-time="0.05"></span>
@@ -12,11 +12,7 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
-<nav aria-label="Configuration">
-<a href="#mode-0">Original node</a>
-<a href="#mode-1">Signed route</a>
-<a href="#mode-2">Early ReLU</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="7.5">
 <svg viewBox="0 0 482 220" role="img" aria-label="All three weighted edges terminate at one rectifier. The signed sum is 2−3+2=1.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -127,6 +123,11 @@
 </svg>
 
 <figcaption>Rectifying −1 at P sends 0 to Q. The extra rectifier changes the final result from 1 to 2.</figcaption></figure>
+<nav aria-label="Configuration">
+<a href="#mode-0">Original node</a>
+<a href="#mode-1">Signed route</a>
+<a href="#mode-2">Early ReLU</a>
+</nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#graph">Original three-input node</a></dt>
 <dd class="record"><pre>a ─(+2)─┐

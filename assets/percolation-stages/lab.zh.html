@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="620"><meta name="dataflow-figure-height-narrow" content="480">
 <title>改变 B 的搬运时间与槽数</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>A、B、C 同序读算写；槽在写完时归还。各行列出读、算、写的结束时刻，时间从 0 起。</p><form><label>槽数<select id="slots"><option value="3">3</option><option value="1">1</option><option value="2">2</option></select></label>
-<label>读 B 时长<select id="delay"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>A、B、C 同序读算写；槽在写完时归还。各行列出读、算、写的结束时刻，时间从 0 起。</p><table><thead><tr><th scope="col">槽数</th><th scope="col">读 B 时长</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">总时长</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>1,2,3</td><td>2,3,4</td><td>3,4,5</td><td>5</td></tr><tr><td>3</td><td>2</td><td>1,2,3</td><td>3,4,5</td><td>4,5,6</td><td>6</td></tr><tr><td>1</td><td>2</td><td>1,2,3</td><td>5,6,7</td><td>8,9,10</td><td>10</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>槽数<select id="slots"><option value="3">3</option><option value="1">1</option><option value="2">2</option></select></label>
+<label>读 B 时长<select id="delay"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>A、B、C 同序读算写；槽在写完时归还。各行列出读、算、写的结束时刻，时间从 0 起。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>A、B、C 同序读算写；槽在写完时归还。各行列出读、算、写的结束时刻，时间从 0 起。</p><table><thead><tr><th scope="col">槽数</th><th scope="col">读 B 时长</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">总时长</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>1,2,3</td><td>2,3,4</td><td>3,4,5</td><td>5</td></tr><tr><td>3</td><td>2</td><td>1,2,3</td><td>3,4,5</td><td>4,5,6</td><td>6</td></tr><tr><td>1</td><td>2</td><td>1,2,3</td><td>5,6,7</td><td>8,9,10</td><td>10</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -35,4 +41,4 @@ const slots=Number(value("slots")), rb=Number(value("delay"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

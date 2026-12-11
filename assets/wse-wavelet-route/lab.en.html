@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="630"><meta name="dataflow-figure-height-narrow" content="530">
 <title>Route and dispatch two same-color wavelets</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><form><label>Destination port<select id="port"><option value="RAMP">RAMP</option><option value="EAST">EAST</option></select></label>
-<label>Dispatch budget<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><table><thead><tr><th scope="col">Destination port</th><th scope="col">Dispatch budget</th><th scope="col">Forwarded east</th><th scope="col">Local pending payloads</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>Destination port<select id="port"><option value="RAMP">RAMP</option><option value="EAST">EAST</option></select></label>
+<label>Dispatch budget<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><table><thead><tr><th scope="col">Destination port</th><th scope="col">Dispatch budget</th><th scope="col">Forwarded east</th><th scope="col">Local pending payloads</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -31,4 +37,4 @@ const payloads=[42,17], local=value("port")==="RAMP";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

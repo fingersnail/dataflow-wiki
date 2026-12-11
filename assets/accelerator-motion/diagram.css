@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 html { color-scheme: light; }
 body { margin: 0; color: #212429; background: white; font: 15px/1.42 system-ui, sans-serif; }
-main { position: relative; max-width: 760px; margin: auto; padding: 8px 12px; }
+main { position: relative; max-width: 760px; margin: auto; padding: 2px 4px 6px; }
 h1 { margin: 0 0 .35em; font-size: 1.06rem; line-height: 1.25; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: .25em 0 .1em; }
 nav a { color: #555b65; text-decoration: underline; text-underline-offset: 3px; }
@@ -9,7 +9,7 @@ nav a[aria-current="true"] { color: #17191e; font-weight: 650; text-decoration-t
 a:focus-visible, summary:focus-visible { outline: 2px solid #3359af; outline-offset: 2px; }
 .anchor { position: absolute; top: 0; }
 figure { margin: 0; }
-svg { display: block; width: 100%; max-height: 310px; }
+svg { display: block; width: 100%; max-height: 386px; }
 .scene[hidden], .packet { display: none; }
 svg text { font-family: system-ui, sans-serif; }
 .wire { fill: none; stroke: #858c9a; stroke-width: 1.8; }
@@ -34,7 +34,7 @@ summary { cursor: pointer; color: #495367; }
 .node.memory rect, .node.buffer rect { fill: #fbfaff; stroke: #7b7088; }
 .node .inset { fill: none; stroke: #aba4b7; stroke-width: .9; }
 @media (max-width:420px) {
-  main { padding-inline: 5px; }
+  main { padding-inline: 2px; }
   .node .label { font-size: var(--label-mobile); }
   .node .value { font-size: var(--value-mobile); }
   .packet text { font-size: 18px; }

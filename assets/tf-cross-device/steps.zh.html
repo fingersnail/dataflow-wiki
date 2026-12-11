@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>TensorFlow 的执行图</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="send" data-scene="scene-0" data-time="0.45"></span>
 <span class="anchor" id="tensor" data-scene="scene-0" data-time="3.45"></span>
@@ -12,10 +12,7 @@
 <span class="anchor" id="add" data-scene="scene-0" data-time="7.65"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">张量先到</a>
-<a href="#mode-1">控制先到</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="8.6">
 <svg viewBox="0 0 494 233" role="img" aria-label="加法既等待 x，又等待 mark 的控制边。控制边表示前置操作已完成，不传张量。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -98,6 +95,10 @@
 <div><dt>加法</dt><dd data-readings="[[0,&quot;等待&quot;],[5.8,&quot;就绪&quot;],[7.6,&quot;已完成&quot;]]">已完成</dd></div>
 </dl>
 <figcaption>加法既等待 x，又等待 mark 的控制边。控制边表示前置操作已完成，不传张量。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">张量先到</a>
+<a href="#mode-1">控制先到</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#send">发送 x</a></dt>
 <dd class="record"><div><div><small>GPU 上的 x</small><b>在途</b></div>

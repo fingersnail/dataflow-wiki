@@ -1,12 +1,18 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="700"><meta name="dataflow-figure-height-narrow" content="610">
 <title>Change the inputs and compare three inter-core representations</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
 <label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
 <label>Edge encoding<select id="edge"><option value="signed">Signed</option><option value="relu">ReLU</option><option value="sat">Saturate [−2,1]</option></select></label>
-<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → transmitted</th><th scope="col">Reference → output</th></tr></thead><tbody><tr><td>3,2</td><td>Signed</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>Saturate</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>Saturate</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript>
-<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<button type="reset">Reset</button></form>
+<details class="lab-notes"><summary>Model and numbers</summary>
+<p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → transmitted</th><th scope="col">Reference → output</th></tr></thead><tbody><tr><td>3,2</td><td>Signed</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>Saturate</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>Saturate</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -32,4 +38,4 @@ const b=Number(value("b")), c=Number(value("c"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

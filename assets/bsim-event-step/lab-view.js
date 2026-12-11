@@ -1,6 +1,6 @@
 function drawLabFigure({sources,step,history}) {
   const L=LabPlot.name,g=new LabPlot(L("Delayed synaptic arrivals, threshold and membrane reset","延迟突触事件、膜电位阈值与复位"),247);
-  const x=t=>80+114*t,y=v=>146-v*6;
+  const x=t=>63+135*t,y=v=>146-v*6;
   for(let t=0;t<=2;t++){g.line(x(t),49,x(t),165,"#e1e4e8");g.text(x(t),182,"t="+t);}
   g.text(7,17,L("Source spikes","源脉冲"),{"text-anchor":"start"});
   const routes=[];

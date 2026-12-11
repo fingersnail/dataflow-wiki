@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>Eyeriss 与行驻留数据流</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="row" data-scene="scene-0" data-time="8.15"></span>
 <span class="anchor" id="weight" data-scene="scene-1" data-time="7.95"></span>
@@ -11,11 +11,7 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">行驻留</a>
-<a href="#mode-1">权重驻留</a>
-<a href="#mode-2">输出驻留</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="9">
 <svg viewBox="0 0 485 205" role="img" aria-label="一个 PE 留住权重 2、3。窗口右移时，中间的样本 2 留在本地，只需再送入样本 4。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -162,6 +158,11 @@
 <div><dt>部分和跳数</dt><dd data-readings="[[0,&quot;0&quot;]]">0</dd></div>
 </dl>
 <figcaption>PE0 保留第一个输出，PE1 保留第二个输出。两个 PE 各自接收两个权重，在本地完成累加。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">行驻留</a>
+<a href="#mode-1">权重驻留</a>
+<a href="#mode-2">输出驻留</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#row">行驻留</a></dt>
 <dd class="record"><div><div><small>权重投递</small><b>2</b></div>

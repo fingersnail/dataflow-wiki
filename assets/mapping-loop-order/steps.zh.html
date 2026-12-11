@@ -3,16 +3,13 @@
 <meta name="dataflow-figure-height" content="420"><title>AI 加速器的数据流映射与评价</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="sample" data-scene="scene-0" data-time="8.4"></span>
 <span class="anchor" id="weight" data-scene="scene-1" data-time="8.4"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">先遍历样本</a>
-<a href="#mode-1">先复用权重</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="10">
 <svg viewBox="0 0 495 205" role="img" aria-label="每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -133,6 +130,10 @@
 </svg>
 
 <figcaption>一对权重先后用于两个样本。每个 PE 都要留住两份部分和，直到 k=1 的计算完成。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">先遍历样本</a>
+<a href="#mode-1">先复用权重</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#sample">逐样本</a></dt>
 <dd class="record"><div><div><small>(b,k) 次序</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>

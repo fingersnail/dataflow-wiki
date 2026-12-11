@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="630"><meta name="dataflow-figure-height-narrow" content="520">
 <title>选择空间或时间分割并改变输入</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>P 的点积固定为 1×2+2×1。Q 计算 x×3。空间分割的两个块在第一个窗口都完成；分时分割在第二个窗口才处理 Q。观察接收端累计数和完成位。</p><form><label>x<select id="x"><option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option></select></label>
-<label>映射与窗口末<select id="when"><option value="parallel">并行 · 窗 1</option><option value="first">分时 · 窗 1</option><option value="second">分时 · 窗 2</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>P 的点积固定为 1×2+2×1。Q 计算 x×3。空间分割的两个块在第一个窗口都完成；分时分割在第二个窗口才处理 Q。观察接收端累计数和完成位。</p><table><thead><tr><th scope="col">x</th><th scope="col">映射与窗口末</th><th scope="col">P 贡献</th><th scope="col">Q 已收</th><th scope="col">累计</th><th scope="col">已完成（1=是）</th></tr></thead><tbody><tr><td>1</td><td>并行 · 窗 1</td><td>4</td><td>3</td><td>7</td><td>1</td></tr><tr><td>1</td><td>分时 · 窗 1</td><td>4</td><td>0</td><td>4</td><td>0</td></tr><tr><td>0</td><td>分时 · 窗 1</td><td>4</td><td>0</td><td>4</td><td>0</td></tr><tr><td>0</td><td>分时 · 窗 2</td><td>4</td><td>0</td><td>4</td><td>1</td></tr><tr><td>2</td><td>分时 · 窗 2</td><td>4</td><td>6</td><td>10</td><td>1</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>x<select id="x"><option value="1">1</option><option value="0">0</option><option value="2">2</option><option value="3">3</option></select></label>
+<label>映射与窗口末<select id="when"><option value="parallel">并行 · 窗 1</option><option value="first">分时 · 窗 1</option><option value="second">分时 · 窗 2</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>P 的点积固定为 1×2+2×1。Q 计算 x×3。空间分割的两个块在第一个窗口都完成；分时分割在第二个窗口才处理 Q。观察接收端累计数和完成位。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>P 的点积固定为 1×2+2×1。Q 计算 x×3。空间分割的两个块在第一个窗口都完成；分时分割在第二个窗口才处理 Q。观察接收端累计数和完成位。</p><table><thead><tr><th scope="col">x</th><th scope="col">映射与窗口末</th><th scope="col">P 贡献</th><th scope="col">Q 已收</th><th scope="col">累计</th><th scope="col">已完成（1=是）</th></tr></thead><tbody><tr><td>1</td><td>并行 · 窗 1</td><td>4</td><td>3</td><td>7</td><td>1</td></tr><tr><td>1</td><td>分时 · 窗 1</td><td>4</td><td>0</td><td>4</td><td>0</td></tr><tr><td>0</td><td>分时 · 窗 1</td><td>4</td><td>0</td><td>4</td><td>0</td></tr><tr><td>0</td><td>分时 · 窗 2</td><td>4</td><td>0</td><td>4</td><td>1</td></tr><tr><td>2</td><td>分时 · 窗 2</td><td>4</td><td>6</td><td>10</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -29,4 +35,4 @@ const x=Number(value("x")), done=value("when")!=="first";
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

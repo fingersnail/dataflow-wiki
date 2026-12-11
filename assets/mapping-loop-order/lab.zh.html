@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="640"><meta name="dataflow-figure-height-narrow" content="490">
 <title>调整批分块和每核容量</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>固定四个样本。列出计划的组大小、全阵列 W 读取需求和累加槽峰值，再检查能否无溢出执行。</p><form><label>组大小上限<select id="t"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
-<label>每 PE 槽数<select id="cap"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>固定四个样本。列出计划的组大小、全阵列 W 读取需求和累加槽峰值，再检查能否无溢出执行。</p><table><thead><tr><th scope="col">组大小上限</th><th scope="col">每 PE 槽数</th><th scope="col">样本组大小</th><th scope="col">计划 W 读</th><th scope="col">槽峰值 / 容量</th><th scope="col">无溢出可行（1=是）</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>1+1+1+1</td><td>16</td><td>1/2</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2+2</td><td>8</td><td>2/2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>3+1</td><td>8</td><td>3/2</td><td>0</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>4/4</td><td>1</td></tr></tbody></table></noscript>
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>组大小上限<select id="t"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>每 PE 槽数<select id="cap"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>固定四个样本。列出计划的组大小、全阵列 W 读取需求和累加槽峰值，再检查能否无溢出执行。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>固定四个样本。列出计划的组大小、全阵列 W 读取需求和累加槽峰值，再检查能否无溢出执行。</p><table><thead><tr><th scope="col">组大小上限</th><th scope="col">每 PE 槽数</th><th scope="col">样本组大小</th><th scope="col">计划 W 读</th><th scope="col">槽峰值 / 容量</th><th scope="col">无溢出可行（1=是）</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>1+1+1+1</td><td>16</td><td>1/2</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2+2</td><td>8</td><td>2/2</td><td>1</td></tr><tr><td>3</td><td>2</td><td>3+1</td><td>8</td><td>3/2</td><td>0</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>4/4</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -30,4 +36,4 @@ const size=Number(value("t")), capacity=Number(value("cap")), groups=[];
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>

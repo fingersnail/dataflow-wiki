@@ -3,7 +3,7 @@
 <meta name="dataflow-figure-height" content="420"><title>类脑计算的图表示与编译</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
-<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
 <span class="anchor" id="graph" data-scene="scene-0" data-time="5.6"></span>
 <span class="anchor" id="place" data-scene="scene-1" data-time="0.05"></span>
@@ -12,11 +12,7 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
-<nav aria-label="选择条件">
-<a href="#mode-0">原始节点</a>
-<a href="#mode-1">传有符号部分和</a>
-<a href="#mode-2">提前执行 ReLU</a>
-</nav>
+
 <figure class="scene" id="scene-0" data-duration="7.5">
 <svg viewBox="0 0 482 220" role="img" aria-label="三条加权边汇入一个整流节点。有符号和为 2−3+2=1。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -127,6 +123,11 @@
 </svg>
 
 <figcaption>若 P 提前把 −1 截成 0，Q 收到的是 0，最终结果从 1 变成 2。</figcaption></figure>
+<nav aria-label="选择条件">
+<a href="#mode-0">原始节点</a>
+<a href="#mode-1">传有符号部分和</a>
+<a href="#mode-2">提前执行 ReLU</a>
+</nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#graph">原三输入节点</a></dt>
 <dd class="record"><pre>a ─(+2)─┐

@@ -1,12 +1,18 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="700"><meta name="dataflow-figure-height-narrow" content="590">
 <title>改变输入，比较三种跨核表示</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script defer src="../figure-size.js"></script></head>
+<body><main><div id="lab-figure"></div>
+<form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
 <label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
 <label>跨核表示<select id="edge"><option value="signed">有符号</option><option value="relu">ReLU</option><option value="sat">饱和 [−2,1]</option></select></label>
-<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → 传值</th><th scope="col">参考 → 输出</th></tr></thead><tbody><tr><td>3,2</td><td>有符号</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>饱和</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>饱和</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript>
-<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<button type="reset">复位</button></form>
+<details class="lab-notes"><summary>模型与数值</summary>
+<p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p>
+<output aria-live="polite"></output></details>
+<noscript><style>form,.lab-notes{display:none}</style><p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → 传值</th><th scope="col">参考 → 输出</th></tr></thead><tbody><tr><td>3,2</td><td>有符号</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>饱和</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>饱和</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -32,4 +38,4 @@ const b=Number(value("b")), c=Number(value("c"));
 form.addEventListener("change", calculate);
 form.addEventListener("reset", () => setTimeout(calculate, 0));
 calculate();
-</script></html>
+</script></body></html>
