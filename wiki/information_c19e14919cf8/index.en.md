@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:29:04.472Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:33:01.610Z"
+  updated_at: "2026-12-11T12:31:25.566Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -45,3 +45,17 @@ DRAM → banked PMU → vector network → PCU square → local sum → accumula
 ## What keeps the pipeline supplied?
 
 If both addresses hit one bank serving one word per tick, two idle multiply lanes still cannot receive the pair together. Banking and routing must support the selected parallelism. The inter-batch reduction must also sequence updates to its running sum. The 30 here is hand-computed integer arithmetic. The paper evaluates its architecture separately using simulation and specified benchmark workloads. [Original paper, PMU design and evaluation methodology](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf). See [spatial processor design](information_cc296ca4cbba) for a placement-dependent communication budget.
+
+## Vector lanes, address generation and the reduction network
+
+### How does a parallel pattern cross unit boundaries?
+
+Plasticine maps nested parallel patterns onto reconfigurable compute and memory units. PCU arithmetic lanes process a batch in parallel with configured operations and connections across stages. A reduction tree can combine a batch of local values. A PMU supplies address generation, control and a banked on-chip scratchpad. It determines which words can actually be delivered together. Scalar, vector and control signals impose distinct communication demands. Mapping a parallel map operator to enough multipliers still leaves address, port and routing requirements. [Prabhakar et al., Figs. 3–5](https://stanford-ppl.github.io/website/papers/isca17-raghu-plasticine.pdf#page=5)
+
+### Why do contiguous and strided requests occupy different ports?
+
+Give each bank one word read per tick and assign word address a to bank a mod B. For a simultaneous batch, each distinct bank serves one request; others to that bank remain pending. More compute lanes help only when banks and routes supply them. Address a in the experiment holds integer a+1. A batch’s sum of squares becomes visible once all lanes have data. Changing stride also changes the data, so compare service ticks for the same addresses across layouts rather than using the arithmetic result as a performance metric. Modulo mapping and single-ported banks are teaching constraints, not a complete description of the paper’s layouts.
+
+![Vary stride and banking to see how a vector batch is supplied](@asset/plasticine-map-reduce/experiment.en.html?instance=plasticine-map-reduce-lab)
+
+Without scripts: Four lanes at stride 2 request addresses 0,2,4,6, holding 1,3,5,7 for a sum of squares of 84. With two banks all requests hit bank 0 and need four ticks. Four banks give IDs 0,2,0,2 and serve the same data in two ticks.
