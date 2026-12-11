@@ -2,11 +2,13 @@
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：独立映射与跨轮前缀和</title><meta name="dataflow-figure-height" content="576"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>选择下标 J<input type="number" id="j" min="1" max="5" value="3" step="1"></label>
-<label>首个输入（复位生效）<input type="number" id="x" min="-9" max="9" value="1" step="1"></label>
+<label>首个输入（复位生效）<input type="number" aria-describedby="input-rule" id="x" min="-9" max="9" value="1" step="1"></label>
+<p id="input-rule">复位后，A[1] 取所填的首值，往后每项加 1。五列依次计算 R[j]=A[j]²；从 s₀=0 开始，每轮计算 sⱼ=sⱼ₋₁+A[j]。</p>
+<label>平方数组的收集规则<select id="mask"><option value="all">全部保留</option><option value="omit">略去 j=2</option><option value="first">略去 j=1</option></select></label>
 <nav aria-label="实验操作"><button type="button" data-action="work">尝试计算该下标</button>
 <button type="button" data-action="reset">复位</button></nav>
 <dl><div><dt>输入 A</dt><dd id="v-a"></dd></div>
 <div><dt>并行 for 的平方</dt><dd id="v-map"></dd></div>
-<div><dt>按前值递推的前缀和</dt><dd id="v-prefix"></dd></div>
-<div><dt>下一依赖</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>输入 [1,2,3,4,5]，先选 J=3：平方第 3 项为 9，前缀第 3 项仍空。选 1、2 后前缀为 [1,3,—,—,—]；重选 3 得 3+3=6。再选 4、5，平方数组为 [1,4,9,16,25]，前缀为 [1,3,6,10,15]。首次计算 J=3 的平方无需重做，显示的两个数组分别属于两种程序。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>
+<div><dt>Σ · 各轮 s 的计算记录</dt><dd id="v-prefix"></dd></div>
+<div><dt>下一依赖</dt><dd id="v-need"></dd></div><div><dt>返回数组与下标范围</dt><dd id="v-return"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>对源范围 1…5 略去下标 1，则第一个保留的源下标为 2。返回数组的下标为 2…5，值为 [4,9,16,25]。</p><p>本实验逐项求平方。五项都完成后，略去 j=2 收集得到 [1,9,16,25]；原来的第三项 9 现在排在第二位。</p><p>实验把范围扩展到五项，把源码中参与乘法和加法的下标换成数组元素 A[j]。默认首值为 1，此时 A[j]=j，前三轮与上图相同。改为 4 并复位，输入整列变为 [4,5,6,7,8]，下标仍是 1 到 5。 按 1、2、3 运行，第三列的平方是 6²=36。Σ 行记录各轮算出的 s：4、9、15。继续运行 4、5，这一行添上 22、30，五轮递推交付的标量是 30。若复位后先按 3，平方仍能得到 36，而 s₃ 要等 s₂。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

@@ -1,18 +1,70 @@
-:root { color-scheme: light; font: 16px/1.45 system-ui,sans-serif; color: #183846; background: #f4f8f7; }
+:root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; color: #203348; background: white; }
 * { box-sizing: border-box; }
-body { margin: auto; max-width: 42rem; padding: .7rem; }
+body { margin: 0 auto; max-width: 44rem; padding: .65rem .8rem; }
+h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+p { margin: .4rem 0; }
+.flow { width: 100%; max-height: 13.5rem; display: block; }
+.flow text { font: 13px system-ui, sans-serif; fill: #25374b; }
+.flow .caption { font-weight: 650; }
+.line { fill: none; stroke: #546372; stroke-width: 1.7; }
+.arrival { fill: #a14624; }
+.result, .arrival { visibility: hidden; }
+body:has(#only-one:target, #one-two:target, #first:target, #done:target) .b1 .result { visibility: visible; }
+body:has(#only-one:target, #one-two:target, #first:target, #done:target) .b1 .arrival { visibility: visible; animation: deliver .65s ease-out both; }
+body:has(#second:target, #one-two:target, #two-three:target, #done:target) .b2 .result { visibility: visible; }
+body:has(#second:target, #one-two:target, #two-three:target, #done:target) .b2 .arrival { visibility: visible; animation: deliver .65s ease-out both; }
+body:has(#third:target, #first:target, #two-three:target, #done:target) .b3 .result { visibility: visible; }
+body:has(#third:target, #first:target, #two-three:target, #done:target) .b3 .arrival { visibility: visible; animation: deliver .65s ease-out both; }
+@keyframes deliver { from { transform: translateX(0); } to { transform: translateX(50px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .branch .arrival { display: none; }
+}
 .state { display: none; }
 .state:target, #ready { display: block; }
 body:has(.state:target) #ready:not(:target) { display: none; }
-h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
-p { margin: .4rem 0 .6rem; }
-nav { display: flex; flex-wrap: wrap; gap: .4rem; }
-a { min-height: 44px; padding: .55rem .8rem; border-radius: .35rem; background: #175343; color: #fff; }
-:focus-visible { outline: 3px solid #b05812; outline-offset: 2px; }
-svg { width: 100%; max-height: 16rem; display: block; }
-svg text { fill: #143e4b; font: 15px system-ui,sans-serif; text-anchor: middle; }
-svg rect { fill: #fff; stroke: #5b857b; }
-svg path.edge { fill: none; stroke: #3e7469; stroke-width: 2; }
-dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .4rem; margin: .5rem 0; }
-dl div { padding: .5rem; border: 1px solid #9ebbb4; background: white; border-radius: .3rem; }
-dt { font-size: .9rem; } dd { margin: .25rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+nav { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+nav a { color: #174e89; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid #963e18; outline-offset: 2px; }
+dl { margin: .5rem 0; }
+dl div { padding: .35rem 0; border-bottom: 1px solid #d9dee4; }
+dt { font-size: .92rem; }
+dd { margin: .1rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+body:not(:has(.state:target)) .b3 .result {visibility:visible;animation:third-square 4.8s steps(1,end) infinite}
+@keyframes third-square {0% {opacity:0} 18%,100% {opacity:1}}
+body:not(:has(.state:target)) .b3 .arrival {visibility:visible;animation:third-arrives 4.8s linear infinite}
+@keyframes third-arrives {
+  0% {transform:translateX(0);opacity:1}
+  18% {transform:translateX(50px);opacity:1}
+  18.1%,100% {transform:translateX(50px);opacity:0}
+}
+
+
+.flow .operand rect {fill:#eff5f8;stroke:#547184}
+.operand text,.moving-sum text {text-anchor:middle}
+.moving-sum circle {fill:#a14624}
+.flow .moving-sum text {fill:white;font-weight:650}
+.has-sum,.finished-add,.moving-sum {opacity:0}
+.sum-control {display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem}
+@keyframes carry-three {
+  0%,36% {opacity:0;transform:translateY(0)}
+  38% {opacity:1;transform:translateY(0)}
+  60% {opacity:1;transform:translateY(24px)}
+  61%,100% {opacity:0;transform:translateY(24px)}
+}
+@keyframes port-filled {0%,60% {opacity:0} 61%,100% {opacity:1}}
+@keyframes port-wait {0%,60% {opacity:1} 61%,100% {opacity:0}}
+@keyframes add-done {0%,77% {opacity:0} 78%,100% {opacity:1}}
+@keyframes add-pending {0%,77% {opacity:1} 78%,100% {opacity:0}}
+body:not(:has(.state:target,#send-sum:checked)) {--period:4.8s;--repeat:infinite}
+body:has(#send-sum:checked) {--period:1.3s;--repeat:1}
+.moving-sum {animation:carry-three var(--period) linear var(--repeat) both}
+.has-sum {animation:port-filled var(--period) steps(1,end) var(--repeat) both}
+.wait-sum {animation:port-wait var(--period) steps(1,end) var(--repeat) both}
+.finished-add {animation:add-done var(--period) steps(1,end) var(--repeat) both}
+.pending-add {animation:add-pending var(--period) steps(1,end) var(--repeat) both}
+@media (prefers-reduced-motion:reduce) {
+  .flow * {animation:none !important}
+  body:has(#send-sum:checked) :is(.has-sum,.finished-add) {opacity:1}
+  body:has(#send-sum:checked) :is(.wait-sum,.pending-add) {opacity:0}
+}
