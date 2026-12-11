@@ -116,17 +116,107 @@
     }
   };
 
-  diagrams["trips-block-commit"]=(g,r,s,step,rows)=>{
-    const completed=value=>/commit|提交/i.test(value);
-    const fill=value=>completed(value)?"done":/squash|撤销/i.test(value)?"dim":/complete|完成/i.test(value)?"held":"active";
-    g.text(13,20,t("程序次序","Program order")+"   A → B","name",250);
-    g.node(14,39,137,t("较早块 A","Older block A"),r[1],fill(r[1]));
-    g.node(14,113,137,t("较晚块 B","Younger block B"),r[2],fill(r[2]));
-    g.path([[151,63],[184,63],[184,92],[206,92]],completed(r[1]));
-    g.path([[151,137],[184,137],[184,92]]);
-    g.node(209,68,105,t("按序提交","In-order commit"),completed(r[2])?"B":completed(r[1])?"A":"—");
-    g.path([[314,92],[333,92]],completed(r[1]));
-    g.node(336,68,93,"R7",r[3],"done");
+  diagrams["trips-block-commit"] = (g, row, settings, step, rows) => {
+    // The simulation supplies the events, including a possible squash before A commits.
+    const begin = 78, end = 408, registerY = 158;
+    const x = index => begin + (end - begin) * index / (rows.length - 1);
+    const line = (x1, y1, x2, y2, attrs = {}) => g.el("line", {
+      x1, y1, x2, y2, stroke:"#535861", "stroke-width":1.35, ...attrs
+    });
+    const text = (px, py, value, anchor = "start") => {
+      const label = g.text(px, py, value, "small");
+      label.setAttribute("text-anchor", anchor);
+    };
+    if (matchMedia("(max-width: 440px)").matches) {
+      g.fitWidth(275);
+      // Turn the time axis downwards so phone labels can keep their natural size.
+      const xs = [59, 133, 213], top = 51, stride = 37;
+      const endY = top + stride * (rows.length - 1);
+      for (const [i, title] of ["A","B","R7"].entries()) {
+        text(xs[i],20,title,"middle");
+        line(xs[i],26,xs[i],endY+10,{stroke:"#c4c8ce","stroke-dasharray":"2 4"});
+      }
+      for (const [i,event] of rows.entries()) {
+        const y = top + stride*i;
+        const preceding = rows[i-1];
+        const happened = i <= step;
+        const ink = happened ? "#353941" : "#a3a9b1";
+        if (step === i) g.el("path",{d:`M9 ${y-5}l8 5-8 5z`,fill:"#353941"});
+        if (i === 0) {
+          text(xs[2],y+5,"0","middle");
+          for (const x of xs.slice(0,2)) g.el("circle",{cx:x,cy:y,r:4,fill:"white",stroke:ink});
+          continue;
+        }
+        for (const [j, value] of [[1,4],[2,settings.v]]) {
+          if (preceding[j] === event[j]) continue;
+          const x = xs[j-1];
+          if (event[j] === t("完成","Complete")) {
+            g.el("circle",{cx:x,cy:y,r:7,fill:happened?"#e5a023":"white",stroke:ink});
+            if (happened) text(x+12,y+5,value);
+          } else if (event[j] === t("撤销","Squashed")) {
+            line(x-6,y-6,x+6,y+6,{stroke:ink,"stroke-width":2.5});
+            line(x-6,y+6,x+6,y-6,{stroke:ink,"stroke-width":2.5});
+          } else {
+            line(x-7,y,x+7,y,{stroke:ink,"stroke-width":3.5});
+            line(x+9,y,xs[2]-12,y,{stroke:ink,"stroke-dasharray":happened?"none":"2 4"});
+            if (happened) text(xs[2],y+5,value,"middle");
+          }
+        }
+      }
+      text(8,endY+39,t("完成","Complete"));
+      g.el("circle",{cx:82,cy:endY+35,r:5,fill:"#e5a023",stroke:"#946422"});
+      line(110,endY+35,124,endY+35,{"stroke-width":3});
+      text(131,endY+39,t("提交","Commit"));
+      if (settings.miss) text(199,endY+39,t("× 撤销","× Squash"));
+      text(8,endY+63,t("当前 R7 = ","Current R7 = ")+row[3]);
+      return;
+    }
+    const axis = {stroke:"#c1c5ca"};
+    const start = x(0), now = x(step);
+    text(begin, 18, t("完成","Complete"));
+    g.el("circle", {cx:begin-10, cy:14, r:4, fill:"#e5a023", stroke:"#946422"});
+    line(193, 8, 193, 20, {"stroke-width":3});
+    text(203, 18, t("提交","Commit"));
+    if (settings.miss) text(287, 18, t("×  撤销","×  Squash"));
+    text(6, 63, t("较早 A","Older A"));
+    text(6, 108, t("较晚 B","Younger B"));
+    text(6, registerY + 5, "R7");
+    line(start, registerY, end, registerY, axis);
+    text(start, registerY + 22, "0", "middle");
+    for (const [column, y, value] of [[1, 58, 4], [2, 103, settings.v]]) {
+      const ready = rows.findIndex(r => r[column] === t("完成","Complete"));
+      const commit = rows.findIndex(r => r[column] === t("已提交","Committed"));
+      const squash = rows.findIndex(r => r[column] === t("撤销","Squashed"));
+      const finish = commit >= 0 ? commit : squash;
+      line(start, y, x(finish), y, {...axis, "stroke-dasharray":"2 4"});
+      line(start, y, x(Math.min(step, finish)), y);
+      g.el("circle", {cx:start,cy:y,r:3,fill:"#fff",stroke:"#535861"});
+      if (ready >= 0) {
+        const arrived = step >= ready;
+        g.el("circle", {cx:x(ready),cy:y,r:6,fill:arrived?"#e5a023":"white",stroke:arrived?"#946422":"#a0a5ad"});
+        if (arrived) {
+          text(x(ready), y-12, value, "middle");
+          if (step > ready) line(x(ready)+6, y, x(Math.min(step,finish))-3, y, {stroke:"#ad7626", "stroke-width":2.2});
+        }
+      }
+      if (commit >= 0) {
+        const visible = step >= commit;
+        const ink = visible ? "#454952" : "#b9bec5";
+        line(x(commit), y-7, x(commit), y+7, {stroke:ink, "stroke-width":3});
+        line(x(commit), y+9, x(commit), registerY-5, {stroke:ink, "stroke-dasharray":visible?"none":"2 4"});
+        if (visible) {
+          g.el("circle",{cx:x(commit),cy:registerY,r:4,fill:"#e5a023",stroke:"#946422"});
+          text(x(commit), registerY+22, value, "middle");
+        }
+      } else {
+        const ink = step >= squash ? "#535861" : "#b9bec5";
+        line(x(squash)-4,y-4,x(squash)+4,y+4,{stroke:ink});
+        line(x(squash)-4,y+4,x(squash)+4,y-4,{stroke:ink});
+      }
+    }
+    g.el("path", {d:`M${now-4} 29h8l-4 6z`,fill:"#454952"});
+    line(now, 36, now, registerY-4, {stroke:"#848991","stroke-dasharray":"1 4"});
+    text(6, 201, t("当前 R7 = ","Current R7 = ") + row[3]);
   };
 
   diagrams["wave-memory-order"]=(g,r,s,step,rows)=>{

@@ -10,7 +10,7 @@
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", label);
-    let bottom = 80;
+    let bottom = 80, width = 442;
     function el(name, attrs, parent=svg) {
       const element = document.createElementNS(ns, name);
       for (const [key, val] of Object.entries(attrs)) element.setAttribute(key, val);
@@ -64,8 +64,9 @@
         text(x+i*unit+5,y+40,v??"∅","value",unit-14);
       });
     }
-    const finish=()=>{svg.setAttribute("viewBox","0 0 442 "+(bottom+4));return svg;};
-    return {el,text,box,path,node,stack,slots,finish};
+    const fitWidth = value => { width = value; };
+    const finish = () => { svg.setAttribute("viewBox", `0 0 ${width} ${bottom+4}`); return svg; };
+    return {el,text,box,path,node,stack,slots,fitWidth,finish};
   }
   window.systemArt = {drawing,tr,empty,tokens};
 })();

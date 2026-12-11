@@ -1,0 +1,326 @@
+body {--offset:-7.8s}
+body.playing {--offset:0s}
+body:has(#start:target) {--offset:-0s}
+body:has(#p1:target) {--offset:-2.4s}
+body:has(#p2:target) {--offset:-5.1s}
+body:has(#c1:target) {--offset:-7.8s}
+body:has(#p3:target) {--offset:-10.5s}
+body:has(#c2:target) {--offset:-13.2s}
+body:has(#wide:target) {--offset:-0s}
+body:has(#small:target) {--offset:-0s}
+body:has(#stuck:target) {--offset:-2.4s}
+body:has(#wide-one:target) {--offset:-2.4s}
+body:has(#wide-two:target) {--offset:-5.1s}
+body:has(#peak:target) {--offset:-7.8s}
+body:has(#wide-c:target) {--offset:-7.8s}
+body:has(#wide-tail:target) {--offset:-10.5s}
+body:has(#wide-end:target) {--offset:-13.2s}
+.dot, .cursor {animation-duration:15s; animation-delay:var(--offset); animation-iteration-count:infinite; animation-timing-function:linear; animation-play-state:paused}
+.capped {display:none}
+body:has(:is(#small,#stuck,#stuck-produce,#stuck-consume):target) .comparison {display:none}
+body:has(:is(#small,#stuck,#stuck-produce,#stuck-consume):target) .capped {display:block; max-width:30rem}
+.early-token-1 {animation-name: early-token-1}
+@keyframes early-token-1 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(38px,50px); opacity:0}
+  4.1333% {transform:translate(38px,50px); opacity:1}
+  11.4000% {transform:translate(249px,50px); opacity:1}
+  39.2000% {transform:translate(249px,50px); opacity:1}
+  46.4667% {transform:translate(326px,50px); opacity:1}
+  47.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.early-token-2 {animation-name: early-token-2}
+@keyframes early-token-2 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(16px,50px); opacity:0}
+  4.1333% {transform:translate(16px,50px); opacity:1}
+  11.4000% {transform:translate(225px,50px); opacity:1}
+  39.2000% {transform:translate(225px,50px); opacity:1}
+  46.4667% {transform:translate(314px,50px); opacity:1}
+  47.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.early-token-3 {animation-name: early-token-3}
+@keyframes early-token-3 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(38px,50px); opacity:0}
+  22.1333% {transform:translate(38px,50px); opacity:1}
+  29.4000% {transform:translate(201px,50px); opacity:1}
+  39.2000% {transform:translate(201px,50px); opacity:1}
+  46.4667% {transform:translate(302px,50px); opacity:1}
+  47.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.early-token-4 {animation-name: early-token-4}
+@keyframes early-token-4 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(16px,50px); opacity:0}
+  22.1333% {transform:translate(16px,50px); opacity:1}
+  29.4000% {transform:translate(177px,50px); opacity:1}
+  39.2000% {transform:translate(177px,50px); opacity:1}
+  47.4000% {transform:translate(249px,50px); opacity:1}
+  75.2000% {transform:translate(249px,50px); opacity:1}
+  82.4667% {transform:translate(326px,50px); opacity:1}
+  83.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.early-token-5 {animation-name: early-token-5}
+@keyframes early-token-5 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  57.2000% {transform:translate(38px,50px); opacity:0}
+  58.1333% {transform:translate(38px,50px); opacity:1}
+  65.4000% {transform:translate(225px,50px); opacity:1}
+  75.2000% {transform:translate(225px,50px); opacity:1}
+  82.4667% {transform:translate(314px,50px); opacity:1}
+  83.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.early-token-6 {animation-name: early-token-6}
+@keyframes early-token-6 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  57.2000% {transform:translate(16px,50px); opacity:0}
+  58.1333% {transform:translate(16px,50px); opacity:1}
+  65.4000% {transform:translate(201px,50px); opacity:1}
+  75.2000% {transform:translate(201px,50px); opacity:1}
+  82.4667% {transform:translate(302px,50px); opacity:1}
+  83.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.early-now {animation-name: early-now}
+@keyframes early-now {
+  0.0000% {transform:translate(40px,149px); opacity:1}
+  3.2000% {transform:translate(40px,149px); opacity:1}
+  10.8667% {transform:translate(94px,149px); opacity:1}
+  11.4000% {transform:translate(94px,133px); opacity:1}
+  21.2000% {transform:translate(94px,133px); opacity:1}
+  28.8667% {transform:translate(148px,133px); opacity:1}
+  29.4000% {transform:translate(148px,117px); opacity:1}
+  39.2000% {transform:translate(148px,117px); opacity:1}
+  46.8667% {transform:translate(202px,117px); opacity:1}
+  47.4000% {transform:translate(202px,141px); opacity:1}
+  57.2000% {transform:translate(202px,141px); opacity:1}
+  64.8667% {transform:translate(256px,141px); opacity:1}
+  65.4000% {transform:translate(256px,125px); opacity:1}
+  75.2000% {transform:translate(256px,125px); opacity:1}
+  82.8667% {transform:translate(310px,125px); opacity:1}
+  83.4000% {transform:translate(310px,149px); opacity:1}
+  100.0000% {transform:translate(310px,149px); opacity:1}
+}
+.batch-token-1 {animation-name: batch-token-1}
+@keyframes batch-token-1 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(38px,50px); opacity:0}
+  4.1333% {transform:translate(38px,50px); opacity:1}
+  11.4000% {transform:translate(249px,50px); opacity:1}
+  57.2000% {transform:translate(249px,50px); opacity:1}
+  64.4667% {transform:translate(326px,50px); opacity:1}
+  65.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.batch-token-2 {animation-name: batch-token-2}
+@keyframes batch-token-2 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(16px,50px); opacity:0}
+  4.1333% {transform:translate(16px,50px); opacity:1}
+  11.4000% {transform:translate(225px,50px); opacity:1}
+  57.2000% {transform:translate(225px,50px); opacity:1}
+  64.4667% {transform:translate(314px,50px); opacity:1}
+  65.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.batch-token-3 {animation-name: batch-token-3}
+@keyframes batch-token-3 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(38px,50px); opacity:0}
+  22.1333% {transform:translate(38px,50px); opacity:1}
+  29.4000% {transform:translate(201px,50px); opacity:1}
+  57.2000% {transform:translate(201px,50px); opacity:1}
+  64.4667% {transform:translate(302px,50px); opacity:1}
+  65.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.batch-token-4 {animation-name: batch-token-4}
+@keyframes batch-token-4 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(16px,50px); opacity:0}
+  22.1333% {transform:translate(16px,50px); opacity:1}
+  29.4000% {transform:translate(177px,50px); opacity:1}
+  57.2000% {transform:translate(177px,50px); opacity:1}
+  65.4000% {transform:translate(249px,50px); opacity:1}
+  75.2000% {transform:translate(249px,50px); opacity:1}
+  82.4667% {transform:translate(326px,50px); opacity:1}
+  83.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.batch-token-5 {animation-name: batch-token-5}
+@keyframes batch-token-5 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  39.2000% {transform:translate(38px,50px); opacity:0}
+  40.1333% {transform:translate(38px,50px); opacity:1}
+  47.4000% {transform:translate(153px,50px); opacity:1}
+  57.2000% {transform:translate(153px,50px); opacity:1}
+  65.4000% {transform:translate(225px,50px); opacity:1}
+  75.2000% {transform:translate(225px,50px); opacity:1}
+  82.4667% {transform:translate(314px,50px); opacity:1}
+  83.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.batch-token-6 {animation-name: batch-token-6}
+@keyframes batch-token-6 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  39.2000% {transform:translate(16px,50px); opacity:0}
+  40.1333% {transform:translate(16px,50px); opacity:1}
+  47.4000% {transform:translate(129px,50px); opacity:1}
+  57.2000% {transform:translate(129px,50px); opacity:1}
+  65.4000% {transform:translate(201px,50px); opacity:1}
+  75.2000% {transform:translate(201px,50px); opacity:1}
+  82.4667% {transform:translate(302px,50px); opacity:1}
+  83.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.batch-now {animation-name: batch-now}
+@keyframes batch-now {
+  0.0000% {transform:translate(40px,149px); opacity:1}
+  3.2000% {transform:translate(40px,149px); opacity:1}
+  10.8667% {transform:translate(94px,149px); opacity:1}
+  11.4000% {transform:translate(94px,133px); opacity:1}
+  21.2000% {transform:translate(94px,133px); opacity:1}
+  28.8667% {transform:translate(148px,133px); opacity:1}
+  29.4000% {transform:translate(148px,117px); opacity:1}
+  39.2000% {transform:translate(148px,117px); opacity:1}
+  46.8667% {transform:translate(202px,117px); opacity:1}
+  47.4000% {transform:translate(202px,101px); opacity:1}
+  57.2000% {transform:translate(202px,101px); opacity:1}
+  64.8667% {transform:translate(256px,101px); opacity:1}
+  65.4000% {transform:translate(256px,125px); opacity:1}
+  75.2000% {transform:translate(256px,125px); opacity:1}
+  82.8667% {transform:translate(310px,125px); opacity:1}
+  83.4000% {transform:translate(310px,149px); opacity:1}
+  100.0000% {transform:translate(310px,149px); opacity:1}
+}
+.limited-token-1 {animation-name: limited-token-1}
+@keyframes limited-token-1 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(38px,50px); opacity:0}
+  4.1333% {transform:translate(38px,50px); opacity:1}
+  11.4000% {transform:translate(249px,50px); opacity:1}
+  100.0000% {transform:translate(249px,50px); opacity:1}
+}
+.limited-token-2 {animation-name: limited-token-2}
+@keyframes limited-token-2 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(16px,50px); opacity:0}
+  4.1333% {transform:translate(16px,50px); opacity:1}
+  11.4000% {transform:translate(225px,50px); opacity:1}
+  100.0000% {transform:translate(225px,50px); opacity:1}
+}
+.wide-read-token-1 {animation-name: wide-read-token-1}
+@keyframes wide-read-token-1 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(38px,50px); opacity:0}
+  4.1333% {transform:translate(38px,50px); opacity:1}
+  11.4000% {transform:translate(249px,50px); opacity:1}
+  39.2000% {transform:translate(249px,50px); opacity:1}
+  46.4667% {transform:translate(326px,50px); opacity:1}
+  47.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.wide-read-token-2 {animation-name: wide-read-token-2}
+@keyframes wide-read-token-2 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  3.2000% {transform:translate(16px,50px); opacity:0}
+  4.1333% {transform:translate(16px,50px); opacity:1}
+  11.4000% {transform:translate(225px,50px); opacity:1}
+  39.2000% {transform:translate(225px,50px); opacity:1}
+  46.4667% {transform:translate(314px,50px); opacity:1}
+  47.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.wide-read-token-3 {animation-name: wide-read-token-3}
+@keyframes wide-read-token-3 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(38px,50px); opacity:0}
+  22.1333% {transform:translate(38px,50px); opacity:1}
+  29.4000% {transform:translate(201px,50px); opacity:1}
+  39.2000% {transform:translate(201px,50px); opacity:1}
+  46.4667% {transform:translate(302px,50px); opacity:1}
+  47.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.wide-read-token-4 {animation-name: wide-read-token-4}
+@keyframes wide-read-token-4 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  21.2000% {transform:translate(16px,50px); opacity:0}
+  22.1333% {transform:translate(16px,50px); opacity:1}
+  29.4000% {transform:translate(177px,50px); opacity:1}
+  39.2000% {transform:translate(177px,50px); opacity:1}
+  47.4000% {transform:translate(249px,50px); opacity:1}
+  75.2000% {transform:translate(249px,50px); opacity:1}
+  82.4667% {transform:translate(326px,50px); opacity:1}
+  83.4000% {transform:translate(338px,50px); opacity:0}
+  100.0000% {transform:translate(338px,50px); opacity:0}
+}
+.wide-read-token-5 {animation-name: wide-read-token-5}
+@keyframes wide-read-token-5 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  57.2000% {transform:translate(38px,50px); opacity:0}
+  58.1333% {transform:translate(38px,50px); opacity:1}
+  65.4000% {transform:translate(225px,50px); opacity:1}
+  75.2000% {transform:translate(225px,50px); opacity:1}
+  82.4667% {transform:translate(314px,50px); opacity:1}
+  83.4000% {transform:translate(329px,50px); opacity:0}
+  100.0000% {transform:translate(329px,50px); opacity:0}
+}
+.wide-read-token-6 {animation-name: wide-read-token-6}
+@keyframes wide-read-token-6 {
+  0.0000% {transform:translate(8px,50px); opacity:0}
+  57.2000% {transform:translate(16px,50px); opacity:0}
+  58.1333% {transform:translate(16px,50px); opacity:1}
+  65.4000% {transform:translate(201px,50px); opacity:1}
+  75.2000% {transform:translate(201px,50px); opacity:1}
+  82.4667% {transform:translate(302px,50px); opacity:1}
+  83.4000% {transform:translate(320px,50px); opacity:0}
+  100.0000% {transform:translate(320px,50px); opacity:0}
+}
+.wide-read-now {animation-name: wide-read-now}
+@keyframes wide-read-now {
+  0.0000% {transform:translate(40px,149px); opacity:1}
+  3.2000% {transform:translate(40px,149px); opacity:1}
+  10.8667% {transform:translate(94px,149px); opacity:1}
+  11.4000% {transform:translate(94px,133px); opacity:1}
+  21.2000% {transform:translate(94px,133px); opacity:1}
+  28.8667% {transform:translate(148px,133px); opacity:1}
+  29.4000% {transform:translate(148px,117px); opacity:1}
+  39.2000% {transform:translate(148px,117px); opacity:1}
+  46.8667% {transform:translate(202px,117px); opacity:1}
+  47.4000% {transform:translate(202px,141px); opacity:1}
+  57.2000% {transform:translate(202px,141px); opacity:1}
+  64.8667% {transform:translate(256px,141px); opacity:1}
+  65.4000% {transform:translate(256px,125px); opacity:1}
+  75.2000% {transform:translate(256px,125px); opacity:1}
+  82.8667% {transform:translate(310px,125px); opacity:1}
+  83.4000% {transform:translate(310px,149px); opacity:1}
+  100.0000% {transform:translate(310px,149px); opacity:1}
+}
+.alternate {display:none}
+body:has(#wide-c:target) .comparison {display:none}
+body:has(#wide-c:target) .alternate {display:block;max-width:30rem}
+body:has(:is(#stuck-produce,#stuck-consume):target) {--offset:-2.4s}
+
+.phase-caption { display:grid; margin:.4em 0 }
+.phase { grid-area:1 / 1 }
+.phase,.limits { animation-duration:15s; animation-delay:var(--offset); animation-iteration-count:infinite; animation-timing-function:steps(1,end); animation-play-state:paused }
+body.playing .phase,body.playing .limits { animation-play-state:running }
+.phase-0 {animation-name:caption-0}
+@keyframes caption-0 {0% {opacity:1} 21.2%,100% {opacity:0}}
+.phase-1 {animation-name:caption-1}
+@keyframes caption-1 {0% {opacity:0} 21.2% {opacity:1} 39.2%,100% {opacity:0}}
+.phase-2 {animation-name:caption-2}
+@keyframes caption-2 {0% {opacity:0} 39.2% {opacity:1} 57.2%,100% {opacity:0}}
+.phase-3 {animation-name:caption-3}
+@keyframes caption-3 {0% {opacity:0} 57.2% {opacity:1} 75.2%,100% {opacity:0}}
+.phase-4 {animation-name:caption-4}
+@keyframes caption-4 {0% {opacity:0} 75.2% {opacity:1} 100% {opacity:1}}
+.limits {animation-name:limits}
+@keyframes limits {0% {opacity:0} 11.4%,100% {opacity:1}}

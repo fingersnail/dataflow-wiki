@@ -119,6 +119,7 @@
       if(pending)return;pending=true;
       requestAnimationFrame(()=>{pending=false;paint();});
     }
+    if (machine === "trips-block-commit") matchMedia("(max-width: 440px)").addEventListener("change",schedule);
     form.addEventListener("input",schedule);
     form.addEventListener("click",schedule);
     form.addEventListener("reset",schedule);
