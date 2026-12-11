@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:14:25Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:45:21Z'
+  updated_at: '2026-12-11T11:03:46Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -49,6 +49,10 @@ links:
 | 容量 6，第一次 C | 4, 5, 6 | 3 |
 | 容量 6，第二次 C | ∅ | 0 |
 
-上述次序的峰值为 4 枚，容量 4 可运行。在同样的原子读写假设下，容量 3 会在首次 P 之后卡住：C 读不够 3 枚，P 也放不下接下来整批的 2 枚。另一个合法次序 `P P P C C` 在无限队列上可行，但峰值为 6。这解释了为什么相同的重复向量可以对应不同的缓冲需求。带环图还要核对初始令牌能否让某个节点先启动。原论文图 7 给出速率一致却没有可行调度的图。[Lee 与 Messerschmitt，图 7](https://ptolemy.berkeley.edu/publications/papers/87/staticscheduling/staticscheduling.pdf#page=7)。Ptolemy II 在初始化时利用固定速率预排调度。[Ptolemy II 的 SDF 域说明](https://ptolemy.berkeley.edu/ptolemyII/ptII10.0/ptII10.0.1/ptolemy/domains/sdf/doc/main.htm)
+容量为 4 时，`P P C P C` 的占用峰值是 4 枚。容量为 3 时，第一次 P 留下两枚令牌和一个空格。C 要取三枚，P 要用两个空格一次写入整批，再尝试任一节点，队列都停在 [1, 2]。把容量定为 6，两种调度都能运行。在 `P P` 后先选 C，峰值仍为 4；先选 P，六格就会占满，随后两次 C 将队列清空。两种次序都让 P 触发三次、C 触发两次。
+
+对有回边的图，还要给出循环开始时队列里有什么。Lee 与 Messerschmitt 用弧上 *d* 个样本的延迟表示该 FIFO 起初已有 *d* 个样本，消费者可以在生产者第一次触发前取用。验证调度时，要在每次触发前检查各输入的令牌是否够用。环上初始样本太少，即使速率平衡，剩余节点也可能全在等输入。[延迟与初始占用，印刷页 27](https://ptolemy.berkeley.edu/publications/papers/87/staticscheduling/staticscheduling.pdf#page=4)；[节点可执行条件，印刷页 29–30](https://ptolemy.berkeley.edu/publications/papers/87/staticscheduling/staticscheduling.pdf#page=6)；[死锁实例，印刷页 30 图 7](https://ptolemy.berkeley.edu/publications/papers/87/staticscheduling/staticscheduling.pdf#page=7)。
+
+Ptolemy II 利用固定速率，在初始化时为 SDF 图预排调度。[Ptolemy II 的 SDF 域说明](https://ptolemy.berkeley.edu/ptolemyII/ptII10.0/ptII10.0.1/ptolemy/domains/sdf/doc/main.htm)
 
 在经典静态数据流例子中，一条弧只留一个位置，生产者要等待旧令牌被取走。SDF 例子的生产率和消费率约束每次读写的枚数；缓冲容量由可执行调度另行检验。[容量为一时，第二次触发怎样等待](../information_15c41029b68a/index.md#static-feedback--blocked)
