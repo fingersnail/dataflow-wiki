@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:11:00.504Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:17:03.382Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -55,3 +55,21 @@ Matching empties the slot while other instructions may still use the frame. The 
 A packet network connects processing elements and I-structure units holding shared data structures. Slots 103 and 203 both reside in the target processor’s local frame store. A token passes through instruction fetch, address calculation, presence check, frame access, arithmetic and result-token formation. The network carries remote results to their destinations. [Original paper, §3, Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5).
 
 [Associative matching in MIT’s machine](information_685084a79cbf) searches the waiting pool by destination and invocation context. The [Manchester machine](information_bbcd15c0fc5b) illustrates how interleaving two sets of inputs affects pool occupancy. With ETS the frame allocation already determines the waiting place. Each active call reserves frame space, including slots that may spend much of their lifetime empty.
+
+## What hardware work does explicit storage change?
+
+### From instruction address to result token
+
+Each operand traverses the pipeline separately. Fetch uses IP to retrieve the instruction. Address calculation adds its offset to FP. The presence stage consults the old state to select a read or a write. A first arrival writes an empty slot and its trip ends there. A second arrival reads the waiting value and proceeds to arithmetic and result-token formation. A binary operation thus uses two input processing opportunities even when it emits just one result. [Papadopoulos and Culler, §3.2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
+
+Routing the result also schedules work. A local successor can enter the pipeline through recirculation or a token queue. A remote destination requires the packet network. The frame store holds temporaries for a call. I-structure units serve shared heap objects that multiple calls can address. The presence bit of a frame slot alone cannot tell a processor whether a remote heap read has completed. [Original paper, Fig. 1 and §3](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=3)
+
+### Scaling one operand pair to four calls
+
+The experiment shows one subtraction slot per call. It allocates all frames initially and releases them together at the end. For call i, starting at zero, the left value is 8+12i and the right value is 3+4i. With four right operands arriving first, slots 103, 203, 303 and 403 all hold waiting values. Completing each pair in turn limits peak occupancy to one slot for the same eight tokens. Both schedules reserve four frames. Allocated storage and peak unmatched operands measure different costs. Direct addressing removes the pool search and makes the compiler and frame allocator responsible for placement and lifetime. [Original paper, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
+
+Withhold the last left operand and the other calls can finish, while the last right operand continues occupying its slot. Releasing that frame early could redirect a late token to reused storage. The experiment counts token events, which do not specify processor cycles.
+
+![Vary call count, arrival order and missing operands to inspect frame slots and results](@asset/monsoon-frames/experiment.en.html?instance=monsoon-frames-lab)
+
+Without scripts: delivering 3, 7, 11 and 15 first gives a peak of four occupied slots. Delivering 8, 20, 32 and 44 next emits 5, 13, 21 and 29. Without 44, address 403 still holds 15 and the first three results stand.
