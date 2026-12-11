@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:29:00Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:29:00Z'
+  updated_at: '2026-12-11T12:27:18Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # COStream 的异构编译
 
 COStream 的编译器把算子网络展开成带速率的图，再决定各算子或各批工作放在哪个处理器、跨设备的边要搬多少数据，以及哪些阶段可以重叠。针对 x86 集群，划分要兼顾节点负载和跨节点通信；针对 CPU/GPU，还要考虑状态依赖、可平行复制的工作、设备内存与主机传输。[Wei 等，COStream 编译框架，图 3](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
+
+## 从算子划分到跨设备的数据边
+
+图划分把运算分派给处理单元。跨越划分边界的一条边需要具体的数据表示、搬运方向和接收缓冲；分区内则可能只需传递本地引用。编译器还要决定批大小和阶段启动次序，才能用一批的计算覆盖另一批的搬运。若两阶段争用同一链路，不能把它们都按独占带宽计算。COStream 论文描述算子图划分和后端生成；下面的矩阵是独立的划分代价算例。[Wei 等，编译框架](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
+
+## 输出归属与部分和归约
+
+设零起点下标的权重 W[j,i]=1+i+j，输入 x[i]=i+1。根端持有整个输入并收集输出，另一端持有末半数行或列的权重，奇数维向下取整。按行切，远端每个点积都读完整 x，发回的是可直接定位的最终行值。按列切，远端只需部分 x，却为每一行产生一个部分和；根端逐行相加后才能应用非线性激活。把两部分各自截断负数再求和可能改变结果，例如 −2 和 3 先相加再截断得 1，分别截断后相加得 3。
+
+![实验：矩阵切在哪一维？](@asset/costream-dense-partitions/lab.zh.html?instance=costream-dense-partitions-lab)
+
+2 行 4 列，第一行点积 1+4+9+16=30，第二行 2+6+12+20=40。按行切传 16 B、回 4 B（40）；按列切传 8 B、回 8 B（25、32），主机分别加 5、8，仍得 [30,40]。这里只计常驻权重下的每样本有效载荷，链路延迟、打包和归约时间会影响实际选择。
 
 ## 同一层怎样切成两种任务？
 

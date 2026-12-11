@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：矩阵切在哪一维？</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>实验：矩阵切在哪一维？</h2><div id="controls" hidden>
+<label>输出行数<input type="number" id="m" min="2" max="12" value="2" step="1"></label>
+<label>输入列数<input type="number" id="n" min="2" max="12" value="4" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="row">按行划分并执行</button>
+<button type="button" data-action="col">按列划分并执行</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>主机 → 设备（字节）</dt><dd id="v-sent"></dd></div>
+<div><dt>设备 → 主机（字节）</dt><dd id="v-back"></dd></div>
+<div><dt>主机合并加法数</dt><dd id="v-merge"></dd></div>
+<div><dt>返回的数值</dt><dd id="v-payload"></dd></div>
+<div><dt>完整输出</dt><dd id="v-y"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>2 行 4 列，第一行点积 1+4+9+16=30，第二行 2+6+12+20=40。按行切传 16 B、回 4 B（40）；按列切传 8 B、回 8 B（25、32），主机分别加 5、8，仍得 [30,40]。这里只计常驻权重下的每样本有效载荷，链路延迟、打包和归约时间会影响实际选择。</p></noscript></body></html>
