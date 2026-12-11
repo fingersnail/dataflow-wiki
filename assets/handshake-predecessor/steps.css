@@ -1,0 +1,18 @@
+:root { color-scheme: light; font: 16px/1.45 system-ui,sans-serif; color: #183846; background: #f4f8f7; }
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 42rem; padding: .7rem; }
+.state { display: none; }
+.state:target, #start { display: block; }
+body:has(.state:target) #start:not(:target) { display: none; }
+h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+p { margin: .4rem 0 .6rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+a { min-height: 44px; padding: .55rem .8rem; border-radius: .35rem; background: #175343; color: #fff; }
+:focus-visible { outline: 3px solid #b05812; outline-offset: 2px; }
+svg { width: 100%; max-height: 16rem; display: block; }
+svg text { fill: #143e4b; font: 15px system-ui,sans-serif; text-anchor: middle; }
+svg rect { fill: #fff; stroke: #5b857b; }
+svg path.edge { fill: none; stroke: #3e7469; stroke-width: 2; }
+dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .4rem; margin: .5rem 0; }
+dl div { padding: .5rem; border: 1px solid #9ebbb4; background: white; border-radius: .3rem; }
+dt { font-size: .9rem; } dd { margin: .25rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
