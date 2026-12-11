@@ -4,15 +4,16 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:16:44Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:40:23Z'
+  updated_at: '2026-12-11T11:00:25Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://circt.llvm.org/
     - https://circt.llvm.org/docs/Dialects/Handshake/
   related: ["repo_d39acaff3af2", "information_e340c7a177fe"]
   derived_from: []
@@ -21,7 +22,7 @@ links:
 
 # CIRCT Handshake Dialect
 
-CIRCT’s Handshake dialect is an intermediate representation for circuits whose dataflow operations can stall. A channel carries a transfer between operations. Some transfers convey an integer, while others signal only that control has arrived. In `if p then x+1 else x−1`, the reconvergence point needs to know which predecessor was taken to obtain the corresponding result. [Official CIRCT Handshake dialect documentation](https://circt.llvm.org/docs/Dialects/Handshake/)
+CIRCT (Circuit IR Compilers and Tools) is a toolkit for compiling circuits. A dialect gives its compiler a set of operations and types for describing a particular class of circuit or transformation. The Handshake dialect represents circuits in which a dataflow operation can stall. [CIRCT project](https://circt.llvm.org/) A channel carries a transfer between operations. Some transfers convey an integer, while others signal only that control has arrived. In `if p then x+1 else x−1`, the reconvergence point needs to know which predecessor was taken to obtain the corresponding result. [Official CIRCT Handshake dialect documentation](https://circt.llvm.org/docs/Dialects/Handshake/)
 
 ## How does the same predicate steer data and control?
 

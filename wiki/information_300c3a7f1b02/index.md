@@ -4,15 +4,16 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:16:44Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:40:23Z'
+  updated_at: '2026-12-11T11:00:25Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://circt.llvm.org/
     - https://circt.llvm.org/docs/Dialects/Handshake/
   related: ["repo_d39acaff3af2", "information_e340c7a177fe"]
   derived_from: []
@@ -21,7 +22,7 @@ links:
 
 # CIRCT Handshake 方言
 
-CIRCT 的 Handshake 方言是一种用于描述可停顿数据流电路的中间表示。操作之间的通道携带一次传递：有的传递一个整数，有的只通知接收者某条控制路径已到达。例如执行 `if p then x+1 else x−1` 时，汇合点要知道这次走了哪条路径，才能从相应输入取回一个结果。[CIRCT 官方 Handshake 方言说明](https://circt.llvm.org/docs/Dialects/Handshake/)
+CIRCT（Circuit IR Compilers and Tools）是一套电路编译工具。“方言”给编译器提供一组操作和类型，供它描述某类电路或变换。Handshake 方言描述的电路允许数据流操作停下来等候。[CIRCT 项目说明](https://circt.llvm.org/)操作之间的通道携带一次传递：有的传递一个整数，有的只通知接收者某条控制路径已到达。例如执行 `if p then x+1 else x−1` 时，汇合点要知道这次走了哪条路径，才能从相应输入取回一个结果。[CIRCT 官方 Handshake 方言说明](https://circt.llvm.org/docs/Dialects/Handshake/)
 
 ## 同一个条件如何引导数据和控制？
 
