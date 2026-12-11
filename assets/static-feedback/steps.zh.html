@@ -18,7 +18,7 @@
 <defs><marker id="tip-seed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-seed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-seed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-seed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-seed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-seed)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = 2</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 0</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = 2</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 0</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 1</text><circle cx="162" cy="132" r="4" fill="#215e69" stroke="#215e69"/>
 </svg>
     <p>外部输入是 2。回边预置上一轮的和 0。</p>
     <nav><a href="#first">让 P 触发</a></nav>
@@ -29,7 +29,7 @@
 <defs><marker id="tip-first" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-first)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-first)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-first)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-first)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-first)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 2</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 2</text><text x="251" y="104">y = 2</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 0</text><circle cx="162" cy="132" r="4" fill="white" stroke="#215e69"/>
 </svg>
     <p>P 消耗 2 和 0，分别向 R 和 C 发出结果 2。</p>
     <nav><a href="#returned">让 R 回送；送入 3</a>
@@ -41,7 +41,7 @@
 <defs><marker id="tip-returned" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-returned)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-returned)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-returned)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-returned)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-returned)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 0</text><circle cx="162" cy="132" r="4" fill="white" stroke="#215e69"/>
 </svg>
     <p>R 已回送 2，外部送入 3。C 的输入还存着第一轮的 2。</p>
     <nav><a href="#blocked">尝试再次触发 P</a>
@@ -54,7 +54,7 @@
 <defs><marker id="tip-blocked" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-blocked)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-blocked)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-blocked)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-blocked)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-blocked)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 0</text><circle cx="162" cy="132" r="4" fill="white" stroke="#215e69"/>
 </svg>
     <p>P 无权占用通往 C 的满槽。第二对输入仍在原处。</p>
     <nav><a href="#consumed">让 C 取走 2</a>
@@ -66,9 +66,9 @@
 <defs><marker id="tip-consumed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-consumed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-consumed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-consumed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-consumed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-consumed)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  …</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 0</text><circle cx="162" cy="132" r="4" fill="white" stroke="#215e69"/><circle cx="265" cy="160" r="5" fill="#215e69"/><text x="265" y="183">ACK(y) 在途</text>
 </svg>
-    <p>C 消耗 2 并向 P 发确认。这里分开显示取走和确认到达。</p>
+    <p>输入已齐，P 等待 ACK(y)。C 取走 2 后，y 已空，确认仍在返回虚线上。</p>
     <nav><a href="#ready">递送确认</a>
 <a href="#seed">复位</a></nav>
   </section>
@@ -78,9 +78,9 @@
 <defs><marker id="tip-ready" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-ready)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-ready)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-ready)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-ready)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-ready)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 1</text><circle cx="162" cy="132" r="4" fill="#215e69" stroke="#215e69"/>
 </svg>
-    <p>两条输出弧 r、y 都空了，P 已收到确认；输入 x 和 v 仍分别保留 3 和 2。</p>
+    <p>ACK(y) 抵达 P，y 写许可从 0 变为 1。P 可以触发，x 和 v 仍分别保留 3 和 2。</p>
     <nav><a href="#second">再次触发 P</a>
 <a href="#seed">复位</a></nav>
   </section>
@@ -90,7 +90,7 @@
 <defs><marker id="tip-second" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
 <path class="edge" d="M42 110H135" marker-end="url(#tip-second)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-second)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-second)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-second)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-second)"/>
 <rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
-<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 5</text><text x="251" y="104">y = 5</text><text x="251" y="183">ACK  —</text>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 5</text><text x="251" y="104">y = 5</text><path d="M152 134H162" stroke="#215e69"/><text x="148" y="139" style="text-anchor:end">y 写许可 = 0</text><circle cx="162" cy="132" r="4" fill="white" stroke="#215e69"/>
 </svg>
     <p>P 消耗 3 和 2，产生两份 5。C 依次见到 2、5。</p>
     <nav>
