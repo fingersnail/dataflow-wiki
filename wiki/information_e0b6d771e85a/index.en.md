@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:21:25Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:52:33Z'
+  updated_at: '2026-12-11T12:20:32Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # VAL and Array Computation
 
 VAL (Value-Oriented Algorithmic Language) defines values through expressions. A `forall` expression can compute one element for each index and construct a new array from those elements. Independent index computations may overlap while the indices still determine the positions in the resulting array. [Ackerman and Dennis, *VAL — A Value-Oriented Algorithmic Language*, forall blocks, printed pp. 56–58](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-218.pdf)
+
+## Scope, index domains and array values
+
+Bindings associate names with values. A forall index names the index of one evaluation; a constructed array also has an index domain. Subscript selection requires an index inside that domain. Subsequent selections of the same element of an array value must agree. An implementation may reuse storage nobody can observe provided existing references retain their meaning. [VAL report](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-218.pdf)
+
+## From index parallelism to the storage cost of ordered delivery
+
+Extend the range to 1…5. Complete 5,4,3,2 first. Four result slots can be filled, but the ordered consumer cannot accept a single value. Completing index 1 releases five consecutive values. With n items this order requires holding n−1 early completions. Constraining emission order reduces buffering but a slow early operation can hold up later completions. This bound assumes the single ordered consumer in the experiment.
+
+![Choose indices and observe two collection interfaces](@asset/val-array-indices/lab.en.html?instance=val-array-indices-lab)
+
+Evaluate indices 2 and 4. The array is [—,4,—,16,—] and the output stream is empty. Completing 1 delivers 1 and 4. The saved 16 still waits for index 3.
 
 ## How many independent pieces of work does one array contain?
 

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose indices and observe two collection interfaces</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Choose indices and observe two collection interfaces</h2><div id="controls" hidden>
+<label>Evaluate index J (1 to 5)<input type="number" id="j" min="1" max="5" value="3" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="square">Complete J×J</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>Indexed array R</dt><dd id="v-r"></dd></div>
+<div><dt>Buffered (J,value)</dt><dd id="v-hold"></dd></div>
+<div><dt>Next expected index</dt><dd id="v-next"></dd></div>
+<div><dt>Values delivered</dt><dd id="v-seq"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>Evaluate indices 2 and 4. The array is [—,4,—,16,—] and the output stream is empty. Completing 1 delivers 1 and 4. The saved 16 still waits for index 3.</p></noscript></body></html>

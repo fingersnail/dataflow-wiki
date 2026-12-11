@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:21:25Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:52:33Z'
+  updated_at: '2026-12-11T12:20:32Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # VAL 与数组计算
 
 VAL（Value-Oriented Algorithmic Language）用表达式定义值。一个 `forall` 表达式可以为每个下标求出一个元素，再把这些元素构成新数组。独立下标的计算因而可以重叠，数组中的位置仍由下标决定。[Ackerman 与 Dennis，*VAL — A Value-Oriented Algorithmic Language*，forall 块，印刷页 56–58](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-218.pdf)
+
+## 作用域、下标域与数组值
+
+VAL 的绑定为名字指定值。forall 的索引名只表示当前这次求值的索引；构造得到的数组还包含下标范围。使用下标取元素要求下标在范围内。数组值一经构造，后续表达式引用同一个元素就应得到同一个值。一个实现可以复用已无人观察的存储，程序的值语义仍要求旧引用保持原来的含义。[VAL 语言报告](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-218.pdf)
+
+## 从索引并行到有序交付的空间代价
+
+将范围扩展到 1…5。若先依次完成 5、4、3、2，四个结果都能写入数组指定位置，可是顺序消费者一项也不能接收。等索引 1 完成，连续五项才都可释放。对 n 项的这类次序，重排缓存最多要保存 n−1 个提前完成的值；限制发出次序可以减轻存储压力，但较晚下标的完成可能被较慢的早期运算挡住。这个上界来自本实验的单一顺序接收者假设。
+
+![选择下标，观察数组与顺序接口](@asset/val-array-indices/lab.zh.html?instance=val-array-indices-lab)
+
+先算 J=2、4，数组为 [—,4,—,16,—]，顺序输出为空。再算 J=1，交付 1、4；16 继续等 J=3。
 
 ## 一个数组有几份独立工作？
 
