@@ -11,7 +11,7 @@
     <h2 id="title-start">Start</h2>
 <svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 0"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 0/4</text></svg>
     <p>The channel is empty. Find an actor that can fire.</p>
-    <nav><a href="#p1">Next step</a></nav>
+    <nav><a href="#small">Try 3 slots</a> <a href="#wide">Try 6 slots</a> <a href="#p1">Next step</a></nav>
   </section>
   <section class="state" id="p1" aria-labelledby="title-p1" tabindex="-1">
     <h2 id="title-p1">First P</h2>
@@ -24,7 +24,7 @@
     <h2 id="title-p2">Second P</h2>
 <svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 4"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">3</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">4</text><text x="170" y="89">Head on the left · 4/4</text></svg>
     <p>Tokens 3 and 4 have arrived. C can now consume the first three.</p>
-    <nav><a href="#c1">Next step</a>
+    <nav><a href="#wide-two">Compare this prefix with 6 slots</a> <a href="#c1">Next step</a>
 <a href="#start">Reset</a></nav>
   </section>
   <section class="state" id="c1" aria-labelledby="title-c1" tabindex="-1">
@@ -47,6 +47,60 @@
     <p>C takes 4, 5 and 6. The queue has its initial occupancy and the schedule can repeat.</p>
     <nav>
 <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="small" aria-labelledby="title-small" tabindex="-1">
+    <h2 id="title-small">Three-slot empty queue</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/3"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="102.66666666666667" height="37" rx="4"/><text x="61.333333333333336" y="58">—</text><rect x="116.66666666666667" y="34" width="102.66666666666667" height="37" rx="4"/><text x="168" y="58">—</text><rect x="223.33333333333334" y="34" width="102.66666666666667" height="37" rx="4"/><text x="274.6666666666667" y="58">—</text><text x="170" y="92">Head on the left · 0/3</text></svg>
+    <p>P can fit one batch of two tokens.</p>
+    <nav><a href="#stuck">Fire P</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="stuck" aria-labelledby="title-stuck" tabindex="-1">
+    <h2 id="title-stuck">Both actors wait</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2 · 2/3"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="102.66666666666667" height="37" rx="4"/><text x="61.333333333333336" y="58">1</text><rect x="116.66666666666667" y="34" width="102.66666666666667" height="37" rx="4"/><text x="168" y="58">2</text><rect x="223.33333333333334" y="34" width="102.66666666666667" height="37" rx="4"/><text x="274.6666666666667" y="58">—</text><text x="170" y="92">Head on the left · 2/3</text></svg>
+    <p>P needs two free slots and has one. C needs three tokens and has two. Retrying leaves token 1 at the head.</p>
+    <nav><a href="#stuck">Retry P or C</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide" aria-labelledby="title-wide" tabindex="-1">
+    <h2 id="title-wide">Six-slot empty queue</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">—</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 0/6</text></svg>
+    <p>Start empty with the same rates.</p>
+    <nav><a href="#wide-one">Fire P</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide-one" aria-labelledby="title-wide-one" tabindex="-1">
+    <h2 id="title-wide-one">First batch arrives</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2 · 2/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 2/6</text></svg>
+    <p>C cannot read three yet.</p>
+    <nav><a href="#wide-two">Fire P again</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide-two" aria-labelledby="title-wide-two" tabindex="-1">
+    <h2 id="title-wide-two">Second batch arrives</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2, 3, 4 · 4/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">3</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">4</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 4/6</text></svg>
+    <p>P has two free slots. C can read three tokens. Choose the next actor.</p>
+    <nav><a href="#peak">Choose P</a> <a href="#wide-c">Choose C</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="peak" aria-labelledby="title-peak" tabindex="-1">
+    <h2 id="title-peak">Third P reaches six</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2, 3, 4, 5, 6 · 6/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">3</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">4</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">5</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">6</text><text x="170" y="92">Head on the left · 6/6</text></svg>
+    <p>P fills the queue. C can take three from the head.</p>
+    <nav><a href="#wide-tail">Fire C</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide-c" aria-labelledby="title-wide-c" tabindex="-1">
+    <h2 id="title-wide-c">C first leaves token 4</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 4 · 1/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">4</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 1/6</text></svg>
+    <p>The first C removes 1, 2 and 3. P can now append 5 and 6.</p>
+    <nav><a href="#wide-tail">Fire P to append 5 and 6</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide-tail" aria-labelledby="title-wide-tail" tabindex="-1">
+    <h2 id="title-wide-tail">Three tokens remain</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 4, 5, 6 · 3/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">4</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">5</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">6</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 3/6</text></svg>
+    <p>Both orders reach this queue. The last C can take 4, 5 and 6.</p>
+    <nav><a href="#wide-end">Fire the last C</a> <a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="wide-end" aria-labelledby="title-wide-end" tabindex="-1">
+    <h2 id="title-wide-end">Both C firings completed</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/6"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">—</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">Head on the left · 0/6</text></svg>
+    <p>The period ends at zero occupancy. Try the other path and compare the peak.</p>
+    <nav> <a href="#start">Reset</a></nav>
   </section>
 </body>
 </html>

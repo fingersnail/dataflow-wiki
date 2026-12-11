@@ -11,7 +11,7 @@
     <h2 id="title-start">初始</h2>
 <svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 0"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 0/4</text></svg>
     <p>通道为空，先选择一个能够触发的节点。</p>
-    <nav><a href="#p1">下一步</a></nav>
+    <nav><a href="#small">试用 3 格</a> <a href="#wide">试用 6 格</a> <a href="#p1">下一步</a></nav>
   </section>
   <section class="state" id="p1" aria-labelledby="title-p1" tabindex="-1">
     <h2 id="title-p1">P 第一次</h2>
@@ -24,7 +24,7 @@
     <h2 id="title-p2">P 第二次</h2>
 <svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 4"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">3</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">4</text><text x="170" y="89">左侧为队首 · 4/4</text></svg>
     <p>第 3、4 枚已入队。C 现在可以消费队首三枚。</p>
-    <nav><a href="#c1">下一步</a>
+    <nav><a href="#wide-two">对照 6 格下相同的前两次 P</a> <a href="#c1">下一步</a>
 <a href="#start">复位</a></nav>
   </section>
   <section class="state" id="c1" aria-labelledby="title-c1" tabindex="-1">
@@ -47,6 +47,60 @@
     <p>C 取走 4、5、6。队列回到初始占用，可重复此调度。</p>
     <nav>
 <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="small" aria-labelledby="title-small" tabindex="-1">
+    <h2 id="title-small">容量 3，空队列</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/3"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="102.66666666666667" height="37" rx="4"/><text x="61.333333333333336" y="58">—</text><rect x="116.66666666666667" y="34" width="102.66666666666667" height="37" rx="4"/><text x="168" y="58">—</text><rect x="223.33333333333334" y="34" width="102.66666666666667" height="37" rx="4"/><text x="274.6666666666667" y="58">—</text><text x="170" y="92">左侧为队首 · 0/3</text></svg>
+    <p>P 可以放入一批两枚令牌。</p>
+    <nav><a href="#stuck">触发 P</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="stuck" aria-labelledby="title-stuck" tabindex="-1">
+    <h2 id="title-stuck">P 和 C 同时等待</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2 · 2/3"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="102.66666666666667" height="37" rx="4"/><text x="61.333333333333336" y="58">1</text><rect x="116.66666666666667" y="34" width="102.66666666666667" height="37" rx="4"/><text x="168" y="58">2</text><rect x="223.33333333333334" y="34" width="102.66666666666667" height="37" rx="4"/><text x="274.6666666666667" y="58">—</text><text x="170" y="92">左侧为队首 · 2/3</text></svg>
+    <p>P 要两个空位，只有一个；C 要三枚令牌，只有两枚。再次检查，队首仍是 1。</p>
+    <nav><a href="#stuck">再尝试 P 或 C</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide" aria-labelledby="title-wide" tabindex="-1">
+    <h2 id="title-wide">容量 6，空队列</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">—</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 0/6</text></svg>
+    <p>按同样的速率从空 FIFO 开始。</p>
+    <nav><a href="#wide-one">触发 P</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide-one" aria-labelledby="title-wide-one" tabindex="-1">
+    <h2 id="title-wide-one">第一批到达</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2 · 2/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 2/6</text></svg>
+    <p>C 尚不能读取三枚。</p>
+    <nav><a href="#wide-two">再触发 P</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide-two" aria-labelledby="title-wide-two" tabindex="-1">
+    <h2 id="title-wide-two">第二批到达</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2, 3, 4 · 4/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">3</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">4</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 4/6</text></svg>
+    <p>P 有两个空位，C 有三枚可读。选择下一次触发。</p>
+    <nav><a href="#peak">选择 P</a> <a href="#wide-c">选择 C</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="peak" aria-labelledby="title-peak" tabindex="-1">
+    <h2 id="title-peak">第三次 P，峰值 6</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 1, 2, 3, 4, 5, 6 · 6/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">1</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">2</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">3</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">4</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">5</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">6</text><text x="170" y="92">左侧为队首 · 6/6</text></svg>
+    <p>P 占满队列。C 现在可从队首取三枚。</p>
+    <nav><a href="#wide-tail">触发 C</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide-c" aria-labelledby="title-wide-c" tabindex="-1">
+    <h2 id="title-wide-c">先执行 C，留下 4</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 4 · 1/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">4</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 1/6</text></svg>
+    <p>第一次 C 取走 1、2、3。下一步 P 可追加 5、6。</p>
+    <nav><a href="#wide-tail">执行 P，补入 5、6</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide-tail" aria-labelledby="title-wide-tail" tabindex="-1">
+    <h2 id="title-wide-tail">剩余最后三枚</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO 4, 5, 6 · 3/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">4</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">5</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">6</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 3/6</text></svg>
+    <p>两条调度都到达同一队列。最后一次 C 可取走 4、5、6。</p>
+    <nav><a href="#wide-end">触发最后一次 C</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="wide-end" aria-labelledby="title-wide-end" tabindex="-1">
+    <h2 id="title-wide-end">两次 C 已完成</h2>
+    <svg viewBox="0 0 340 96" role="img" aria-label="FIFO ∅ · 0/6"><text x="170" y="20">P 写 2 枚 → FIFO → C 取 3 枚</text><rect x="10" y="34" width="49.333333333333336" height="37" rx="4"/><text x="34.66666666666667" y="58">—</text><rect x="63.333333333333336" y="34" width="49.333333333333336" height="37" rx="4"/><text x="88" y="58">—</text><rect x="116.66666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="141.33333333333334" y="58">—</text><rect x="170" y="34" width="49.333333333333336" height="37" rx="4"/><text x="194.66666666666666" y="58">—</text><rect x="223.33333333333334" y="34" width="49.333333333333336" height="37" rx="4"/><text x="248" y="58">—</text><rect x="276.6666666666667" y="34" width="49.333333333333336" height="37" rx="4"/><text x="301.3333333333333" y="58">—</text><text x="170" y="92">左侧为队首 · 0/6</text></svg>
+    <p>一个周期结束，占用归零。再走另一条路径比较峰值。</p>
+    <nav> <a href="#start">复位</a></nav>
   </section>
 </body>
 </html>
