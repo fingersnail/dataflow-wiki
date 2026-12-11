@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:27:08Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:27:08Z'
+  updated_at: '2026-12-11T10:29:18Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -16,7 +16,7 @@ links:
   source:
     - https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf
     - https://www.deeplearningbook.org/contents/convnets.html
-  related: [information_fee78f936173, information_aea7d43d973b]
+  related: [information_4b69f42b9ecb, information_fee78f936173, information_aea7d43d973b]
   supersedes: []
   derived_from: []
 ---
@@ -39,4 +39,4 @@ links:
 | 留一取一 | [2,4] | [2,3] | 8 | 16 |
 | 消费再写 | [2,4] | [2,3] | 16 | — |
 
-在语言层，窗口算子第一次读两项、稳态每次新读一项，向后传窗口或其视图，乘加算子每窗产一项。在行驻留映射里，同样的两次计算可只向该 PE 投递两权重、三激活，窗口共享的像素留在本地。在服务层，一次请求带整帧与请求标记，解码、推理和后处理之间可能要搬运帧或结果记录；服务图不能单独告诉我们芯片上读了几次权重。异构编译进一步决定哪些流阶段放在 CPU/GPU 及阶段间通信量，参见《COStream 的异构编译》。[COStream 条目索引](../../?page=wiki&q=COStream) · [Eyeriss 与行驻留数据流](information_fee78f936173) · [TitanOS 的 AI 服务图](information_aea7d43d973b)
+在语言层，窗口算子第一次读两项、稳态每次新读一项，向后传窗口或其视图，乘加算子每窗产一项。在行驻留映射里，同样的两次计算可只向该 PE 投递两权重、三激活，窗口共享的像素留在本地。在服务层，一次请求带整帧与请求标记，解码、推理和后处理之间可能要搬运帧或结果记录；服务图不能单独告诉我们芯片上读了几次权重。异构编译进一步决定哪些流阶段放在 CPU/GPU 及阶段间通信量，参见《COStream 的异构编译》。[COStream 的异构编译](information_4b69f42b9ecb) · [Eyeriss 与行驻留数据流](information_fee78f936173) · [TitanOS 的 AI 服务图](information_aea7d43d973b)
