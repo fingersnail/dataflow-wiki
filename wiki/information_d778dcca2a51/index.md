@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T11:53:48.903Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -27,18 +27,30 @@ DARTS（Delaware Adaptive Run-Time System）在普通多核上调度短小、运
 
 ## 把同一张图切成多大？
 
-设 A 算 2×3，B 算 4×5，J 把两项相加。J 的初始依赖数为 2。粗粒度映射把两条支路分别封装为子 TP，TP 调度器可把待运行的过程分到不同簇；细粒度映射在一个 TP 中创建 A、B 两个初始就绪节点。取一个 A 先完成的合法次序，以下是队列条目和计数的变化。
+**P 是父过程**，保存两个乘积 a、b 和汇合节点 J。A 计算 2×3，B 计算 4×5。每个节点先将自己的乘积写入 P，再向 J 发送一次完成通知。J 的依赖计数起始为 2，收到两份通知才可执行加法。
 
-![选择不同分派粒度，追踪同一个分叉与汇合。](@asset/darts-ready-pools/trace.zh.html?instance=darts-ready-pools)
+**簇**是由一个 TP 调度器和若干 codelet 调度器组成的调度组。TP 调度器领取的是过程构造请求（TP closure），里面有构造函数和参数。构造出的 TP 可以把初始就绪的 codelet 登记到本簇的就绪队列中。选用动态策略时，簇内的工作线程从这条共享队列领取 codelet。[Suetterlein，§4.2.1.1–2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=51) · [公开实现，取 TP 工作项并调用构造函数](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/TPSchedPolicy.cpp#L221-L251)
 
-| 事件 | 可分派的过程 | 可执行的 codelet | 汇合 J 缺几项 |
-| --- | --- | --- | --- |
-| 提交工作图 | P | — | 2 |
-| 以过程为单位分派 | PA, PB | — | 2 |
-| 在一个过程内分派 | — | A, B | 2 |
-| A 完成 | — | B 或已派发 | 1 |
-| B 完成 | — | J | 0 |
+图中两个簇的共享就绪队列分别记作 Q0、Q1。W0、W0′ 是簇 0 的两个工作线程，W1 属于簇 1。粗粒度路径由 P 提交两个子过程构造请求，细粒度路径由同一个 P 直接登记 A、B。两条轨迹都让 A 先完成。每行显示该事件之后的状态，只沿选定的一条路径往下读，∅ 表示空队列。
 
-## 哪个队列供线程取工作？
+![选择分派子过程或分派 codelet。B 在哪个簇等待？J 入队时输出是多少？](@asset/darts-ready-pools/trace.zh.html?instance=darts-ready-pools)
 
-原实现有 TP 调度器与 codelet 调度器。论文的静态策略将已就绪节点放入指定调度器的队列；动态策略让簇内调度器竞争一个共享就绪队列。TP 层还可以从其他簇取待运行的过程。于是一个只拥有本地空队列的线程，能否取得另一个线程排队的工作，取决于策略。它不会改变 J 必须等到 6 和 20 都写好才可算出 26 的规则。[论文 §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54)；[DARTS 源码](https://github.com/szuckerm/DARTS)。
+| 事件 | 待构造的 TP 工作项 | Q0 / Q1（就绪队列） | J 缺几项 | P 中的 a, b | 输出 |
+| --- | --- | --- | --- | --- | --- |
+| 簇 0 构造父过程 P | — | ∅ / ∅ | 2 | —, — | — |
+| 粗 · P 提交 PA、PB | C0: PA, PB | ∅ / ∅ | 2 | —, — | — |
+| 粗 · 簇 0 领取并构造 PA | C0: PB | A / ∅ | 2 | —, — | — |
+| 粗 · 簇 1 领取并构造 PB | — | A / B | 2 | —, — | — |
+| 粗 · W0 从 Q0 取 A，写 6 并通知 J | — | ∅ / B | 1 | 6, — | — |
+| 粗 · W1 从 Q1 取 B，写 20 并通知 J | — | ∅ / J | 0 | 6, 20 | — |
+| 粗 · W1 从 Q1 取 J 并相加 | — | ∅ / ∅ | 0 | 6, 20 | 26 |
+| 细 · P 在簇 0 登记 A、B | — | A, B / ∅ | 2 | —, — | — |
+| 细 · W0 从 Q0 取 A，写 6 并通知 J | — | B / ∅ | 1 | 6, — | — |
+| 细 · W0′ 从 Q0 取 B，写 20 并通知 J | — | J / ∅ | 0 | 6, 20 | — |
+| 细 · W0 从 Q0 取 J 并相加 | — | ∅ / ∅ | 0 | 6, 20 | 26 |
+
+## B 在哪条队列，空闲线程从哪里取？
+
+采用**动态策略**时，粗粒度路径中 B 在 Q1，W1 从 Q1 直接领取。细粒度路径中 B 在 Q0，W0′ 从 Q0 领取。在工作线程实际取走 B 之前，B 由本簇共享队列持有。粗粒度路径前面的跨簇操作发生在 TP 层，此时簇 1 取走的是 PB 的构造请求，B 随后才在簇 1 出现。[动态策略与共享队列，§4.2.1.4.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [工作线程从所属 TP 调度器的队列取 codelet](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/MSchedPolicy.cpp#L143-L185)
+
+论文还列出两种不同的 codelet 调度策略。**静态策略**将就绪节点送到指定调度器。**工作窃取策略**允许本地队列已空的调度器从其他调度器的队列取走等待中的 codelet。两种映射在上图中都选用动态策略，并采用共享队列的入队路径。B 写好 20 后发出最后一份通知，J 进入发出通知的线程所在簇的队列。只有线程取走并执行 J 时，输出才变成 26。[Suetterlein，§4.2.1.4.1–3](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [依赖计数归零时的入队代码](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/threading/Codelet.cpp#L65-L80)

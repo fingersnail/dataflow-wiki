@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T11:53:48.903Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -27,18 +27,30 @@ The Delaware Adaptive Run-Time System (DARTS) schedules short run-to-completion 
 
 ## Where should the graph be split?
 
-Let A compute 2×3, B compute 4×5, and J sum both products. J starts with dependency count two. A coarse mapping wraps each branch in a child TP. TP schedulers can distribute pending procedures across clusters. A fine mapping creates A and B as initially enabled codelets inside one TP. The trace picks a legal order in which A finishes first.
+**P is the parent procedure.** It holds two products, a and b, and the join codelet J. A computes 2×3 and B computes 4×5. Each writes its own product into P before signalling J once. J starts with two outstanding dependencies. It becomes eligible to add the products after both signals arrive.
 
-![Choose a scheduling granularity and trace the same fork and join.](@asset/darts-ready-pools/trace.en.html?instance=darts-ready-pools)
+A **cluster** is a scheduling group with one TP scheduler and several codelet schedulers. A TP scheduler claims a construction request (a TP closure) containing the factory and arguments. During construction, the TP can register its initially ready codelets with the cluster’s ready queue. Under the dynamic policy, workers in the cluster claim codelets from that shared queue. [Suetterlein, §§4.2.1.1–2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=51) · [Implementation of TP acquisition and construction](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/TPSchedPolicy.cpp#L221-L251)
 
-| Event | Procedure work | Enabled codelets | Outstanding at join J |
-| --- | --- | --- | --- |
-| Submit the graph | P | — | 2 |
-| Distribute procedures | PA, PB | — | 2 |
-| Distribute within one procedure | — | A, B | 2 |
-| Finish A | — | B pending or dispatched | 1 |
-| Finish B | — | J | 0 |
+Q0 and Q1 denote the shared ready queues of clusters 0 and 1. W0 and W0′ are two workers in cluster 0. W1 belongs to cluster 1. On the coarse path P requests two child TPs. On the fine path the same parent registers A and B directly. A finishes first in both schedules. Each row shows the state after the named event. Follow only the rows for the selected path. An empty queue is shown as ∅.
 
-## Which queue feeds a worker?
+![Choose child procedures or individual codelets. Where does B wait, and what is the output when J enters a queue?](@asset/darts-ready-pools/trace.en.html?instance=darts-ready-pools)
 
-The implementation has TP and codelet schedulers. In the thesis’s static policy an enabled codelet enters its designated scheduler’s queue. In the dynamic policy schedulers in a cluster compete for a shared ready queue. The TP layer can also steal pending procedures from other clusters. Whether a worker with no local work can take another worker’s queued codelet therefore depends on policy. Neither mapping changes J’s requirement that 6 and 20 be available before it can compute 26. [Thesis, §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54), [DARTS source](https://github.com/szuckerm/DARTS). The figure is a hand trace.
+| Event | Pending TP work | Q0 / Q1 (ready queues) | J pending | a, b in P | Output |
+| --- | --- | --- | --- | --- | --- |
+| Cluster 0 constructs parent P | — | ∅ / ∅ | 2 | —, — | — |
+| Coarse · P submits PA and PB | C0: PA, PB | ∅ / ∅ | 2 | —, — | — |
+| Coarse · cluster 0 claims and constructs PA | C0: PB | A / ∅ | 2 | —, — | — |
+| Coarse · cluster 1 claims and constructs PB | — | A / B | 2 | —, — | — |
+| Coarse · W0 takes A from Q0, writes 6 and signals J | — | ∅ / B | 1 | 6, — | — |
+| Coarse · W1 takes B from Q1, writes 20 and signals J | — | ∅ / J | 0 | 6, 20 | — |
+| Coarse · W1 takes J from Q1 and adds | — | ∅ / ∅ | 0 | 6, 20 | 26 |
+| Fine · P registers A and B in cluster 0 | — | A, B / ∅ | 2 | —, — | — |
+| Fine · W0 takes A from Q0, writes 6 and signals J | — | B / ∅ | 1 | 6, — | — |
+| Fine · W0′ takes B from Q0, writes 20 and signals J | — | J / ∅ | 0 | 6, 20 | — |
+| Fine · W0 takes J from Q0 and adds | — | ∅ / ∅ | 0 | 6, 20 | 26 |
+
+## Where does B wait, and who can claim it?
+
+With the **dynamic policy**, B waits in Q1 on the coarse path until W1 takes it. On the fine path B waits in Q0 until W0′ takes it. The cluster’s shared queue holds B until a worker claims it. The earlier cross-cluster transfer on the coarse path takes place at the TP layer. Cluster 1 takes the request to construct PB. Only then does B enter Q1. [Dynamic policy and shared queues, §4.2.1.4.2](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [Worker fetching a codelet from its TP scheduler’s queue](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/scheduler/MSchedPolicy.cpp#L143-L185)
+
+The thesis describes two other codelet scheduling policies. The **static policy** sends each ready codelet to its designated scheduler. Under **work stealing**, a scheduler with an empty local queue can claim a waiting codelet from another scheduler’s queue. Both traces above use dynamic scheduling and the shared-queue enqueue path. When B writes 20 and sends the last signal, J enters the queue of the signalling worker’s cluster. The output becomes 26 only when a worker claims and executes J. [Suetterlein, §§4.2.1.4.1–3](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54) · [Enqueueing a codelet when its dependency count reaches zero](https://github.com/szuckerm/DARTS/blob/7afa8993d6d8e8e7682a06d7f5a7ad64c6914ecf/src/threading/Codelet.cpp#L65-L80)
