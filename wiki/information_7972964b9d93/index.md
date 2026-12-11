@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:24:49.216Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T12:05:21.355Z"
+  updated_at: "2026-12-11T12:26:25.954Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -46,3 +46,17 @@ SWARM 的 chain 用一对指针描述后继：`NEXT` 指定后继 codelet，`NEX
 表的后两行都是从待处理状态出发的终态。成功时，`run` 把 7 存到 ctxA 指定的位置，缓冲区留给调用者后续使用。若求和任务在交回有效结果前出错，`cancel` 用同一份 ctxA 找到并释放临时缓冲区，结果位置仍为空。复位会重新建立待处理状态，可以用相同的后继和上下文核对另一条路径。
 
 [DARTS 运行时](information_d778dcca2a51)展示了另一个调度问题：几个工作分别交付所需输入后，哪个线程会领取已就绪的后继。
+
+## 上下文、延续与 locality 的不同作用
+
+### 控制送到同一入口，状态仍应分开
+
+多个异步请求可以共用同一段 FinishTile 指令，却不能把所有结果写入同一个未区分调用的槽。每次 chain 除后继入口外还传递上下文指针；上下文必须活到后继处理完毕。若调用者用一个会反复改写的临时记录来表示三个未完成的请求，即使每个结果值都算对了，按完成次序写入也可能写错块。错误入口同样需要这份身份信息，否则清理可能释放另一请求的缓冲区。[Suetterlein，§6.1.1](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106)
+
+### 执行位置与结果归属
+
+SWARM 的 locale 树描述分层执行资源，调度器可按位置组织工作。决定某个 codelet 在哪里运行，与决定它拿着哪份上下文处理哪项结果，是两个问题。下面的教学模型有两个叶位置，A、C 的结果缓存在位置 0，B 的在位置 1。每次成功写出或错误清理都访问该调用的缓冲区一次。程序可把后继安排在缓冲区所在地，或统一安排到位置 0。实验计数跨位置访问，不模拟实际传输协议。集中调度可能便于管理而增加远端流量；只追求本地性也可能让工作积压在同一处。[同文，§6.1.2](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106)
+
+![交换完成顺序和后继位置，跟踪各块的上下文](@asset/swarm-chain/experiment.zh.html?instance=swarm-chain-lab)
+
+无脚本读数：倒序交付 C、B、A，且 B 出错时，三个调用分别按 ctxC 写 9、按 ctxB 清理、按 ctxA 写 7。终态按块为 7、空、9。全在位置 0 处理需一次跨位置清理。

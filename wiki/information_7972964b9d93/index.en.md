@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:24:49.216Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T12:05:21.355Z"
+  updated_at: "2026-12-11T12:26:25.954Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -46,3 +46,17 @@ The successor has a normal entry, `run`, and can provide an error-handling entry
 The last two rows are alternative terminal states reached from the pending call. On success, `run` stores 7 in the location identified by ctxA and leaves the buffer available to the caller. If the sum task fails before returning a valid result, `cancel` uses the same ctxA to release the temporary buffer, leaving the output empty. Reset restores the pending state so the other path can be checked with the same successor and context.
 
 [The DARTS runtime](information_d778dcca2a51) illustrates a related scheduling question. Once several workers have supplied the required inputs, which thread takes the ready successor?
+
+## Context, continuation and locality serve different purposes
+
+### One entry point still needs distinct invocation state
+
+Several asynchronous requests can share FinishTile’s instructions, but their results need distinct destinations. A chain carries a context pointer as well as a successor, and the context has to remain live through handling. Reusing one mutable record for three outstanding requests could send a correct value to the wrong tile when completion order changes. The error entry needs identity as well: cleanup aimed at the wrong context could release another request’s buffer. [Suetterlein, §6.1.1](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106)
+
+### Execution placement and result ownership
+
+SWARM’s locale tree describes hierarchical execution resources, allowing schedulers to organize work by location. Where a successor runs is distinct from which invocation its context identifies. The teaching model has two leaf locations. Result buffers for A and C reside at 0, while B’s resides at 1. Each success write or error cleanup accesses its invocation’s buffer once. The program places successors with their buffers or collects all handlers on locale 0. The experiment counts cross-locale accesses without modelling a transport protocol. Central handling may ease management while increasing remote traffic. Chasing locality alone can also concentrate a backlog at one locale. [Same thesis, §6.1.2](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106)
+
+![Change completion order and successor placement to track tile contexts](@asset/swarm-chain/experiment.en.html?instance=swarm-chain-lab)
+
+Without scripts: With C, B, A completing in reverse and B failing, ctxC stores 9, ctxB cleans up and ctxA stores 7. Outputs by tile are 7, empty, 9. Handling everything on locale 0 incurs one cross-locale cleanup.

@@ -6,7 +6,7 @@
 <h2>同一个后继怎样处理成功和出错？</h2>
 <p>后继有正常入口 <code>run</code>，也可以提供错误处理入口 <code>cancel</code>。本例为 FinishTile 实现了两个入口，约定每次调用按求和任务的结果走其中一条路径。这是算例的控制流程。保存结果和释放缓冲区都是该后继的应用逻辑。<a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105">Suetterlein，§6.1.1</a> · <a href="https://patents.google.com/patent/US10620988B2/en">公开专利对 run 与 cancel 两个入口的说明</a></p>
 <p><iframe src="../../assets/swarm-chain/trace.zh.html?instance=swarm-chain" title="从块 A 的同一次待处理调用出发，选择成功或出错，观察结果位置与临时缓冲区。"></iframe></p>
-<div style="overflow-x:auto"><table>
+<table>
 <thead>
 <tr>
 <th>事件</th>
@@ -43,7 +43,14 @@
 <td>已释放</td>
 </tr>
 </tbody>
-</table></div>
+</table>
 <p>表的后两行都是从待处理状态出发的终态。成功时，<code>run</code> 把 7 存到 ctxA 指定的位置，缓冲区留给调用者后续使用。若求和任务在交回有效结果前出错，<code>cancel</code> 用同一份 ctxA 找到并释放临时缓冲区，结果位置仍为空。复位会重新建立待处理状态，可以用相同的后继和上下文核对另一条路径。</p>
 <p><a href="../../?lang=zh&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS 运行时</a>展示了另一个调度问题：几个工作分别交付所需输入后，哪个线程会领取已就绪的后继。</p>
+<h2>上下文、延续与 locality 的不同作用</h2>
+<h3>控制送到同一入口，状态仍应分开</h3>
+<p>多个异步请求可以共用同一段 FinishTile 指令，却不能把所有结果写入同一个未区分调用的槽。每次 chain 除后继入口外还传递上下文指针；上下文必须活到后继处理完毕。若调用者用一个会反复改写的临时记录来表示三个未完成的请求，即使每个结果值都算对了，按完成次序写入也可能写错块。错误入口同样需要这份身份信息，否则清理可能释放另一请求的缓冲区。<a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106">Suetterlein，§6.1.1</a></p>
+<h3>执行位置与结果归属</h3>
+<p>SWARM 的 locale 树描述分层执行资源，调度器可按位置组织工作。决定某个 codelet 在哪里运行，与决定它拿着哪份上下文处理哪项结果，是两个问题。下面的教学模型有两个叶位置，A、C 的结果缓存在位置 0，B 的在位置 1。每次成功写出或错误清理都访问该调用的缓冲区一次。程序可把后继安排在缓冲区所在地，或统一安排到位置 0。实验计数跨位置访问，不模拟实际传输协议。集中调度可能便于管理而增加远端流量；只追求本地性也可能让工作积压在同一处。<a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=106">同文，§6.1.2</a></p>
+<p><iframe src="../../assets/swarm-chain/experiment.zh.html?instance=swarm-chain-lab" title="交换完成顺序和后继位置，跟踪各块的上下文"></iframe></p>
+<p>无脚本读数：倒序交付 C、B、A，且 B 出错时，三个调用分别按 ctxC 写 9、按 ctxB 清理、按 ctxA 写 7。终态按块为 7、空、9。全在位置 0 处理需一次跨位置清理。</p>
 </main></body></html>
