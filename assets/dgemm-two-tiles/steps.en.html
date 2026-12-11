@@ -35,7 +35,7 @@
 <g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 45)" text-anchor="middle">
 <rect x="-52" y="-24" width="104" height="48" rx="7"/>
 <text class="label" y="-4">Panel slot 0</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.4,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+<text class="value" y="15" data-readings="[[0, &quot;—&quot;], [1.4, &quot;k₀&quot;], [4.6, &quot;L✓ R✓&quot;], [5.05, &quot;free&quot;]]">free</text>
 </g>
 <g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 52)" text-anchor="middle">
 <rect x="-40" y="-24" width="80" height="48" rx="7"/>
@@ -45,7 +45,7 @@
 <g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 179)" text-anchor="middle">
 <rect x="-52" y="-24" width="104" height="48" rx="7"/>
 <text class="label" y="-4">Panel slot 1</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.6,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+<text class="value" y="15" data-readings="[[0, &quot;—&quot;], [4.6, &quot;k₁&quot;], [5.05, &quot;k₁ → L,R&quot;], [8.3, &quot;free&quot;]]">free</text>
 </g>
 <g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 169)" text-anchor="middle">
 <rect x="-40" y="-24" width="80" height="48" rx="7"/>
@@ -65,71 +65,62 @@
 <g class="packet" data-wire="s0-mem-s1" data-start="3.3000000000000003" data-end="3.9400000000000004"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
 <g class="packet" data-wire="s0-mem-s1" data-start="3.5200000000000005" data-end="4.16"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
 <g class="packet" data-wire="s0-mem-s1" data-start="3.74" data-end="4.380000000000001"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
-<g class="packet" data-wire="s0-s1-p0" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
-<g class="packet" data-wire="s0-s1-p1" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
+<g class="packet" data-wire="s0-s1-p0" data-start="5.1" data-end="6.25"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
+<g class="packet" data-wire="s0-s1-p1" data-start="5.1" data-end="6.25"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
 <g class="packet" data-wire="s0-p0-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
 <g class="packet" data-wire="s0-p1-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 118" role="img" aria-label="Ports and state"><defs><marker id="port0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="4" y="10" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59" y="25" font-size="12" text-anchor="middle">k₀ reads</text><text x="59.0" y="44" font-size="14" text-anchor="middle">A · Bᴸ · Bᴿ</text><rect x="4" y="69" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59" y="84" font-size="12" text-anchor="middle">k₁ reads</text><text x="59.0" y="103" font-size="14" text-anchor="middle">A · Bᴸ · Bᴿ</text><rect x="147" y="10" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="202.0" y="25" font-size="12" text-anchor="middle">Slot 0</text><text x="202.0" y="44" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.4, &quot;k₀&quot;], [4.6, &quot;L✓ R✓&quot;], [5.05, &quot;reusable&quot;]]">reusable</text><rect x="147" y="69" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="202.0" y="84" font-size="12" text-anchor="middle">Slot 1</text><text x="202.0" y="103" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [4.6, &quot;k₁ · ready&quot;], [5.05, &quot;k₁ → L,R&quot;], [8.3, &quot;free&quot;]]">free</text><rect x="292" y="38" width="102" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="343.0" y="53" font-size="12" text-anchor="middle">Cᴸ / Cᴿ</text><text x="343.0" y="72" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3.1, &quot;k₀ / k₀&quot;], [6.5, &quot;Σ / Σ&quot;], [8.3, &quot;64 B →&quot;]]">64 B →</text><path d="M114 31H145" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/><path d="M114 91H145" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/><path d="M257 32H271V52H290" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/><path d="M257 90H271V69H290" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/></svg>
 
 <figcaption>One A read feeds both tiles per round. Two rounds read 192 bytes in total; both tiles together write 64.</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="9.4" hidden>
-<svg viewBox="0 0 500 223" role="img" aria-label="Reading A separately for each tile adds one 32-byte read per round. The two output writes are identical.">
-<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
-<path id="s1-mem-s0" class="wire" d="M 106.5 90.02 L 164.0 66.8" marker-end="url(#s1-arrow)"/>
-<path id="s1-s0-p0" class="wire" d="M 272.0 47.61 L 321.0 49.97" marker-end="url(#s1-arrow)"/>
-<path id="s1-s0-p1" class="wire" d="M 248.4 71.0 L 332.6 143.0" marker-end="url(#s1-arrow)"/>
-<path id="s1-mem-s1" class="wire" d="M 106.5 131.21 L 164.0 155.86" marker-end="url(#s1-arrow)"/>
-<path id="s1-s1-p0" class="wire" d="M 247.69 153.0 L 333.32 78.0" marker-end="url(#s1-arrow)"/>
-<path id="s1-s1-p1" class="wire" d="M 272.0 175.28 L 321.0 171.9" marker-end="url(#s1-arrow)"/>
-<path id="s1-p0-out" class="wire" d="M 402.9 78.0 L 412.11 84.0" marker-end="url(#s1-arrow)"/>
-<path id="s1-p1-out" class="wire" d="M 402.22 143.0 L 412.78 136.0" marker-end="url(#s1-arrow)"/>
-<g class="node normal" style="--label-mobile:15.0px;--value-mobile:23.0px" transform="translate(57 110)" text-anchor="middle">
-<rect x="-47.5" y="-24" width="95" height="48" rx="7"/>
-<text class="label" y="-4">Read bytes</text>
-<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[1.4,&quot;128&quot;],[4.6,&quot;256&quot;]]">256</text>
-</g>
-<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 45)" text-anchor="middle">
-<rect x="-52" y="-24" width="104" height="48" rx="7"/>
-<text class="label" y="-4">Panel slot 0</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.4,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
-</g>
-<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 52)" text-anchor="middle">
-<rect x="-40" y="-24" width="80" height="48" rx="7"/>
-<text class="label" y="-4">C L</text>
-<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
-</g>
-<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 179)" text-anchor="middle">
-<rect x="-52" y="-24" width="104" height="48" rx="7"/>
-<text class="label" y="-4">Panel slot 1</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.6,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
-</g>
-<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 169)" text-anchor="middle">
-<rect x="-40" y="-24" width="80" height="48" rx="7"/>
-<text class="label" y="-4">C R</text>
-<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
-</g>
-<g class="node normal" style="--label-mobile:18.3px;--value-mobile:23.0px" transform="translate(452 110)" text-anchor="middle">
-<rect x="-41" y="-24" width="82" height="48" rx="7"/>
-<text class="label" y="-4">Written</text>
-<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[8.3,&quot;64 B&quot;]]">64 B</text>
-</g>
-<g class="packet" data-wire="s1-mem-s0" data-start="0.1" data-end="0.74"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-mem-s0" data-start="0.32" data-end="0.96"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
-<g class="packet" data-wire="s1-mem-s0" data-start="0.54" data-end="1.18"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
-<g class="packet" data-wire="s1-mem-s0" data-start="0.76" data-end="1.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-s0-p0" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
-<g class="packet" data-wire="s1-s0-p1" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
-<g class="packet" data-wire="s1-mem-s1" data-start="3.3000000000000003" data-end="3.9400000000000004"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-mem-s1" data-start="3.5200000000000005" data-end="4.16"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
-<g class="packet" data-wire="s1-mem-s1" data-start="3.74" data-end="4.380000000000001"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
-<g class="packet" data-wire="s1-mem-s1" data-start="3.9600000000000004" data-end="4.6000000000000005"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-s1-p0" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
-<g class="packet" data-wire="s1-s1-p1" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
-<g class="packet" data-wire="s1-p0-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
-<g class="packet" data-wire="s1-p1-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
+<svg viewBox="0 0 440 312" role="img" aria-label="Two workgroups swap their own slots after local synchronization">
+<defs><marker id="private-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L7 4L0 7" fill="none" stroke="#536f80"/></marker></defs>
+<text x="10" y="18" font-size="15" text-anchor="start" fill="#203745">One A panel → two 32 B copies, Aᴸ and Aᴿ</text>
+<g data-workgroup="L">
+<rect x="4" y="30" width="432" height="118" rx="7" fill="white" stroke="#a5b3bd"/>
+<text x="12" y="47" font-size="14" text-anchor="start" fill="#203745">Group L · local barrier</text>
+<path id="L-load-0" d="M97 95 L148 72" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="L-load-0" data-start="0.15" data-end="1.4"><circle r="4.5" fill="#285d80"/></g>
+<path id="L-use-0" d="M297 72 L349 95" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="L-use-0" data-start="1.6" data-end="4.55"><circle r="4.5" fill="#285d80"/></g>
+<rect x="150" y="52" width="145" height="40" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="222" y="67" font-size="13" text-anchor="middle" fill="#203745">Slot 0</text>
+<text x="222" y="85" font-size="15" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;—&quot;], [1.4, &quot;k₀ · Aᴸ, Bᴸ&quot;], [4.6, &quot;k₀ · consumed&quot;], [5.05, &quot;reusable&quot;]]">reusable</text>
+<path id="L-load-1" d="M97 95 L148 120" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="L-load-1" data-start="2.0" data-end="4.6"><circle r="4.5" fill="#285d80"/></g>
+<path id="L-use-1" d="M297 120 L349 95" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="L-use-1" data-start="5.12" data-end="6.5"><circle r="4.5" fill="#285d80"/></g>
+<rect x="150" y="100" width="145" height="40" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="222" y="115" font-size="13" text-anchor="middle" fill="#203745">Slot 1</text>
+<text x="222" y="133" font-size="15" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;—&quot;], [4.6, &quot;k₁ · Aᴸ, Bᴸ&quot;], [5.05, &quot;k₁ · Aᴸ, Bᴸ → Cᴸ&quot;], [8.3, &quot;reusable&quot;]]">reusable</text>
+<rect x="12" y="73" width="84" height="44" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="54" y="91" font-size="13" text-anchor="middle" fill="#203745">Global read</text>
+<text x="54" y="110" font-size="14" text-anchor="middle" fill="#203745">A, Bᴸ</text>
+<rect x="350" y="73" width="78" height="44" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="389" y="91" font-size="14" text-anchor="middle" fill="#203745">Cᴸ</text>
+<text x="389" y="110" font-size="14" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;0&quot;], [4.6, &quot;k₀&quot;], [6.5, &quot;k₀+k₁&quot;]]">k₀+k₁</text>
+<path id="write-L" class="wire" d="M389 118v12" marker-end="url(#private-arrow)"/><g class="packet" data-wire="write-L" data-start="6.8" data-end="8.3"><circle r="4.5" fill="#285d80"/></g><text x="389" y="144" font-size="12" text-anchor="middle">Global Cᴸ</text></g>
+<g data-workgroup="R">
+<rect x="4" y="156" width="432" height="118" rx="7" fill="white" stroke="#a5b3bd"/>
+<text x="12" y="173" font-size="14" text-anchor="start" fill="#203745">Group R · local barrier</text>
+<path id="R-load-0" d="M97 221 L148 198" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="R-load-0" data-start="0.15" data-end="1.4"><circle r="4.5" fill="#285d80"/></g>
+<path id="R-use-0" d="M297 198 L349 221" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="R-use-0" data-start="1.6" data-end="4.55"><circle r="4.5" fill="#285d80"/></g>
+<rect x="150" y="178" width="145" height="40" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="222" y="193" font-size="13" text-anchor="middle" fill="#203745">Slot 0</text>
+<text x="222" y="211" font-size="15" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;—&quot;], [1.4, &quot;k₀ · Aᴿ, Bᴿ&quot;], [4.6, &quot;k₀ · consumed&quot;], [5.05, &quot;reusable&quot;]]">reusable</text>
+<path id="R-load-1" d="M97 221 L148 246" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="R-load-1" data-start="2.0" data-end="4.6"><circle r="4.5" fill="#285d80"/></g>
+<path id="R-use-1" d="M297 246 L349 221" class="wire" marker-end="url(#private-arrow)"/><g class="packet" data-wire="R-use-1" data-start="5.12" data-end="6.5"><circle r="4.5" fill="#285d80"/></g>
+<rect x="150" y="226" width="145" height="40" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="222" y="241" font-size="13" text-anchor="middle" fill="#203745">Slot 1</text>
+<text x="222" y="259" font-size="15" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;—&quot;], [4.6, &quot;k₁ · Aᴿ, Bᴿ&quot;], [5.05, &quot;k₁ · Aᴿ, Bᴿ → Cᴿ&quot;], [8.3, &quot;reusable&quot;]]">reusable</text>
+<rect x="12" y="199" width="84" height="44" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="54" y="217" font-size="13" text-anchor="middle" fill="#203745">Global read</text>
+<text x="54" y="236" font-size="14" text-anchor="middle" fill="#203745">A, Bᴿ</text>
+<rect x="350" y="199" width="78" height="44" rx="5" fill="#fafcfd" stroke="#71899a"/>
+<text x="389" y="217" font-size="14" text-anchor="middle" fill="#203745">Cᴿ</text>
+<text x="389" y="236" font-size="14" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;0&quot;], [4.6, &quot;k₀&quot;], [6.5, &quot;k₀+k₁&quot;]]">k₀+k₁</text>
+<path id="write-R" class="wire" d="M389 244v12" marker-end="url(#private-arrow)"/><g class="packet" data-wire="write-R" data-start="6.8" data-end="8.3"><circle r="4.5" fill="#285d80"/></g><text x="389" y="270" font-size="12" text-anchor="middle">Global Cᴿ</text></g>
+<text x="10" y="301" font-size="14" text-anchor="start" fill="#203745">Total read / write</text>
+<text x="207" y="301" font-size="16" text-anchor="middle" fill="#203745" data-readings="[[0, &quot;0 / 0 B&quot;], [1.4, &quot;128 / 0 B&quot;], [4.6, &quot;256 / 0 B&quot;], [8.3, &quot;256 / 64 B&quot;]]">256 / 64 B</text>
 </svg>
-
-<figcaption>Reading A separately for each tile adds one 32-byte read per round. The two output writes are identical.</figcaption></figure>
+<figcaption>Each group releases its own slot 0 after its consumer finishes k₀ and its slot 1 holds all k₁ inputs. The swap view shows both groups after their respective barriers. Loading a second copy of A adds 32 B per round. Swapping local slot roles adds 0 B. The two rounds total 256 B read before either result is stored.</figcaption></figure>
 <nav aria-label="Configuration">
 <a href="#mode-0">Shared A panel</a>
 <a href="#mode-1">Separate A reads</a>
@@ -150,9 +141,9 @@
 <div><div><small>Slot 0</small><b>First panels ready</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>128 / 0</b></div></div><p>Each source box represents one 32-byte global read. Arrows point to the output tiles that will use it.</p></dd>
 <dt><a href="#separate-overlap">Overlap · Separate</a></dt>
 <dd class="record"><p>Global reads this round · 4 × 32 = 128 bytes</p>
-<div><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both consumers L and R have finished with the old slot, and all panels are ready in the new slot.</p></dd>
+<div><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>L has finished its own slot 0 and R has finished its own slot 0. Both groups have received their respective next panels.</p></dd>
 <dt><a href="#separate-swap">Swap · Separate</a></dt>
-<dd class="record"><div><div><small>Slot 0</small><b>Reusable</b></div><div><small>Slot 1</small><b>Feeds L and R</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both conditions hold. Swapping slot roles adds no global reads or writes.</p></dd>
+<dd class="record"><div><div><small>Group L</small><b>Slot 0 reusable. Slot 1 · Aᴸ, Bᴸ → Cᴸ</b></div><div><small>Group R</small><b>Slot 0 reusable. Slot 1 · Aᴿ, Bᴿ → Cᴿ</b></div><div><small>Global read / write</small><b>256 / 0 B</b></div></div><p>Each group releases its own slot 0 after its consumer finishes k₀ and its slot 1 holds all k₁ inputs. The swap view shows both groups after their respective barriers. Fetching the same A panel twice adds 32 B per round, or 64 B over two rounds.</p></dd>
 <dt><a href="#separate-store">Store · Separate</a></dt>
 <dd class="record"><div><div><small>Slot 0</small><b>—</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 64</b></div></div><p>Each 2×2 output writes 32 bytes, totaling 64.</p></dd>
 </dl></details></main></body></html>

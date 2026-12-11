@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="495" viewBox="0 0 420 495" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Follow A’s two outgoing edges. Which consumer still needs the old slot?</title><desc id="desc">Each panel contains four doubles, or 32 bytes. Left and right outputs use different B panels but the same A panel. Three panels enter the joint group and A fans out within shared memory. Two groups without shared reuse fetch A twice. The next panels can fill the other half of shared memory. Swapping roles requires all new data to arrive and both consumers to finish with the old half.</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<text x="12" y="22" text-anchor="start" font-size="16" font-weight="650" fill="#192f42">One K panel · one workgroup</text>
+<rect x="20" y="42" width="94" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="67.0" y="62" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Bᴸ</text>
+<text x="67.0" y="80" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">32 B</text>
+<rect x="161" y="42" width="94" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="208.0" y="62" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">A</text>
+<text x="208.0" y="80" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">32 B</text>
+<rect x="302" y="42" width="94" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="349.0" y="62" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Bᴿ</text>
+<text x="349.0" y="80" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">32 B</text>
+<rect x="10" y="111" width="399" height="173" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="210" y="139" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Shared memory and its consumers</text>
+<rect x="36" y="145" width="68" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="70.0" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Bᴸ</text>
+<rect x="175" y="145" width="68" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="209.0" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">A</text>
+<rect x="313" y="145" width="68" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="347.0" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Bᴿ</text>
+<path d="M67 90V144" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.24;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M67 90V144" keyPoints="0;0;1;1" keyTimes="0;0.05;0.24;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M208 90V144" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.24;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M208 90V144" keyPoints="0;0;1;1" keyTimes="0;0.05;0.24;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M349 90V144" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.24;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M349 90V144" keyPoints="0;0;1;1" keyTimes="0;0.05;0.24;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="50" y="222" width="115" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="107.5" y="242" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">C left</text>
+<text x="107.5" y="260" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">2 × 2</text>
+<rect x="251" y="222" width="115" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="308.5" y="242" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">C right</text>
+<text x="308.5" y="260" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">2 × 2</text>
+<path d="M70 176L85 221" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.3;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M70 176L85 221" keyPoints="0;0;1;1" keyTimes="0;0.3;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M209 176L138 221" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.3;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M209 176L138 221" keyPoints="0;0;1;1" keyTimes="0;0.3;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M209 176L275 221" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.3;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M209 176L275 221" keyPoints="0;0;1;1" keyTimes="0;0.3;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M346 176L337 221" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.3;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M346 176L337 221" keyPoints="0;0;1;1" keyTimes="0;0.3;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="210" y="306" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">One A load · both reads finish → release slot</text>
+<text x="210" y="334" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">Joint 32+32+32 = 96 B</text>
+<text x="210" y="358" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">Separate (32+32) × 2 = 128 B</text>
+<g transform="translate(9 392)"><text x="0" y="-2" font-size="14" font-weight="650">Two shared-memory slots across K rounds</text><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">Slot 0 / 1</text><text x="59.0" y="46" font-size="14" text-anchor="middle">k₀ / —</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">L,R finish k₀</text><text x="200.0" y="46" font-size="14" text-anchor="middle">k₀✓ / k₁✓</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">Sync and swap</text><text x="341.0" y="46" font-size="14" text-anchor="middle">free / k₁</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><text x="200" y="78" font-size="14" text-anchor="middle">Swap adds 0 B: joint 192 B; separate 256 B</text></g></svg>

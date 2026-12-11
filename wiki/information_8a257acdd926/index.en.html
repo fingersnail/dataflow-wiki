@@ -1,1 +1,108 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vary the horizontal tile count and old-C reads</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><h2>Vary the horizontal tile count and old-C reads</h2><p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p><table><thead><tr><th scope="col">Adjacent tiles</th><th scope="col">β</th><th scope="col">Joint reads (bytes)</th><th scope="col">Separate reads (bytes)</th><th scope="col">Stores (bytes)</th><th scope="col">Two slots + accumulators (bytes)</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>192</td><td>256</td><td>64</td><td>256</td></tr><tr><td>2</td><td>1</td><td>256</td><td>320</td><td>64</td><td>256</td></tr><tr><td>3</td><td>0</td><td>256</td><td>384</td><td>96</td><td>352</td></tr></tbody></table></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vary the horizontal tile count and old-C reads</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><main><h1>Data movement in blocked DGEMM</h1>
+<p>Double-precision general matrix multiplication (DGEMM) updates C←αAB+βC. A, B and C have shapes M×K, K×N and M×N; each double occupies eight bytes. Here α=1 and β=0, so no old C is loaded. Two rounds along K bring panels from global memory into shared storage for neighboring outputs, then write results to global memory. Byte counts below measure useful payload at this boundary. Changing only β to 1 reads the eight old entries of the two 2×2 output tiles once each. Both groupings gain 8×8=64 B of reads and still write 64 B of results. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., §4.2</a></p>
+<p>Double-precision general matrix multiplication (DGEMM) performs many multiply-accumulates on the same inputs. Giving one workgroup two neighboring output tiles lets them share a panel of A. Splitting the reduction dimension into panels lets the next panel load while the current one computes. Tan et al. show two ways to overlap movement with computation. Algorithm 2 prefetches the next input block into registers. Algorithm 3 divides shared memory into halves so threads can load one half while computing from the other. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=5">Fig. 4, Algorithm 2, PDF p. 5</a> · <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Fig. 8, Algorithm 3, PDF p. 7</a></p>
+<h2>How one A panel crosses the global-memory boundary once</h2>
+<p>A has two rows. Each round takes two columns of A, so its panel holds 2×2 doubles, or 32 bytes. Each B panel takes two rows and two output columns, also 32 bytes. Left and right outputs use different B panels but the same A panel. Three panels enter the joint group and A fans out within shared memory. Two groups without shared reuse fetch A twice. The next panels can fill the other half of shared memory. Swapping roles requires all new data to arrive and both consumers to finish with the old half. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., Fig. 8 on shared-memory synchronization; illustrative sizes</a></p>
+<p>In round 0, follow the same panel A₀ to the two register accumulators.</p>
+<p>Cᴸ += A₀ × B₀L<br>
+Cᴿ += A₀ × B₀R</p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/dgemm-two-tiles/one-panel-two-outputs.en.svg" alt="Follow A’s two outgoing edges. Which consumer still needs the old slot?"><figcaption>Follow A’s two outgoing edges. Which consumer still needs the old slot?</figcaption></figure>
+<p>Algorithm 2 prefetches into registers. Algorithm 3 alternates two halves of shared memory and synchronizes before swapping roles. The 32 multiply-adds here count as 64 FLOP; joint and separate groups read 192 and 256 B respectively and both write 64 B. Bus transactions also depend on alignment, coalescing and transaction granularity. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., Fig. 8</a></p>
+<h2>Two adjacent 2 × 2 output tiles</h2>
+<p>Compute C=A×B with A of shape 2×4, B of shape 4×4 and no contribution from old C. K is the dimension summed over the columns of A and the rows of B. Its length is four, taken two at a time. Columns 0–1 of C form the left tile L and columns 2–3 form the right tile R. Each round needs one A panel and two B panels, each containing four doubles or 32 bytes. One multiply-accumulate (MAC) adds one product to an output accumulator. A round updates eight outputs twice, for 16 MACs.</p>
+<p><a href="../../assets/dgemm-two-tiles/steps.en.html?instance=dgemm-two-tiles">Switch between joint and separate workgroups at the same step. Trace A and B to each C tile and compare bytes crossing the global-memory boundary.</a></p>
+<p>To inspect separate groups, open “Read the values and reasoning” in the figure and choose entries marked “Separate” for overlap, swap and store. The table samples the end of each step. Reads and writes count cumulative payload bytes crossing between global memory and on-chip computation. The joint group has one pair of input slots. Separate groups each have a pair, and each slot column describes the matching slots of both groups.</p>
+<p>Each group releases its own slot 0 after its consumer finishes k₀ and its slot 1 holds all k₁ inputs. The swap view shows both groups after their respective barriers. Fetching the same A panel twice adds 32 B per round, or 64 B over two rounds.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Slot 0</th>
+<th>Slot 1</th>
+<th style="text-align:right">Joint R/W bytes</th>
+<th style="text-align:right">Separate R/W bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load</td>
+<td>First panels ready</td>
+<td>—</td>
+<td style="text-align:right">96 / 0</td>
+<td style="text-align:right">128 / 0</td>
+</tr>
+<tr>
+<td>Overlap</td>
+<td>L and R finished</td>
+<td>Next panels ready</td>
+<td style="text-align:right">192 / 0</td>
+<td style="text-align:right">256 / 0</td>
+</tr>
+<tr>
+<td>Swap</td>
+<td>Reusable</td>
+<td>Feeds L and R</td>
+<td style="text-align:right">192 / 0</td>
+<td style="text-align:right">256 / 0</td>
+</tr>
+<tr>
+<td>Store</td>
+<td>—</td>
+<td>—</td>
+<td style="text-align:right">192 / 64</td>
+<td style="text-align:right">256 / 64</td>
+</tr>
+</tbody>
+</table>
+<p>Two rounds give 32 multiply-accumulates or 64 FLOP counting the multiply and add separately. The joint schedule reads 2×12×8=192 bytes and writes 8×8=64 bytes once, totaling 256 bytes or 0.25 FLOP/byte. If independent workgroups compute the tiles and cannot share A through cache, each round duplicates four A elements. Over two rounds the separate groups read 256 bytes and write 64 bytes, totaling 320 bytes. These are logical payload bytes, excluding alignment, transaction size, indices and instructions. Adding old C would require another 64-byte read in either schedule.</p>
+<h2>Which slot can be overwritten?</h2>
+<p>In the joint group each input slot holds 12×8=96 bytes. Two slots plus eight double-precision register accumulators require 192+64=256 bytes of on-chip capacity. One slot plus the accumulators needs 160 bytes. Capacity measures space occupied at one time. The table measures cumulative traffic across the global-memory boundary. Slot 1 can take over and slot 0 can be released when every new panel in slot 1 is ready and both L and R have finished reading slot 0. Algorithm 2 holds the next panels in registers nrA and nrB until computation on the current panels finishes, then stores them into shared memory. Algorithm 3 splits each shared buffer for A and B in half. Lines 6–7 fill the second half, and lines 8–12 compute from the first. The block barrier at line 13 lets all threads finish those accesses before they overwrite the first half and compute from the second. Line 21 synchronizes the block before the loop repeats. In the teaching example, exchanging roles transfers no payload. At the swap, joint traffic stays at 192/0 bytes and separate traffic stays at 256/0 bytes. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., §4.2, Fig. 8, Algorithm 3, synchronization at lines 13 and 21</a></p>
+<p>The authors measured a peak of <strong>362 GFLOP/s</strong> for their native machine-code DGEMM on a Tesla C2050. This measured implementation also uses optimizations beyond double buffering. The tile sizes above determine the byte counts independently. <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=1">Tan et al., abstract</a> · <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=9">§5.1, Fig. 10</a></p>
+<h2>From panel traffic to arithmetic intensity</h2>
+<p>General DGEMM computes C←αAB+βC. With β=0 and a complete overwrite, accumulators may start at zero. With β=1 the old C must be read. Join g adjacent 2×2 output tiles horizontally with K=4. Each of two rounds has a 32-byte A panel and g B panels of 32 bytes each. A joint group fetches A twice in total. Separate groups without cache sharing fetch it 2g times. Each added output tile still stores four doubles.</p>
+<h3>Useful payload versus physical bus traffic</h3>
+<p>Counting one multiply and one add per MAC gives 32g FLOP for the matrix product. Divide by useful bytes crossing the global-memory boundary for arithmetic intensity under that convention. Counting β scaling or other epilogue arithmetic requires a different numerator. Alignment, cache hits and transaction granularity can change measured bus bytes. Joining another tile amortizes A traffic but also needs four more accumulators and its B panels.</p>
+<h3>Vary the horizontal tile count and old-C reads</h3>
+<p>Both schedules store the same C. Compare global reads and writes for two rounds and peak two-slot storage for a joint group. Old C loads directly into the accumulators.</p>
+<p>At the joint swap, follow ownership by K panel. Slot 1 has received k₁ and both consumers have finished k₀ in slot 0. Slot 0 can now be reused. With β=1 the old C travels into the accumulator. The result travels back to C. Count each direction at the global-memory boundary.</p>
+<p><a href="../../assets/dgemm-two-tiles/lab.en.html?instance=experiment">Vary the horizontal tile count and old-C reads</a></p>
+<table>
+<thead>
+<tr>
+<th>Adjacent tiles</th>
+<th>β</th>
+<th>Joint reads (bytes)</th>
+<th>Separate reads (bytes)</th>
+<th>Stores (bytes)</th>
+<th>Two slots + accumulators (bytes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>192</td>
+<td>256</td>
+<td>64</td>
+<td>256</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>256</td>
+<td>320</td>
+<td>64</td>
+<td>256</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>256</td>
+<td>384</td>
+<td>96</td>
+<td>352</td>
+</tr>
+</tbody>
+</table>
+
+</main></html>

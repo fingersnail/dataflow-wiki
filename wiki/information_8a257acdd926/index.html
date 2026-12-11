@@ -1,1 +1,108 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调整横向块数与旧 C 的读取</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><h2>调整横向块数与旧 C 的读取</h2><p>每种安排写回同样的 C。比较两轮的全局读写与联合方案的双槽峰值；旧 C 直接读入累加器。</p><table><thead><tr><th scope="col">相邻块数</th><th scope="col">β</th><th scope="col">联合读（字节）</th><th scope="col">分开读（字节）</th><th scope="col">写回（字节）</th><th scope="col">双槽及累加器（字节）</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>192</td><td>256</td><td>64</td><td>256</td></tr><tr><td>2</td><td>1</td><td>256</td><td>320</td><td>64</td><td>256</td></tr><tr><td>3</td><td>0</td><td>256</td><td>384</td><td>96</td><td>352</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调整横向块数与旧 C 的读取</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><main><h1>分块 DGEMM 的数据搬运</h1>
+<p>双精度通用矩阵乘（DGEMM）更新 C←αAB+βC。A、B、C 的形状分别为 M×K、K×N、M×N，一个 double 为 8 字节。本例取 α=1、β=0，输出无需读取旧 C。沿 K 分两轮，每轮把片从全局内存搬到块内共享存储供两个相邻输出使用，最后向全局内存写回；下文的字节数按这个边界的有效载荷计。 只把 β 改为 1 时，两个 2×2 输出块中的八个旧值各读一次。两种分组都增加 8×8=64 B 读，结果仍各写 64 B。 <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., §4.2</a></p>
+<p>双精度通用矩阵乘（DGEMM）把许多乘加用在同一批输入上。将相邻输出块一起交给一个工作组，两个块便可共用 A 的一片；沿内积方向再分片，下一片可以在当前片计算时搬入。Tan 等给出两种让搬运与计算重叠的做法：算法 2 把下一输入块预取进寄存器；算法 3 把共享内存分成两半，让线程在一半上计算的同时向另一半装入数据。<a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=5">图 4，算法 2，PDF 第 5 页</a> · <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">图 8，算法 3，PDF 第 7 页</a></p>
+<h2>一个 A 面板为何只跨一次全局存储边界</h2>
+<p>A 有两行，每轮只取两列，因此 A 片含 2×2 个 double，占 32 字节。每片 B 对应两行与两列输出，也占 32 字节。左、右输出各要自己的 B 片，同一轮却都读同一 A 片。三个面板进入联合组，A 在共享内存中分给两边。分成不能共享 A 的两组就要重复读一片。新一轮的面板可以预装进另一半共享内存；交换用途要等新片到齐、旧半的两个消费者都读完。 <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan 等，图 8 的共享内存同步；尺寸为教学选取</a></p>
+<p>以第 0 轮为例，沿同一块 A₀ 找到左右两个寄存器累加块。</p>
+<p>Cᴸ += A₀ × B₀L<br>
+Cᴿ += A₀ × B₀R</p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/dgemm-two-tiles/one-panel-two-outputs.zh.svg" alt="沿 A 的两条出边找左右输出，哪一条边还在使用旧槽？"><figcaption>沿 A 的两条出边找左右输出，哪一条边还在使用旧槽？</figcaption></figure>
+<p>算法 2 在寄存器中预取下一块；算法 3 用共享内存两半交替装入与计算，同步后才交换角色。教学例的 32 次乘加按 64 FLOP 计，两种分组各读 192／256 B、各写 64 B。总线事务还会受地址对齐、合并和事务粒度影响。 <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan et al., Fig. 8</a></p>
+<h2>相邻两个 2 × 2 输出块</h2>
+<p>计算 C=A×B，A 为 2×4，B 为 4×4，旧 C 不参与。K 是 A 的列和 B 的行共同求和的维度，长度为 4，每轮取 2 项。C 的第 0–1 列组成左块 L，第 2–3 列组成右块 R。每轮的一片 A 和左右两片 B 各含 4 个双精度数，各占 32 字节。一次乘加（MAC）将一个乘积加到一个输出的累加值上。每轮更新 8 个输出各两次，共 16 次乘加。</p>
+<p><a href="../../assets/dgemm-two-tiles/steps.zh.html?instance=dgemm-two-tiles">在同一时点切换联合与分开两种安排。沿箭头找到左右 C 块所用的 A 和 B，比较跨全局存储边界的字节数。</a></p>
+<p>要检查分开计算，在图内展开“查看数值与推算”，选择标有“分开”的重叠、切槽或写出。下表在各步结束时采样，读/写均为跨全局存储与片上计算之间的累计有效字节数。联合时两个输出共用一对输入槽；分开时每个工作组各有一对，表中同号槽代表两组对应的槽。</p>
+<p>每组只等本组的消费者读完 k₀、槽 1 的 k₁ 输入到齐，就能同步并归还自己的槽 0。换槽帧取两组各自完成同步后的时刻。同一 A 面板每轮多读 32 B，两轮共多读 64 B。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>槽 0</th>
+<th>槽 1</th>
+<th style="text-align:right">联合读/写 B</th>
+<th style="text-align:right">分开读/写 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>装首片</td>
+<td>首片就位</td>
+<td>—</td>
+<td style="text-align:right">96 / 0</td>
+<td style="text-align:right">128 / 0</td>
+</tr>
+<tr>
+<td>重叠</td>
+<td>L、R 已读完</td>
+<td>次片已齐</td>
+<td style="text-align:right">192 / 0</td>
+<td style="text-align:right">256 / 0</td>
+</tr>
+<tr>
+<td>切槽</td>
+<td>可复用</td>
+<td>供 L、R 使用</td>
+<td style="text-align:right">192 / 0</td>
+<td style="text-align:right">256 / 0</td>
+</tr>
+<tr>
+<td>写出</td>
+<td>—</td>
+<td>—</td>
+<td style="text-align:right">192 / 64</td>
+<td style="text-align:right">256 / 64</td>
+</tr>
+</tbody>
+</table>
+<p>两轮共 32 次乘加，按一次乘和一次加计 64 FLOP。共同计算时读入 2×12×8=192 字节，最后写 8×8=64 字节，共 256 字节，即 0.25 FLOP/字节。若两个工作组各算一个块且不能通过缓存共用 A，两轮各重复读 4 个 A 元素，合计多读 64 字节。分开计算共读 256 字节、写 64 字节，合计 320 字节。这里按逻辑有效载荷计数，忽略对齐、事务粒度、索引与指令开销。若还要加上旧 C，则两种安排各需再读 64 字节。</p>
+<h2>哪个槽可以覆盖？</h2>
+<p>联合计算时每个输入槽需 12×8=96 字节，双槽占 192 字节，八个寄存器累加值另占 64 字节，合计片上容量为 256 字节。单槽加累加值只需 160 字节。容量回答的是某一时刻要留多少空间，而上表统计计算全程累计经过全局存储边界的字节。只有槽 1 的下一片全部到齐，且 L、R 都已读完槽 0 的当前片，才可以把槽 1 切为计算输入并释放槽 0。算法 2 用寄存器 nrA、nrB 暂存下一片，算完当前片再把暂存值写进共享内存。算法 3 把 A、B 各自的共享内存缓冲分成两半。第 6–7 行填后半，第 8–12 行从前半取数计算；第 13 行的线程块同步确保装入和本轮使用均已完成，随后才覆写前半、从后半计算。第 21 行同步后再进入下一轮。本例的切槽只改变槽的用途，因此联合计算切槽前后都是 192/0 字节，分开计算都是 256/0 字节。<a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=7">Tan 等，§4.2 图 8，算法 3 第 13、21 行的同步点</a></p>
+<p>作者在 Tesla C2050 上测得原生机器码 DGEMM 的峰值为 <strong>362 GFLOP/s</strong>，单位为每秒十亿次浮点运算。该实现还采用了双缓冲以外的优化。上例的字节数则由块尺寸独立算出。<a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=1">Tan 等，摘要</a> · <a href="https://web.archive.org/web/20240728193123id_/https://tanniu.github.io/files/paper5.pdf#page=9">§5.1，图 10</a></p>
+<h2>从面板流量到运算强度</h2>
+<p>一般 DGEMM 求 C←αAB+βC。β=0 且完整覆盖输出时，可以从零累加；若 β=1 则要读原 C。固定一个 2×2 左块并横向联合 g 个同尺寸输出块，K=4。每轮 A 面板 32 字节，g 个 B 面板各 32 字节，共两轮。联合只取两次 A，分组且无缓存共享时要取 2g 次。每增加一个输出块，仍要存回四个 double。</p>
+<h3>有效载荷与实际总线流量</h3>
+<p>用乘法和加法各一次计每个 MAC，矩阵乘部分为 32g FLOP。运算强度以这个分子除以跨全局存储边界的有效字节；若计入 β 缩放等尾处理，需要另行声明。对齐、缓存命中和事务粒度会让实测总线字节不同。多联合一块可摊薄 A 流量，同时每组需多存 4 个累加值和相应 B 面板。</p>
+<h3>调整横向块数与旧 C 的读取</h3>
+<p>每种安排写回同样的 C。比较两轮的全局读写与联合方案的双槽峰值；旧 C 直接读入累加器。</p>
+<p>在联合换槽帧沿 K 片号追踪所有权。槽 1 的 k₁ 已到齐，左右两端也已读完槽 0 的 k₀，才交还槽 0。β=1 另有旧 C 到累加器的读入；结果从累加器写回 C，两条边各按所跨的全局存储边界计数。</p>
+<p><a href="../../assets/dgemm-two-tiles/lab.zh.html?instance=experiment">调整横向块数与旧 C 的读取</a></p>
+<table>
+<thead>
+<tr>
+<th>相邻块数</th>
+<th>β</th>
+<th>联合读（字节）</th>
+<th>分开读（字节）</th>
+<th>写回（字节）</th>
+<th>双槽及累加器（字节）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>192</td>
+<td>256</td>
+<td>64</td>
+<td>256</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>256</td>
+<td>320</td>
+<td>64</td>
+<td>256</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>256</td>
+<td>384</td>
+<td>96</td>
+<td>352</td>
+</tr>
+</tbody>
+</table>
+
+</main></html>
