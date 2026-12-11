@@ -1,12 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>类脑计算的图表示与编译</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}pre{display:block;max-width:100%;margin:.4rem 0;padding:.5rem;background:#edf5f4;font:600 clamp(.68rem,3vw,.95rem)/1.25 monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>类脑计算的图表示与编译</h1><p>整流线性单元 ReLU(x)=max(0,x) 会把负输入变成零。 a=1, b=3, c=2.</p><pre>a ─(+2)─┐
-b ─(−1)─┼→ Σ → ReLU → y
-c ─(+1)─┘</pre><p>跨核边 P.u → Q</p><pre>a ─(+2)─┐
-        ├→ P: Σ → u
-b ─(−1)─┘
-
-P.u ─(+1)─┐
-          ├→ Q: Σ → ReLU → y
-  c ─(+1)─┘</pre><table><thead><tr><th scope="col">路径</th><th scope="col">节点输入与计算</th><th scope="col">跨核边</th><th scope="col">输出端</th></tr></thead><tbody>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>类脑计算的图表示与编译</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}.placement{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.5rem;margin:1rem 0;color:#222}.placement figure{margin:0}.placement figcaption{font-weight:650}.placement img{display:block;width:100%;max-width:28rem;height:auto;margin:.4rem auto}</style><h1>类脑计算的图表示与编译</h1><p>整流线性单元 ReLU(x)=max(0,x) 会把负输入变成零。 a=1, b=3, c=2.</p><div class="placement"><figure><figcaption>一个节点，三个输入</figcaption><img src="../../assets/neural-graph-placement/weighted-node.svg" width="358" height="190" alt="2a、−b 和 c 先输入同一个加法节点，再经 ReLU 输出 y = 1。"></figure><figure><figcaption>两个核，传递有符号部分和</figcaption><img src="../../assets/neural-graph-placement/signed-core-crossing.svg" width="358" height="251" alt="核 P 将 u = 2a − b = −1 送到核 Q。Q 加上 c = 2 再经 ReLU，得到 y = 1。"></figure></div><table><thead><tr><th scope="col">路径</th><th scope="col">节点输入与计算</th><th scope="col">跨核边</th><th scope="col">输出端</th></tr></thead><tbody>
 <tr><td>原三输入节点</td><td>a×2、b×(−1)、c×1 → 同一节点</td><td>未放置</td><td>ReLU(2−3+2)=1</td></tr>
 <tr><td>放置到两个核</td><td>(a,b) → P: u=2a−b</td><td>P.u → Q</td><td>(u,c) → Q: ReLU(u+c)</td></tr>
 <tr><td>传递有符号部分和</td><td>P: 2×1−3=−1</td><td>P.u → Q: −1</td><td>ReLU(−1+2)=1</td></tr>
