@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataflow Architecture · Three states of an addition</title>
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <h1>Dataflow Architecture · Three states of an addition</h1>
+  <p>Follow two inputs and one output through a single addition. The output arc starts empty.</p>
+  <table>
+    <thead><tr><th scope="col">Action</th><th scope="col">Left input a</th><th scope="col">Right input b</th><th scope="col">Output</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Deliver 2 · waiting for b</th><td>2</td><td>empty</td><td>empty</td></tr>
+      <tr><th scope="row">Deliver 3 · ready to fire</th><td>2</td><td>3</td><td>empty</td></tr>
+      <tr><th scope="row">Fire once · emit the sum</th><td>empty</td><td>empty</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <p>In the second step both tokens are still at the inputs. Firing consumes the pair and makes the result 5 available downstream.</p>
+  <p><a href="states.en.html">Change the arrival order</a></p>
+</body>
+</html>

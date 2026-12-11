@@ -15,3 +15,6 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem; }
 a { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .85rem; border-radius: .4rem; color: white; background: #1e5b4d; }
 a[href="#empty"] { color: #1e5146; background: white; border: 1px solid currentColor; }
 a:focus-visible, section:focus-visible { outline: 3px solid #ac5816; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .25rem; border-bottom: 1px solid #9ab2a9; text-align: center; }
+th:first-child { text-align: start; }

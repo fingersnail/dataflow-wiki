@@ -1,39 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="462" viewBox="0 0 420 462" role="img" aria-labelledby="title desc">
-  <title id="title">Two ways to make an addition conditional</title>
-  <desc id="desc">Above, a branch selects ADD or skips it. Below, two T-gates each receive the condition and forward a and b to the adder only when it is true.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#365666"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="524" viewBox="0 0 420 524" role="img" aria-labelledby="title desc">
+  <title id="title">Conditional addition</title>
+  <desc id="desc">Both control paths reach the instruction after ADD. In the dataflow diagram the gates forward 2 and 3 on true or consume both on false, leaving the add inputs empty.</desc>
+  <defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3z" fill="#345768"/></marker></defs>
   <style>
-    text { font: 16px sans-serif; fill: #16384b; text-anchor: middle }
-    .heading { font-size: 21px; font-weight: bold; text-anchor: start }
-    .legend { text-anchor: start; font-size: 15px }
-    .node { fill: #fff; stroke: #7795a0; stroke-width: 1.5 }
-    .value { fill: #dff4ec; stroke: #48856b; stroke-width: 1.5 }
-    .edge { fill: none; stroke: #365666; stroke-width: 2; marker-end: url(#arrow) }
+    text { font: 17px sans-serif; fill: #183c4a; text-anchor: middle }
+    .hd { font-size: 21px; font-weight: bold }
+    .small { font-size: 15px }
+    .node { fill: #fff; stroke: #7c9b9c; stroke-width: 1.5 }
+    .edge { fill: none; stroke: #345768; stroke-width: 2; marker-end: url(#head) }
   </style>
-  <rect width="420" height="209" rx="12" fill="#eef3f7"/>
-  <text class="heading" x="18" y="31">Control flow</text>
-  <text class="legend" x="18" y="56">Arrows lead to possible successor instructions.</text>
-  <rect class="node" x="145" y="71" width="130" height="34" rx="7"/>
-  <text x="210" y="94">Condition?</text>
-  <path class="edge" d="M183 106 113 155"/>
-  <path class="edge" d="M237 106 307 155"/>
-  <text x="115" y="128">True</text><text x="305" y="128">False</text>
-  <rect class="node" x="55" y="159" width="110" height="34" rx="7"/>
-  <text x="110" y="182">ADD</text>
-  <rect class="node" x="247" y="159" width="130" height="34" rx="7"/>
-  <text x="312" y="182">Skip ADD</text>
-  <rect y="218" width="420" height="244" rx="12" fill="#eef6f2"/>
-  <text class="heading" x="18" y="249">Dataflow</text>
-  <text class="legend" x="18" y="274">Arrows carry operands or Boolean values.</text>
-  <text x="78" y="306">a</text><text x="210" y="306">Condition</text><text x="342" y="306">b</text>
-  <path class="edge" d="M78 313v26"/><path class="edge" d="M342 313v26"/>
-  <path class="edge" d="M198 313 116 340"/><path class="edge" d="M222 313 304 340"/>
-  <rect class="value" x="42" y="344" width="104" height="32" rx="7"/>
-  <rect class="value" x="274" y="344" width="104" height="32" rx="7"/>
-  <text x="94" y="366">T-gate</text><text x="326" y="366">T-gate</text>
-  <path class="edge" d="M94 377 182 413"/><path class="edge" d="M326 377 238 413"/>
-  <rect class="node" x="168" y="417" width="84" height="32" rx="7"/>
-  <text x="210" y="439">+</text>
+  <rect x="0" y="0" width="420" height="230" rx="8" fill="#eef3f7"/>
+  <text x="210" y="29" class="hd">Control flow · select the successor</text>
+  <rect x="120" y="48" width="180" height="33" rx="8" class="node"/>
+  <text x="210" y="71">Conditional branch</text>
+  <path class="edge" d="M165 82 102 116"/>
+  <text x="104" y="97" class="small">True</text>
+  <rect x="48" y="120" width="112" height="33" rx="8" class="node"/>
+  <text x="104" y="143">ADD</text>
+  <path class="edge" d="M104 154V169H161V182"/>
+  <path class="edge" d="M265 82V182"/>
+  <text x="313" y="134" class="small">False · skip</text>
+  <rect x="124" y="186" width="172" height="32" rx="8" class="node"/>
+  <text x="210" y="208" class="small">Instruction after ADD</text>
+  <rect x="0" y="241" width="420" height="282" rx="8" fill="#eef6f2"/>
+  <text x="210" y="272">Dataflow · send the condition to both gates</text>
+  <text x="210" y="296" class="small">Each T-gate gets one operand and the condition.</text>
+  <rect x="8" y="307" width="196" height="204" rx="8" fill="#ffffff"/>
+  <text x="106" y="332">Both receive true</text>
+  <text x="64" y="360">a = 2</text>
+  <text x="148" y="360">b = 3</text>
+  <path class="edge" d="M64 364v16"/>
+  <rect x="48" y="383" width="32" height="25" rx="8" class="node"/>
+  <text x="64" y="402">T</text>
+  <path class="edge" d="M148 364v16"/>
+  <rect x="132" y="383" width="32" height="25" rx="8" class="node"/>
+  <text x="148" y="402">T</text>
+  <path class="edge" d="M64 410v15"/>
+  <path class="edge" d="M148 410v15"/>
+  <text x="64" y="446">2</text>
+  <text x="148" y="446">3</text>
+  <text x="106" y="473">ADD inputs  [2, 3]</text>
+  <text x="106" y="496" class="small">Ready, output empty</text>
+  <rect x="214" y="307" width="196" height="204" rx="8" fill="#ffffff"/>
+  <text x="312" y="332">Both receive false</text>
+  <text x="270" y="360">a = 2</text>
+  <text x="354" y="360">b = 3</text>
+  <path class="edge" d="M270 364v16"/>
+  <rect x="254" y="383" width="32" height="25" rx="8" class="node"/>
+  <text x="270" y="402">T</text>
+  <path class="edge" d="M354 364v16"/>
+  <rect x="338" y="383" width="32" height="25" rx="8" class="node"/>
+  <text x="354" y="402">T</text>
+  <text x="312" y="439" class="small">Both operands consumed</text>
+  <text x="312" y="473">ADD inputs  [—, —]</text>
+  <text x="312" y="496" class="small">Both inputs empty</text>
 </svg>

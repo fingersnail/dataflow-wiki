@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据流架构 · 一次加法的三个状态</title>
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <h1>数据流架构 · 一次加法的三个状态</h1>
+  <p>跟踪同一次加法的两个输入和一个输出。输出弧起初为空。</p>
+  <table>
+    <thead><tr><th scope="col">动作</th><th scope="col">左输入 a</th><th scope="col">右输入 b</th><th scope="col">输出</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">送入 2，等待右输入</th><td>2</td><td>空</td><td>空</td></tr>
+      <tr><th scope="row">送入 3，加法就绪</th><td>2</td><td>3</td><td>空</td></tr>
+      <tr><th scope="row">触发一次，发出结果</th><td>空</td><td>空</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <p>在第二步，两枚令牌仍在输入位置。触发一次后，加法消耗这对令牌，结果 5 才可供下游取走。</p>
+  <p><a href="states.zh.html">改变输入到达顺序</a></p>
+</body>
+</html>

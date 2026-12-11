@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440" role="img" aria-labelledby="title desc">
+  <title id="title">从加法指令单元到下游左输入</title>
+  <desc id="desc">仲裁网络把操作包送往加法单元，分配网络按地址把结果 5 送入 D 的左输入；D 仍等右输入。</desc>
+  <defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3z" fill="#345768"/></marker></defs>
+  <style>
+    text { font: 17px sans-serif; fill: #183c4a; text-anchor: middle }
+    .hd { font-size: 21px; font-weight: bold }
+    .small { font-size: 15px }
+    .node { fill: #fff; stroke: #7c9b9c; stroke-width: 1.5 }
+    .edge { fill: none; stroke: #345768; stroke-width: 2; marker-end: url(#head) }
+  </style>
+  <rect x="0" y="0" width="420" height="440" rx="8" fill="#f2f6f5"/>
+  <text x="210" y="31" class="hd">跟踪一个结果的目的地址</text>
+  <rect x="40" y="51" width="340" height="57" rx="8" class="node"/>
+  <text x="210" y="75">上游指令单元</text>
+  <text x="210" y="98" class="small">操作包  ⟨加法, 2, 3, D.左输入⟩</text>
+  <path class="edge" d="M210 109v23"/>
+  <rect x="40" y="135" width="340" height="49" rx="8" class="node"/>
+  <text x="210" y="157">仲裁网络</text>
+  <text x="210" y="177" class="small">从请求中选择并转发操作包</text>
+  <path class="edge" d="M210 185v23"/>
+  <rect x="40" y="211" width="340" height="51" rx="8" class="node"/>
+  <text x="210" y="233">加法运算单元</text>
+  <text x="210" y="254">2 + 3 = 5</text>
+  <path class="edge" d="M210 263v23"/>
+  <rect x="40" y="289" width="340" height="48" rx="8" class="node"/>
+  <text x="210" y="309">分配网络</text>
+  <text x="210" y="329" class="small">按数据包 ⟨5, D.左输入⟩ 的地址投递</text>
+  <path class="edge" d="M210 338v23"/>
+  <rect x="40" y="364" width="340" height="61" rx="8" class="node"/>
+  <text x="210" y="389">下游指令单元 D</text>
+  <text x="210" y="414">左输入 = 5       右输入 = 空</text>
+</svg>
