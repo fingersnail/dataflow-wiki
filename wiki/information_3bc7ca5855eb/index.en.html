@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EM-4 and Strongly Connected Arcs</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>EM-4 and Strongly Connected Arcs</h1>
+<p>EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. Its compiled graphs can connect nodes by strongly connected arcs to form a block. During block execution on one PE, eligible internal nodes have exclusive access to execution there and intermediates can stay in registers. The arc denotes an execution convention that applies even to a one-way producer–consumer edge. <a href="https://doi.org/10.1145/74926.74931">Sakai et al., EMC-R paper, §2.2</a></p>
+<h2>Why can a two-step chain form a block?</h2>
+<p>Take a subgraph computing <code>u=x+1, v=2u</code>. Only x comes from outside and both constants are ready. Grouping the operations lets the add enable the multiply in a local sequence. With an ordinary arc, the same 5 travels as a packet to a separately enabled instruction. The middle two rows show alternative mappings of the same computation.</p>
+<p><iframe title="Follow the intermediate 5 over an ordinary arc or a strongly connected arc." src="../../assets/em4-strong-arcs/trace.en.html?instance=em4-strong-arcs"></iframe></p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>First node</th>
+<th>Intermediate location</th>
+<th>Second node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set x=4</td>
+<td>x+1</td>
+<td>—</td>
+<td>2×?</td>
+</tr>
+<tr>
+<td>Use an ordinary arc</td>
+<td>5</td>
+<td>Token packet 5</td>
+<td>Await packet</td>
+</tr>
+<tr>
+<td>Use a strongly connected arc</td>
+<td>5</td>
+<td>PE register 5</td>
+<td>Eligible in block</td>
+</tr>
+<tr>
+<td>Produce the output</td>
+<td>—</td>
+<td>Consumed</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h2>How does the PE resume ordinary execution?</h2>
+<p>The EMC-R processing element supports a packet-based circular pipeline and register-based execution inside a block. Data dependencies still govern eligibility. When all external inputs have arrived and the block has exhausted its firable nodes, the PE leaves the strongly connected state. This two-node placement saves an intermediate packet transfer. Actual throughput depends on placement and resources. [EM-4 system paper,</p>
+</main></body></html>
