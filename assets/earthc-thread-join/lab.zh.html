@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有共享写入时如何划分线程</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>有共享写入时如何划分线程</h2><div id="controls" hidden>
+<label>共享位置初值<input type="number" id="initial" min="-30" max="30" value="2" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="pure">独立调用，重新开始</button>
+<button type="button" data-action="alias">读写同址，重新开始</button>
+<button type="button" data-action="F">执行 F</button>
+<button type="button" data-action="G">执行 G</button>
+<button type="button" data-action="J">执行汇合 J</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>共享位置</dt><dd id="v-mem"></dd></div>
+<div><dt>u / v</dt><dd id="v-slots"></dd></div>
+<div><dt>J 尚缺的通知</dt><dd id="v-deps"></dd></div>
+<div><dt>u − v</dt><dd id="v-ans"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>初值 2。独立版 G 可先算 4，F 给出 5，J 得 1。同址版 F 还把 5 写回，G 必须随后读 5 得 10，J 得 −5。把独立版的调度照搬过来会改变结果。</p></noscript></body></html>

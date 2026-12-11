@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:26:21Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:40:42Z'
+  updated_at: '2026-12-11T12:23:16Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # The EARTH-C Compiler
 
 The EARTH-C compiler translates C and its parallel extensions into lower-level Threaded-C. It analyzes statement dependences, partitions code into threads that can run sequentially once started, and generates transfers and synchronization for dependences crossing thread boundaries. The EARTH runtime can then schedule ready threads. [Hendren et al., *Compiling C for the EARTH Multithreaded Architecture*, authors’ publication list](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
+
+## How dependence analysis sets thread boundaries
+
+Two source calls are only the starting point for analysis. The compiler needs the locations they read or write, including whether pointer arguments can designate one object. Two computations reading the same value can overlap. If F updates a location G subsequently reads, a flow dependence connects F to G. Retaining order when disjointness is unproved preserves the original meaning but can forgo parallelism. [EARTH compiler paper](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
+
+## Inter-thread delivery and intra-thread sequencing
+
+The teaching partition assigns u, v and the join state to one invocation. Each producer writes one slot and satisfies one dependence. A zero count makes J eligible for runtime selection. Work kept within a single thread can pass temporaries locally. Splitting independent work can shorten its critical path but requires publication and synchronization. A useful partition weighs those costs against the work that can overlap.
+
+![Partition threads with an interfering write](@asset/earthc-thread-join/lab.en.html?instance=earthc-thread-join-lab)
+
+Start from 2. Independent G can produce 4 first; F yields 5 and J returns 1. With aliasing, F stores 5, so G must read 5 and produce 10. J returns −5. Reusing the independent schedule could change the result.
 
 ## Which threads must the subtraction wait for?
 
