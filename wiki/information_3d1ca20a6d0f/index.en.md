@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:37:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:37:11Z'
+  updated_at: '2026-12-11T10:41:48Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -40,6 +40,8 @@ def sum_two a =
 ```
 
 The compiler builds a test, switches, a fetch, an addition and backedges. The index feeds the condition and address calculation. The descriptor and i determine which array element to fetch. The true branch sends s to the left add port, and the read result targets the right port. The sum and i+1 travel on separate backedges. The false branch routes s to the exit. Incrementing the index requires only i, but the next addition requires the preceding sum. This operand graph also needs predicate, constant and tag handling in a machine translation. [TR-370, §7.4](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=80)
+
+![Solid arrows lead from i and s to the test, read and add. Dashed arrows carry the new index and sum back. A false test returns s.](@asset/id-array-loop/graph.en.svg)
 
 ![Trace the L/0 array request to a waiting add, then follow the partial sum into L/1.](@asset/id-array-loop/steps.en.html?instance=id-array-loop)
 

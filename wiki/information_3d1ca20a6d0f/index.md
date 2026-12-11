@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:37:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:37:11Z'
+  updated_at: '2026-12-11T10:41:48Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -40,6 +40,8 @@ def sum_two a =
 ```
 
 编译器为该循环建立测试、分路、取数、加法和回边。i 扇出给条件与索引计算，数组描述符和 i 一起决定取数地址。真分支把 s 送入加法左端；读结果连向右端。加法结果和 i+1 沿各自回边成为下一轮输入，假分支把 s 送到出口。索引递增只需 i，下一轮的求和必须用上一轮的结果。这些边给出了操作数依赖；实际翻译还要安排常量、谓词和标签变换。[TR-370，§7.4](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=80)
+
+![黑实线沿 i 和 s 进入条件、读取与加法。虚线分别回送下一轮索引和部分和，条件为假则返回 s。](@asset/id-array-loop/graph.zh.svg)
 
 ![沿标签 L/0 的数组读请求找到等待加法，再看 L/1 怎样使用部分和。](@asset/id-array-loop/steps.zh.html?instance=id-array-loop)
 
