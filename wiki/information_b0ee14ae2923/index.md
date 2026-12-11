@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:12:14.400Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T11:57:52.585624+00:00"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -43,4 +43,4 @@ M、S 分别表示存储器中的乘法、减法指令单元，L、R 是其左�
 
 ## 两个使用者各自在等什么？
 
-M 需要两个操作数。如果右端口已有 4，发给 M.L 的包到达后，M 就凑齐了输入。S 还得等发给自己的包，即使两个包携带的都是 5。地址决定把值填到哪个操作数寄存器，包里的值才是参加运算的操作数。[Dennis 与 Misunas 的分配网络](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2)
+假设乘法指令单元 M 的右寄存器已有 4，减法指令单元 S 的左寄存器仍空，两个单元的门控条件均已满足。若分配网络先把 5 写入 M.L，M 就可以请求发出乘法操作包，此时发往 S.R 的包还在途中。若先把 5 写入 S.R，S 会保留这个右操作数并等待左值，M 仍在等发往 M.L 的包。第二包送达后，两处各有一份 5。 [Dennis 与 Misunas，图 2–5，分配网络与操作数寄存器](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2) · [印刷页 130，IDENT 与带地址的数据包](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5)

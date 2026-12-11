@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:12:14.400Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T11:57:52.585624+00:00"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -43,4 +43,4 @@ When the enabling conditions hold, the instruction cell requests transmission. T
 
 ## Where does each input wait?
 
-M needs two values. If its right port already holds 4, delivering the packet addressed to M.L completes its pair. S still needs its own packet, even though the two packets carry the same 5. The address chooses the operand register; the value supplies the operand. [Dennis and Misunas, distribution network](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2)
+Suppose the multiply cell M already holds 4 in its right register, the subtract cell S has an empty left register, and both cells’ gating conditions are satisfied. If the distribution network writes 5 to M.L first, M can request issue of its multiply packet while the packet for S.R is still in transit. If it writes 5 to S.R first, S holds that right operand while waiting for its left one, and M still awaits the packet for M.L. After the second delivery, each addressed register holds its own copy of 5. [Dennis and Misunas, Figs. 2–5, distribution network and operand registers](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2) · [Printed p. 130, IDENT and addressed data packets](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5)
