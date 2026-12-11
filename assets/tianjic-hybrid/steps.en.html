@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tianjic</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.path{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;padding:.5em;border-bottom:1px solid #b7cecb}.path b{display:inline;color:#154f46}.signal{padding:0 .3em;background:#e9f4f1}.arrow{color:#366b64}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Tianjic</h1><nav aria-label="Select state"><a href="#vision">1 · Vision</a>
-<a href="#speech">2 · Speech</a>
-<a href="#decision">3 · Decision</a>
-<a href="#motor">4 · Balance</a></nav>
-<section id="vision" tabindex="-1"><h2>1 · Vision</h2><div class="route"><div><small>Input</small><b>70×70</b></div>
-<div><small>Computation</small><b>ANN · CNN</b></div>
-<div><small>Output</small><b>Confidence, coordinates</b></div></div><p>Coordinates locate the crop for the tracking path.</p><a href="#speech">Next step →</a></section>
-<section id="speech" tabindex="-1"><h2>2 · Speech</h2><div class="route"><div><small>Input</small><b>510 features</b></div>
-<div><small>Computation</small><b>SNN</b></div>
-<div><small>Output</small><b>Command class</b></div></div><p>The spiking network classifies converted features.</p><a href="#decision">Next step →</a></section>
-<section id="decision" tabindex="-1"><h2>3 · Decision</h2><div class="route"><div><small>Input</small><b>CNN + SNN + FCore</b></div>
-<div><small>Computation</small><b>NSM</b></div>
-<div><small>Output</small><b>Enable, action</b></div></div><p>The state machine controls which modules run.</p><a href="#motor">Next step →</a></section>
-<section id="motor" tabindex="-1"><h2>4 · Balance</h2><div class="route"><div><small>Input</small><b>Angles, speed, …</b></div>
-<div><small>Computation</small><b>ANN · MLP</b></div>
-<div><small>Output</small><b>φ₃</b></div></div><p>The motor controller consumes the MLP’s target angle.</p><a href="#vision">Start again</a></section></main></html>
+</style><main><h1>Tianjic</h1><p>Choose a message path and follow it to its receiver. Which modules receive an enable signal, and who receives the final target angle?</p><p>A convolutional neural network (CNN) detects objects and a continuous attractor neural network (CANN) tracks the person. A spiking neural network (SNN) classifies voice input. A neural state machine (NSM) selects enables and actions. A multilayer perceptron (MLP) controls balance. The symbol φ₃ denotes the target rotation angle sent to the motor controller.</p><nav aria-label="Select path"><a href="#vision">Vision and tracking</a> <a href="#speech">Speech classification</a> <a href="#decision">Decision and control</a> <a href="#motor">Balance and motor</a></nav>
+<section id="vision" tabindex="-1"><h2>Vision and tracking</h2><div class="path"><b>Camera</b><span class="arrow">→</span><span class="signal">70×70 grayscale image</span><span class="arrow">→</span><b>convolutional neural network (CNN)</b></div>
+<div class="path"><b>Vision CNN</b><span class="arrow">→</span><span class="signal">Initial human coordinates</span><span class="arrow">→</span><b>Tracking-image crop</b></div>
+<div class="path"><b>Image crop</b><span class="arrow">→</span><span class="signal">Cropped human image</span><span class="arrow">→</span><b>continuous attractor neural network (CANN)</b></div>
+<div class="path"><b>CANN</b><span class="arrow">→</span><span class="signal">Tracked coordinates</span><span class="arrow">→</span><b>Tracking-angle calculation</b></div>
+<p>The vision CNN estimates confidence scores and coordinates for people and obstacles from a 70×70 grayscale image. The tracking path uses the initial human coordinates to crop the image. The CANN produces tracked coordinates from which the tracking angle for direction control is derived.</p></section>
+<section id="speech" tabindex="-1"><h2>Speech classification</h2><div class="path"><b>Microphone feature extraction</b><span class="arrow">→</span><span class="signal">510 voice features</span><span class="arrow">→</span><b>spiking neural network (SNN)</b></div>
+<div class="path"><b>Speech SNN</b><span class="arrow">→</span><span class="signal">Voice-recognition signal is_voice from classification</span><span class="arrow">→</span><b>neural state machine (NSM)</b></div>
+<div class="path"><b>Speech SNN</b><span class="arrow">→</span><span class="signal">Recognized command</span><span class="arrow">→</span><b>Voice-command execution module</b></div>
+<p>Microphone input is converted into 510 voice features. The speech SNN has seven output classes, including noise. Figure 4b distinguishes the voice-recognition signal sent to the NSM from the command sent to the voice-command execution module.</p></section>
+<section id="decision" tabindex="-1"><h2>Decision and control</h2><div class="path"><b>Vision CNN, speech SNN, hybrid core</b><span class="arrow">→</span><span class="signal">Detection, voice recognition, readiness feedback</span><span class="arrow">→</span><b>neural state machine (NSM)</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Detection enable C_en</span><span class="arrow">→</span><b>convolutional neural network (CNN)</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Tracking enable A_en</span><span class="arrow">→</span><b>continuous attractor neural network (CANN)</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Action signal (e.g., avoid obstacle)</span><span class="arrow">→</span><b>Hybrid functional core</b></div>
+<p>The NSM receives detection and voice-recognition signals and feedback from hybrid functional cores. Depending on its state, it enables visual modules and signals actions such as obstacle avoidance to downstream hybrid cores.</p></section>
+<section id="motor" tabindex="-1"><h2>Balance and motor</h2><div class="path"><b>Direction-control and sensor inputs</b><span class="arrow">→</span><span class="signal">Angles, angular velocity, speed, …</span><span class="arrow">→</span><b>multilayer perceptron (MLP)</b></div>
+<div class="path"><b>MLP</b><span class="arrow">→</span><span class="signal">target rotation angle φ₃</span><span class="arrow">→</span><b>Motor controller</b></div>
+<p>The balance MLP uses target and adjusted angles, angular velocity, bicycle speed and other inputs to compute φ₃. The motor controller receives this angle and drives the motor.</p></section>
+</main></html>

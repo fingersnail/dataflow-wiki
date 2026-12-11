@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天机芯（Tianjic）</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.path{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;padding:.5em;border-bottom:1px solid #b7cecb}.path b{display:inline;color:#154f46}.signal{padding:0 .3em;background:#e9f4f1}.arrow{color:#366b64}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>天机芯（Tianjic）</h1><nav aria-label="选择状态"><a href="#vision">1 · 视觉</a>
-<a href="#speech">2 · 语音</a>
-<a href="#decision">3 · 决策</a>
-<a href="#motor">4 · 平衡</a></nav>
-<section id="vision" tabindex="-1"><h2>1 · 视觉</h2><div class="route"><div><small>输入</small><b>70×70</b></div>
-<div><small>计算</small><b>ANN · CNN</b></div>
-<div><small>输出</small><b>置信度、坐标</b></div></div><p>坐标给跟踪支路提供裁剪位置。</p><a href="#speech">下一步 →</a></section>
-<section id="speech" tabindex="-1"><h2>2 · 语音</h2><div class="route"><div><small>输入</small><b>510 个特征</b></div>
-<div><small>计算</small><b>SNN</b></div>
-<div><small>输出</small><b>命令类别</b></div></div><p>脉冲网络对转换后的特征分类。</p><a href="#decision">下一步 →</a></section>
-<section id="decision" tabindex="-1"><h2>3 · 决策</h2><div class="route"><div><small>输入</small><b>CNN + SNN + FCore</b></div>
-<div><small>计算</small><b>NSM</b></div>
-<div><small>输出</small><b>使能、动作</b></div></div><p>状态机的输出改变哪些模块运行。</p><a href="#motor">下一步 →</a></section>
-<section id="motor" tabindex="-1"><h2>4 · 平衡</h2><div class="route"><div><small>输入</small><b>角度、速度等</b></div>
-<div><small>计算</small><b>ANN · MLP</b></div>
-<div><small>输出</small><b>φ₃</b></div></div><p>电机控制器消费 MLP 给出的目标转角。</p><a href="#vision">回到起点</a></section></main></html>
+</style><main><h1>天机芯（Tianjic）</h1><p>选择一条消息通路，沿箭头找到接收方。谁得到模块使能信号，谁得到最终目标转角？</p><p>卷积神经网络（CNN）负责检测，连续吸引子神经网络（CANN）负责跟踪。语音脉冲神经网络（SNN）分类，神经状态机（NSM）选择使能与动作。多层感知器（MLP）用于平衡控制，φ₃ 表示发往电机控制器的目标转角。</p><nav aria-label="选择通路"><a href="#vision">视觉与跟踪</a> <a href="#speech">语音分类</a> <a href="#decision">决策与控制</a> <a href="#motor">平衡与电机</a></nav>
+<section id="vision" tabindex="-1"><h2>视觉与跟踪</h2><div class="path"><b>相机</b><span class="arrow">→</span><span class="signal">70×70 灰度图</span><span class="arrow">→</span><b>卷积神经网络（CNN）</b></div>
+<div class="path"><b>视觉 CNN</b><span class="arrow">→</span><span class="signal">人体初始坐标</span><span class="arrow">→</span><b>跟踪图像裁剪</b></div>
+<div class="path"><b>图像裁剪</b><span class="arrow">→</span><span class="signal">人体局部图像</span><span class="arrow">→</span><b>连续吸引子神经网络（CANN）</b></div>
+<div class="path"><b>CANN</b><span class="arrow">→</span><span class="signal">跟踪坐标</span><span class="arrow">→</span><b>跟踪角计算</b></div>
+<p>视觉 CNN 从 70×70 灰度图估计人体与障碍物的置信度和坐标。跟踪支路用人体初始坐标裁剪图像，CANN 输出跟踪坐标，据此得到用于方向控制的跟踪角。</p></section>
+<section id="speech" tabindex="-1"><h2>语音分类</h2><div class="path"><b>麦克风特征提取</b><span class="arrow">→</span><span class="signal">510 个语音特征</span><span class="arrow">→</span><b>脉冲神经网络（SNN）</b></div>
+<div class="path"><b>语音 SNN</b><span class="arrow">→</span><span class="signal">分类产生的语音识别信号 is_voice</span><span class="arrow">→</span><b>神经状态机（NSM）</b></div>
+<div class="path"><b>语音 SNN</b><span class="arrow">→</span><span class="signal">识别到的命令</span><span class="arrow">→</span><b>语音命令执行模块</b></div>
+<p>麦克风输入转换为 510 个语音特征。语音 SNN 有七个输出类别，包括噪声。图 4b 区分送往 NSM 的语音识别信号与送往语音命令执行模块的命令。</p></section>
+<section id="decision" tabindex="-1"><h2>决策与控制</h2><div class="path"><b>视觉 CNN、语音 SNN、混合模式核</b><span class="arrow">→</span><span class="signal">检测、语音识别、就绪反馈</span><span class="arrow">→</span><b>神经状态机（NSM）</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">检测使能 C_en</span><span class="arrow">→</span><b>卷积神经网络（CNN）</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">跟踪使能 A_en</span><span class="arrow">→</span><b>连续吸引子神经网络（CANN）</b></div>
+<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">动作信号（如避障）</span><span class="arrow">→</span><b>混合模式功能核</b></div>
+<p>NSM 接收检测、语音识别和混合模式功能核的反馈。它依据状态向视觉模块发使能信号，向下游混合模式功能核发动作信号，例如要求避障。</p></section>
+<section id="motor" tabindex="-1"><h2>平衡与电机</h2><div class="path"><b>方向控制与传感输入</b><span class="arrow">→</span><span class="signal">角度、角速度、车速等</span><span class="arrow">→</span><b>多层感知器（MLP）</b></div>
+<div class="path"><b>MLP</b><span class="arrow">→</span><span class="signal">目标转角 φ₃</span><span class="arrow">→</span><b>电机控制器</b></div>
+<p>平衡控制 MLP 根据目标角、调整角、角速度和车速等量计算 φ₃。电机控制器接收这个角度并驱动电机。</p></section>
+</main></html>
