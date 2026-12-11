@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:16:20.239Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:16:20.239Z"
+  updated_at: "2026-12-11T10:56:52.428Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -25,28 +25,44 @@ links:
 
 The University of Manchester prototype executes program graphs on a pipelined ring. The destination node and dynamic tag of an early multiply operand identify the partner it needs. Once the operands match, the ring retrieves the node instruction and sends it to a processing unit. Interleaving the inputs of just two multiplications changes the peak number of waiting tokens. [Gurd, Kirkham and Watson, prototype paper](https://doi.org/10.1145/2465.2468)
 
-## Follow one circuit of the ring
+## Follow one product around the ring
+
+A and B are two dynamic executions of the same multiply node M. L and R identify its left and right input ports. For example, A.L=4 carries 4 to A’s left input. Hold the processing unit and other tag components fixed, and follow A’s product to a successor on the same ring.
 
 ```text
-Token queue → matching unit ↔ matching store
-                   token pair → node store → instruction + operands → processing unit
-New tokens ←────────────────────────────────────────────────────────────────┘
+Token queue
+  ↓ A.R=5
+Matching unit ← stored A.L=4
+  ↓ operand pair (4, 5)
+Node store
+  ↓ multiply and operands
+Processing unit
+  ↓ successor token carrying 20
+Switch → token queue ↺
 ```
 
-A predecessor’s destination field specifies the next node, input port and matching function. The matching stage can therefore wait for a partner or pass a single input before reading the node store. Other tag components such as iteration are fixed here. A and B denote activities. Counts include only entries in the matching store. [Kirkham, §3.1](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=44)
+1. **Token queue → matching unit.** The queue delivers the inputs. The predecessor instruction supplies a destination field specifying the node, port and matching function.
+2. **Matching unit → node store.** This ordinary two-input multiply uses extract-wait (EW). On a miss, the matching unit stores the arriving token. When A.R=5 finds A.L=4, EW removes the waiting entry and forwards the port-ordered operand pair (4, 5) with the destination node and tag.
+3. **Node store → processing unit.** The node store retrieves M’s multiply instruction and successor destination information. The processing unit receives the instruction and operands, calculates 4 × 5 and produces a new token carrying 20 and its successor destination.
+4. **Processing unit → switch → token queue.** The switch routes the local successor token back to the queue. Its next trip starts at step 1. [Kirkham, §3.3, messages on the ring](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=48)
 
-![Change the input order and count the unmatched entries.](@asset/manchester-token-ring/trace.en.html?instance=manchester-token-ring)
+The matching function determines what happens on a hit. A preserve function can retain the stored operand after pairing. A unary operation, or a binary operation with one literal operand, can use bypass (BY) to pass the incoming operand straight through the matching stage. [Kirkham, §3.1.2, matching functions](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=44)
 
-| Event | Arriving token | Matching store | Pair sent to node store |
-| --- | --- | --- | --- |
-| Deliver group A, left | A.L=4 | A.L=4 | — |
-| Deliver group B, right | B.R=3 | A.L=4 · B.R=3 | — |
-| Complete group A directly | A.R=5 | ∅ | A: (4,5) |
-| Match A from the two entries | A.R=5 | B.R=3 | A: (4,5) |
-| Finish group B and execute | B.L=7 | ∅ | B: (7,3) |
+## How many entries does each arrival occupy?
 
-## What do two waiting entries cost?
+Choose one path from the common start. Read steps ② and ③ on that path, then the shared fourth step. Occupancy counts the tokens still in the matching store after each arrival.
 
-On the interleaved path A.R must remove A.L and leave B.R at the same node untouched. A successful lookup frees a waiting entry. Execution still needs an instruction from the node store and an available processing unit. Completing A before starting B reduces peak occupancy from two entries to one with the same number of multiplies. The prototype hashes tags to narrow the comparison, and its finite matching store requires overflow handling. [Prototype paper](https://doi.org/10.1145/2465.2468)
+![Four tokens feed executions A and B of one multiply node. Which arrival order needs two waiting entries?](@asset/manchester-token-ring/trace.en.html?instance=manchester-token-ring)
+
+| Event | Arriving token | Still waiting | Occupancy | Operand pair issued this step |
+| --- | --- | --- | --- | --- |
+| Common start · A left arrives | A.L=4 | A.L=4 | 1 | — |
+| Serial ② · deliver A right | A.R=5 | ∅ | 0 | A (4, 5) |
+| Serial ③ · B right arrives | B.R=3 | B.R=3 | 1 | — |
+| Interleaved ② · deliver B right | B.R=3 | A.L=4 · B.R=3 | 2 | — |
+| Interleaved ③ · deliver A right | A.R=5 | B.R=3 | 1 | A (4, 5) |
+| Shared step ④ · deliver B left | B.L=7 | ∅ | 0 | B (7, 3) |
+
+Serial arrivals give **1 → 0 → 1 → 0** occupied entries. Interleaved arrivals give **1 → 2 → 1 → 0**. The extra entry is needed when B.R arrives while A.L is still waiting for A.R. Each pair can advance independently as soon as it matches. Both paths execute two multiplies, yielding 20 for A and 21 for B. The prototype hashes tags to narrow its search and handles overflow in the finite matching store. [Hardware hashing in the prototype, text below Figure 2-5](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
 
 [Monsoon](information_8ea078700523) locates each call’s waiting operand in its activation frame. The [MIT tagged-token architecture](information_685084a79cbf) provides another example of matching before instruction fetch.
