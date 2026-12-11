@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静态数据流模型</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">起点 · 输出有空位</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-seed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-seed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-seed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-seed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-seed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-seed)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 2</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 0</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+</svg>
+    <p>外部输入是 2。回边预置上一轮的和 0。</p>
+    <nav><a href="#first">让 P 触发</a></nav>
+  </section>
+  <section class="state" id="first" aria-labelledby="title-first" tabindex="-1">
+    <h2 id="title-first">第一次触发 · 两份 2</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-first" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-first)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-first)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-first)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-first)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-first)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 2</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P 消耗 2 和 0，分别向 R 和 C 发出结果 2。</p>
+    <nav><a href="#returned">让 R 回送；送入 3</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="returned" aria-labelledby="title-returned" tabindex="-1">
+    <h2 id="title-returned">下一对输入到了</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-returned" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-returned)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-returned)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-returned)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-returned)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-returned)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>R 已回送 2，外部送入 3。C 的输入还存着第一轮的 2。</p>
+    <nav><a href="#blocked">尝试再次触发 P</a>
+<a href="#consumed">让 C 取走 2</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="blocked" aria-labelledby="title-blocked" tabindex="-1">
+    <h2 id="title-blocked">P 等待 · 所有槽值保持原状</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-blocked" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-blocked)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-blocked)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-blocked)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-blocked)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-blocked)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P 无权占用通往 C 的满槽。第二对输入仍在原处。</p>
+    <nav><a href="#consumed">让 C 取走 2</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="consumed" aria-labelledby="title-consumed" tabindex="-1">
+    <h2 id="title-consumed">槽已空 · 确认在途</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-consumed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-consumed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-consumed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-consumed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-consumed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-consumed)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  …</text>
+</svg>
+    <p>C 消耗 2 并向 P 发确认。这里分开显示取走和确认到达。</p>
+    <nav><a href="#ready">递送确认</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="ready" aria-labelledby="title-ready" tabindex="-1">
+    <h2 id="title-ready">P 收到确认 · 可以再触发</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-ready" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-ready)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-ready)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-ready)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-ready)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-ready)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+</svg>
+    <p>数据弧都已有空位，两项输入仍为 3 和 2。</p>
+    <nav><a href="#second">再次触发 P</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="second" aria-labelledby="title-second" tabindex="-1">
+    <h2 id="title-second">第二次触发 · 结果为 5</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">
+<defs><marker id="tip-second" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-second)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-second)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-second)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-second)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-second)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 5</text><text x="251" y="104">y = 5</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P 消耗 3 和 2，产生两份 5。C 依次见到 2、5。</p>
+    <nav>
+<a href="#seed">复位</a></nav>
+  </section>
+</body>
+</html>
