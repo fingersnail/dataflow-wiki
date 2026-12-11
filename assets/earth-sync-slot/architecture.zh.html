@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EARTH 节点与同步机制</title><link rel="stylesheet" href="architecture.css"></head>
+<body><svg width="0" height="0" aria-hidden="true" class="defs"><defs><marker id="control-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l7 4-7 4z" fill="#444952"/></marker><marker id="data-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l7 4-7 4z" fill="#a16b19"/></marker></defs></svg><div class="legend"><span>数值与帧访问</span><span>事件与派发</span></div><main><figure><figcaption>节点与互连</figcaption><svg viewBox="0 0 360 137" role="img" aria-label="两个节点各有 EU、SU 和本地存储器，远程推送连接两端的 SU。">
+<rect x="5" y="15" width="133" height="112" rx="2" class="boundary"/>
+<rect x="221" y="15" width="133" height="112" rx="2" class="boundary"/>
+<text class="unit" x="16" y="36" text-anchor="start">生产节点 P</text>
+<text class="unit" x="232" y="36" text-anchor="start">消费节点 Q</text>
+<rect x="16" y="49" width="39" height="23" rx="2" class="part"/>
+<text class="code" x="35" y="65" text-anchor="middle">EU</text>
+<rect x="80" y="49" width="39" height="23" rx="2" class="part"/>
+<text class="code" x="99" y="65" text-anchor="middle">SU</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M55 57h21"/>
+<path class="edge control" marker-end="url(#control-tip)" d="M80 66h-21"/>
+<rect x="16" y="90" width="104" height="23" rx="2" class="memory"/>
+<text class="" x="68" y="106" text-anchor="middle">本地存储器</text>
+<path class="edge structure" d="M35 72V90 M99 72V90"/>
+<rect x="232" y="49" width="39" height="23" rx="2" class="part"/>
+<text class="code" x="251" y="65" text-anchor="middle">SU</text>
+<rect x="296" y="49" width="39" height="23" rx="2" class="part"/>
+<text class="code" x="315" y="65" text-anchor="middle">EU</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M271 57h21"/>
+<path class="edge control" marker-end="url(#control-tip)" d="M296 66h-21"/>
+<rect x="232" y="90" width="104" height="23" rx="2" class="memory"/>
+<text class="" x="284" y="106" text-anchor="middle">本地存储器</text>
+<path class="edge structure" d="M251 72V90 M315 72V90"/>
+<path class="edge data" marker-end="url(#data-tip)" d="M119 61H230"/>
+<rect x="134" y="54" width="6" height="14" rx="2" class="port"/>
+<rect x="219" y="54" width="6" height="14" rx="2" class="port"/>
+<text class="" x="177" y="43" text-anchor="middle">节点互连</text>
+<text class="code" x="177" y="83" text-anchor="middle">6 → F.x</text>
+<text class="tiny" x="136" y="49" text-anchor="middle">NI</text>
+<text class="tiny" x="222" y="49" text-anchor="middle">NI</text></svg><p>P 通过网络接口 NI 把 6 送入 Q 的帧 F。</p></figure><figure><figcaption>节点内部与两条队列</figcaption><svg viewBox="0 0 360 262" role="img" aria-label="EU 向 EQ 发请求，SU 经 RQ 返回可执行的帧和入口。二者都可访问本地存储。">
+<rect x="4" y="7" width="351" height="245" rx="2" class="boundary"/>
+<text class="unit" x="15" y="28" text-anchor="start">节点 Q</text>
+<rect x="14" y="55" width="72" height="96" rx="2" class="part"/>
+<text class="unit" x="50" y="78" text-anchor="middle">EU</text>
+<text class="" x="50" y="103" text-anchor="middle">执行 fiber</text>
+<text class="code" x="50" y="126" text-anchor="middle">D → C</text>
+<rect x="273" y="55" width="72" height="96" rx="2" class="part"/>
+<text class="unit" x="309" y="78" text-anchor="middle">SU</text>
+<text class="" x="309" y="101" text-anchor="middle">处理事件</text>
+<text class="" x="309" y="123" text-anchor="middle">更新槽</text>
+<text class="" x="181" y="52" text-anchor="middle">事件队列 EQ</text>
+<rect x="120" y="61" width="116" height="23" rx="2" class="queue"/>
+<path class="edge structure" d="M140 61v23 M217 61v23"/>
+<text class="code" x="178" y="77" text-anchor="middle">SYNC</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M86 72H116"/>
+<path class="edge control" marker-end="url(#control-tip)" d="M236 72H270"/>
+<text class="" x="181" y="117" text-anchor="middle">就绪队列 RQ</text>
+<rect x="120" y="126" width="116" height="23" rx="2" class="queue"/>
+<path class="edge structure" d="M140 126v23 M217 126v23"/>
+<text class="code" x="178" y="142" text-anchor="middle">〈F, C〉</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M273 137H240"/>
+<path class="edge control" marker-end="url(#control-tip)" d="M120 137H90"/>
+<rect x="47" y="193" width="265" height="44" rx="2" class="memory"/>
+<text class="unit" x="179" y="212" text-anchor="middle">共享本地存储器</text>
+<text class="quiet" x="179" y="229" text-anchor="middle">激活帧 F · 同步槽</text>
+<path class="edge data" marker-end="url(#data-tip)" d="M40 151V181H73V190"/>
+<path class="edge data" marker-end="url(#data-tip)" d="M91 193V172H64V154"/>
+<path class="edge data" marker-end="url(#data-tip)" d="M308 151V190"/>
+<text class="quiet" x="183" y="178" text-anchor="middle">写帧与计数</text></svg><p>EQ 输送请求；RQ 输送帧标识与代码入口。D 还在运行时，C 可以先进入 RQ。</p></figure><figure><figcaption>帧、同步槽与派发</figcaption><svg viewBox="0 0 360 253" role="img" aria-label="先写入各自的数据再计入通知；最后的通知使 C 入队，EU 派发后才从帧中读取两个数。">
+<text class="" x="10" y="21" text-anchor="start">远程交付</text>
+<text class="" x="350" y="21" text-anchor="end">本地生产者</text>
+<text class="code" x="11" y="44" text-anchor="start">6 → F.x</text>
+<text class="code" x="349" y="44" text-anchor="end">4 → F.y</text>
+<rect x="35" y="70" width="177" height="94" rx="2" class="boundary"/>
+<text class="unit" x="45" y="89" text-anchor="start">激活帧 F</text>
+<rect x="45" y="102" width="72" height="47" rx="2" class="memory"/>
+<rect x="128" y="102" width="72" height="47" rx="2" class="memory"/>
+<text class="code" x="62" y="120" text-anchor="middle">x</text>
+<text class="code" x="145" y="120" text-anchor="middle">y</text>
+<text class="value" x="88" y="141" text-anchor="middle">6</text>
+<text class="value" x="172" y="141" text-anchor="middle">4</text>
+<path class="edge data" marker-end="url(#data-tip)" d="M20 51V114H42"/>
+<path class="edge data" marker-end="url(#data-tip)" d="M303 50V57H216V114H202"/>
+<rect x="226" y="70" width="119" height="94" rx="2" class="boundary"/>
+<text class="unit" x="286" y="89" text-anchor="middle">同步槽</text>
+<text class="code" x="287" y="109" text-anchor="middle">计数  2→1→0</text>
+<text class="code" x="287" y="130" text-anchor="middle">复位值  2</text>
+<text class="code" x="287" y="149" text-anchor="middle">入口  C</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M93 149V184H278V166"/>
+<path class="edge control" marker-end="url(#control-tip)" d="M177 149V174H252V166"/>
+<text class="quiet" x="151" y="203" text-anchor="middle">到零时入队</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M323 164V214H207"/>
+<rect x="95" y="211" width="111" height="30" rx="2" class="queue"/>
+<text class="code" x="150" y="232" text-anchor="middle">RQ 〈F, C〉</text>
+<path class="edge control" marker-end="url(#control-tip)" d="M93 226H61"/>
+<rect x="7" y="209" width="49" height="34" rx="2" class="part"/>
+<text class="unit" x="31" y="231" text-anchor="middle">EU</text>
+<path class="edge data" marker-end="url(#data-tip)" d="M45 135H20V206"/>
+<text class="quiet" x="51" y="182" text-anchor="middle">x, y</text></svg><p>计数到零时送出 〈F, C〉 并恢复为 2。EU 取得描述符后才读 x、y，算出 10。</p></figure><figure class="routes"><figcaption>沿互连追踪推送与取数</figcaption><svg viewBox="0 0 360 250" role="img" aria-label="推送由 P 发起；Q 写入 F.x 后通知同步槽。取数由 Q 发请求，P 读本地 a，再把 6 返回 Q。Q 写入 F.x 后通知同步槽。"><text x="5" y="20" text-anchor="start" class="unit">推送</text><text x="107" y="20" text-anchor="middle" class="">源节点 P</text><text x="259" y="20" text-anchor="middle" class="">目的节点 Q</text><path d="M19 65H327" class="edge data" marker-end="url(#data-tip)"/><text x="22" y="47" text-anchor="middle" class="code">EU</text><circle cx="22" cy="65" r="5" fill="white" stroke="#515761"/><text x="72" y="47" text-anchor="middle" class="code">EQ</text><circle cx="72" cy="65" r="5" fill="white" stroke="#515761"/><text x="122" y="47" text-anchor="middle" class="code">SU</text><circle cx="122" cy="65" r="5" fill="white" stroke="#515761"/><text x="232" y="47" text-anchor="middle" class="code">SU</text><circle cx="232" cy="65" r="5" fill="white" stroke="#515761"/><text x="322" y="47" text-anchor="middle" class="code">F.x</text><circle cx="322" cy="65" r="5" fill="white" stroke="#515761"/><text x="177" y="59" text-anchor="middle" class="quiet">互连</text><path d="M232 72V99H318" class="edge control" marker-end="url(#control-tip)"/><text x="313" y="119" text-anchor="middle" class="quiet">通知槽 S</text><g class="traveller push-six"><circle r="9" fill="#efb549" stroke="#92621c"/><text x="0" y="4" text-anchor="middle" class="token-label">6</text></g><g class="traveller push-signal"><circle r="9" fill="#dce7f1" stroke="#506b85"/><text x="0" y="4" text-anchor="middle" class="token-label">s</text></g><path class="structure edge" d="M5 134H354" style="stroke:#d1d4d8"/><text x="5" y="155" text-anchor="start" class="unit">取数</text><text x="107" y="155" text-anchor="middle" class="">存储所在节点 P</text><text x="258" y="155" text-anchor="middle" class="">请求节点 Q</text><path d="M270 181H91" class="edge control" marker-end="url(#control-tip)"/><text x="179" y="177" text-anchor="middle" class="quiet">请求地址 a</text><circle cx="89" cy="181" r="5" fill="white" stroke="#515761"/><circle cx="271" cy="181" r="5" fill="white" stroke="#515761"/><path d="M89 188V218H271" class="edge data" marker-end="url(#data-tip)"/><text x="170" y="211" text-anchor="middle" class="quiet">返回数值</text><circle cx="271" cy="218" r="5" fill="white" stroke="#515761"/><text x="89" y="240" text-anchor="middle" class="code">P[a] = 6</text><text x="270" y="240" text-anchor="middle" class="code">F.x</text><g class="traveller fetch-request"><circle r="9" fill="#dce7f1" stroke="#506b85"/><text x="0" y="4" text-anchor="middle" class="token-label">a</text></g><g class="traveller fetch-six"><circle r="9" fill="#efb549" stroke="#92621c"/><text x="0" y="4" text-anchor="middle" class="token-label">6</text></g></svg><p>推送由 P 发起；Q 写入 F.x 后通知同步槽。取数由 Q 发请求，P 读本地 a，再把 6 返回 Q。Q 写入 F.x 后通知同步槽。</p></figure></main><script src="architecture.js"></script><script src="../figure-size.js"></script></body></html>

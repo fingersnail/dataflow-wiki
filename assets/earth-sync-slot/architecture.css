@@ -1,0 +1,40 @@
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:75rem; padding:.4rem .15rem .65rem; color:#30343c; background:white; font:14px/1.4 system-ui,sans-serif}
+main {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.6rem; align-items:start}
+figure {margin:0; min-width:0}
+figure:first-child {align-self:start}
+figcaption {padding:.2rem 0 .4rem; border-bottom:1px solid #d4d7da; font-size:1rem; font-weight:620}
+figure svg {display:block; width:100%; height:auto; margin:.4rem 0}
+p {margin:0; color:#545963; font-size:.9rem}
+.defs {display:block; position:absolute; overflow:hidden}
+text {font:13px system-ui,sans-serif;fill:#30343c}
+text.unit {font-size:14px;font-weight:630}
+text.code {font-family:ui-monospace,monospace}
+text.quiet {font-size:12px;fill:#535963}
+text.value {font:650 16px ui-monospace,monospace;fill:#8a5b0e}
+.edge {fill:none;stroke-width:1.4;stroke-linejoin:round}
+.control,.structure {stroke:#444952}
+.data {stroke:#a16b19}
+.port {fill:#414854;stroke:white;stroke-width:.8}
+text.tiny {font:10px ui-monospace,monospace}
+.boundary {stroke:#89919a;stroke-width:1.15;fill:white}
+.part,.queue,.memory {stroke:#515761;fill:white;stroke-width:1.2}
+.memory {fill:#fcfaf6}
+.legend {display:flex;justify-content:flex-end;gap:1.2rem;color:#575d65;font-size:.85rem;flex-wrap:wrap}
+.legend span::before {content:"";display:inline-block;width:1.35rem;height:2px;background:#a16b19;vertical-align:middle;margin-right:.4rem}
+.legend span+span::before {background:#444952}
+@media(max-width:670px) {main {grid-template-columns:1fr} figure,figure:first-child {width:min(100%,27rem);justify-self:center} .legend {justify-content:flex-start} }
+
+.traveller {pointer-events:none}
+.token-label {font:600 12px system-ui,sans-serif}
+.push-six {transform:translate(322px,65px)}
+.push-signal {transform:translate(318px,99px)}
+.fetch-request {display:none}
+.fetch-six {transform:translate(271px,218px)}
+@media(max-width:420px) {
+  figure svg text {font-size:15px}
+  figure svg text.unit {font-size:16px}
+  figure svg text.quiet {font-size:14px}
+  figure svg text.tiny {font-size:12px}
+  figure svg .token-label {font-size:12px}
+}

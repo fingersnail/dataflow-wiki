@@ -24,6 +24,12 @@ links:
 
 EARTH (Efficient Architecture for Running THreads) groups sequential instructions into short threads called fibers. Fibers of one procedure activation share an activation frame, a block holding local data for that call. An execution unit (EU) runs ready fibers, while a synchronization unit (SU) handles signals and communication. Suppose a fiber must add a remote 6 to a local 4. Its EU can execute other ready work while those values travel. [Theobald, dissertation, ch. 4](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=96)
 
+## Nodes, queues and activation frames
+
+![From a remote write on P to dispatch of a consumer on Q.](@asset/earth-sync-slot/architecture.en.html?instance=earth-architecture)
+
+Follow a push from node P to node Q. The request enters P’s event queue and crosses the interconnect to Q’s synchronization unit. On Q, the value stays in the local activation frame. A descriptor in the ready queue identifies the fiber that can execute. The two close-ups trace the paths taken by data and events. [Theobald, §4.2, Figure 4.11](https://www.collectionscanada.gc.ca/obj/s4/f2/dsk1/tape7/PQDD_0024/NQ50269.pdf#page=116)
+
 ## From producer to ready queue
 
 P is the producer node and Q the consumer node. C is the fiber on Q that will read both values. A split-phase transfer lets P submit a request now and Q complete the deposit later. The sender can finish after issuing the request. The destination counts a synchronization event only after depositing the data. A sync slot holds the current count, reset count and fiber entry point. A ready-queue entry identifies code and frame. The operands stay in node memory.

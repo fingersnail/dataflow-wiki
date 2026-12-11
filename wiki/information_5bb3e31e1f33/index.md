@@ -24,6 +24,12 @@ links:
 
 EARTH（Efficient Architecture for Running THreads）把一段可连续执行的指令编成一个短线程，称为 fiber。一次过程调用的多个 fiber 共用激活帧，即为本次调用保存局部数据的一块存储。执行单元 EU 顺序运行已就绪的 fiber，同步单元 SU 处理信号和通信。假如一个 fiber 要把远程产生的 6 和本地产生的 4 相加，EU 在数据到齐前可以运行就绪队列里其他工作。[Theobald，学位论文，第 4 章](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=96)
 
+## 节点、队列与激活帧
+
+![从 P 的远程写入到 Q 的消费者派发。](@asset/earth-sync-slot/architecture.zh.html?instance=earth-architecture)
+
+从节点 P 到节点 Q 追踪一次推送：请求先进入 P 的事件队列，跨互连交付到 Q 的同步单元。再看 Q 内的两条返回路径。值留在本地激活帧里，能运行哪个 fiber 则由就绪队列中的描述符给出。下面把数值通路和事件通路分别展开。[Theobald，§4.2，图 4.11](https://www.collectionscanada.gc.ca/obj/s4/f2/dsk1/tape7/PQDD_0024/NQ50269.pdf#page=116)
+
 ## 从生产者到就绪队列
 
 教学例中，生产节点 P 向消费节点 Q 发起分阶段传送：P 先提交请求，Q 稍后完成数据存放。消费者 C 是将在 Q 上读这两个值的 fiber。发起请求后它可以结束，接收端在数据写入后才计入一次同步。同步槽存放当前计数、复位数及对应 fiber 的入口。就绪队列保存足以找到指令与帧的引用，操作数留在节点内存中。
