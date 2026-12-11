@@ -20,6 +20,8 @@
 
 当前前端入口为仓库根目录的 `index.html`。资源阅读链接使用 `?page=wiki&id=…` 或 `?page=resources&id=…`，附加 `lang=en` 可直接分享英文版。选中文字后点击 AI 按钮会派发可取消的窗口事件 `dataflow:explain`。宿主可从 `event.detail` 读取 `resource_id`、`quote`、`language`、`revision` 和 `anchor`，并在接管请求时调用 `event.preventDefault()`。
 
+无脚本阅读可用 `uv run flask --app scripts.preview_wiki_reader run --port 18444` 在本机预览。在浏览器中禁用 JavaScript 后，打开 `http://127.0.0.1:18444/?page=wiki&id=<词条ID>&lang=zh`。从中文或英文 Wiki 目录进入正文，再按图注打开素材并操作其步骤。只读目录按请求读取当前工作树中的双语 Markdown，词条发布后自动出现。页面使用与索引相同的文件头与资源 ID；PNG、SVG 等图片就地呈现，HTML 图的图注链接到原素材并保留引用中的步骤片段。
+
 从实际使用入口检查本次改变的行为。例如，调整图表引用时，在 Dev 中打开包含该引用的词条，实际打开并操作图表，同时核对静态说明和缺失引用的报错。修改词条内容时按《Wiki 条目编写规范》送交独立评审。根据改动影响选择测试范围，保留需要复核的结果。
 
 在 Dev 将验证过的改动按路径提交，记下提交号，再从 Release 执行 `git merge --ff-only <提交号>`。遇到冲突或分叉，先查清相应文件和提交的归属。远端与托管服务配置后，从 Release 推送并核对公开页面。交付时分别说明本地 Release、远端和公开站点实际完成到哪一步。
