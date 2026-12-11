@@ -4,16 +4,17 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:10:43Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:22:16Z'
+  updated_at: '2026-12-11T12:10:44Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
     - https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf
+    - https://www.cs.tufts.edu/comp/150CMP/papers/dataflow-johnston-acm04.pdf
   related: ["information_8f7096e24c31","paper_d16ca2df2517"]
   derived_from: []
   supersedes: []
@@ -31,11 +32,13 @@ links:
 
 ![让加法节点触发一次，沿回边送回令牌，再试着在 C 取走旧结果之前触发第二次。虚线 ACK（确认）箭头向 P 归还许可。](@asset/static-feedback/steps.zh.html?instance=static-feedback)
 
-第一次触发后，R 可以先取走自己的 2 并回送，外部也可以送入 3。此时 P 已经有了下一次需要的 3 和 2，可是发往 C 的弧上仍有旧值 2。如果现在尝试触发 P，图中四个数据槽都保持原状。待 C 取走 2，P 才能把下一轮的 5 写到同一个位置。这个手算例子按普通算子的规则绘制，每次触发消耗所有必需输入，并向每条输出弧发一个令牌。条件门有各自的规则。
+第一次触发后，R 可以先取走自己的 2 并回送，外部也可以送入 3。此时 P 已经有了下一次需要的 3 和 2，可是发往 C 的弧上仍有旧值 2。如果现在尝试触发 P，图中四个数据槽都保持原状。待 C 取走 2，P 才能把下一轮的 5 写到同一个位置。这个手算例子按普通算子的规则绘制，每次触发消耗所有必需输入，并向每条输出弧发一个令牌。条件门有各自的规则。[Dennis 与 Misunas，初等模型的触发条件，第 126 页](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1)
 
 ## P 怎么知道远端的槽已经空了？
 
-在图的抽象规则中，输入弧都有令牌、输出弧都为空，P 就具备触发条件。在一种机器实现中，消费者取走令牌时沿反方向发送**确认信号**，把该槽的使用许可还给生产者。P 发出结果时用掉许可，下一次须等每条输出弧的许可都已返回。图中实线回边携带参加加法的数值，虚线确认只报告 `y` 槽可再次使用。为单独观察这条确认，例中其余空位许可在相应槽腾空时立即可用。
+在图的抽象规则中，输入弧都有令牌、输出弧都为空，P 就具备触发条件。在一种机器实现中，消费者取走令牌时沿反方向发送**确认信号**，把该槽的使用许可还给生产者。P 发出结果时用掉许可，下一次须等每条输出弧的许可都已返回。[Johnston 等，反向确认弧，第 6–7 页](https://www.cs.tufts.edu/comp/150CMP/papers/dataflow-johnston-acm04.pdf#page=6)
+
+图中实线回边携带参加加法的数值，虚线确认只报告 `y` 槽可再次使用。为单独观察这条确认，例中其余空位许可在相应槽腾空时立即可用。
 
 | 快照 | x | 回边 v | 去 R 的 r | 去 C 的 y | P 收到的 y 空位许可 |
 | --- | --- | --- | --- | --- | --- |
