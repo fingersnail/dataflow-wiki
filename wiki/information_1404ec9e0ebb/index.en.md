@@ -5,16 +5,16 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:21:18.060Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:31:58.629Z"
+  updated_at: "2026-12-11T11:30:23.349Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
-    - https://www.capsl.udel.edu/~ggao/gao-cv-march-2014.pdf
+    - https://www.eecis.udel.edu/~pollock/vita-2013.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
   supersedes: []
@@ -22,23 +22,29 @@ links:
 
 # CARE, the Compiler Aided Reorder Engine
 
-CARE investigates how to reduce the work of finding ready instructions in an out-of-order scheduling window. The compiler groups one or more instructions suited to uninterrupted execution into a strand and describes the required order among strands. Hardware then tests the candidate strands’ external operands and control and memory prerequisites before issuing a group. The primer describes this division in sections 2.3.1 and 2.3.5 (pp. 127–148).
+The Compiler Aided Reorder Engine (CARE) divides the work of finding ready instructions between the compiler and the processor. The compiler groups one or more instructions suited to uninterrupted execution into a strand and records dependencies between strands. At run time the processor checks each candidate’s external operands and its control and memory prerequisites before selecting a strand to issue. Gao and Dennis describe this division in *Dataflow Model of Computation*, §§2.3.1 and 2.3.5.
 
 ## What does the compiler already know?
 
-A loads x, C uses it to compute 2x, and independent B calculates u+1. A load may take a long time, so A and C occupy different strands. Only A→C constrains this partial order. Code alone cannot decide whether B or C will finish first. Eligibility in the figure assumes execution resources are available.
+Suppose memory holds x=5 and register input u=3 is ready. A loads x, C uses the loaded value to compute 2×x, and B independently computes u+1. The compiler places them in three strands and records A→C. Once A issues its load, B can issue at any time. C must wait for the load to return. Assume the control and memory prerequisites are satisfied and execution resources are available.
 
-![Vary load completion and inspect which strand can issue.](@asset/care-strand-window/trace.en.html?instance=care-strand-window)
+Both paths in the figure and table begin at the common start. Compare the two rows labelled “A returns x” to see whether B has already run. Then follow either path to the join. The compile-time dependence stays the same throughout.
 
-| Event | Compiler’s prerequisites | Eligible at run time | Available values |
+![Which strands can issue when the load returns x=5? Choose whether the load returns before or after B runs.](@asset/care-strand-window/trace.en.html?instance=care-strand-window)
+
+| Event | Fixed compile-time dependence | Strands eligible to issue now | Known values and completed results |
 | --- | --- | --- | --- |
-| Issue the load | A: load x · B: u+1 · C: 2x | B | u=3 |
-| Load returns first | C ← A | B, C | x=5 |
-| Issue B first | C ← A | — | B=4 |
-| Complete remaining strands | C ← A | — | B=4 · C=10 |
+| Common start · A has issued its load | A → C · B independent | B | u=3 |
+| Early ① · A returns x | A → C · B independent | B, C | u=3 · x=5 |
+| Early ② · execute C | A → C · B independent | B | u=3 · x=5 · C=10 |
+| Late ① · execute B first | A → C · B independent | — | u=3 · B=4 |
+| Late ② · A returns x | A → C · B independent | C | u=3 · x=5 · B=4 |
+| Join · execute the remaining strand | A → C · B independent | — | u=3 · x=5 · B=4 · C=10 |
 
 ## What does the window actually check?
 
-The scoreboard tests the external register values required by a candidate strand. The computation structure register file (CSRF) tracks dynamic control and memory precedence. For example, moving a possibly aliasing store ahead of A can change the value read even without a register dependence. Grouping reduces the number of instructions that need separate issue decisions, but a longer strand may hold back work that could otherwise start early.
+The scoreboard checks the external register values a candidate strand needs. The computation structure register file (CSRF) tracks the dynamic state of control and memory dependencies. For example, if an earlier store might write x, the scheduler must account for its ordering relative to A. Register readiness alone cannot determine which value A will read. Grouping instructions reduces the number of issue decisions. A longer group can also delay work that could otherwise start earlier.
 
-Gao and Dennis (sections 2.3.1 and 2.3.7) report simulation of stranded code and compilation experiments on SPECint2000. [Gao's list of doctoral projects, p. 8](https://www.capsl.udel.edu/~ggao/gao-cv-march-2014.pdf#page=8) identifies Andrés Márquez's dissertation and year. Its experimental appendix was unavailable for independent verification of configurations and performance figures. The values 4 and 10 are hand-computed results.
+Gao and Dennis, *Dataflow Model of Computation*, §§2.3.1 and 2.3.7, describe simulations of stranded code and experiments compiling SPECint2000 programs into strands automatically. The bibliographic notes for §2.3 date Andrés Márquez’s dissertation to 2004. In her list of doctoral committees at the University of Delaware, Lori Pollock records Márquez’s project as *The Multistrand Architecture*, January 2004. [Pollock’s CV, PDF p. 17](https://www.eecis.udel.edu/~pollock/vita-2013.pdf#page=17)
+
+The values 4 and 10 in the example come from 3+1 and 2×5. The simulation configurations and performance figures in the original dissertation’s experimental appendix have yet to be independently verified.
