@@ -3,28 +3,39 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 .route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-</style><main><h1>Systolic arrays</h1><nav aria-label="Select state"><a href="#beat0">1 · Beat 0</a>
+.route .first{border-color:#226e50;background:#e5f5ec}.route .second{border-color:#805018;background:#fff2dc}.route .idle{border-color:#b4c1be;background:#f4f6f5}
+</style><main><h1>Systolic arrays</h1><p>A moves right →. B moves down ↓. Each cell keeps its own sum.</p><nav aria-label="Select state"><a href="#beat0">1 · Beat 0</a>
 <a href="#beat1">2 · Beat 1</a>
 <a href="#beat2">3 · Beat 2</a>
 <a href="#beat3">4 · Beat 3</a>
 <a href="#beat4">5 · Beat 4</a></nav>
-<section id="beat0" tabindex="-1"><h2>1 · Beat 0</h2><div class="route"><div><small>PE(0,0)</small><b>0</b></div>
-<div><small>PE(0,1)</small><b>0</b></div>
-<div><small>PE(1,0)</small><b>0</b></div>
-<div><small>PE(1,1)</small><b>0</b></div></div><p>Clear all four sums.</p><a href="#beat1">Next step →</a></section>
-<section id="beat1" tabindex="-1"><h2>2 · Beat 1</h2><div class="route"><div><small>PE(0,0)</small><b>5</b></div>
-<div><small>PE(0,1)</small><b>0</b></div>
-<div><small>PE(1,0)</small><b>0</b></div>
-<div><small>PE(1,1)</small><b>0</b></div></div><p>The upper left receives 1×5.</p><a href="#beat2">Next step →</a></section>
-<section id="beat2" tabindex="-1"><h2>3 · Beat 2</h2><div class="route"><div><small>PE(0,0)</small><b>19</b></div>
-<div><small>PE(0,1)</small><b>6</b></div>
-<div><small>PE(1,0)</small><b>15</b></div>
-<div><small>PE(1,1)</small><b>0</b></div></div><p>The three products are 2×7, 1×6 and 3×5.</p><a href="#beat3">Next step →</a></section>
-<section id="beat3" tabindex="-1"><h2>4 · Beat 3</h2><div class="route"><div><small>PE(0,0)</small><b>19</b></div>
-<div><small>PE(0,1)</small><b>22</b></div>
-<div><small>PE(1,0)</small><b>43</b></div>
-<div><small>PE(1,1)</small><b>18</b></div></div><p>Add 2×8 at upper right, 4×7 at lower left and 3×6 at lower right.</p><a href="#beat4">Next step →</a></section>
-<section id="beat4" tabindex="-1"><h2>5 · Beat 4</h2><div class="route"><div><small>PE(0,0)</small><b>19</b></div>
-<div><small>PE(0,1)</small><b>22</b></div>
-<div><small>PE(1,0)</small><b>43</b></div>
-<div><small>PE(1,1)</small><b>50</b></div></div><p>Add 4×8 at lower right to complete the matrix.</p><a href="#beat0">Start again</a></section></main></html>
+<section id="beat0" tabindex="-1"><h2>Beat 0</h2><div class="route">
+<div class="idle"><small>PE(0,0)</small><span>Hold</span><b>0</b></div>
+<div class="idle"><small>PE(0,1)</small><span>Hold</span><b>0</b></div>
+<div class="idle"><small>PE(1,0)</small><span>Hold</span><b>0</b></div>
+<div class="idle"><small>PE(1,1)</small><span>Hold</span><b>0</b></div>
+</div><p>All four sums start at zero.</p><a href="#beat1">Next beat →</a></section>
+<section id="beat1" tabindex="-1"><h2>Beat 1</h2><div class="route">
+<div class="first"><small>PE(0,0)</small><span>First product</span><b>0 + 1×5 = 5</b></div>
+<div class="idle"><small>PE(0,1)</small><span>Hold</span><b>0</b></div>
+<div class="idle"><small>PE(1,0)</small><span>Hold</span><b>0</b></div>
+<div class="idle"><small>PE(1,1)</small><span>Hold</span><b>0</b></div>
+</div><p>Next beat, 1 goes right and meets 6, and 5 goes down and meets 3. The upper left receives the next boundary pair, 2 and 7.</p><a href="#beat2">Next beat →</a></section>
+<section id="beat2" tabindex="-1"><h2>Beat 2</h2><div class="route">
+<div class="second"><small>PE(0,0)</small><span>Second product</span><b>5 + 2×7 = 19</b></div>
+<div class="first"><small>PE(0,1)</small><span>First product</span><b>0 + 1×6 = 6</b></div>
+<div class="first"><small>PE(1,0)</small><span>First product</span><b>0 + 3×5 = 15</b></div>
+<div class="idle"><small>PE(1,1)</small><span>Hold</span><b>0</b></div>
+</div><p>The upper right and lower left start. The upper left adds its second product.</p><a href="#beat3">Next beat →</a></section>
+<section id="beat3" tabindex="-1"><h2>Beat 3</h2><div class="route">
+<div class="idle"><small>PE(0,0)</small><span>Hold</span><b>19</b></div>
+<div class="second"><small>PE(0,1)</small><span>Second product</span><b>6 + 2×8 = 22</b></div>
+<div class="second"><small>PE(1,0)</small><span>Second product</span><b>15 + 4×7 = 43</b></div>
+<div class="first"><small>PE(1,1)</small><span>First product</span><b>0 + 3×6 = 18</b></div>
+</div><p>The lower right starts. The upper right and lower left finish, and the upper left holds 19.</p><a href="#beat4">Next beat →</a></section>
+<section id="beat4" tabindex="-1"><h2>Beat 4</h2><div class="route">
+<div class="idle"><small>PE(0,0)</small><span>Hold</span><b>19</b></div>
+<div class="idle"><small>PE(0,1)</small><span>Hold</span><b>22</b></div>
+<div class="idle"><small>PE(1,0)</small><span>Hold</span><b>43</b></div>
+<div class="second"><small>PE(1,1)</small><span>Second product</span><b>18 + 4×8 = 50</b></div>
+</div><p>The lower right finishes with 18+4×8=50.</p><a href="#beat0">Start again</a></section></main></html>
