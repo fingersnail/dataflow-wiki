@@ -24,6 +24,8 @@ links:
 
 Dennis and Misunas proposed a processor in 1975 that executes programs according to data dependencies. An **instruction cell** holds an opcode, destination addresses and incoming operands. Suppose a multiply and a subtract both need the value 5. Which components have to know where it goes? A forwarding instruction exposes the different jobs of the network selecting an operation unit and the network delivering its result. [Catalogued paper](paper_d16ca2df2517)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## From one value to two operand registers
 
 Let multiply cell M accept a left input and subtract cell S a right input. L and R are operand registers of instruction cells in memory. Both can receive a value. Assume all data inputs of IDENT, M and S are ungated. A unary identity instruction, IDENT, forwards 5 to destinations M.L and S.R. In the basic processor a unary arithmetic packet can specify two destinations, while a binary arithmetic packet names one. The forwarding cell makes this particular fan-out implementable. [Original paper, Figs. 3, 5 and 10, packet formats on p. 130](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5)

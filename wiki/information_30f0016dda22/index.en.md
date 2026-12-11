@@ -27,6 +27,8 @@ links:
 
 The Scientific Processing Unit (SPU) from the Institute of Computing Technology maps a scientific kernel’s dataflow graph onto processing elements (PEs). A context is one execution of that graph on a particular set of inputs. A multiply and an add can stay mapped to their PEs across successive independent inputs. [Ye et al., abstract](https://doi.org/10.1007/s42514-019-00015-7) and [§3.2, Fig. 3, p. 181](https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/3).
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## Where do data and instructions go at launch?
 
 The host CPU configures a direct memory access (DMA) controller to transfer blocks between off-chip memory and on-chip scratchpad memory (SPM). The data buffer (Dbuf) holds inputs and results. The configuration buffer (Cbuf) holds instructions and initial local register values for the PEs. On a start request from the CPU, the microcontroller (MicC) distributes the Cbuf contents to their assigned PEs over the on-chip network. [Ye et al., §3.1, Fig. 2, pp. 180–181](https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/2) · [Article text](https://www.academia.edu/98365918/Applying_CNN_on_a_scientific_application_accelerator_based_on_dataflow_architecture)

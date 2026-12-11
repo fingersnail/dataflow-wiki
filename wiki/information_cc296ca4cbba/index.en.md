@@ -24,6 +24,8 @@ links:
 
 A spatial dataflow processor maps operations to processing elements (PEs) and routes intermediate values to their consumers. In Plasticine, pattern compute units (PCUs) execute pipelined operations, while pattern memory units (PMUs) generate addresses and access local scratchpads. Scalar, vector and control networks carry values or signals between units. Evaluating a mapping therefore requires separate accounts for compute, communication and input traffic. [Prabhakar et al., §§3.1–3.3 and Figs. 3–5](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## Which intermediate values cross the link?
 
 Four input words a, b, c and d produce one result. The two adds produce u = a + b and v = c + d. The multiply takes both intermediates and produces w = u × v. For inputs (2, 3, 4, 2), the adds produce 5 and 6 and the multiply produces 30. The whole graph requires two adds, one multiply and four input words per result.

@@ -27,6 +27,8 @@ links:
 
 DynAX (Dynamically Adaptive X-Stack) was an exascale runtime software research project led by ET International. SWARM occupies the runtime layer in its software stack, scheduling work between the application and the underlying system. A **codelet** is a small piece of work the runtime can schedule. A program can specify its input dependencies and identify a successor to receive control when it finishes. [DynAX project overview](https://modelado.org/DynAX) · [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## Which codelet runs next, and which tile does it handle?
 
 A SWARM chain identifies its successor with two pointers. `NEXT` specifies the successor codelet. `NEXT_THIS` points to the context for this execution of that successor. Suppose a caller asks a task to sum 2 and 5 from tile A and supplies `NEXT = FinishTile` and `NEXT_THIS = ctxA`. Here ctxA points to the context holding the locations of A’s output and temporary buffer. The caller can reuse FinishTile for another tile by passing a different context. [Suetterlein, §6.1.1, printed pp. 92–93](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [Arteaga Molina, §2.2.3, printed p. 31](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)

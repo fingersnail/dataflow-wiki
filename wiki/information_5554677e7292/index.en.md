@@ -26,6 +26,8 @@ links:
 
 The Dataflow Processing Unit (DPU) at the Institute of Computing Technology groups instructions into coarse-grained nodes. Edges between nodes express data dependencies. Instructions inside a node tell its processing element (PE) how to perform the computation. Fan and colleagues describe the baseline DPU before introducing their low-precision design. The host sends start and mapping information to a microcontroller (MCU), which configures direct memory access (DMA) transfers and starts a two-dimensional PE array. On-chip scratchpad memory (SPM) holds instructions and data. Each PE loads data and executes its mapped node. [Fan et al., §2.3, Fig. 2, pp. 46–47](https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.202111275.pdf#page=5)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## When can a block instance be dispatched?
 
 Map one multiply followed by one add to the same PE. For this instance the predecessors write 3 and 4 to SPM input locations A and B, while location K supplies the addend 2. Output location out starts empty. The teaching scheduler makes the block eligible when all three inputs are valid. A late B keeps the instance waiting even if the PE is idle. Once B arrives, 3, 4 and 2 are available in local SPM and the instance can be selected. There is no product yet.

@@ -27,6 +27,8 @@ links:
 
 中科院计算所团队提出的 Scientific Processing Unit（SPU）面向科学计算，将计算核的数据流图映射到一组处理单元（PE）。上下文是这张图在一组具体输入上的一次完整执行。图中的乘法和加法可以驻留在各自的 PE，多组独立输入分别流经同一组运算。[叶晓春等，论文摘要](https://doi.org/10.1007/s42514-019-00015-7)；[§3.2，图 3，印刷页 181](https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/3)。
 
+[独立图文页（含静态机制图和分步示例）](index.html)
+
 ## 启动时，数据和指令分别装到哪里？
 
 主控 CPU 配置直接存储器访问（DMA）控制器，由 DMA 在片外主存和片上暂存存储器（SPM）之间成批搬运。SPM 中的数据缓冲 Dbuf 保存输入和结果；配置用的 Cbuf 保存将要分发给 PE 的指令和局部寄存器初值。CPU 请求启动后，微控制器 MicC 通过片上网络把 Cbuf 中的内容装入目标 PE。[叶晓春等，§3.1，图 2，印刷页 180–181](https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/2) · [同文正文](https://www.academia.edu/98365918/Applying_CNN_on_a_scientific_application_accelerator_based_on_dataflow_architecture)

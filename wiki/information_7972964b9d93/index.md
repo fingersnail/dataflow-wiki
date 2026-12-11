@@ -27,6 +27,8 @@ links:
 
 DynAX（Dynamically Adaptive X-Stack）是 ET International 牵头的超大规模计算运行时软件研究项目。SWARM 位于其软件栈的运行时层，在应用程序与底层系统之间安排工作。一个 **codelet** 是运行时可调度的一小段工作。程序可以写明它依赖哪些输入，也可以指定它完成时把控制权交给哪个后继。[DynAX 项目介绍](https://modelado.org/DynAX) · [Arteaga Molina，§2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
+[独立图文页（含静态机制图和分步示例）](index.html)
+
 ## 后继是谁？这次调用处理哪一块数据？
 
 SWARM 的 chain 用一对指针描述后继：`NEXT` 指定后继 codelet，`NEXT_THIS` 指向供这次后继执行使用的上下文。设调用者要求对块 A 的 2 和 5 求和，指定 `NEXT = FinishTile`、`NEXT_THIS = ctxA`。这里 ctxA 指向块 A 的上下文，其中记录了结果位置和临时缓冲区。同一段 FinishTile 代码用于另一块时，调用者可以传入另一份上下文。[Suetterlein，§6.1.1，印刷页 92–93](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [Arteaga Molina，§2.2.3，印刷页 31](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)

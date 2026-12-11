@@ -24,6 +24,8 @@ links:
 
 Monsoon, a dataflow multiprocessor developed by MIT and Motorola, can run two calls to the same subtraction concurrently. Suppose the right operand, 3, arrives early in the first call. Where can the machine find it after the other call starts? The **Explicit Token Store** (ETS) allocates a block of working storage, an activation frame, to each call. The compiler assigns the subtraction an offset in that block. The frame pointer on a token selects the waiting place for this invocation. [Papadopoulos and Culler, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 Memory and communication delays make it difficult for a compiler to predict which operand will arrive first. Monsoon divides this problem in two. The compiler selects a slot offset before execution, and the runtime allocates a frame when a call starts. The processor decides whether it can execute the operation only when a token actually arrives at that frame. A delayed call can therefore wait while a token for a different call advances. [Papadopoulos and Culler, motivation and ETS model](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
 ## How does one instruction address two slots?

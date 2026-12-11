@@ -24,6 +24,8 @@ links:
 
 Monsoon 是 MIT 与 Motorola 研制的数据流多处理机。假设两次调用都在算 `左值 − 右值`，第一次调用的右值 3 提早到达。机器怎样在另一次调用也开始后找回这个 3？**显式令牌存储**（Explicit Token Store，ETS）给每次调用分配一块工作存储，称为激活帧。编译器为这条减法指定帧内偏移，处理器凭令牌里的帧指针找到这一次减法等待的位置。[Papadopoulos 与 Culler，§2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
+[独立图文页（含静态机制图和分步示例）](index.html)
+
 编译器很难预知一次访存或通信要多久，因此也难预知哪一侧的操作数先到。Monsoon 把两项决定分开。编译器提前选好槽的偏移量，运行时在调用开始时分配帧。等令牌真的到达，处理器才根据槽的状态决定这次能不能算。一个调用迟迟等不到数据时，另一个调用的令牌仍可推进。[Papadopoulos 和 Culler 对设计动机及 ETS 的说明](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
 ## 同一条指令怎样找到两个槽？

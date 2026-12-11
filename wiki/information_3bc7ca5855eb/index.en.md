@@ -26,6 +26,8 @@ links:
 
 EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. Its compiled graphs can connect nodes by strongly connected arcs to form a block. During block execution on one PE, eligible internal nodes have exclusive access to execution there and intermediates can stay in registers. The arc denotes an execution convention that applies even to a one-way producer–consumer edge. [Sakai et al., EMC-R paper, §2.2](https://doi.org/10.1145/74926.74931)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## Why can a two-step chain form a block?
 
 Take a subgraph computing `u=x+1, v=2u`. Only x comes from outside and both constants are ready. Grouping the operations lets the add enable the multiply in a local sequence. With an ordinary arc, the same 5 travels as a packet to a separately enabled instruction. The middle two rows show alternative mappings of the same computation.

@@ -1,0 +1,19 @@
+@import "./system-views/view.css";
+
+body.standalone-article,
+body.standalone-article:has(.system-view) {
+  box-sizing:border-box;max-width:54rem;margin:auto;padding:1rem;
+  background:white;color:#292a30;font:1rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere
+}
+.standalone-article h1,.standalone-article h2,.standalone-article h3 {line-height:1.25}
+.standalone-article table {border-collapse:collapse}
+.standalone-article th,.standalone-article td {padding:.35rem .5rem;border:1px solid #c7c9cf;text-align:start;vertical-align:top}
+.standalone-article pre {max-width:100%;overflow-x:auto}
+.standalone-article .trace-table,.standalone-article .budget {overflow-x:auto}
+.article-figure {margin:1rem 0 1.4rem;padding:0}
+.article-figure iframe {display:block;width:100%;border:0}
+.article-figure .system-view {max-width:100%;margin:.25rem 0}
+.article-figure figcaption {font-size:.92rem;color:#484c55}
+.article-figure .figure-links {display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.25rem 0}
+.figure-links a {font-size:.9rem;text-underline-offset:.16em}
+.figure-links [hidden] {display:none}

@@ -24,6 +24,8 @@ links:
 
 Plasticine is a Stanford reconfigurable spatial accelerator for parallel patterns such as map and reduce. The compiler assigns arithmetic to pattern compute units (PCUs), on-chip storage and access to pattern memory units (PMUs), and routes values between them. For the sum of four integer squares, input batches can enter a pipeline while the reduction carries a partial sum across batches. [Prabhakar et al., ISCA 2017, sections 2–4](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## Where does the sum of squares run?
 
 The host prepares input and output addresses, loads a compiled configuration and launches the kernel. On-chip control advances loop counters and transfers. Suppose a PMU stages the off-chip input and can serve an adjacent pair in parallel. The vector network delivers the pair to PCU lanes. A multiply stage squares each lane, and a reduction stage combines values. Two logical lanes keep the trace small. Pipeline fill cycles are omitted.

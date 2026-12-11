@@ -25,6 +25,8 @@ links:
 
 Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好的电路。MaxJ 是描述硬件设计的语言。开发者用它写出内核的运算关系和流接口，MaxCompiler 据此构建流水电路。主机程序配置引擎并发起运行，管理器连接主机与内核的数据流，内核对流里的值执行运算。 [MaxCompiler 2009.1 教程，§§1.1–1.3](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
 
+[独立图文页（含静态机制图和分步示例）](index.html)
+
 ## 两个向量怎样穿过引擎？
 
 主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。Imperial 的 Vector Sum Example 给出了向量求和的构建、主机运行及仿真入口。 [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)

@@ -25,6 +25,8 @@ links:
 
 A Maxeler dataflow engine runs a configured circuit on a field-programmable gate array (FPGA). MaxJ is a language for describing hardware designs. Developers use it to specify kernel operations and stream interfaces, from which MaxCompiler builds a pipeline. The host configures the engine and starts a run, the manager connects the host and kernel streams, and the kernel operates on the values they carry. [MaxCompiler 2009.1 tutorial, §§1.1–1.3](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
 
+[Illustrated article with static diagrams and step-by-step examples](index.en.html)
+
 ## How do two vectors pass through the engine?
 
 The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. Imperial’s Vector Sum Example provides build, host execution and simulation instructions. [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
