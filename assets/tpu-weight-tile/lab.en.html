@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="680"><meta name="dataflow-figure-height-narrow" content="620">
 <title>Cross the 256-position tile boundary</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p><form><label>Input width K<select id="k"><option value="256">256</option><option value="255">255</option><option value="257">257</option><option value="512">512</option></select></label>
 <label>Activation rows M<select id="m"><option value="1">1</option><option value="4">4</option><option value="8">8</option></select></label>
-<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p><table><thead><tr><th scope="col">Input width K</th><th scope="col">Activation rows M</th><th scope="col">Weight tiles</th><th scope="col">Occupied / available positions</th><th scope="col">Useful MACs</th><th scope="col">Partial dot products per output</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript>
+<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p><table><thead><tr><th scope="col">Input width K</th><th scope="col">Activation rows M</th><th scope="col">Weight tiles</th><th scope="col">Occupied / available positions</th><th scope="col">Useful MACs</th><th scope="col">Partial dot products per output</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -15,6 +19,7 @@ const K=Number(value("k")), M=Number(value("m")), N=256;
   const tiles=Math.ceil(K/256);
   const readings=[tiles,K*N+"/"+(tiles*256*N),M*K*N,tiles];
   const names = ["权重块~Weight tiles", "占用位置 / 可用位置~Occupied / available positions", "有效 MAC~Useful MACs", "部分点积 / 输出~Partial dot products per output"] ;
+  drawLabFigure({K,M,N,tiles});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

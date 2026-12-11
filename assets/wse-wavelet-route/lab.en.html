@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="630"><meta name="dataflow-figure-height-narrow" content="530">
 <title>Route and dispatch two same-color wavelets</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><form><label>Destination port<select id="port"><option value="RAMP">RAMP</option><option value="EAST">EAST</option></select></label>
 <label>Dispatch budget<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><table><thead><tr><th scope="col">Destination port</th><th scope="col">Dispatch budget</th><th scope="col">Forwarded east</th><th scope="col">Local pending payloads</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript>
+<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.</p><table><thead><tr><th scope="col">Destination port</th><th scope="col">Dispatch budget</th><th scope="col">Forwarded east</th><th scope="col">Local pending payloads</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -17,6 +21,7 @@ const payloads=[42,17], local=value("port")==="RAMP";
   for (let n=0;n<Number(value("budget")) && pending.length;n++) global=pending.shift();
   const readings=[local?0:payloads.length,"["+pending.join(",")+"]",global];
   const names = ["向东转发~Forwarded east", "本地待处理载荷~Local pending payloads", "global"] ;
+  drawLabFigure({payloads,local,pending,global,budget:Number(value("budget"))});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

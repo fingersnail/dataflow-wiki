@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="700"><meta name="dataflow-figure-height-narrow" content="590">
 <title>Change the fetch target and device placement</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>CPU input x=[2,3] holds two float32 values. Independent operations compute u=2x and v=x+1, then z=u+v. Place only v on the selected device. Other operators stay on CPU. Count explicit tensor edges with no fusion or constant traffic.</p><form><label>Fetch target<select id="fetch"><option value="z">z</option><option value="u">u</option></select></label>
 <label>Device of v<select id="dev"><option value="GPU">GPU</option><option value="CPU">CPU</option></select></label>
-<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><p>CPU input x=[2,3] holds two float32 values. Independent operations compute u=2x and v=x+1, then z=u+v. Place only v on the selected device. Other operators stay on CPU. Count explicit tensor edges with no fusion or constant traffic.</p><table><thead><tr><th scope="col">Fetch target</th><th scope="col">Device of v</th><th scope="col">Required nodes</th><th scope="col">Cross-device edges</th><th scope="col">Bytes transferred</th><th scope="col">Fetched tensor</th></tr></thead><tbody><tr><td>z</td><td>GPU</td><td>x,u,v,z</td><td>2</td><td>16</td><td>[7,10]</td></tr><tr><td>u</td><td>GPU</td><td>x,u</td><td>0</td><td>0</td><td>[4,6]</td></tr><tr><td>z</td><td>CPU</td><td>x,u,v,z</td><td>0</td><td>0</td><td>[7,10]</td></tr></tbody></table></noscript>
+<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>CPU input x=[2,3] holds two float32 values. Independent operations compute u=2x and v=x+1, then z=u+v. Place only v on the selected device. Other operators stay on CPU. Count explicit tensor edges with no fusion or constant traffic.</p><table><thead><tr><th scope="col">Fetch target</th><th scope="col">Device of v</th><th scope="col">Required nodes</th><th scope="col">Cross-device edges</th><th scope="col">Bytes transferred</th><th scope="col">Fetched tensor</th></tr></thead><tbody><tr><td>z</td><td>GPU</td><td>x,u,v,z</td><td>2</td><td>16</td><td>[7,10]</td></tr><tr><td>u</td><td>GPU</td><td>x,u</td><td>0</td><td>0</td><td>[4,6]</td></tr><tr><td>z</td><td>CPU</td><td>x,u,v,z</td><td>0</td><td>0</td><td>[7,10]</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -20,6 +24,7 @@ const parents={x:[],u:["x"],v:["x"],z:["u","v"]}, target=value("fetch");
   const x=[2,3], tensor=x.map(a=>target==="u"?2*a:2*a+a+1);
   const readings=[[...needed].join(","),edges,edges*x.length*4,"["+tensor.join(",")+"]"];
   const names = ["参与的节点~Required nodes", "跨设备数据边~Cross-device edges", "传输字节~Bytes transferred", "取值~Fetched tensor"] ;
+  drawLabFigure({parents,target,needed,dev,edges,tensor,x});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

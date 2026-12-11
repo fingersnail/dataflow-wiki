@@ -12,6 +12,7 @@ function matrix(id) {
 function draw() {
   const result = get("result");
   result.replaceChildren();
+  get("lab-figure").replaceChildren();
   get("error").textContent = "";
   get("metrics").textContent = "";
   get("foot").textContent = "";
@@ -40,9 +41,12 @@ function draw() {
       header.append(col);
     }
     const body = table.createTBody();
+    const grid = [];
     let active = 0;
     let macs = 0;
     for (let i = 0; i < R; i++) {
+      const cells = [];
+      grid.push(cells);
       const row = body.insertRow();
       const h = document.createElement("th");
       h.scope = "row";
@@ -51,6 +55,7 @@ function draw() {
       for (let j = 0; j < S; j++) {
         const cell = row.insertCell();
         let action = t("空拍", "Bubble");
+        const sample = {active:false,a:null,b:null,sum:0};
         let sum = 0;
         for (let k = 0; k < K; k++) {
           const arrive = 1 + i + j + k + Number(gap && k >= cut);
@@ -58,6 +63,8 @@ function draw() {
           sum += A[i][k] * B[k][j];
           macs++;
           if (arrive === beat) {
+            sample.active=true;
+            sample.a=A[i][k]; sample.b=B[k][j];
             active++;
             cell.className = "active";
             action = 'k='+k+' · '+A[i][k]+' × '+B[k][j];
@@ -69,9 +76,12 @@ function draw() {
         const value = document.createElement("strong");
         value.textContent = 'Σ '+sum;
         cell.append(detail, value);
+        sample.sum=sum;
+        cells.push(sample);
       }
     }
     result.append(table);
+    drawLabFigure({grid,beat,gap,cut});
     get("metrics").textContent = t("拍 ","Beat ")+beat+" / "+end+" · "+t("本拍有效格 ","Active cells ")+active+" / "+R*S;
     get("foot").textContent = t("已完成乘加 ","Completed MACs ")+macs+" / "+R*S*K+" · "+t("单块总占用率 ","Tile utilization ")+R*S*K+" / "+R*S*end+
       (gap ? t(" · 从 k="," · Delay from k=")+cut+t(" 起两边一起延迟。"," on both inputs.") : "");

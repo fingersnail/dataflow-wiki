@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="600"><meta name="dataflow-figure-height-narrow" content="460">
 <title>给两条同色消息分配路由与执行机会</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>右路由器按序收到 42、17，global 初值为 0。选择目的端口和最多执行几次本地赋值。</p><form><label>目的端口<select id="port"><option value="RAMP">RAMP</option><option value="EAST">EAST</option></select></label>
 <label>执行预算<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>右路由器按序收到 42、17，global 初值为 0。选择目的端口和最多执行几次本地赋值。</p><table><thead><tr><th scope="col">目的端口</th><th scope="col">执行预算</th><th scope="col">向东转发</th><th scope="col">本地待处理载荷</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>右路由器按序收到 42、17，global 初值为 0。选择目的端口和最多执行几次本地赋值。</p><table><thead><tr><th scope="col">目的端口</th><th scope="col">执行预算</th><th scope="col">向东转发</th><th scope="col">本地待处理载荷</th><th scope="col">global</th></tr></thead><tbody><tr><td>RAMP</td><td>0</td><td>0</td><td>[42,17]</td><td>0</td></tr><tr><td>RAMP</td><td>1</td><td>0</td><td>[17]</td><td>42</td></tr><tr><td>RAMP</td><td>2</td><td>0</td><td>[]</td><td>17</td></tr><tr><td>EAST</td><td>2</td><td>2</td><td>[]</td><td>0</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -17,6 +21,7 @@ const payloads=[42,17], local=value("port")==="RAMP";
   for (let n=0;n<Number(value("budget")) && pending.length;n++) global=pending.shift();
   const readings=[local?0:payloads.length,"["+pending.join(",")+"]",global];
   const names = ["向东转发~Forwarded east", "本地待处理载荷~Local pending payloads", "global"] ;
+  drawLabFigure({payloads,local,pending,global,budget:Number(value("budget"))});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="650"><meta name="dataflow-figure-height-narrow" content="500">
 <title>改变矩阵形状和子积的就绪时间</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p><form><label>C 的列数<select id="w"><option value="5">5</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
 <label>子积 BC<select id="ready"><option value="1">已就绪</option><option value="0">延迟</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p><table><thead><tr><th scope="col">列数</th><th scope="col">BC 就绪</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">结论</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>最终 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>最终 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>暂取 30</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>A 为 2×4，B 为 4×3，C 有 3 行。改变 C 的列数，再让 BC 暂缓交付。观察每条路径的乘法数、当前最小值与能否定案。</p><table><thead><tr><th scope="col">列数</th><th scope="col">BC 就绪</th><th scope="col">(AB)C</th><th scope="col">A(BC)</th><th scope="col">结论</th></tr></thead><tbody><tr><td>5</td><td>✓</td><td>54</td><td>100</td><td>最终 54</td></tr><tr><td>1</td><td>✓</td><td>30</td><td>20</td><td>最终 20</td></tr><tr><td>1</td><td>—</td><td>30</td><td>…</td><td>暂取 30</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -16,6 +20,7 @@ const w = Number(value("w"));
   const ab = 2*4*3, bc = 4*3*w;
   const left = ab + 2*3*w, right = bc + 2*4*w;
   const best = ready ? Math.min(left,right) : left;
+  drawLabFigure({w,ready,ab,bc,left,right,best});
   output.textContent = [
     `AB: 2×3 → (AB)C: ${ab} + ${2*3*w} = ${left}`,
     ready ? `BC: 4×${w} → A(BC): ${bc} + ${2*4*w} = ${right}` : tr("BC 等待 → A(BC) 尚不可算","BC pending → A(BC) waits"),

@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="620"><meta name="dataflow-figure-height-narrow" content="500">
 <title>在包边界暂停或保留窗口历史</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>两包 [1,2]、[4,8,16] 可组成一个流，也可属于两个独立请求。权重 [2,3]，有效卷积，选步幅。比较窗口与结果，重置时步幅对齐也从新请求起点开始。</p><form><label>步幅<select id="s"><option value="1">1</option><option value="2">2</option></select></label>
 <label>边界<select id="policy"><option value="keep">同一流，保留</option><option value="reset">新请求，复位</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>两包 [1,2]、[4,8,16] 可组成一个流，也可属于两个独立请求。权重 [2,3]，有效卷积，选步幅。比较窗口与结果，重置时步幅对齐也从新请求起点开始。</p><table><thead><tr><th scope="col">步幅</th><th scope="col">边界</th><th scope="col">窗口</th><th scope="col">输出序列</th><th scope="col">乘加数</th></tr></thead><tbody><tr><td>1</td><td>同一流，保留</td><td>1·2 / 2·4 / 4·8 / 8·16</td><td>8,16,32,64</td><td>8</td></tr><tr><td>1</td><td>新请求，复位</td><td>1·2 / 4·8 / 8·16</td><td>8,32,64</td><td>6</td></tr><tr><td>2</td><td>同一流，保留</td><td>1·2 / 4·8</td><td>8,32</td><td>4</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>两包 [1,2]、[4,8,16] 可组成一个流，也可属于两个独立请求。权重 [2,3]，有效卷积，选步幅。比较窗口与结果，重置时步幅对齐也从新请求起点开始。</p><table><thead><tr><th scope="col">步幅</th><th scope="col">边界</th><th scope="col">窗口</th><th scope="col">输出序列</th><th scope="col">乘加数</th></tr></thead><tbody><tr><td>1</td><td>同一流，保留</td><td>1·2 / 2·4 / 4·8 / 8·16</td><td>8,16,32,64</td><td>8</td></tr><tr><td>1</td><td>新请求，复位</td><td>1·2 / 4·8 / 8·16</td><td>8,32,64</td><td>6</td></tr><tr><td>2</td><td>同一流，保留</td><td>1·2 / 4·8</td><td>8,32</td><td>4</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -19,6 +23,7 @@ const packets=[[1,2],[4,8,16]], stride=Number(value("s"));
   }
   const readings=[windows.join(" / "),ys.join(","),2*ys.length];
   const names = ["窗口~Windows", "输出序列~Output sequence", "乘加数~MACs"] ;
+  drawLabFigure({packets,stride,streams,windows,ys});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

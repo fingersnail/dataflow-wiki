@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="570"><meta name="dataflow-figure-height-narrow" content="610">
 <title>Pause the writer during a three-tile burst</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>In this teaching schedule compute first tries to publish tiles 1–3. The writer handles the head, then compute retries. Vary capacity and writer progress to inspect tile IDs.</p><form><label>CB16 slots<select id="depth"><option value="2">2</option><option value="1">1</option><option value="3">3</option></select></label>
 <label>Writer progress<select id="writer"><option value="idle">Paused</option><option value="flight">Write issued</option><option value="pop">Barrier returned and popped</option></select></label>
-<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><p>In this teaching schedule compute first tries to publish tiles 1–3. The writer handles the head, then compute retries. Vary capacity and writer progress to inspect tile IDs.</p><table><thead><tr><th scope="col">CB16 slots</th><th scope="col">Writer progress</th><th scope="col">Total tiles published</th><th scope="col">Current queue</th><th scope="col">Tiles waiting to pack</th></tr></thead><tbody><tr><td>2</td><td>Write issued</td><td>2</td><td>[1,2]</td><td>1</td></tr><tr><td>2</td><td>Barrier returned and popped</td><td>3</td><td>[2,3]</td><td>0</td></tr><tr><td>1</td><td>Barrier returned and popped</td><td>2</td><td>[2]</td><td>1</td></tr></tbody></table></noscript>
+<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>In this teaching schedule compute first tries to publish tiles 1–3. The writer handles the head, then compute retries. Vary capacity and writer progress to inspect tile IDs.</p><table><thead><tr><th scope="col">CB16 slots</th><th scope="col">Writer progress</th><th scope="col">Total tiles published</th><th scope="col">Current queue</th><th scope="col">Tiles waiting to pack</th></tr></thead><tbody><tr><td>2</td><td>Write issued</td><td>2</td><td>[1,2]</td><td>1</td></tr><tr><td>2</td><td>Barrier returned and popped</td><td>3</td><td>[2,3]</td><td>0</td></tr><tr><td>1</td><td>Barrier returned and popped</td><td>2</td><td>[2]</td><td>1</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -21,6 +25,7 @@ const slots=Number(value("depth"));
   fill();
   const readings=[published,"["+queue.join(",")+"]",3-published];
   const names = ["已发布总块数~Total tiles published", "当前队列~Current queue", "待打包块数~Tiles waiting to pack"] ;
+  drawLabFigure({slots,queue,published,writer:value("writer")});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

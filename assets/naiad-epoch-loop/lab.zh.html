@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="650"><meta name="dataflow-figure-height-narrow" content="570">
 <title>改变回调行为与反馈消费量</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>入口已关，已有一条 (0,1) 反馈。旧回调可以仍在运行、返回且不发送，或返回前再发送一条。v 消费反馈后不再转发。选择消费预算，计算现在能否交付 (0,1)。</p><form><label>旧回调<select id="old"><option value="open">运行中</option><option value="quiet">无发送返回</option><option value="emit">发送后返回</option></select></label>
 <label>最多消费条数<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>入口已关，已有一条 (0,1) 反馈。旧回调可以仍在运行、返回且不发送，或返回前再发送一条。v 消费反馈后不再转发。选择消费预算，计算现在能否交付 (0,1)。</p><table><thead><tr><th scope="col">旧回调</th><th scope="col">最多消费条数</th><th scope="col">旧回调已结束</th><th scope="col">待处理反馈</th><th scope="col">(0,1) 可交付</th></tr></thead><tbody><tr><td>运行中</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>无发送返回</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>发送后返回</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>发送后返回</td><td>2</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>入口已关，已有一条 (0,1) 反馈。旧回调可以仍在运行、返回且不发送，或返回前再发送一条。v 消费反馈后不再转发。选择消费预算，计算现在能否交付 (0,1)。</p><table><thead><tr><th scope="col">旧回调</th><th scope="col">最多消费条数</th><th scope="col">旧回调已结束</th><th scope="col">待处理反馈</th><th scope="col">(0,1) 可交付</th></tr></thead><tbody><tr><td>运行中</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>无发送返回</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>发送后返回</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>发送后返回</td><td>2</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -16,6 +20,7 @@ const old=value("old"), completed=old!=="open";
   const remaining=Math.max(0,issued-Number(value("budget")));
   const readings=[Number(completed),remaining,Number(completed && remaining===0)];
   const names = ["旧回调已结束~Earlier callback finished", "待处理反馈~Pending feedback", "(0,1) 可交付~(0,1) deliverable"] ;
+  drawLabFigure({old,completed,issued,remaining,budget:Number(value("budget"))});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

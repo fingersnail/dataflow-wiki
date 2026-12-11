@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dataflow-figure-height" content="620"><meta name="dataflow-figure-height-narrow" content="630">
 <title>Preserve or reset window history at a packet boundary</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <p>Packets [1,2] and [4,8,16] can belong to one stream or two requests. Use weights [2,3], complete windows and the selected stride. Compare windows and outputs. Reset also restarts stride alignment at the new request.</p><form><label>Stride<select id="s"><option value="1">1</option><option value="2">2</option></select></label>
 <label>Boundary<select id="policy"><option value="keep">Same stream, retain</option><option value="reset">New request, reset</option></select></label>
-<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><p>Packets [1,2] and [4,8,16] can belong to one stream or two requests. Use weights [2,3], complete windows and the selected stride. Compare windows and outputs. Reset also restarts stride alignment at the new request.</p><table><thead><tr><th scope="col">Stride</th><th scope="col">Boundary</th><th scope="col">Windows</th><th scope="col">Output sequence</th><th scope="col">MACs</th></tr></thead><tbody><tr><td>1</td><td>Same stream, retain</td><td>1·2 / 2·4 / 4·8 / 8·16</td><td>8,16,32,64</td><td>8</td></tr><tr><td>1</td><td>New request, reset</td><td>1·2 / 4·8 / 8·16</td><td>8,32,64</td><td>6</td></tr><tr><td>2</td><td>Same stream, retain</td><td>1·2 / 4·8</td><td>8,32</td><td>4</td></tr></tbody></table></noscript>
+<button type="reset">Reset</button></form><div id="lab-figure"></div><output aria-live="polite"></output><noscript><p>Packets [1,2] and [4,8,16] can belong to one stream or two requests. Use weights [2,3], complete windows and the selected stride. Compare windows and outputs. Reset also restarts stride alignment at the new request.</p><table><thead><tr><th scope="col">Stride</th><th scope="col">Boundary</th><th scope="col">Windows</th><th scope="col">Output sequence</th><th scope="col">MACs</th></tr></thead><tbody><tr><td>1</td><td>Same stream, retain</td><td>1·2 / 2·4 / 4·8 / 8·16</td><td>8,16,32,64</td><td>8</td></tr><tr><td>1</td><td>New request, reset</td><td>1·2 / 4·8 / 8·16</td><td>8,32,64</td><td>6</td></tr><tr><td>2</td><td>Same stream, retain</td><td>1·2 / 4·8</td><td>8,32</td><td>4</td></tr></tbody></table></noscript>
+<link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
+<script src="../accelerator-motion/lab-plot.js"></script>
+<script src="./lab-view.js"></script>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");
@@ -19,6 +23,7 @@ const packets=[[1,2],[4,8,16]], stride=Number(value("s"));
   }
   const readings=[windows.join(" / "),ys.join(","),2*ys.length];
   const names = ["窗口~Windows", "输出序列~Output sequence", "乘加数~MACs"] ;
+  drawLabFigure({packets,stride,streams,windows,ys});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);
