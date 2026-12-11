@@ -4,15 +4,16 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:24:10Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:24:10Z'
+  updated_at: '2026-12-11T12:01:05Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3
     - https://link.springer.com/book/10.1007/978-1-4615-3988-9
   related: ["information_0efec724a735"]
   derived_from: []
@@ -21,13 +22,17 @@ links:
 
 # Dataflow Graph Balancing and Buffer Allocation
 
-When one input forks onto paths of different lengths, the earlier result needs storage until its partner arrives. Balancing can insert value-preserving delay stages into the short path so both results have the same path latency. Buffer allocation asks where slots are needed and whether the available execution resources can sustain the intended rate. [Gao’s code mapping monograph](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+When one input forks onto paths with different latencies, the earlier result must wait for its partner at the join. A graph can be balanced by inserting an **identity stage** on the shorter path: it accepts one item and forwards that same item unchanged after a delay. Buffer allocation asks how much storage the items in flight need and where to put it. [Gao, “Algorithmic Aspects of Pipeline Balancing,” chapter 3 abstract](https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3)
 
 ## How far apart are the results from one input?
 
-Start a, b and c at times 0, 1 and 2. The short path has one one-cycle operator. The long path has three in series. Assume each stage accepts an input every cycle, the sink always accepts output, and a join pairs results in FIFO order. Taking the long path as the reference, the extra short-path delay d satisfies `1+d=3`: two pass-through stages. After balancing, both a results arrive at time 3, followed by b at 4 and c at 5. This teaching pipeline permits simultaneous boundary reads and writes.
+Start groups a, b and c at boundaries 0, 1 and 2. The short path has one one-cycle operator. The long path has three such operators in series. Each can accept one item per cycle, and the sink is always ready. In the first design, short-path results wait at the join in a **first-in, first-out (FIFO) queue**. When the long-path partner arrives, the join takes the head. A dequeue and an enqueue may share a clock boundary.
 
-![Step through both paths and the FIFO at the join. Note the simultaneous arrival and departure at time 3.](@asset/balance-buffer-join/steps.en.html?instance=balance-buffer-join)
+In the balanced design the short path needs two more cycles, since `1 + d = 3`. Its operator feeds two one-cycle identity stages in series. At each boundary, an item can leave a stage as its successor enters. The figure shows stage contents **after** those transfers. The arrow out of stage 2 shows the item that just left. All times and queue sizes below follow from these teaching assumptions.
+
+![At each boundary compare the unbalanced short-path FIFO immediately before the join with stages 1 and 2 of the balanced short path. Follow a from stage 2 to the join.](@asset/balance-buffer-join/steps.en.html?instance=balance-buffer-join)
+
+**Unbalanced path.** Arrivals and the match occur at the indicated boundary. The last column is the FIFO after those transfers.
 
 | Boundary | Fast arrival | Slow arrival | Joined pair | Fast queue |
 | --- | --- | --- | --- | --- |
@@ -37,7 +42,17 @@ Start a, b and c at times 0, 1 and 2. The short path has one one-cycle operator.
 | Boundary 4 | — | b | b | c |
 | Boundary 5 | — | c | c | ∅ |
 
-The last column shows the FIFO **without extra delay stages**, after all arrivals and departures at that boundary. At time 3, a leaves the head as c enters the freed space, so the peak is two items. An interface that refuses a write based on its initial full state and waits until the next cycle to reuse the slot would not sustain this issue rate with two slots and this order. Inserting two one-cycle delay stages moves the waiting into the stages. The two values in flight still need storage.
+**Balanced path.** Read stages 1 and 2 after each transfer. The last two columns show what reached the join at that boundary.
+
+| Boundary | Stage 1 | Stage 2 | From stage 2 | From long path |
+| --- | --- | --- | --- | --- |
+| 1 | a | — | — | — |
+| 2 | b | a | — | — |
+| 3 | c | b | a | a |
+| 4 | — | c | b | b |
+| 5 | — | — | c | c |
+
+Follow a. Without extra stages it reaches the FIFO at boundary 1. It stays at the head until boundary 3, when it leaves as c enters. The queue peaks at two items. In the balanced design, a occupies stage 1 after boundary 1, stage 2 after boundary 2, and meets long-path a at boundary 3. At that instant stage 1 holds c and stage 2 holds b. The join delivers the same sequence of pairs in both designs. The two items in flight occupy different storage. If a full FIFO cannot accept a replacement on the dequeue boundary, the two-slot queue requires a stall or a different schedule.
 
 ## Will a balanced graph necessarily start every cycle?
 
