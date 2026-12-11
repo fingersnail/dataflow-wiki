@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:16:20.239Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:56:52.428Z"
+  updated_at: "2026-12-11T12:21:53.990Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -66,3 +66,17 @@ Choose one path from the common start. Read steps ② and ③ on that path, then
 Serial arrivals give **1 → 0 → 1 → 0** occupied entries. Interleaved arrivals give **1 → 2 → 1 → 0**. The extra entry is needed when B.R arrives while A.L is still waiting for A.R. Each pair can advance independently as soon as it matches. Both paths execute two multiplies, yielding 20 for A and 21 for B. The prototype hashes tags to narrow its search and handles overflow in the finite matching store. [Hardware hashing in the prototype, text below Figure 2-5](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
 
 [Monsoon](information_8ea078700523) locates each call’s waiting operand in its activation frame. The [MIT tagged-token architecture](information_685084a79cbf) provides another example of matching before instruction fetch.
+
+## From packets on the ring to matching-store capacity
+
+### Three kinds of work on one circuit
+
+The switch routes tokens to the queue. The queue lets the matcher draw from a backlog when production and service rates briefly differ. The matcher uses tag, destination and matching function to assemble an operand pair for the node store. The node store supplies instruction and destination information to form an executable packet. The processing unit emits tokens again. Enlarging the operation array only relieves execution pressure. A backlog of early operands also demands matching-store capacity and bandwidth. [Gurd and Kirkham, prototype processor, Fig. 2-5](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
+
+### Does equal occupancy imply equal lookup cost?
+
+Hardware hashing narrows a search to candidates before checking identity. The distribution of free entries matters as well as their total. The experiment isolates capacity with K interchangeable fast entries and unlimited overflow storage. An EW hit removes the waiting entry. This model counts extra writes caused by capacity alone. Actual hash conflicts also depend on the address mapping. Unlike Monsoon’s reservation at activation, a waiting entry is occupied on the first operand’s arrival. [Kirkham, matching functions and hardware hashing](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
+
+![Limit matching capacity and trace waiting operands](@asset/manchester-token-ring/experiment.en.html?instance=manchester-token-ring-lab)
+
+Without scripts: With four left inputs first and two fast entries, A and B are fast and C and D each spill once. Right arrivals produce 20, 30, 42 and 56. Pairwise delivery uses the same eight tokens without spilling.
