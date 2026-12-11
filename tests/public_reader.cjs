@@ -159,6 +159,13 @@ async function check() {
     await staticPage.goto(origin);
     await staticPage.locator('noscript a[href$="states.html"]').click();
     assert.equal(await staticPage.locator("tbody tr").count(),4);
+    for (const [lang, empty] of [["zh", "空"], ["en", "empty"]]) {
+      await staticPage.goto(origin + "?page=wiki&id=information_8f7096e24c31&lang=" + lang);
+      await staticPage.locator(`noscript a[href="./assets/addition-firing/frames.${lang}.html"]`).click();
+      assert.equal(await staticPage.locator("html").getAttribute("lang"), lang);
+      assert.deepEqual(await staticPage.locator("tbody td").allInnerTexts(),
+        ["2", empty, empty, "2", "3", empty, empty, empty, "5"]);
+    }
     await noScript.close();
   } finally { await browser.close(); }
 }
