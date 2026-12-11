@@ -10,6 +10,9 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 
+<span class="anchor" id="sample-b0" data-scene="scene-0" data-time="3.5"></span>
+<span class="anchor" id="sample-written" data-scene="scene-0" data-time="4"></span>
+<span class="anchor" id="weight-two-live" data-scene="scene-1" data-time="3.6"></span>
 <figure class="scene" id="scene-0" data-duration="10">
 <svg viewBox="0 0 495 205" role="img" aria-label="每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -70,8 +73,9 @@
 <g class="packet" data-wire="s0-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
 <g class="packet" data-wire="s0-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 87" role="img" aria-label="端口与状态"><defs><marker id="port0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="7" y="12" width="119" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="66.5" y="27" font-size="12" text-anchor="middle">PE0 · W</text><text x="66.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;W[0,0]&quot;], [3.5, &quot;W[1,0]&quot;], [5.5, &quot;W[0,0]&quot;], [7.5, &quot;W[1,0]&quot;]]">W[1,0]</text><rect x="144" y="12" width="112" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">槽 0</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;Σ b0&quot;], [3.5, &quot;Σ b0&quot;], [4, &quot;空&quot;], [5.5, &quot;Σ b1&quot;], [8, &quot;空&quot;]]">空</text><rect x="273" y="12" width="117" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="331.5" y="27" font-size="12" text-anchor="middle">槽 1</text><text x="331.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;]]">—</text><text x="200" y="77" font-size="14" text-anchor="middle">续算 → 写回 Y[b,0] → 释放该槽</text></svg>
 
-<figcaption>每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。</figcaption></figure>
+<figcaption>动画只含 b0、b1，即四样本 T=2 实验的第一组。每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="10" hidden>
 <svg viewBox="0 0 495 205" role="img" aria-label="一对权重先后用于两个样本。每个 PE 都要留住两份部分和，直到 k=1 的计算完成。">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -128,12 +132,13 @@
 <g class="packet" data-wire="s1-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
 <g class="packet" data-wire="s1-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 87" role="img" aria-label="端口与状态"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="7" y="12" width="119" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="66.5" y="27" font-size="12" text-anchor="middle">PE0 · W</text><text x="66.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;W[0,0]&quot;], [3.5, &quot;W[0,0]&quot;], [5.5, &quot;W[1,0]&quot;], [7.5, &quot;W[1,0]&quot;]]">W[1,0]</text><rect x="144" y="12" width="112" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">槽 0</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;Σ b0&quot;], [3.5, &quot;Σ b0&quot;], [6, &quot;空&quot;]]">空</text><rect x="273" y="12" width="117" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="331.5" y="27" font-size="12" text-anchor="middle">槽 1</text><text x="331.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3.5, &quot;Σ b1&quot;], [8, &quot;空&quot;]]">空</text><text x="200" y="77" font-size="14" text-anchor="middle" data-readings="[[0, &quot;W 读 0 次，两槽空闲&quot;], [0.25, &quot;开始装入 k=0 的两个权重&quot;], [1.5, &quot;槽 0 保存 b0 的第一项&quot;], [3.5, &quot;W 已读 2 次，两槽都等 k=1，Y 为空&quot;], [4.25, &quot;再装两个 W，组内累计 4 次&quot;], [5.5, &quot;b0 算完第二项&quot;], [6, &quot;b0 写回，槽 0 释放&quot;], [7.5, &quot;b1 算完第二项&quot;], [8, &quot;b1 写回，两槽都已释放&quot;]]">b1 写回，两槽都已释放</text></svg>
 
-<figcaption>一对权重先后用于两个样本。每个 PE 都要留住两份部分和，直到 k=1 的计算完成。</figcaption></figure>
+<figcaption>第一组 b0、b1 在 k=0 时由两个 PE 各装一个 W，累计读 2 个标量，两份部分和各等 k=1。到 k=1 再装两个，这一组累计读 4 个。四样本 T=2 实验的第二组 b2、b3 重装这四个权重，两组合计读 8 个。每个样本算完第二项才写回 Y。</figcaption></figure>
 <nav aria-label="选择条件">
 <a href="#mode-0">先遍历样本</a>
 <a href="#mode-1">先复用权重</a>
-</nav>
+ <a href="#sample-b0">b0 完成第二项</a> <a href="#sample-written">写回并释放</a> <a href="#weight-two-live">检查两个活跃槽</a></nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#sample">逐样本</a></dt>
 <dd class="record"><div><div><small>(b,k) 次序</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>

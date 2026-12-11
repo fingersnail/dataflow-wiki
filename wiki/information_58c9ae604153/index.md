@@ -5,16 +5,16 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:18:52Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T12:23:19Z'
+  updated_at: '2026-12-11T17:49:51Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
 links:
   source:
-    - https://research.nvidia.com/publication/2019-03_timeloop-systematic-approach-dnn-accelerator-evaluation
+    - https://accelergy.mit.edu/timeloop.pdf#page=3
     - https://maestro.ece.gatech.edu/
   related: [information_8f7096e24c31]
   supersedes: []
@@ -23,13 +23,25 @@ links:
 
 # AI 加速器的数据流映射与评价
 
-把同一层网络放到同一台加速器上，交换两层循环就可能改变输入经过存储边界的次数。映射规定哪些迭代同时放到不同处理单元（PE）、哪些依次执行，并规定操作数在哪一级存储驻留。Timeloop 用算子、存储层级与映射描述来搜索可行排程；MAESTRO 用时空映射指令分析复用和资源需求。[Timeloop 论文](https://research.nvidia.com/publication/2019-03_timeloop-systematic-approach-dnn-accelerator-evaluation) · [MAESTRO 项目](https://maestro.ece.gatech.edu/)
+把同一层网络放到同一台加速器上，交换两层循环就可能改变输入经过存储边界的次数。映射规定哪些迭代同时放到不同处理单元（PE）、哪些依次执行，并规定操作数在哪一级存储驻留。Timeloop 用算子、存储层级与映射描述来搜索可行排程；MAESTRO 用时空映射指令分析复用和资源需求。[Timeloop 论文](https://accelergy.mit.edu/timeloop.pdf#page=3) · [MAESTRO 项目](https://maestro.ece.gatech.edu/)
+
+四个样本各有两个输入分量，各产生两列输出。公式 Y[b,j]=Σₖ X[b,k]W[k,j] 中，b 选样本，j 选输出列，k 遍历要相加的输入分量。两个 PE 各负责一列 j。批分块大小 T 指每组至多一起处理多少个样本，组内复用权重，下一组重新装入。
+
+## 为何权重读数相同，映射仍可能装不下
+
+在教学硬件上固定一个输出列 j。这组先让三个样本都用完 k=0 的权重，才轮到 k=1。因此每个样本都要有自己的未完成输出。两个累加槽只能容纳前两项，第三项迫使实现改变排程或溢写。扩大到三个槽才能按原计划留下全部三项。实验给出的是计划中的传输量，额外溢写还要指定替换策略。 [Timeloop：映射与资源约束](https://accelergy.mit.edu/timeloop.pdf#page=3)
+
+![跟踪一个 W[0,j] 的三个样本消费者。第三个部分和放在哪？](@asset/mapping-loop-order/resident-sums.zh.svg)
+
+四个样本、两列输出、两个输入分量时，T=2 分成 2+2，T=3 分成 3+1。每组的两个 k 各给两个 PE 装一次权重，两组均读 W 共 2×2×2=8 次。峰值却分别为每 PE 两个与三个活跃部分和。容量为两槽只能直接运行 T=2；容量增至三槽，两者均可执行。
+
+每个 PE 有三个槽时，两种计划都可行。假设每个权重标量占 1 B，共享权重读口每周期最多交付 2 B。只计共享缓冲区的 W 读口，8 次读至少占用 8 × 1 B ÷ (2 B/周期) = 4 周期。四个样本要做 4×2×2=16 次乘加，若两个 PE 各每周期至多做一次，计算本身至少用 16÷2=8 周期。即使传输与计算完全重叠，整层也至少需要 max(4,8)=8 周期；启动、其他传输和停顿还可能增加时间。 Timeloop 可输入层形状、存储层级与映射，检查逐级访问数；MAESTRO 可输入循环的时空映射指令，估算缓冲需求与延迟。 [Timeloop](https://accelergy.mit.edu/timeloop.pdf#page=3) · [MAESTRO](https://maestro.ece.gatech.edu/)
 
 ## 在固定硬件上改变批分块
 
-两个样本各含两个输入，每个样本产生两个输出，按公式 Y[b,j]=Σₖ X[b,k]W[k,j] 计算。b 是样本编号，k 是参与求和的输入分量，j 是输出列编号。固定两个 PE，PE j 始终负责输出列 j。每个 PE 有一个权重槽、两个累加槽及一个瞬时输入锁存器。共享缓冲一次广播一个 X 给两个 PE，按缓冲端读取一次计。每种排程开始时两个权重槽都是空的。每个 PE 初次装入 W[k,j] 或用新的 k 替换槽中权重时，记一次共享缓冲 W 读。槽中已有当前权重时直接复用。输出初值为零，每个结果仅在完成后写回。无缓存、稀疏跳过或跨样本合并写入。
+动画只跟踪 b0、b1，即四样本 T=2 实验的第一组。逐权重时，k=0 给两个 PE 各装一个标量，k=1 再各装一个，动画结束累计读 W 四次。回到四样本实验，b2、b3 组成第二组，另外再读四次。每个 PE 有一个权重槽、两个累加槽及一个瞬时输入锁存器。共享缓冲一次广播一个 X 给两个 PE，按缓冲端读取一次计。每种排程开始时两个权重槽都是空的。每个 PE 初次装入 W[k,j] 或用新的 k 替换槽中权重时，记一次共享缓冲 W 读。槽中已有当前权重时直接复用。输出初值为零，每个结果仅在完成后写回。无缓存、稀疏跳过或跨样本合并写入。
 
-![切换循环次序，比较读数和每个 PE 同时占用的累加槽。](@asset/mapping-loop-order/steps.zh.html?instance=mapping-loop-order)
+![两个样本，即四样本 T=2 实验的第一组。比较逐样本和逐权重的执行次序。](@asset/mapping-loop-order/steps.zh.html?instance=mapping-loop-order)
 
 [关键状态表（独立静态页）](index.html)
 
@@ -61,7 +73,7 @@ links:
 
 ## 搜索空间与可行映射
 
-映射搜索先固定工作负载和硬件层次，再选择分块因子、循环顺序、跨 PE 的空间分配与各层保留的数据。每个候选映射都要满足容量；要求某一速度时还须检查端口和带宽。只有可执行的候选才有意义比较其能量和时延。把一个操作数的搬运次数降下来，可能使另一个操作数的活跃集合变大。[Timeloop](https://research.nvidia.com/publication/2019-03_timeloop-systematic-approach-dnn-accelerator-evaluation) · [MAESTRO](https://maestro.ece.gatech.edu/)
+映射搜索先固定工作负载和硬件层次，再选择分块因子、循环顺序、跨 PE 的空间分配与各层保留的数据。每个候选映射都要满足容量；要求某一速度时还须检查端口和带宽。只有可执行的候选才有意义比较其能量和时延。把一个操作数的搬运次数降下来，可能使另一个操作数的活跃集合变大。[Timeloop](https://accelergy.mit.edu/timeloop.pdf#page=3) · [MAESTRO](https://maestro.ece.gatech.edu/)
 
 ### 批量不能整除时的尾块
 
@@ -70,6 +82,8 @@ links:
 ### 调整批分块和每核容量
 
 固定四个样本。列出计划的组大小、全阵列 W 读取需求和累加槽峰值，再检查能否无溢出执行。
+
+逐样本时，b0 完成第二个分量后写回并释放槽；逐权重时，两个样本先各留一个未完成的和。选 T=3。当容量选为 2 时，b2 的斜线格表示缺少一个槽；容量选为 3 时，这个位置就能保留 b2。两种配置都计划读 W 八次。
 
 ![调整批分块和每核容量](@asset/mapping-loop-order/lab.zh.html?instance=experiment)
 

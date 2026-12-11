@@ -10,6 +10,9 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 
+<span class="anchor" id="sample-b0" data-scene="scene-0" data-time="3.5"></span>
+<span class="anchor" id="sample-written" data-scene="scene-0" data-time="4"></span>
+<span class="anchor" id="weight-two-live" data-scene="scene-1" data-time="3.6"></span>
 <figure class="scene" id="scene-0" data-duration="10">
 <svg viewBox="0 0 495 205" role="img" aria-label="Each change of k reloads two weights, one per PE. Both output columns finish sample 0 before they start sample 1.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -70,8 +73,9 @@
 <g class="packet" data-wire="s0-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
 <g class="packet" data-wire="s0-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 87" role="img" aria-label="Ports and state"><defs><marker id="port0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="7" y="12" width="119" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="66.5" y="27" font-size="12" text-anchor="middle">PE0 · W</text><text x="66.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;W[0,0]&quot;], [3.5, &quot;W[1,0]&quot;], [5.5, &quot;W[0,0]&quot;], [7.5, &quot;W[1,0]&quot;]]">W[1,0]</text><rect x="144" y="12" width="112" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Slot 0</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;Σ b0&quot;], [3.5, &quot;Σ b0&quot;], [4, &quot;free&quot;], [5.5, &quot;Σ b1&quot;], [8, &quot;free&quot;]]">free</text><rect x="273" y="12" width="117" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="331.5" y="27" font-size="12" text-anchor="middle">Slot 1</text><text x="331.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;]]">—</text><text x="200" y="77" font-size="14" text-anchor="middle">Last term → write Y[b,0] → release its slot</text></svg>
 
-<figcaption>Each change of k reloads two weights, one per PE. Both output columns finish sample 0 before they start sample 1.</figcaption></figure>
+<figcaption>Samples b0 and b1 (group 1 of the four-sample T=2 run). Each change of k reloads two weights, one per PE. Both output columns finish sample 0 before they start sample 1.</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="10" hidden>
 <svg viewBox="0 0 495 205" role="img" aria-label="Each pair of weights serves both samples. Two partial sums per PE must remain live until k=1 has run.">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -128,12 +132,13 @@
 <g class="packet" data-wire="s1-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
 <g class="packet" data-wire="s1-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 87" role="img" aria-label="Ports and state"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="7" y="12" width="119" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="66.5" y="27" font-size="12" text-anchor="middle">PE0 · W</text><text x="66.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;W[0,0]&quot;], [3.5, &quot;W[0,0]&quot;], [5.5, &quot;W[1,0]&quot;], [7.5, &quot;W[1,0]&quot;]]">W[1,0]</text><rect x="144" y="12" width="112" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Slot 0</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;Σ b0&quot;], [3.5, &quot;Σ b0&quot;], [6, &quot;free&quot;]]">free</text><rect x="273" y="12" width="117" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="331.5" y="27" font-size="12" text-anchor="middle">Slot 1</text><text x="331.5" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3.5, &quot;Σ b1&quot;], [8, &quot;free&quot;]]">free</text><text x="200" y="77" font-size="14" text-anchor="middle" data-readings="[[0, &quot;W reads 0 · both slots free&quot;], [0.25, &quot;Loading two weights for k=0&quot;], [1.5, &quot;Slot 0 holds the first term for b0&quot;], [3.5, &quot;W reads 2 · both slots wait for k=1 · Y empty&quot;], [4.25, &quot;Two more W reads · group total 4&quot;], [5.5, &quot;b0 finishes its second MAC&quot;], [6, &quot;b0 written · slot 0 free&quot;], [7.5, &quot;b1 finishes its second MAC&quot;], [8, &quot;b1 written · both slots free&quot;]]">b1 written · both slots free</text></svg>
 
-<figcaption>Each pair of weights serves both samples. Two partial sums per PE must remain live until k=1 has run.</figcaption></figure>
+<figcaption>For group 1 (b0, b1), each PE loads one W at k=0: two scalar reads so far. Both partial sums wait for k=1. Loading two more weights at k=1 brings this group to four reads. In the T=2 experiment, group 2 (b2, b3) reloads those four weights, bringing the four-sample total to eight. Each sample writes Y only after its second term is complete.</figcaption></figure>
 <nav aria-label="Configuration">
 <a href="#mode-0">Sample first</a>
 <a href="#mode-1">Weight first</a>
-</nav>
+ <a href="#sample-b0">Finish b0’s second term</a> <a href="#sample-written">Write back and release</a> <a href="#weight-two-live">Inspect two live sums</a></nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#sample">Sample first</a></dt>
 <dd class="record"><div><div><small>(b,k) order</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>

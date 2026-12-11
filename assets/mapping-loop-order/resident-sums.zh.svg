@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">跟踪一个 W[0,j] 的三个样本消费者。第三个部分和放在哪？</title><desc id="desc">在教学硬件上固定一个输出列 j。这组先让三个样本都用完 k=0 的权重，才轮到 k=1。因此每个样本都要有自己的未完成输出。两个累加槽只能容纳前两项，第三项迫使实现改变排程或溢写。扩大到三个槽才能按原计划留下全部三项。实验给出的是计划中的传输量，额外溢写还要指定替换策略。</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<text x="11" y="22" text-anchor="start" font-size="16" font-weight="650" fill="#192f42">3+1 分组：前三个样本先用 k=0，再用 k=1</text>
+<rect x="16" y="45" width="157" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="94.5" y="65" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">共享缓冲</text>
+<text x="94.5" y="83" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W[k,j]</text>
+<rect x="239" y="45" width="157" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="317.5" y="65" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">代表性 PE · W 槽</text>
+<text x="317.5" y="83" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W[0,j]</text>
+<path d="M173 69H237" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.18;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M173 69H237" keyPoints="0;0;1;1" keyTimes="0;0.04;0.18;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="98" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=0</text>
+<rect x="24" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="76.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[0,j]</text>
+<text x="76.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">部分和</text>
+<path d="M318 93V109H76V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.19;0.33;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H76V142" keyPoints="0;0;1;1" keyTimes="0;0.19;0.33;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="228" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=1</text>
+<rect x="154" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="206.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[1,j]</text>
+<text x="206.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">部分和</text>
+<path d="M318 93V109H206V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.36;0.5;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H206V142" keyPoints="0;0;1;1" keyTimes="0;0.36;0.5;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="358" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=2</text>
+<rect x="284" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="336.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[2,j]</text>
+<text x="336.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">部分和</text>
+<path d="M318 93V109H336V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.53;0.67;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H336V142" keyPoints="0;0;1;1" keyTimes="0;0.53;0.67;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M28 198V211H257V198" fill="none" stroke="#345e77" stroke-width="1.7"/>
+<text x="141" y="235" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">容量 2：前两项占满</text>
+<path d="M284 198V211H386V198" fill="none" stroke="#345e77" stroke-width="1.7"/>
+<text x="331" y="235" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">缺 1 槽</text>
+<text x="210" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">3 个槽 → 保留 3 个部分和 → 下一 k</text>
+</svg>

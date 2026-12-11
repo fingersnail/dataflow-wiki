@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="284" viewBox="0 0 420 284" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Trace three samples using one W[0,j]. Where can the third partial sum live?</title><desc id="desc">Fix an output column j on the teaching hardware. The schedule uses k=0 for all three samples in the group before it switches to k=1. Each sample needs its own unfinished output. With two accumulator slots the third requires a schedule change or a spill. Three slots retain all three under the original schedule. The experiment counts planned transfers; quantifying spills also requires a replacement policy.</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<text x="11" y="22" text-anchor="start" font-size="16" font-weight="650" fill="#192f42">Group of three uses k=0 before k=1</text>
+<rect x="16" y="45" width="157" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="94.5" y="65" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Shared buffer</text>
+<text x="94.5" y="83" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W[k,j]</text>
+<rect x="239" y="45" width="157" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="317.5" y="65" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">One PE · weight slot</text>
+<text x="317.5" y="83" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W[0,j]</text>
+<path d="M173 69H237" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.18;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M173 69H237" keyPoints="0;0;1;1" keyTimes="0;0.04;0.18;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="98" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=0</text>
+<rect x="24" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="76.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[0,j]</text>
+<text x="76.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">partial sum</text>
+<path d="M318 93V109H76V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.19;0.33;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H76V142" keyPoints="0;0;1;1" keyTimes="0;0.19;0.33;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="228" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=1</text>
+<rect x="154" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="206.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[1,j]</text>
+<text x="206.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">partial sum</text>
+<path d="M318 93V109H206V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.36;0.5;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H206V142" keyPoints="0;0;1;1" keyTimes="0;0.36;0.5;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="358" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">b=2</text>
+<rect x="284" y="145" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="336.5" y="165" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Y[2,j]</text>
+<text x="336.5" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">partial sum</text>
+<path d="M318 93V109H336V142" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#c46a1d"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.53;0.67;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M318 93V109H336V142" keyPoints="0;0;1;1" keyTimes="0;0.53;0.67;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M28 198V211H257V198" fill="none" stroke="#345e77" stroke-width="1.7"/>
+<text x="141" y="235" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">2 slots: both occupied</text>
+<path d="M284 198V211H386V198" fill="none" stroke="#345e77" stroke-width="1.7"/>
+<text x="331" y="235" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">1 short</text>
+<text x="210" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">3 slots → keep all three sums for the next k</text>
+</svg>
