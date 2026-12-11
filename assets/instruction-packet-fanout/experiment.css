@@ -1,0 +1,26 @@
+* {box-sizing:border-box}
+body {margin:0; padding:.5rem; background:white; color:#203440; font:1rem/1.4 system-ui,sans-serif}
+[hidden] {display:none!important}
+form {max-width:36rem}
+svg {width:100%;display:block;height:auto}
+svg text {font:15px system-ui;fill:#203440;text-anchor:middle}
+svg .unit {fill:#f2f6f9;stroke:#516475}
+svg .wire {fill:none;stroke:#b9bbc0;stroke-width:2;stroke-dasharray:3 4}
+svg .wire.used {stroke:#526879;stroke-dasharray:none}
+.packet {transition:transform .55s ease,opacity .35s;transform:translateY(-43px);opacity:0}
+.packet rect {fill:#854410}
+.packet text {fill:white;font-weight:600}
+.packet[data-position=wire] {opacity:1;transform:translateY(0)}
+.packet[data-position=register] {transform:translateY(41px)}
+@media(prefers-reduced-motion:reduce){.packet{transition:none}}
+nav,fieldset {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+fieldset {border:0;padding:.25rem 0}
+label {display:grid;gap:.15rem}
+button,select {font:inherit;padding:.2rem .4rem}
+#step {width:min(7rem,22vw)}
+summary {cursor:pointer;color:#15577d}
+details,nav {margin:.5rem 0}
+table {width:100%;table-layout:fixed;border-collapse:collapse}
+td,th {text-align:start;vertical-align:top;overflow-wrap:anywhere;padding:.3rem;border-bottom:1px solid #bccbd0}
+.different td:last-child {background:#fff2d9}
+#event {margin:.25rem 0;min-height:1.4em}

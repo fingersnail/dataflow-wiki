@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dennis–Misunas 数据流处理器</title><link rel="stylesheet" href="../../assets/static-article.css"><script type="module" src="../../assets/static-article.js"></script><body class="standalone-article"><nav><a href="index.en.html">English</a></nav><main><h1>Dennis–Misunas 数据流处理器</h1>
-<p>Dennis 与 Misunas 在 1975 年提出一种按数据依赖执行程序的处理器。程序中的运算各占一个<strong>指令单元</strong>，里面存着操作码、目的地址和等待的操作数。若同一个值 5 要供乘法和减法使用，哪些部件要知道这两处目的地址？跟随一条恒等指令可以看到，将操作包按操作码送到合适的运算单元，以及把结果按地址写回指令单元寄存器的工作分属两张网络。<a href="../../?lang=zh&amp;page=resource&amp;id=paper_d16ca2df2517">已收录的原论文</a></p>
-<h2>从一个值到两个输入寄存器</h2>
-<p>M、S 分别表示存储器中的乘法、减法指令单元，L、R 是其左、右操作数位置。假设两目的寄存器均可接收，IDENT、M、S 的数据输入都不使用控制门控。用一元恒等指令 IDENT 转发 5，指令中的两个目的地址分别是 M.L 与 S.R。论文的基本处理器允许一元运算带两个目的地址；二元算术指令的操作包只带一个目的地址。这个例子特意把扇出画在转发单元上。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">原论文，图 3、5、10 及第 130 页操作包格式</a></p>
+<p>1975 年，Dennis 和 Misunas 提出一种让指令在存储器里等待操作数的处理器设计。已经驻留的<strong>指令单元</strong>保存操作码、结果要送去的地址和已经到达的操作数。指令单元负责保存并发出指令和操作数，运算单元负责计算。多个单元可以同时就绪，机器在运算资源可用时选择它们的包。论文先用初等处理器说明数值如何传递，再给基本处理器加入条件判断和两级指令存储，使程序的指令数可以超过实体单元数。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1">Dennis 与 Misunas，1975</a></p>
+<h2>从就绪的指令单元回到指令存储器</h2>
+<p>先跟随一条已经驻留的恒等指令 <strong>IDENT</strong>。它收到 5，有两个目的地址：乘法指令 M 的左操作数寄存器 M.L，以及减法指令 S 的右操作数寄存器 S.R。这个例子中，两端都可以直接接收数据。若端口配置了<strong>门控</strong>，决策单元还要把真或假作为控制包送往指定操作数寄存器；寄存器收到数据后可能仍须等这个布尔值。</p>
+<p>指令单元用一个操作包请求服务，包里有 IDENT、操作数 5 和两个地址。仲裁网络接纳操作包，按操作码把它送到相应的运算单元。运算单元执行一次 IDENT，根据两个目的地址形成两个数据包。分配网络再把 (5,M.L) 和 (5,S.R) 分别送回指令存储器。图中两条目的指令都已占有实体单元。基本处理器的一元算术包能容纳这两个目的地址，二元算术包只带一个目的地址。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">图 2–5</a> · <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">印刷页 130 的包格式</a></p>
+<figure><img src="../../assets/instruction-packet-fanout/wiring.zh.svg" alt="沿 IDENT 的 5 找到两个物理输入寄存器，并观察哪个单元能请求仲裁。" style="display:block;width:100%;max-width:32rem;height:auto"><figcaption>沿 IDENT 的 5 找到两个物理输入寄存器，并观察哪个单元能请求仲裁。</figcaption></figure>
+
+<h2>一次执行，两次交付</h2>
+<p>设 M.R 已有 4，S.L 仍空，两个目的寄存器都能收数。先交给 M，M 可以请求乘法，此时给 S 的一份还在途中。先交给 S，5 留在 S 的右寄存器，等它的左操作数；此时 M 也还在等。表中两条“先交”都从两包在途出发。观察截止在交付处，消费者即使已能请求，其操作包也还没有被接纳。</p>
 <figure class="article-figure" data-kind="trace" data-title="把同一个 5 发往两个目的寄存器。选择先交付哪一份，观察另一个端口。"><div class="snapshot system-view"><svg role="img" aria-label="恒等单元形成两包" viewBox="0 0 442 157"><defs><marker id="trace-sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">(5,M.L) · (5,S.R)</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#trace-sys-tip-3)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#trace-sys-tip-3)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">—</text></svg></div><figcaption><span class="snapshot-caption">恒等单元形成两包</span><span class="figure-links"><a data-open-figure href="../../assets/instruction-packet-fanout/trace.zh.html?instance=instruction-packet-fanout#packets">打开完整分步图</a></span></figcaption></figure>
+
 <table>
 <thead>
 <tr>
@@ -52,15 +58,66 @@
 </tr>
 </tbody>
 </table>
-<p>指令单元在输入满足其使能条件时请求发包。仲裁网络从同时到达的请求中选包，并依操作码路由；包一旦获接收，该指令单元就能复位其输入状态。运算单元保留目的地址直至相应结果出现。分配网络把带数值的数据包送往各自的寄存器。若 M 的右值 4 已经存在，M 收到 5 就具备发出乘法操作包的条件。若 S 缺左值，5 留在 S.R 等待。表中两个“先交”行是替代路径。时间线在交付处观察，省略消费者后续发包。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">原论文，图 2–5</a></p>
-<h2>两个使用者各自在等什么？</h2>
-<p>假设乘法指令单元 M 的右寄存器已有 4，减法指令单元 S 的左寄存器仍空，两个单元的门控条件均已满足。若分配网络先把 5 写入 M.L，M 就可以请求发出乘法操作包，此时发往 S.R 的包还在途中。若先把 5 写入 S.R，S 会保留这个右操作数并等待左值，M 仍在等发往 M.L 的包。第二包送达后，两处各有一份 5。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">Dennis 与 Misunas，图 2–5，分配网络与操作数寄存器</a> · <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">印刷页 130，IDENT 与带地址的数据包</a></p>
-<h2>为什么一次算术可以引起多次写入？</h2>
-<h3>将控制流量与数值流量分开</h3>
-<p>指令存储器中有多个指令单元，每个单元可以在自己的输入齐备时提出请求。仲裁网络在竞争者中选取一个操作包，操作码决定目的运算单元。普通二元运算的输入值在这个包里随指令一起走；IDENT 是一元运算，复制其结果的工作取决于目的地址清单。结果侧的分配网络只需按数据包上的地址访问操作数寄存器。带谓词的指令还可能等控制包：布尔控制由决策单元和控制网络处理。只知道“两个数都到了”不足以推断所有指令都已使能。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">Dennis 与 Misunas，基本处理器与图 10–12</a></p>
-<h3>扇出的通信成本与静态寄存器的边界</h3>
-<p>两个目的地需要两次交付。即使加法器或恒等单元很快，第二个寄存器也可能尚未收到值。反过来，若编译图中只有一条结果边，分配网络只交付一份。图中保留 M.R=4、S.L 空，门控满足；可请求表示该指令单元有资格请求仲裁，离实际执行还有接纳和路由两步。</p>
-<p>这个模型的地址标识一个物理输入位置。若要让同一程序的多个调用同时等待，编译或运行机制必须为它们区分存储位置。Monsoon 用令牌中的帧指针选择调用实例，而这台基本处理器的包直接给出目的寄存器。这里统计按地址交付的次数，无法由次数推断交换网络的时钟延迟。</p>
+<p>一个目的地址需要一次交付，两个需要两次。试把 8 只送 M.L，再把 3 分别送给两处并让 S 先收。第一种情况下交付后只有 M 可请求。第二种情况下第一包抵达后谁都还不能请求。单目的实验交完后再前进一步，寄存器值和交付数都保持原值。这里的计数单位是每次执行 IDENT 所交付的数据包数。</p>
 <figure class="article-figure" data-kind="experiment" data-title="改变目的地址、值和到达顺序"><div class="snapshot system-view"><svg role="img" aria-label="当前实验状态 · S.R" viewBox="0 0 442 192"><defs><marker id="experiment-sys-tip-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><polyline points="96,106 130,106 130,60 163,60" class="wire" marker-end="url(#experiment-sys-tip-4)"></polyline><polyline points="130,106 130,152 163,152" class="wire moving" marker-end="url(#experiment-sys-tip-4)"></polyline><rect x="12" y="82" width="84" height="48" rx="6" class="box active"></rect><text x="20" y="99" class="name">IDENT</text><text x="20" y="119" class="value">8</text><rect x="164" y="36" width="105" height="48" rx="6" class="box dim"></rect><text x="172" y="53" class="name">M.L</text><text x="172" y="73" class="value">—</text><rect x="164" y="128" width="105" height="48" rx="6" class="box active"></rect><text x="172" y="145" class="name">S.R</text><text x="172" y="165" class="value">8</text><polyline points="270,60 319,60" class="wire" marker-end="url(#experiment-sys-tip-4)"></polyline><rect x="323" y="36" width="103" height="48" rx="6" class="box done"></rect><text x="331" y="53" class="name">请求执行</text><text x="331" y="73" class="value">—</text><text x="13" y="15" class="note">在途数据包: (8,M.L)</text></svg></div><figcaption><span class="snapshot-caption">先投递到 S.R，M.L 的输入仍空。</span><span class="figure-links"><a data-open-figure href="../../assets/instruction-packet-fanout/experiment.zh.html?instance=instruction-packet-fanout-lab">打开完整实验</a> <a class="static-trace-link" href="../../assets/instruction-packet-fanout/trace.zh.html#packets">查看可逐步操作的示例</a></span></figcaption></figure>
-<p>无脚本读数：转发 8，先送 S.R 后状态为 (空,8)，M 还缺左值。再送 M.L 后为 (8,8)，仅 M 可请求。改用一个目的 M.L，只交付一次，终态为 (8,空)。</p>
-</main></body></html>
+
+<h2>S.R 已有数据，决策单元还决定什么？</h2>
+<p>让 S 左端已有 9，并将 S.R 的门控码设为<strong>要求真</strong>。分配网络先把 5 写入 S.R，值标志已置位，门控标志仍显示未收到控制。设另一处的谓词指令检测 p 是否大于 0，并请求仲裁。取 p=1 走真路，改取 p=0 走假路。决策单元求出谓词的真假，经控制网络发送门控包，包中带布尔值和地址 S.R。</p>
+<table>
+<thead>
+<tr>
+<th>到达 S.R 的控制</th>
+<th>右端口内的状态</th>
+<th>减法指令 S 的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制包还在途中</td>
+<td>5 已存入，门控标志未置位</td>
+<td>即便两数 9、5 都在，仍要等。</td>
+</tr>
+<tr>
+<td>真</td>
+<td>接受已存的 5</td>
+<td>S 可请求减法。若获接纳并执行，9 − 5 得 4。</td>
+</tr>
+<tr>
+<td>假</td>
+<td>丢弃 5，将该接收端的值标志和门控标志复位</td>
+<td>这对输入不会产生减法包。左端的 9 仍在。</td>
+</tr>
+</tbody>
+</table>
+<p>最后两行是从同一个 5 出发的两种选择。丢弃后，右端可以再接收新的数据和控制。布尔值决定寄存器能否使用已存的 5，减法使用的右操作数仍来自数据包。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=4">图 9–11</a> · <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">图 12</a></p>
+<figure><img src="../../assets/instruction-packet-fanout/control-gate.zh.svg" alt="5 已在 S.R 等待。决策单元发出真或假，各使哪个寄存器改变？" style="width:100%;max-width:32rem;height:auto"><figcaption>5 已在 S.R 等待。决策单元发出真或假，各使哪个寄存器改变？</figcaption></figure>
+
+<h2>指令尚未驻留，发给它的包落在哪里？</h2>
+<p>设 (5,S.R) 到达时，S 还在后备指令存储器里。程序地址仍标识同一条指令及其端口。<strong>主地址</strong>选中一个指令单元块，<strong>次地址</strong>标识块内的 S。块里的关联表记录当前由哪个实体单元接收 S 的包。</p>
+<table>
+<thead>
+<tr>
+<th>所选单元块遇到的事件</th>
+<th>输入 5 在哪里？</th>
+<th>S 能否发包？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查不到 S</td>
+<td>为 S 预留空闲单元，登记次地址和已预留状态（engaged），发出调入请求（过程 1 第 4 步）。随后用本次来包把 5 写入右接收端（第 5 步）。</td>
+<td>等指令返回。</td>
+</tr>
+<tr>
+<td>调入时又收到给 S 的包</td>
+<td>按次地址找到已预留的同一单元，更新包所指的端口。</td>
+<td>仍缺指令。</td>
+</tr>
+<tr>
+<td>S 的指令包返回</td>
+<td>将指令和原先保存的操作数状态与等待期间收到的相容输入合并，登记为已驻留（occupied）。</td>
+<td>检查各寄存器条件，包括门控条件。</td>
+</tr>
+</tbody>
+</table>
+<p>如果必须复用已驻留单元，单元块会先把旧内容送回指令存储器保存，再重新分配。这样，一个实体单元能先后服务不同的程序地址。若两个调用同时执行到<strong>同一程序地址</strong>，两者查的却是同一项，地址里没有区分调用的标识。作者在结尾把过程的并发激活列为仍需扩展的能力。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=6">图 14</a> · <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=7">图 15 与两种到达过程</a></p></main></body></html>

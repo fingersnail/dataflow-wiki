@@ -1,10 +1,210 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="dataflow-figure-height" content="520"><meta name="dataflow-figure-height-narrow" content="350"><title>把同一个 5 发往两个目的寄存器。选择先交付哪一份，观察另一个端口。</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:.85em;color:#193348;background:#f3f7f8}section{display:none}section:first-of-type,section:target{display:block}body:has(section:target) section:first-of-type:not(:target){display:none}h2{font-size:1.12rem;margin:.1em 0 .65em}dl{display:flex;gap:.5em;flex-wrap:wrap}dl div{flex:1 1 8em;padding:.55em .7em;border:1px solid #75949a;background:white;border-top:4px solid #176563;border-radius:.3em}dt{font-size:.88em}dd{margin:.2em 0;font-weight:650;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:.5em}a{display:inline-block;padding:.45em .7em;border:1px solid #226765;border-radius:.3em;color:#145452;background:white;text-decoration:none}a:focus-visible{outline:3px solid #903c00}</style><link rel="stylesheet" href="../system-views/view.css"><body>
-<section id="start" tabindex="-1"><h2>转发单元收到 5</h2><figure class="system-view"><svg role="img" aria-label="转发单元收到 5" viewBox="0 0 442 157"><defs><marker id="sys-tip-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">指令单元持有 IDENT,5,M.L,S.R</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-1)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-1)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#issue">仲裁网络接纳操作包</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>指令单元持有 IDENT,5,M.L,S.R</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>—</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>—</dd></div></dl></details><p>一元恒等运算可在指令中指定两个目的地址。</p></section>
-<section id="issue" tabindex="-1"><h2>仲裁网络接纳操作包</h2><figure class="system-view"><svg role="img" aria-label="仲裁网络接纳操作包" viewBox="0 0 442 157"><defs><marker id="sys-tip-2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">仲裁网络 → 恒等运算单元</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-2)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-2)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#packets">恒等单元形成两包</a> <a href="#start">复位</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>仲裁网络 → 恒等运算单元</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>—</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>—</dd></div></dl></details><p>操作码决定送往哪类运算单元。</p></section>
-<section id="packets" tabindex="-1"><h2>恒等单元形成两包</h2><figure class="system-view"><svg role="img" aria-label="恒等单元形成两包" viewBox="0 0 442 157"><defs><marker id="sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">(5,M.L) · (5,S.R)</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-3)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-3)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#mul">备选 M · 先交 M.L</a> <a href="#sub">备选 S · 先交 S.R</a> <a href="#start">复位</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>(5,M.L) · (5,S.R)</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>—</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>—</dd></div></dl></details><p>选择分配网络中的一种交付次序。</p></section>
-<section id="mul" tabindex="-1"><h2>备选 M · 先交 M.L</h2><figure class="system-view"><svg role="img" aria-label="备选 M · 先交 M.L" viewBox="0 0 442 157"><defs><marker id="sys-tip-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value">(5,S.R)</text><polyline points="145,77 178,77 178,39 213,39" class="wire moving" marker-end="url(#sys-tip-4)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-4)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">5</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#end">交付另一包</a> <a href="#start">复位</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>(5,S.R)</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>5</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>—</dd></div></dl></details><p>M 的另一个操作数若已到齐，就可请求执行。</p></section>
-<section id="sub" tabindex="-1"><h2>备选 S · 先交 S.R</h2><figure class="system-view"><svg role="img" aria-label="备选 S · 先交 S.R" viewBox="0 0 442 157"><defs><marker id="sys-tip-5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value">(5,M.L)</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-5)"></polyline><polyline points="178,77 178,117 213,117" class="wire moving" marker-end="url(#sys-tip-5)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">5</text></svg></figure><nav><a href="#end">交付另一包</a> <a href="#start">复位</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>(5,M.L)</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>—</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>5</dd></div></dl></details><p>S 若还缺左值，即使右值到达也要等。</p></section>
-<section id="end" tabindex="-1"><h2>交付另一包</h2><figure class="system-view"><svg role="img" aria-label="交付另一包" viewBox="0 0 442 157"><defs><marker id="sys-tip-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box dim"></rect><text x="20" y="70" class="name">操作包或数据包</text><text x="20" y="90" class="value">—</text><polyline points="145,77 178,77 178,39 213,39" class="wire moving" marker-end="url(#sys-tip-6)"></polyline><polyline points="178,77 178,117 213,117" class="wire moving" marker-end="url(#sys-tip-6)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="32" class="name">指令单元 M 的左操作数</text><text x="224" y="52" class="value">5</text><rect x="216" y="93" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="110" class="name">指令单元 S 的右操作数</text><text x="224" y="130" class="value">5</text></svg></figure><nav><a href="#start">复位</a></nav><details class="system-details"><summary>读出状态值</summary><dl><div><dt>操作包或数据包</dt><dd>—</dd></div><div><dt>指令单元 M 的左操作数</dt><dd>5</dd></div><div><dt>指令单元 S 的右操作数</dt><dd>5</dd></div></dl></details><p>每份数据各占一个目的操作数位置。</p></section>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="dataflow-figure-height" content="490">
+    <meta name="dataflow-figure-height-narrow" content="350"><title>一个操作包怎样写入两个寄存器？</title>
+    <link rel="stylesheet" href="trace.css">
+  </head>
+  <body><p>本图固定 M.R=4、S.L 为空。数据包只写另外两个端口 M.L 和 S.R。</p>
+    <i aria-hidden="true" class="anchor " id="start">
+    </i>
+    <i aria-hidden="true" class="anchor " id="issue">
+    </i>
+    <i aria-hidden="true" class="anchor " id="packets">
+    </i>
+    <i aria-hidden="true" class="anchor " id="mul">
+    </i>
+    <i aria-hidden="true" class="anchor second-choice" id="sub">
+    </i>
+    <i aria-hidden="true" class="anchor " id="end">
+    </i>
 
-</body></html>
+    <nav>
+      <a href="#mul">先交给 M.L</a>
+      <a href="#sub">先交给 S.R</a>
+    <a href="#start">复位</a></nav>
+    <figure class="scene first">
+      <svg viewBox="0 0 360 230" role="img" aria-label="先收到 5 的是 M.L；此时发往 S.R 的另一包仍在分配网络中。两包均交付后，两个寄存器各有一个 5。">
+        <defs>
+          <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#526777"/>
+          </marker>
+        </defs>
+        <text x="45" y="20" class="">指令单元</text>
+        <text x="152" y="20" class="">仲裁网络</text>
+        <text x="285" y="20" class="">运算单元</text>
+        <rect x="8" y="35" width="67" height="28" rx="5" class="unit"/>
+        <text x="41.5" y="54.0" class="">IDENT</text>
+        <rect x="136" y="35" width="32" height="28" rx="5" class="unit"/>
+        <text x="152.0" y="54.0" class="">
+        </text>
+        <rect x="255" y="35" width="61" height="28" rx="5" class="unit"/>
+        <text x="285.5" y="54.0" class="">IDENT</text>
+        <path class="wire" d="M75 49H134" marker-end="url(#m)"/>
+        <path class="wire" d="M168 49H253" marker-end="url(#m)"/>
+        <path class="wire" d="M285 64V100H180V130" marker-end="url(#m)"/>
+        <text x="100" y="96" class="">分配网络</text>
+        <path class="wire" d="M180 133H70V167" marker-end="url(#m)"/>
+        <path class="wire" d="M180 133H285V167" marker-end="url(#m)"/>
+        <rect x="47" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="70.0" y="185.5" class="">
+        </text>
+        <rect x="262" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="285.0" y="185.5" class="">
+        </text>
+        <text x="23" y="185" class="">M.L</text>
+        <text x="333" y="185" class="">S.R</text>
+        <g class="motion token operation">
+          <rect x="-17.5" y="-10" width="35" height="20" rx="9" class="blue"/>
+          <text x="0" y="5" class="">指令</text>
+        </g>
+        <g class="motion token mFirst">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·M.L</text>
+        </g>
+        <g class="motion token sSecond">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·S.R</text>
+        </g>
+        <g class="still">
+          <text x="70" y="186" class="">5</text>
+          <text x="285" y="186" class="">5</text>
+        </g>
+      <text x="70" y="219">M.R = 4</text><text x="285" y="219">S.L = ∅</text></svg>
+      <div class="events" aria-hidden="true">
+        <span class="motion phase0">指令单元备好 IDENT、输入 5 和两个目的地址。</span>
+        <span class="motion phase1">仲裁网络按操作码把操作包送往执行 IDENT 的运算单元。</span>
+        <span class="motion phase2">IDENT 产生两个数据包：(5, M.L) 与 (5, S.R)。</span>
+        <span class="motion phase3">M.L 已写入 5。发往 S.R 的包仍在途中。</span>
+        <span class="motion phase4">两份 5 均已落位；在途数据包数为 0。</span>
+      </div>
+      <figcaption>先收到 5 的是 M.L；此时发往 S.R 的另一包仍在分配网络中。两包均交付后，两个寄存器各有一个 5。</figcaption>
+      <details>
+        <summary>核对两次写入</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">已交付</th>
+              <th scope="col">M.L</th>
+              <th scope="col">S.R</th>
+              <th scope="col">余包目的地</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>M.L, S.R</td>
+            </tr>
+            <tr>
+              <td>M.L</td>
+              <td>5</td>
+              <td>—</td>
+              <td>S.R</td>
+            </tr>
+            <tr>
+              <td>M.L + S.R</td>
+              <td>5</td>
+              <td>5</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </figure>
+    <figure class="scene second">
+      <svg viewBox="0 0 360 230" role="img" aria-label="先收到 5 的是 S.R；此时发往 M.L 的另一包仍在分配网络中。两包均交付后，两个寄存器各有一个 5。">
+        <defs>
+          <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#526777"/>
+          </marker>
+        </defs>
+        <text x="45" y="20" class="">指令单元</text>
+        <text x="152" y="20" class="">仲裁网络</text>
+        <text x="285" y="20" class="">运算单元</text>
+        <rect x="8" y="35" width="67" height="28" rx="5" class="unit"/>
+        <text x="41.5" y="54.0" class="">IDENT</text>
+        <rect x="136" y="35" width="32" height="28" rx="5" class="unit"/>
+        <text x="152.0" y="54.0" class="">
+        </text>
+        <rect x="255" y="35" width="61" height="28" rx="5" class="unit"/>
+        <text x="285.5" y="54.0" class="">IDENT</text>
+        <path class="wire" d="M75 49H134" marker-end="url(#s)"/>
+        <path class="wire" d="M168 49H253" marker-end="url(#s)"/>
+        <path class="wire" d="M285 64V100H180V130" marker-end="url(#s)"/>
+        <text x="100" y="96" class="">分配网络</text>
+        <path class="wire" d="M180 133H70V167" marker-end="url(#s)"/>
+        <path class="wire" d="M180 133H285V167" marker-end="url(#s)"/>
+        <rect x="47" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="70.0" y="185.5" class="">
+        </text>
+        <rect x="262" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="285.0" y="185.5" class="">
+        </text>
+        <text x="23" y="185" class="">M.L</text>
+        <text x="333" y="185" class="">S.R</text>
+        <g class="motion token operation">
+          <rect x="-17.5" y="-10" width="35" height="20" rx="9" class="blue"/>
+          <text x="0" y="5" class="">指令</text>
+        </g>
+        <g class="motion token mSecond">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·M.L</text>
+        </g>
+        <g class="motion token sFirst">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·S.R</text>
+        </g>
+        <g class="still">
+          <text x="70" y="186" class="">5</text>
+          <text x="285" y="186" class="">5</text>
+        </g>
+      <text x="70" y="219">M.R = 4</text><text x="285" y="219">S.L = ∅</text></svg>
+      <div class="events" aria-hidden="true">
+        <span class="motion phase0">指令单元备好 IDENT、输入 5 和两个目的地址。</span>
+        <span class="motion phase1">仲裁网络按操作码把操作包送往执行 IDENT 的运算单元。</span>
+        <span class="motion phase2">IDENT 产生两个数据包：(5, M.L) 与 (5, S.R)。</span>
+        <span class="motion phase3">S.R 已写入 5。发往 M.L 的包仍在途中。</span>
+        <span class="motion phase4">两份 5 均已落位；在途数据包数为 0。</span>
+      </div>
+      <figcaption>先收到 5 的是 S.R；此时发往 M.L 的另一包仍在分配网络中。两包均交付后，两个寄存器各有一个 5。</figcaption>
+      <details>
+        <summary>核对两次写入</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">已交付</th>
+              <th scope="col">M.L</th>
+              <th scope="col">S.R</th>
+              <th scope="col">余包目的地</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>M.L, S.R</td>
+            </tr>
+            <tr>
+              <td>S.R</td>
+              <td>—</td>
+              <td>5</td>
+              <td>M.L</td>
+            </tr>
+            <tr>
+              <td>S.R + M.L</td>
+              <td>5</td>
+              <td>5</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </figure>
+
+</body>
+</html>

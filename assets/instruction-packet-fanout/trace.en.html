@@ -1,10 +1,210 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="dataflow-figure-height" content="520"><meta name="dataflow-figure-height-narrow" content="350"><title>Send 5 to two operand registers. Deliver either copy first and inspect the other port.</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:.85em;color:#193348;background:#f3f7f8}section{display:none}section:first-of-type,section:target{display:block}body:has(section:target) section:first-of-type:not(:target){display:none}h2{font-size:1.12rem;margin:.1em 0 .65em}dl{display:flex;gap:.5em;flex-wrap:wrap}dl div{flex:1 1 8em;padding:.55em .7em;border:1px solid #75949a;background:white;border-top:4px solid #176563;border-radius:.3em}dt{font-size:.88em}dd{margin:.2em 0;font-weight:650;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:.5em}a{display:inline-block;padding:.45em .7em;border:1px solid #226765;border-radius:.3em;color:#145452;background:white;text-decoration:none}a:focus-visible{outline:3px solid #903c00}</style><link rel="stylesheet" href="../system-views/view.css"><body>
-<section id="start" tabindex="-1"><h2>Forwarding cell receives 5</h2><figure class="system-view"><svg role="img" aria-label="Forwarding cell receives 5" viewBox="0 0 442 157"><defs><marker id="sys-tip-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">Cell holds IDENT,5,M.L,S.R</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-1)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-1)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#issue">Admit the operation packet</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>Cell holds IDENT,5,M.L,S.R</dd></div><div><dt>Instruction cell M, left operand</dt><dd>—</dd></div><div><dt>Instruction cell S, right operand</dt><dd>—</dd></div></dl></details><p>A unary identity instruction can name two destinations.</p></section>
-<section id="issue" tabindex="-1"><h2>Admit the operation packet</h2><figure class="system-view"><svg role="img" aria-label="Admit the operation packet" viewBox="0 0 442 157"><defs><marker id="sys-tip-2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">Arbitration network → identity operation unit</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-2)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-2)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#packets">Form two data packets</a> <a href="#start">Reset</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>Arbitration network → identity operation unit</dd></div><div><dt>Instruction cell M, left operand</dt><dd>—</dd></div><div><dt>Instruction cell S, right operand</dt><dd>—</dd></div></dl></details><p>The opcode selects a compatible operation unit.</p></section>
-<section id="packets" tabindex="-1"><h2>Form two data packets</h2><figure class="system-view"><svg role="img" aria-label="Form two data packets" viewBox="0 0 442 157"><defs><marker id="sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value" textLength="118" lengthAdjust="spacingAndGlyphs">(5,M.L) · (5,S.R)</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-3)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-3)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#mul">Alternative M · deliver M.L first</a> <a href="#sub">Alternative S · deliver S.R first</a> <a href="#start">Reset</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>(5,M.L) · (5,S.R)</dd></div><div><dt>Instruction cell M, left operand</dt><dd>—</dd></div><div><dt>Instruction cell S, right operand</dt><dd>—</dd></div></dl></details><p>Choose a delivery order in the distribution network.</p></section>
-<section id="mul" tabindex="-1"><h2>Alternative M · deliver M.L first</h2><figure class="system-view"><svg role="img" aria-label="Alternative M · deliver M.L first" viewBox="0 0 442 157"><defs><marker id="sys-tip-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value">(5,S.R)</text><polyline points="145,77 178,77 178,39 213,39" class="wire moving" marker-end="url(#sys-tip-4)"></polyline><polyline points="178,77 178,117 213,117" class="wire" marker-end="url(#sys-tip-4)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">5</text><rect x="216" y="93" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">—</text></svg></figure><nav><a href="#end">Deliver the other packet</a> <a href="#start">Reset</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>(5,S.R)</dd></div><div><dt>Instruction cell M, left operand</dt><dd>5</dd></div><div><dt>Instruction cell S, right operand</dt><dd>—</dd></div></dl></details><p>M can request execution if its other operand is present.</p></section>
-<section id="sub" tabindex="-1"><h2>Alternative S · deliver S.R first</h2><figure class="system-view"><svg role="img" aria-label="Alternative S · deliver S.R first" viewBox="0 0 442 157"><defs><marker id="sys-tip-5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box active"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value">(5,M.L)</text><polyline points="145,77 178,77 178,39 213,39" class="wire" marker-end="url(#sys-tip-5)"></polyline><polyline points="178,77 178,117 213,117" class="wire moving" marker-end="url(#sys-tip-5)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box dim"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">—</text><rect x="216" y="93" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">5</text></svg></figure><nav><a href="#end">Deliver the other packet</a> <a href="#start">Reset</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>(5,M.L)</dd></div><div><dt>Instruction cell M, left operand</dt><dd>—</dd></div><div><dt>Instruction cell S, right operand</dt><dd>5</dd></div></dl></details><p>S waits if its left input is still missing.</p></section>
-<section id="end" tabindex="-1"><h2>Deliver the other packet</h2><figure class="system-view"><svg role="img" aria-label="Deliver the other packet" viewBox="0 0 442 157"><defs><marker id="sys-tip-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="12" y="53" width="133" height="48" rx="6" class="box dim"></rect><text x="20" y="70" class="name" textLength="118" lengthAdjust="spacingAndGlyphs">Operation or data packet</text><text x="20" y="90" class="value">—</text><polyline points="145,77 178,77 178,39 213,39" class="wire moving" marker-end="url(#sys-tip-6)"></polyline><polyline points="178,77 178,117 213,117" class="wire moving" marker-end="url(#sys-tip-6)"></polyline><rect x="216" y="15" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="32" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell M, left operand</text><text x="224" y="52" class="value">5</text><rect x="216" y="93" width="200" height="48" rx="6" class="box active"></rect><text x="224" y="110" class="name" textLength="185" lengthAdjust="spacingAndGlyphs">Instruction cell S, right operand</text><text x="224" y="130" class="value">5</text></svg></figure><nav><a href="#start">Reset</a></nav><details class="system-details"><summary>Read state values</summary><dl><div><dt>Operation or data packet</dt><dd>—</dd></div><div><dt>Instruction cell M, left operand</dt><dd>5</dd></div><div><dt>Instruction cell S, right operand</dt><dd>5</dd></div></dl></details><p>Each copy occupies its own destination operand slot.</p></section>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="dataflow-figure-height" content="490">
+    <meta name="dataflow-figure-height-narrow" content="350"><title>How does one operation packet fill two registers?</title>
+    <link rel="stylesheet" href="trace.css">
+  </head>
+  <body><p>M.R holds 4 and S.L stays empty in this diagram. The packets write only M.L and S.R.</p>
+    <i aria-hidden="true" class="anchor " id="start">
+    </i>
+    <i aria-hidden="true" class="anchor " id="issue">
+    </i>
+    <i aria-hidden="true" class="anchor " id="packets">
+    </i>
+    <i aria-hidden="true" class="anchor " id="mul">
+    </i>
+    <i aria-hidden="true" class="anchor second-choice" id="sub">
+    </i>
+    <i aria-hidden="true" class="anchor " id="end">
+    </i>
 
-</body></html>
+    <nav>
+      <a href="#mul">Deliver to M.L first</a>
+      <a href="#sub">Deliver to S.R first</a>
+    <a href="#start">Reset</a></nav>
+    <figure class="scene first">
+      <svg viewBox="0 0 360 230" role="img" aria-label="M.L receives 5 first while the packet for S.R is still in the distribution network. After both deliveries, each register holds its own 5.">
+        <defs>
+          <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#526777"/>
+          </marker>
+        </defs>
+        <text x="45" y="20" class="">IDENT cell</text>
+        <text x="152" y="20" class="">Arbitration</text>
+        <text x="285" y="20" class="">Operation unit</text>
+        <rect x="8" y="35" width="67" height="28" rx="5" class="unit"/>
+        <text x="41.5" y="54.0" class="">IDENT</text>
+        <rect x="136" y="35" width="32" height="28" rx="5" class="unit"/>
+        <text x="152.0" y="54.0" class="">
+        </text>
+        <rect x="255" y="35" width="61" height="28" rx="5" class="unit"/>
+        <text x="285.5" y="54.0" class="">IDENT</text>
+        <path class="wire" d="M75 49H134" marker-end="url(#m)"/>
+        <path class="wire" d="M168 49H253" marker-end="url(#m)"/>
+        <path class="wire" d="M285 64V100H180V130" marker-end="url(#m)"/>
+        <text x="100" y="96" class="">Distribution network</text>
+        <path class="wire" d="M180 133H70V167" marker-end="url(#m)"/>
+        <path class="wire" d="M180 133H285V167" marker-end="url(#m)"/>
+        <rect x="47" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="70.0" y="185.5" class="">
+        </text>
+        <rect x="262" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="285.0" y="185.5" class="">
+        </text>
+        <text x="23" y="185" class="">M.L</text>
+        <text x="333" y="185" class="">S.R</text>
+        <g class="motion token operation">
+          <rect x="-17.5" y="-10" width="35" height="20" rx="9" class="blue"/>
+          <text x="0" y="5" class="">op</text>
+        </g>
+        <g class="motion token mFirst">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·M.L</text>
+        </g>
+        <g class="motion token sSecond">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·S.R</text>
+        </g>
+        <g class="still">
+          <text x="70" y="186" class="">5</text>
+          <text x="285" y="186" class="">5</text>
+        </g>
+      <text x="70" y="219">M.R = 4</text><text x="285" y="219">S.L = ∅</text></svg>
+      <div class="events" aria-hidden="true">
+        <span class="motion phase0">The cell supplies IDENT, the operand 5 and two destinations.</span>
+        <span class="motion phase1">Arbitration routes the operation packet by its IDENT opcode.</span>
+        <span class="motion phase2">IDENT produces two data packets, (5, M.L) and (5, S.R).</span>
+        <span class="motion phase3">M.L holds 5. The packet for S.R is still in transit.</span>
+        <span class="motion phase4">Both registers hold 5. No data packet remains in transit.</span>
+      </div>
+      <figcaption>M.L receives 5 first while the packet for S.R is still in the distribution network. After both deliveries, each register holds its own 5.</figcaption>
+      <details>
+        <summary>Check the register writes</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Delivered</th>
+              <th scope="col">M.L</th>
+              <th scope="col">S.R</th>
+              <th scope="col">Still in transit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>M.L, S.R</td>
+            </tr>
+            <tr>
+              <td>M.L</td>
+              <td>5</td>
+              <td>—</td>
+              <td>S.R</td>
+            </tr>
+            <tr>
+              <td>M.L + S.R</td>
+              <td>5</td>
+              <td>5</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </figure>
+    <figure class="scene second">
+      <svg viewBox="0 0 360 230" role="img" aria-label="S.R receives 5 first while the packet for M.L is still in the distribution network. After both deliveries, each register holds its own 5.">
+        <defs>
+          <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#526777"/>
+          </marker>
+        </defs>
+        <text x="45" y="20" class="">IDENT cell</text>
+        <text x="152" y="20" class="">Arbitration</text>
+        <text x="285" y="20" class="">Operation unit</text>
+        <rect x="8" y="35" width="67" height="28" rx="5" class="unit"/>
+        <text x="41.5" y="54.0" class="">IDENT</text>
+        <rect x="136" y="35" width="32" height="28" rx="5" class="unit"/>
+        <text x="152.0" y="54.0" class="">
+        </text>
+        <rect x="255" y="35" width="61" height="28" rx="5" class="unit"/>
+        <text x="285.5" y="54.0" class="">IDENT</text>
+        <path class="wire" d="M75 49H134" marker-end="url(#s)"/>
+        <path class="wire" d="M168 49H253" marker-end="url(#s)"/>
+        <path class="wire" d="M285 64V100H180V130" marker-end="url(#s)"/>
+        <text x="100" y="96" class="">Distribution network</text>
+        <path class="wire" d="M180 133H70V167" marker-end="url(#s)"/>
+        <path class="wire" d="M180 133H285V167" marker-end="url(#s)"/>
+        <rect x="47" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="70.0" y="185.5" class="">
+        </text>
+        <rect x="262" y="167" width="46" height="27" rx="5" class="socket"/>
+        <text x="285.0" y="185.5" class="">
+        </text>
+        <text x="23" y="185" class="">M.L</text>
+        <text x="333" y="185" class="">S.R</text>
+        <g class="motion token operation">
+          <rect x="-17.5" y="-10" width="35" height="20" rx="9" class="blue"/>
+          <text x="0" y="5" class="">op</text>
+        </g>
+        <g class="motion token mSecond">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·M.L</text>
+        </g>
+        <g class="motion token sFirst">
+          <rect x="-28" y="-10" width="56" height="20" rx="9" class="gold"/>
+          <text x="0" y="5" class="">5·S.R</text>
+        </g>
+        <g class="still">
+          <text x="70" y="186" class="">5</text>
+          <text x="285" y="186" class="">5</text>
+        </g>
+      <text x="70" y="219">M.R = 4</text><text x="285" y="219">S.L = ∅</text></svg>
+      <div class="events" aria-hidden="true">
+        <span class="motion phase0">The cell supplies IDENT, the operand 5 and two destinations.</span>
+        <span class="motion phase1">Arbitration routes the operation packet by its IDENT opcode.</span>
+        <span class="motion phase2">IDENT produces two data packets, (5, M.L) and (5, S.R).</span>
+        <span class="motion phase3">S.R holds 5. The packet for M.L is still in transit.</span>
+        <span class="motion phase4">Both registers hold 5. No data packet remains in transit.</span>
+      </div>
+      <figcaption>S.R receives 5 first while the packet for M.L is still in the distribution network. After both deliveries, each register holds its own 5.</figcaption>
+      <details>
+        <summary>Check the register writes</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Delivered</th>
+              <th scope="col">M.L</th>
+              <th scope="col">S.R</th>
+              <th scope="col">Still in transit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>M.L, S.R</td>
+            </tr>
+            <tr>
+              <td>S.R</td>
+              <td>—</td>
+              <td>5</td>
+              <td>M.L</td>
+            </tr>
+            <tr>
+              <td>S.R + M.L</td>
+              <td>5</td>
+              <td>5</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </figure>
+
+</body>
+</html>

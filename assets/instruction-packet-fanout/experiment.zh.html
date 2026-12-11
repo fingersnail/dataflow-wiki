@@ -1,12 +1,17 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="dataflow-figure-height" content="750"><meta name="dataflow-figure-height-narrow" content="550"><title>改变目的地址、值和到达顺序</title><style>*{box-sizing:border-box}body{font:16px/1.45 system-ui;color:#162e3a;margin:0;padding:.75rem;background:#f5f8f8}[hidden]{display:none!important}form{display:grid;gap:.6rem}fieldset{display:flex;gap:.6rem;flex-wrap:wrap;border:1px solid #99b5b7}label{display:grid;gap:.2rem}select,button{font:inherit;padding:.3rem}input{width:100%}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #b9c9c9;padding:.35rem;text-align:left;overflow-wrap:anywhere}thead{background:#204b53;color:white}.different td:last-child{background:#fce8bc}nav{display:flex;gap:.4rem}noscript p{padding:1rem;border-left:3px solid #267a6a}</style><body>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="dataflow-figure-height" content="750"><meta name="dataflow-figure-height-narrow" content="550"><title>改变目的地址、值和到达顺序</title><link rel="stylesheet" href="experiment.css"><body>
 <noscript><p>无脚本读数：转发 8，先送 S.R 后状态为 (空,8)，M 还缺左值。再送 M.L 后为 (8,8)，仅 M 可请求。改用一个目的 M.L，只交付一次，终态为 (8,空)。 <a href="trace.zh.html">逐步算例</a></p></noscript>
-<form hidden><fieldset><legend>改变实验条件</legend><label>IDENT 的目的数<select name="fan" data-reference="2"><option value="1">1</option><option value="2" selected>2</option></select></label>
+<form hidden><svg viewBox="0 0 336 203" role="img" aria-label="从恒等单元追踪带地址的数据包到 M.L 或 S.R">
+ <rect class="unit" x="65" y="3" width="206" height="29" rx="4"/><text x="124" y="23">运算单元</text><text id="input" x="225" y="23"></text>
+ <path d="M168 32V48" stroke="#475f70"/><rect class="unit" x="61" y="48" width="214" height="29" rx="4"/><text x="168" y="68">结果分配网络</text><path class="wire" id="wire0" d="M168 77V89H82V144"/><rect class="unit" x="18" y="144" width="128" height="54" rx="4"/>
+ <text x="82" y="166">M.L = <tspan id="port0">∅</tspan></text><text x="82" y="188">M.R = 4</text>
+ <g class="packet" id="packet0"><rect x="42" y="100" width="80" height="26" rx="7"/><text x="82" y="119"></text></g><path class="wire" id="wire1" d="M168 77V89H254V144"/><rect class="unit" x="190" y="144" width="128" height="54" rx="4"/>
+ <text x="254" y="166">S.R = <tspan id="port1">∅</tspan></text><text x="254" y="188">S.L = ∅</text>
+ <g class="packet" id="packet1"><rect x="214" y="100" width="80" height="26" rx="7"/><text x="254" y="119"></text></g></svg><p aria-live="polite" id="event"></p><details open><summary>交付条件</summary><fieldset><legend>改变实验条件</legend><label>IDENT 的目的数<select name="fan" data-reference="2"><option value="1">1</option><option value="2" selected>2</option></select></label>
 <label>转发值<select name="v" data-reference="5"><option value="3">3</option><option value="5">5</option><option value="8" selected>8</option></select></label>
-<label>优先送 S<select name="right" data-reference="0"><option value="0">否</option><option value="1" selected>是</option></select></label></fieldset>
-<label>事件 <output id="position"></output><input id="step" type="range" min="0" max="1" value="0"></label>
+<label>优先送 S<select name="right" data-reference="0"><option value="0">否</option><option value="1" selected>是</option></select></label></fieldset></details>
+<label>事件 <output id="position"></output><input id="step" type="range" min="0" max="3" value="0"></label>
 <nav><button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button><button type="reset">复位</button></nav>
-<table aria-live="polite"><thead><tr><th>状态</th><th>基准：先送 M 的 5</th><th>当前实验</th></tr></thead><tbody><tr><th>事件</th><td></td><td></td></tr><tr><th>在途包</th><td></td><td></td></tr><tr><th>M 左寄存器</th><td></td><td></td></tr><tr><th>S 右寄存器</th><td></td><td></td></tr><tr><th>可请求执行</th><td></td><td></td></tr></tbody></table></form>
-<script src="experiment.js"></script><script>document.querySelector("form").hidden=false;</script>
-<script defer src="../system-views/draw.js"></script><script defer src="../system-views/experiments.js"></script><script defer src="../system-views/mount.js"></script>
+<details open><summary>逐步对照</summary><table><thead><tr><th>状态</th><th>基准：先送 M 的 5</th><th>当前实验</th></tr></thead><tbody><tr><th>事件</th><td></td><td></td></tr><tr><th>在途包</th><td></td><td></td></tr><tr><th>M 左寄存器</th><td></td><td></td></tr><tr><th>S 右寄存器</th><td></td><td></td></tr><tr><th>可请求执行</th><td></td><td></td></tr><tr><th>累计交付</th><td></td><td></td></tr></tbody></table></details></form>
+<script src="experiment.js"></script>
 <script defer src="../figure-size.js"></script>
 </body></html>
