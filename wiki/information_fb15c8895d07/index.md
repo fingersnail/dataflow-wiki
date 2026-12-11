@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:26:21Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:23:16Z'
+  updated_at: '2026-12-11T12:35:23Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -30,7 +30,7 @@ EARTH-C 编译器把 C 及其并行扩展翻译为较低层的 Threaded-C。编�
 
 ## 跨线程传递与线程内顺序
 
-下面的教学划分把 u、v 和 J 的等待位置归属于同一次调用。每个生产者写一个结果槽，只满足一项依赖。J 的计数为零后还要由运行时选择执行。若 F、G 可在同一线程内连续完成，临时值可以直接在局部流转；分成两条线程可以缩短独立工作路径，却引入结果发布和同步工作。实际划分必须把这些成本与可并发的工作量一起考虑。
+下面的教学划分把 u、v 和 J 的等待位置归属于 `combine` 的同一次调用。每个生产者写一个结果槽，只满足一项依赖。J 的计数为零后还要由运行时选择执行。若 F、G 可在同一线程内连续完成，临时值可以直接在局部流转；分成两条线程可以缩短独立工作路径，却引入结果发布和同步工作。实际划分必须把这些成本与可并发的工作量一起考虑。
 
 ![有共享写入时如何划分线程](@asset/earthc-thread-join/lab.zh.html?instance=earthc-thread-join-lab)
 
@@ -46,7 +46,7 @@ int combine(int a, int b) {
 }
 ```
 
-假设 `f` 和 `g` 是互不干扰的纯函数，无共享可变状态，本次返回值分别为 9、5。一个允许的教学划分是 F 执行第一次调用，G 执行第二次，J 负责减法。创建这次激活时给 J 留两个结果槽和一个初值为 2 的同步计数。每个生产者先将自己的值交给 J 的指定位置，再报告对应依赖已满足。下面展示的是这种划分的语义，不是某个优化级别的实际编译器输出。[原论文的线程划分和代码生成](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
+假设 `f` 和 `g` 是互不干扰的纯函数，无共享可变状态，本次返回值分别为 9、5。一个允许的教学划分是 F 执行第一次调用，G 执行第二次，J 负责减法。每次调用 `combine` 都有自己的 u、v 两个结果槽，以及 J 初值为 2 的同步计数。F 写 u，G 写 v，各自在写完后通知本次调用的 J。论文图 10(c) 展示了生成的 Threaded-C 怎样表示这两个目的地：`ret_parm` 指向返回值的存放位置，`rsync_parm` 指向应接收通知的调用方同步槽。[Hendren 等，PACT 1996，图 10(c) 及说明](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
 
 ![F 和 G 将返回值写到 J 的不同槽，写完各发一次通知。计数归零后，J 可以被调度。](@asset/earthc-thread-join/graph.zh.svg)
 
@@ -54,7 +54,7 @@ int combine(int a, int b) {
 
 | 动作 | u | v | J 还缺 | 返回值 |
 | --- | --- | --- | --- | --- |
-| 建立一次调用 | — | — | 2 | — |
+| 开始一次 combine 调用 | — | — | 2 | — |
 | G 先返回 | — | 5 | 1 | — |
 | F 再返回 | 9 | 5 | 0 | — |
 | 调度 J | 9 | 5 | 0 | 4 |
@@ -63,6 +63,8 @@ int combine(int a, int b) {
 
 ## 哪些决定来自编译器，哪些来自运行时？
 
-EARTH-McCAT 先生成结构化中间表示并分析标量、指针和数组依赖，再识别可以并行执行的循环与语句，最后划分线程并生成 Threaded-C。编译器决定哪里需要跨线程的值和通知；把每条算术指令都切成线程也会增加同步开销。EARTH-MANNA 执行生成的代码时，同步单元处理通知，满足条件的线程进入就绪队列，执行单元取得线程才运行其顺序指令。[Hendren 等，1997 年期刊版条目](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
+图 7 给出 EARTH-McCAT 的三个阶段。编译器先简化输入并分析依赖，再识别和变换可并行的循环，最后依据依赖图划分线程并生成 Threaded-C。线程的边界决定了哪些值和通知需要在线程间传递。[Hendren 等，PACT 1996，图 7](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
+
+在 EARTH-MANNA 上，同步单元处理通知，并把已就绪线程的编号放入就绪队列。执行单元从队列取出编号，将该线程运行至结束。在本例中，第二份通知使 J 就绪；执行单元取出 J 并执行减法后，才产生返回值 4。[Hendren 等，PACT 1996，第 3.1 节及图 8](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
 
 [EARTH 多线程架构](../information_5bb3e31e1f33/index.md)沿一次跨节点通知追踪同步单元与执行单元的分工。
