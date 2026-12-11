@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:14:27.083Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:21:09.460Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -61,3 +61,19 @@ L7、S7 分别指第 7 波的加载、存储，L8、S8 属于第 8 波。每个�
 ![让 J 提前到达，再送入选定分支的请求。观察哪个编号证明衔接，以及 x 是否改变。](@asset/wave-memory-order/branch.zh.html?instance=wave-branch)
 
 [TRIPS](information_1a7acc1e6979) 的块边界决定一组寄存器写与存储何时提交。WaveScalar 的波号在这里回答的是哪次动态执行发出了这个请求、前面是否还缺一次访问。WaveCache 是执行该指令集的处理器设计。
+
+## 从动态指令实例到有序内存接口
+
+### 波标记解决哪一种重用？
+
+WaveScalar 把图中的指令放在处理元件上反复执行。一个静态加载可以同时有多个动态实例；值携带波号，使不同迭代的操作数不会混在一起。算术只等本次实例的数据依赖。共享可写内存另有问题：某加载的地址和波号都已知时，仍可能有一项应在它前面完成的存储。相同地址上的读写次序是程序可观察的，不能由网络先到者决定。[Swanson 等，§§2–4](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=5)
+
+### 存储缓冲区等待的是哪项证据？
+
+波内的访存请求带次序注释；相邻编号未必都执行，因为分支可跳过一些请求。缓冲区须能证实两个已到请求之间不存在应到未到的访问。无法从两端确定时，编译器可在路径中安排 MEMORY-NOP 提供衔接证据。它消耗一个请求，却不读取或改写 x。跨波还要收到前一波的完成通知。因此早到请求占用缓冲空间，缺失的前驱可阻止年轻波继续，即使其他算术已经算完。[原论文，图 2 及图 3](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=5)
+
+实验展开一个单线程循环，初值 2，无别的写者，每波恰好一读一写。年轻加载的地址已知，存储值则必须从**本波实际读数**计算。改变事件顺序可以积压多个请求；本算例不给存储器分配周期延迟。
+
+![让存储请求越过尚未到达的前驱](@asset/wave-memory-order/experiment.zh.html?instance=wave-memory-order-lab)
+
+无脚本读数：三波、增量 2：L2 和 L1 可先等候。L0 读 2、S0 写 4 后 L1 读 4；S1 写 6 后 L2 读 6，S2 最后写 8。顺序到达产生同一组读数，但没有积压的年轻加载。

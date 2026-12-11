@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:14:27.084Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:21:09.460Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -61,3 +61,19 @@ Let J’s request arrive before the request on either branch. With only A and J 
 ![Let J arrive early and deliver the request on the chosen branch. Which field proves adjacency, and does x change?](@asset/wave-memory-order/branch.en.html?instance=wave-branch)
 
 A [TRIPS](information_1a7acc1e6979) block boundary determines when a group of register writes and stores commits. The WaveScalar wave number here identifies the dynamic instance and helps determine whether an earlier memory access is missing. WaveCache is the proposed processor for this ISA.
+
+## From dynamic instruction instances to ordered memory
+
+### What reuse does a wave tag support?
+
+WaveScalar places graph instructions on processing elements for repeated execution. One static load can have several dynamic instances. Wave numbers on values distinguish operands from different iterations. Arithmetic waits for the data of its instance. Shared mutable memory poses a separate problem: a load with a known address and wave number may still follow an outstanding store. The order of reads and writes to the same location is observable and cannot be chosen by network arrival order. [Swanson et al., §§2–4](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=5)
+
+### What evidence allows a store buffer to advance?
+
+Within a wave, requests carry ordering annotations. Consecutive numbers need not all execute because a branch can skip an access. The buffer needs evidence that no required operation between two received requests is still missing. When neither endpoint establishes the link, the compiler can insert a MEMORY-NOP on the path. This costs a request without reading or writing x. Across waves the next buffer also needs the previous wave’s completion notification. Early arrivals occupy buffering, and a missing predecessor can delay younger waves despite completed arithmetic elsewhere. [Original paper, Figs. 2 and 3](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=5)
+
+The experiment unrolls a single-threaded loop starting at 2 with no other writers and one load and store per wave. Young loads have known addresses; each store value must be computed from the value actually read in its own wave. Changing arrival order can accumulate multiple pending requests. Events carry no assigned memory latency.
+
+![Deliver memory requests ahead of a missing predecessor](@asset/wave-memory-order/experiment.en.html?instance=wave-memory-order-lab)
+
+Without scripts: With three waves and increment 2, L2 and L1 may wait first. L0 reads 2, S0 writes 4 and L1 reads 4. S1 writes 6, L2 reads 6 and S2 writes 8. In-order arrivals give the same reads without queued young loads.
