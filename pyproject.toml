@@ -1,0 +1,14 @@
+[project]
+name = "dataflow-wiki"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["markdown-it-py>=3,<5"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 2
