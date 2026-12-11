@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:15:37Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:15:37Z'
+  updated_at: '2026-12-11T10:52:34Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -43,6 +43,6 @@ In cycle 0, F takes 1 and produces 2 into the F→M slot. At the start of cycle 
 
 ## How do latency, initiation interval and throughput differ?
 
-Trace I1 across the three stages, from acceptance at time 0 to delivery at 3τ. Its **end-to-end latency** is 3τ. Along the F row, starts occur at 0, 2τ and 4τ, giving an **initiation interval** of 2τ. Along H, deliveries occur at 3τ, 5τ and 7τ. With continuing input the **steady-state throughput** is one result per 2τ. The manuscript also uses *latency* in §1.5.1.3 for the interval between consecutive activations. Here *initiation interval* specifies those two endpoints.
+Trace I1 across the three stages, from acceptance at time 0 to delivery at 3τ. Its **end-to-end latency** is 3τ. Along the F row, starts occur at 0, 2τ and 4τ, giving an **initiation interval** of 2τ. Read stages by row in the figure and by column in the static table. H starts at 2τ, 4τ and 6τ. Its right-hand boundaries mark delivery at 3τ, 5τ and 7τ. With continuing input the **steady-state throughput** is one result per 2τ. The manuscript also uses *latency* in §1.5.1.3 for the interval between consecutive activations. Here *initiation interval* specifies those two endpoints.
 
 The first three groups take 7τ from start to drain, giving a batch average of 3/(7τ). Waiting for each group to finish before admitting the next would take 9τ. More independent inputs amortize pipeline fill and drain. Buffers supporting simultaneous reads and writes, shared execution units or dependencies between iterations would require a new schedule.
