@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 430 424" role="img" aria-labelledby="title desc">
+<title id="title">Two filter rows, two output rows</title>
+<desc id="desc">The rows share W₀ and W₁ respectively. Upper right and lower left share I₁. The left column passes 6 up to 8 for 14. The right passes 4 up to 16 for 20.</desc>
+<defs><marker id="up" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#94421c"/></marker></defs>
+<rect width="430" height="424" rx="8" fill="#fafcfb"/>
+<g font-family="system-ui,sans-serif" font-size="18" fill="#203846" text-anchor="middle">
+<text x="97" y="31" font-weight="700">Output 0 = 14</text><text x="333" y="31" font-weight="700">Output 1 = 20</text>
+<g fill="none" stroke="#94421c" stroke-width="3" marker-end="url(#up)">
+<path d="M97 70 V40"/><path d="M333 70 V40"/><path d="M97 237 V157"/><path d="M333 237 V157"/></g>
+<g stroke="#246c5c" stroke-width="3"><path d="M171 110 H259"/><path d="M171 277 H259"/></g>
+<path d="M171 252 L259 141" fill="none" stroke="#395baf" stroke-width="3" stroke-dasharray="6 4"/>
+<g font-weight="650"><text x="215" y="100" fill="#246c5c">W₀</text><text x="215" y="267" fill="#246c5c">W₁</text>
+<text x="235" y="207" fill="#395baf">I₁</text><text x="76" y="205" fill="#94421c">6</text><text x="353" y="205" fill="#94421c">4</text></g>
+<g transform="translate(23 70)"><rect width="148" height="84" rx="6" fill="#edf5f3" stroke="#48716e" stroke-width="2"/><text x="74" y="27" font-weight="700">PE(0,0)</text><text x="74" y="58">W₀ · I₀ = 8</text></g><g transform="translate(259 70)"><rect width="148" height="84" rx="6" fill="#edf5f3" stroke="#48716e" stroke-width="2"/><text x="74" y="27" font-weight="700">PE(0,1)</text><text x="74" y="58">W₀ · I₁ = 16</text></g>
+<g transform="translate(23 237)"><rect width="148" height="84" rx="6" fill="#edf5f3" stroke="#48716e" stroke-width="2"/><text x="74" y="27" font-weight="700">PE(1,0)</text><text x="74" y="58">W₁ · I₁ = 6</text></g><g transform="translate(259 237)"><rect width="148" height="84" rx="6" fill="#edf5f3" stroke="#48716e" stroke-width="2"/><text x="74" y="27" font-weight="700">PE(1,1)</text><text x="74" y="58">W₁ · I₂ = 4</text></g>
+<g text-anchor="start" font-size="16"><path d="M24 346 h42" stroke="#246c5c" stroke-width="3"/><text x="76" y="351">Same filter row across each PE row</text>
+<path d="M24 374 h42" stroke="#395baf" stroke-width="3" stroke-dasharray="6 4"/><text x="76" y="379">Diagonal pair shares input row I₁</text>
+<path d="M45 411 V390" stroke="#94421c" stroke-width="3" marker-end="url(#up)"/><text x="76" y="407">Sum up the column, then emit output</text></g></g></svg>
