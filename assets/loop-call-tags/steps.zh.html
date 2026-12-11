@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据流图中的循环与递归</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">选择一条轨迹</h2>
+<dl><div><dt>活跃实例</dt><dd>入口</dd></div><div><dt>回边或返回目的</dt><dd>—</dd></div><div><dt>已到达的值</dt><dd>—</dd></div></dl>
+    <p>循环从初值开始；递归从 F(2) 开始。</p>
+    <nav><a href="#loop">追踪计数循环</a>
+<a href="#fork">追踪递归</a></nav>
+  </section>
+  <section class="state" id="loop" aria-labelledby="title-loop" tabindex="-1">
+    <h2 id="title-loop">送入初值</h2>
+<dl><div><dt>活跃实例</dt><dd>L/0</dd></div><div><dt>回边或返回目的</dt><dd>L/0</dd></div><div><dt>已到达的值</dt><dd>i=0</dd></div></dl>
+    <p>循环 L 的第 0 轮收到计数 0，条件为真。</p>
+    <nav><a href="#again">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="again" aria-labelledby="title-again" tabindex="-1">
+    <h2 id="title-again">第一次回边</h2>
+<dl><div><dt>活跃实例</dt><dd>L/1</dd></div><div><dt>回边或返回目的</dt><dd>L/1</dd></div><div><dt>已到达的值</dt><dd>i=1</dd></div></dl>
+    <p>加一结果带着下一轮的编号进入条件节点。</p>
+    <nav><a href="#exit">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
+    <h2 id="title-exit">第二次回边并退出</h2>
+<dl><div><dt>活跃实例</dt><dd>L/2</dd></div><div><dt>回边或返回目的</dt><dd>循环出口</dd></div><div><dt>已到达的值</dt><dd>i=2</dd></div></dl>
+    <p>i=2 时条件为假，结果送出循环。</p>
+    <nav>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
+    <h2 id="title-fork">建立两个子调用</h2>
+<dl><div><dt>活跃实例</dt><dd>P, C1, C0</dd></div><div><dt>回边或返回目的</dt><dd>C1 → P.L / C0 → P.R</dd></div><div><dt>已到达的值</dt><dd>(—, —)</dd></div></dl>
+    <p>P 发出 F(1) 与 F(0)，各带不同上下文和返回目的。</p>
+    <nav><a href="#right">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="right" aria-labelledby="title-right" tabindex="-1">
+    <h2 id="title-right">右值先到</h2>
+<dl><div><dt>活跃实例</dt><dd>P, C1</dd></div><div><dt>回边或返回目的</dt><dd>P.R</dd></div><div><dt>已到达的值</dt><dd>(—, 0)</dd></div></dl>
+    <p>C0 返回 0 至右槽。P 的加法仍等左槽。</p>
+    <nav><a href="#join">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">左值到达并汇合</h2>
+<dl><div><dt>活跃实例</dt><dd>P</dd></div><div><dt>回边或返回目的</dt><dd>P.L → ADD</dd></div><div><dt>已到达的值</dt><dd>(1, 0) → 1</dd></div></dl>
+    <p>C1 返回 1 至左槽；P 取出两个值并向其调用者返回 1。</p>
+    <nav>
+<a href="#seed">复位</a></nav>
+  </section>
+</body>
+</html>

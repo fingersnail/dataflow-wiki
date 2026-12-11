@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loops and recursion in dataflow graphs</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">Choose a trace</h2>
+<dl><div><dt>Active instances</dt><dd>Entry</dd></div><div><dt>Backedge or return target</dt><dd>—</dd></div><div><dt>Delivered values</dt><dd>—</dd></div></dl>
+    <p>The loop starts with a seed. The call trace begins with F(2).</p>
+    <nav><a href="#loop">Trace the loop</a>
+<a href="#fork">Trace the calls</a></nav>
+  </section>
+  <section class="state" id="loop" aria-labelledby="title-loop" tabindex="-1">
+    <h2 id="title-loop">Inject the seed</h2>
+<dl><div><dt>Active instances</dt><dd>L/0</dd></div><div><dt>Backedge or return target</dt><dd>L/0</dd></div><div><dt>Delivered values</dt><dd>i=0</dd></div></dl>
+    <p>Iteration 0 of L receives counter 0 and passes the test.</p>
+    <nav><a href="#again">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="again" aria-labelledby="title-again" tabindex="-1">
+    <h2 id="title-again">First backedge</h2>
+<dl><div><dt>Active instances</dt><dd>L/1</dd></div><div><dt>Backedge or return target</dt><dd>L/1</dd></div><div><dt>Delivered values</dt><dd>i=1</dd></div></dl>
+    <p>Incrementing the counter sends a token to the test for iteration 1.</p>
+    <nav><a href="#exit">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
+    <h2 id="title-exit">Second backedge and exit</h2>
+<dl><div><dt>Active instances</dt><dd>L/2</dd></div><div><dt>Backedge or return target</dt><dd>Loop exit</dd></div><div><dt>Delivered values</dt><dd>i=2</dd></div></dl>
+    <p>At i=2 the test fails and the loop delivers its result.</p>
+    <nav>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
+    <h2 id="title-fork">Create two child calls</h2>
+<dl><div><dt>Active instances</dt><dd>P, C1, C0</dd></div><div><dt>Backedge or return target</dt><dd>C1 → P.L / C0 → P.R</dd></div><div><dt>Delivered values</dt><dd>(—, —)</dd></div></dl>
+    <p>P calls F(1) and F(0) with distinct contexts and return targets.</p>
+    <nav><a href="#right">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="right" aria-labelledby="title-right" tabindex="-1">
+    <h2 id="title-right">Right value first</h2>
+<dl><div><dt>Active instances</dt><dd>P, C1</dd></div><div><dt>Backedge or return target</dt><dd>P.R</dd></div><div><dt>Delivered values</dt><dd>(—, 0)</dd></div></dl>
+    <p>C0 returns 0 to the right slot. P still needs the left operand.</p>
+    <nav><a href="#join">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">Left value arrives</h2>
+<dl><div><dt>Active instances</dt><dd>P</dd></div><div><dt>Backedge or return target</dt><dd>P.L → ADD</dd></div><div><dt>Delivered values</dt><dd>(1, 0) → 1</dd></div></dl>
+    <p>C1 returns 1 on the left. P consumes both values and returns 1 to its caller.</p>
+    <nav>
+<a href="#seed">Reset</a></nav>
+  </section>
+</body>
+</html>
