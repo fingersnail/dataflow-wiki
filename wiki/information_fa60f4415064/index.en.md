@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:18:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:18:02Z'
+  updated_at: '2026-12-11T11:11:36Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -21,11 +21,11 @@ links:
 
 # Determinacy of Dataflow Graphs
 
-A graph has determinate input/output behavior if the same inputs and initial tokens yield the same observable results across legal executions. Results include the sequence of values on each output channel. A determinate graph can still have several ready actors, different intermediate states and different completion times. Gao and Dennis discuss this property for well-behaved static graphs in *Dataflow Model of Computation*, manuscript §1.2.3. [Lee and Parks, *Dataflow Process Networks*](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+Gao and Dennis call a static dataflow graph *well-behaved* when each set of input tokens corresponds to exactly one set of result tokens at the outputs (*Dataflow Model of Computation*, §1.2.3, printed pp. 30–31). With the inputs, initial tokens and observed outputs fixed, **determinacy** asks what result each completed execution produces. In the subtraction below, every order that completes delivers −2. **Liveness** asks whether the required result will eventually be produced. If the scheduler never runs B, the right operand never arrives and S produces no result. S has no output in that execution. When observing a stream, the result includes the order of values on its channel.
 
 ## Does it matter which side of a subtraction finishes first?
 
-Give two independent actors a copy of 3. A computes `3+1=4` for the left input of subtractor S. B computes `2×3=6` for the right input. Both arcs start empty. S must receive both tokens and subtract right from left. If B finishes first, its 6 still goes to the right port. Choose which actor runs first below. The arrival-order column describes a second graph on the same arrivals, with S replaced by a merger that forwards each value as it arrives.
+Give two independent actors a copy of 3. A computes `3+1=4` for the left input of subtractor S. B computes `2×3=6` for the right input. Both arcs start empty. S must receive both tokens and subtract right from left. If B finishes first, its 6 still goes to the right port. Choose A or B to run first. The “Merger stream” column tracks a second graph in which a merger takes the place of S. Each input is a first-in, first-out (FIFO) channel. Values on a single channel come out in the order they entered it. The merger also chooses *between* the channels by forwarding each value as it arrives. If B delivers 6 before A delivers 4, the stream is `[6,4]`. Each input channel has kept its own order. [Lee and Parks, Fig. 1 and the nondeterminate merge, PDF pp. 8–9](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=9)
 
 ![Choose which ready actor fires first. Compare subtraction at fixed ports with a first-arrival merger.](@asset/determinacy-orders/steps.en.html?instance=determinacy-orders)
 
@@ -41,6 +41,8 @@ Give two independent actors a copy of 3. A computes `3+1=4` for the left input o
 
 ## What assumptions make the result repeatable?
 
-The example fixes the initial state, input values and port wiring. A, B and S each compute a function of designated inputs, and the two upstream actors do not modify shared external state. We compare executions that complete this computation. Starving an enabled actor can postpone the result. Eventual delivery requires separate assumptions about progress and deadlock. Kahn process networks provide another determinate model with deterministic processes making blocking reads from designated FIFOs. Choosing which channel to read by testing availability changes those assumptions. [Lee and Parks, process networks and determinacy](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+The example fixes the initial state, input values and port wiring. A, B and S compute functions of their designated inputs, and the two producers share no writable state. If B is ready but never scheduled, allowing B to run can release S. A deadlock has a different cause: the remaining actors wait on conditions that none can satisfy. Both situations matter when arguing for eventual delivery.
 
-With the merger in place of S, the two schedules produce output streams `[4,6]` and `[6,4]`. Alternatively, keep S and let A and B append “4” and “6” to one shared log. S still produces −2, but the log now counts as an observable output and its order can vary. A claim of determinacy must identify the channels or side effects being observed.
+In an abstract Kahn process network each one-way FIFO has unbounded capacity. A process that requests a read from a particular empty channel waits there. A writer can append without waiting for space. The example merger would have to test which input currently has data to select its next read. Kahn’s blocking-read rule excludes that operation. [Lee and Parks, §2.1](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=4). [Merge example, PDF p. 9](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=9)
+
+Keep S and let A and B append “4” and “6” to one shared log. S still produces −2, but the log now counts as an observable output and its order can vary. A claim of determinacy must identify the channels or side effects being observed.
