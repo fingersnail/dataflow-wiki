@@ -397,6 +397,11 @@
       if (!state.open || event.isComposing || event.keyCode === 229) return;
       // Native select and button keyboard actions belong to their controls.
       if (event.target !== document.getElementById("portalCommandInput")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePalette();
+        return;
+      }
       const items = state.entries;
       if (event.key === "ArrowDown") {
         event.preventDefault();

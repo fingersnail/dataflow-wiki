@@ -25,7 +25,7 @@ export const typeNames = {
   experiment: ["实验", "Experiment"], paper: ["论文", "Paper"], device: ["设备", "Device"], tool: ["工具", "Tool"]
 };
 export const typeName = key => typeNames[key] ? t(...typeNames[key]) : key;
-export const isWiki = r => r.type === "information";
+export const isWiki = r => r.is_wiki ?? (r.type === "information");
 export const resourceUrl = r => pageUrl(isWiki(r) ? "wiki" : "resources", r.id);
 export function el(tag, text, className) {
   const node = document.createElement(tag);
