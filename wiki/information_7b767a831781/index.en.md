@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:17:29.775Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:17:29.775Z"
+  updated_at: "2026-12-11T10:30:55.290Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -40,4 +40,6 @@ Consider factorial on nonnegative integers. The static graph tests n, selects a 
 
 ## Three boundaries
 
-The primer (
+Gao and Dennis, *Dataflow Model of Computation*, sections 1.4.1–1.4.3 (pp. 43–46), describes three designs. In Rumbaugh’s model an activity processor holds one procedure activation at a time. A second processor can run the child. In MDFA the memory overlay manager allocates a frame and sends its base address to the dataflow instruction scheduling unit (DISU). The frame holds synchronization counts and local variables. The pipelined instruction processing unit (PIPU) adds that base to the offset of an operand such as n.
+
+The Super-Actor Machine groups dataflow actors into sequential threads to reduce synchronization across boundaries. For example, after the child returns, fetching n, multiplying, and producing a return value could form one sequential subgraph. That subgraph waits for the child. The grouping illustrates two separate boundaries. Activation selects the live local state. A super-actor determines which steps one scheduling decision can launch. [McGill scheduling and execution units](https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf#page=28)
