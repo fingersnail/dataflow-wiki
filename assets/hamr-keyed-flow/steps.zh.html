@@ -3,15 +3,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>HAMR 与 Flowlet</h1><nav aria-label="选择状态"><a href="#red1">1 · 首条红</a>
-<a href="#blue">2 · 蓝</a>
-<a href="#red2">3 · 第二条红</a></nav>
-<section id="red1" tabindex="-1"><h2>1 · 首条红</h2><div class="route"><div><small>输入</small><b>分区 0</b></div>
-<div><small>键归属</small><b>red → K0</b></div>
-<div><small>红 / 蓝</small><b>1 / 0</b></div></div><p>输入分区 0 发出第一次更新。</p><a href="#blue">下一步 →</a></section>
-<section id="blue" tabindex="-1"><h2>2 · 蓝</h2><div class="route"><div><small>输入</small><b>分区 0</b></div>
-<div><small>键归属</small><b>blue → K1</b></div>
-<div><small>红 / 蓝</small><b>1 / 1</b></div></div><p>同一输入分区的不同键可以去不同目的分区。</p><a href="#red2">下一步 →</a></section>
-<section id="red2" tabindex="-1"><h2>3 · 第二条红</h2><div class="route"><div><small>输入</small><b>分区 1</b></div>
-<div><small>键归属</small><b>red → K0</b></div>
-<div><small>红 / 蓝</small><b>2 / 1</b></div></div><p>来自分区 1 的红也须抵达 K0。</p><a href="#red1">回到起点</a></section></main></html>
+</style><main><h1>HAMR 与 Flowlet</h1><p>K0 和 K1 是同一个计数 Flowlet 的两个目的分区，各自保存局部计数。本例的 shuffle（按键重新分区）用词选择目的地：红归 K0，蓝归 K1。</p><nav aria-label="选择状态"><a href="#red1">首条红已计入</a> <a href="#blue">蓝已计入</a> <a href="#flight">最后一条红在途</a> <a href="#red2">最后一条红已计入</a></nav>
+<section id="red1" tabindex="-1"><h2>首条红已计入</h2><div class="route"><div><small>记录路径</small><b>输入 0 → (红,1) → K0</b></div><div><small>本批进度</small><b>已计入 1 条</b></div><div><small>红 / 蓝</small><b>1 / 0</b></div></div><p>K0 处理输入分区 0 发来的红，将红计数加一。</p><a href="#blue">投递蓝</a></section>
+<section id="blue" tabindex="-1"><h2>蓝已计入</h2><div class="route"><div><small>记录路径</small><b>输入 0 → (蓝,1) → K1</b></div><div><small>本批进度</small><b>已计入 2 条</b></div><div><small>红 / 蓝</small><b>1 / 1</b></div></div><p>蓝也来自输入分区 0。词键变了，目的地随之变为 K1。</p><a href="#flight">发出最后一条红</a></section>
+<section id="flight" tabindex="-1"><h2>最后一条红在途</h2><div class="route"><div><small>记录路径</small><b>输入 1 → (红,1) → K0</b></div><div><small>本批进度</small><b>输入结束；已发 3 条，计入 2 条</b></div><div><small>红 / 蓝</small><b>1 / 1</b></div></div><p>两份文本都读完了。最后一条红已经发往 K0，还未送达，K0 的红计数仍为 1。</p><a href="#red2">送达 K0 并计入</a></section>
+<section id="red2" tabindex="-1"><h2>最后一条红已计入</h2><div class="route"><div><small>记录路径</small><b>输入 1 → (红,1) → K0</b></div><div><small>本批进度</small><b>输入结束；已发 3 条，计入 3 条（最终）</b></div><div><small>红 / 蓝</small><b>2 / 1</b></div></div><p>K0 收到并计入输入分区 1 的红。两个输入分区的红在 K0 汇合，本批三条记录都已计入。</p><a href="#red1">回到首条红</a></section>
+</main></html>

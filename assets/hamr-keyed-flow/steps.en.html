@@ -3,15 +3,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>HAMR and the Flowlet model</h1><nav aria-label="Select state"><a href="#red1">1 · First red</a>
-<a href="#blue">2 · Blue</a>
-<a href="#red2">3 · Second red</a></nav>
-<section id="red1" tabindex="-1"><h2>1 · First red</h2><div class="route"><div><small>Input</small><b>Partition 0</b></div>
-<div><small>Key owner</small><b>red → K0</b></div>
-<div><small>Red / blue</small><b>1 / 0</b></div></div><p>Input partition 0 sends the first update.</p><a href="#blue">Next step →</a></section>
-<section id="blue" tabindex="-1"><h2>2 · Blue</h2><div class="route"><div><small>Input</small><b>Partition 0</b></div>
-<div><small>Key owner</small><b>blue → K1</b></div>
-<div><small>Red / blue</small><b>1 / 1</b></div></div><p>Another key from the same source can have a different owner.</p><a href="#red2">Next step →</a></section>
-<section id="red2" tabindex="-1"><h2>3 · Second red</h2><div class="route"><div><small>Input</small><b>Partition 1</b></div>
-<div><small>Key owner</small><b>red → K0</b></div>
-<div><small>Red / blue</small><b>2 / 1</b></div></div><p>Red from partition 1 also reaches K0.</p><a href="#red1">Start again</a></section></main></html>
+</style><main><h1>HAMR and the Flowlet model</h1><p>K0 and K1 are two destination partitions of one counting Flowlet. Each stores its local counts. The shuffle partitions records by their word key: red goes to K0 and blue to K1.</p><nav aria-label="Select state"><a href="#red1">First red counted</a> <a href="#blue">Blue counted</a> <a href="#flight">Last red in flight</a> <a href="#red2">Last red counted</a></nav>
+<section id="red1" tabindex="-1"><h2>First red counted</h2><div class="route"><div><small>Record path</small><b>Input 0 → (red,1) → K0</b></div><div><small>Batch progress</small><b>1 counted</b></div><div><small>Red / blue</small><b>1 / 0</b></div></div><p>K0 processes red from input partition 0 and increments its local red count.</p><a href="#blue">Deliver blue</a></section>
+<section id="blue" tabindex="-1"><h2>Blue counted</h2><div class="route"><div><small>Record path</small><b>Input 0 → (blue,1) → K1</b></div><div><small>Batch progress</small><b>2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Blue also comes from input partition 0. Its word key routes it to K1.</p><a href="#flight">Send the last red</a></section>
+<section id="flight" tabindex="-1"><h2>Last red in flight</h2><div class="route"><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Both texts have been read. The last red is on its way to K0. K0 still holds one red.</p><a href="#red2">Deliver to K0 and count</a></section>
+<section id="red2" tabindex="-1"><h2>Last red counted</h2><div class="route"><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 3 counted (final)</b></div><div><small>Red / blue</small><b>2 / 1</b></div></div><p>K0 receives and counts red from input partition 1. Red from both input partitions has converged at K0, and all three records have been counted.</p><a href="#red1">Return to first red</a></section>
+</main></html>
