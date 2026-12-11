@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:15:28.624Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:50:37.861Z"
+  updated_at: "2026-12-11T12:32:19.723Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -64,3 +64,17 @@ MIT 的带标记令牌数据流架构（TTDA）让同一条指令同时服务不
 散列缩小搜索范围，比较匹配键才能确定伙伴。取指单元随后读 U，执行单元计算 8−3，令牌形成通路将 5 发往上下文 A 的 V。[Arvind 与 Nikhil，Wait-Match Unit，第 314 页](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=15)
 
 [Monsoon](information_8ea078700523) 直接定位等待中的操作数。令牌给出本次调用的帧指针，指令给出槽偏移，两者相加就得到等待地址。[Arvind 与 Nikhil，帧寻址对比，第 317 页](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=18)
+
+## 标记描述的是哪一次运算？
+
+### 静态目的、动态身份与端口
+
+编译时的图说明值应流向哪个指令，运行时同一节点可能对应许多未完成的调用或迭代。带标记令牌把动态身份随值传递；两枚令牌要在同一目的和同一次执行下互为左右输入，才能交给取指与执行通路。若抹去调用身份，B 的左输入可能错误地拿走 A 的右输入。即使算术部件完全正确，发出的也是跨调用的错误结果。多处理元件系统还必须先把可能配对的令牌送到能观察同一等待状态的匹配位置。[Arvind 与 Nikhil，处理元件与 Wait-Match Unit](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=15)
+
+### 候选桶与完整键比较的成本
+
+关联查找可以由硬件散列缩小范围。哈希命中只表示“这里有候选”，真正的配对仍要核对身份。下面固定指令 U 和迭代，选一个可手算的教学散列：按调用序号模桶数入桶，桶内按插入顺序逐个核对。左值为 8+2i，右值为 3+i。所有右值先到，再改变补左值的顺序；成功命中后只移去被配对的一项。桶太少或分布不均会增加比较，而 Monsoon 的帧槽用偏移直接定位，以预留空间换去这项候选搜索。桶容量在实验中不设上限，比较次数不代表原型的周期或其实际哈希函数。
+
+![让不同调用落到同一候选桶，再比较完整键](@asset/ttda-wait-match/experiment.zh.html?instance=ttda-wait-match-lab)
+
+无脚本读数：两个调用都落入一个桶，先送 A.R=3、B.R=4，再补 B.L=10。查找先排除 A 再取 B，发 B=6；A.L=8 后发 A=5。三次到达查找合计 1+2+1=4 次键比较（第一枚为 0）。分两个桶只需 2 次，结果相同。

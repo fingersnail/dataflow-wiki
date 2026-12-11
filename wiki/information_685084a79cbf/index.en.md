@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:15:28.624Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:50:37.861Z"
+  updated_at: "2026-12-11T12:32:19.723Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -64,3 +64,17 @@ Consider incoming U.L,A,8. U names the destination instruction, A identifies the
 Hashing narrows the search. Comparing keys identifies the waiting partner. Fetch reads U, execution computes 8−3, and token formation addresses the 5 to V in context A. [Arvind and Nikhil, Wait-Match Unit, p. 314](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=15)
 
 [Monsoon](information_8ea078700523) locates a waiting operand directly. The token supplies a frame pointer for the call, and the instruction supplies a slot offset. Adding them yields the waiting address. [Arvind and Nikhil, frame comparison, p. 317](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=18)
+
+## Which dynamic operation does a tag identify?
+
+### Static destination, dynamic identity and input port
+
+A compiled graph identifies the destination instruction, but the same node can represent several active calls or iterations. A tagged token carries the dynamic identity with its value. Two operands must address the same instruction instance and complementary ports before proceeding to fetch and execution. Dropping the call identity could let B’s left input consume A’s right input. Correct arithmetic hardware would still produce a cross-call error. A multiprocessor must also route potential partners to a matching location that can see the same waiting state. [Arvind and Nikhil, processing element and Wait-Match Unit](https://www.cs.cmu.edu/~15740-f20/papers/arvind90.pdf#page=15)
+
+### Candidate buckets and the cost of checking keys
+
+Hardware hashing can narrow an associative lookup. A hash hit supplies candidates; identity still decides the match. The experiment fixes instruction U and iteration and uses a deliberately simple hash: call index modulo bucket count, with comparisons in insertion order. Left inputs equal 8+2i and right inputs equal 3+i. Deliver every right operand first, then change the order of left arrivals. A hit removes only its partner. Few buckets or a skewed distribution increase comparisons. Monsoon instead addresses a preallocated slot by offset, exchanging reservation for direct lookup. Buckets here have unbounded capacity. Comparison counts are neither prototype cycles nor a reconstruction of its hash function.
+
+![Put distinct calls in one hash bucket and compare full keys](@asset/ttda-wait-match/experiment.en.html?instance=ttda-wait-match-lab)
+
+Without scripts: Two calls share one bucket. Deliver A.R=3 and B.R=4, then B.L=10. The matcher skips A, takes B and emits B=6. A.L=8 then emits A=5. Key checks across the four arrivals total 0+1+2+1=4. Two distinct buckets need just 2 checks for the same results.
