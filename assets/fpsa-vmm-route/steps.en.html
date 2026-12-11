@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Field Programmable Synapse Array</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>The Field Programmable Synapse Array</h1><nav aria-label="Select state"><a href="#map">1 · Place weights</a>
+<a href="#vmm">2 · Sum in arrays</a>
+<a href="#connect">3 · Route to reduction</a></nav>
+<section id="map" tabindex="-1"><h2>1 · Place weights</h2><div class="route"><div><small>P</small><b>w₀=2, w₁=1</b></div>
+<div><small>Q</small><b>w₂=3</b></div>
+<div><small>Reduction</small><b>—</b></div></div><p>Two rows per array is the teaching constraint.</p><a href="#vmm">Next step →</a></section>
+<section id="vmm" tabindex="-1"><h2>2 · Sum in arrays</h2><div class="route"><div><small>P</small><b>2+2=4</b></div>
+<div><small>Q</small><b>3</b></div>
+<div><small>Reduction</small><b>—</b></div></div><p>Two local VMMs produce two numbers.</p><a href="#connect">Next step →</a></section>
+<section id="connect" tabindex="-1"><h2>3 · Route to reduction</h2><div class="route"><div><small>P</small><b>4 →</b></div>
+<div><small>Q</small><b>3 →</b></div>
+<div><small>Reduction</small><b>4+3=7</b></div></div><p>Both edges must reach the same output instance.</p><a href="#map">Start again</a></section></main></html>
