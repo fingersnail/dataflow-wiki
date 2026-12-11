@@ -3,15 +3,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>可重构神经形态加速器 FPSA</h1><nav aria-label="选择状态"><a href="#map">1 · 放置权重</a>
-<a href="#vmm">2 · 阵列求和</a>
-<a href="#connect">3 · 连接归约</a></nav>
-<section id="map" tabindex="-1"><h2>1 · 放置权重</h2><div class="route"><div><small>P</small><b>w₀=2, w₁=1</b></div>
-<div><small>Q</small><b>w₂=3</b></div>
-<div><small>归约端</small><b>—</b></div></div><p>每阵列最多两行是本图的教学限制。</p><a href="#vmm">下一步 →</a></section>
-<section id="vmm" tabindex="-1"><h2>2 · 阵列求和</h2><div class="route"><div><small>P</small><b>2+2=4</b></div>
-<div><small>Q</small><b>3</b></div>
-<div><small>归约端</small><b>—</b></div></div><p>两个局部 VMM 产生两个数。</p><a href="#connect">下一步 →</a></section>
-<section id="connect" tabindex="-1"><h2>3 · 连接归约</h2><div class="route"><div><small>P</small><b>4 →</b></div>
-<div><small>Q</small><b>3 →</b></div>
-<div><small>归约端</small><b>4+3=7</b></div></div><p>两条边须到达同一个输出实例。</p><a href="#map">回到起点</a></section></main></html>
+.path{background:#edf5f4;padding:.5rem .7rem;margin:.4rem 0}.path code{font-size:1.06em;letter-spacing:.06em}.result{font-weight:bold}
+</style><main><h1>可重构神经形态加速器 FPSA</h1><nav aria-label="选择配置"><a href="#map">配对输入和权重</a> <a href="#vmm">读出两路脉冲</a> <a href="#open">只接通 P</a> <a href="#connect">同时接通 P、Q</a></nav>
+<section id="map" tabindex="-1"><h2>配对输入和权重</h2><p>每一对按（行输入，交点权重）读取。目标只有一项输出 y₀。</p><div class="path">P ← (x₀,w₀)=(1,2), (x₁,w₁)=(2,1)</div><div class="path">Q ← (x₂,w₂)=(1,3)</div><a href="#vmm">查看脉冲序列</a></section>
+<section id="vmm" tabindex="-1"><h2>读出两路脉冲</h2><p>向量–矩阵乘法（VMM）的两份局部结果在输出线上表现为脉冲序列。下面每行覆盖同一采样窗。</p><div class="path">P.out · <code>10101010</code> · 1×2 + 2×1 = 4</div><div class="path">Q.out · <code>01010100</code> · 1×3 = 3</div><a href="#open">只接通 P</a></section>
+<section id="open" tabindex="-1"><h2>只接通 P</h2><p>只接 P 时，R 可以逐脉冲累加到 4。Q 仍产生三个脉冲，但 R.B 在整窗内没有收到它们。</p><div class="path"><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div class="path"><b>Q.out → Sᵩ（断）× R.B</b>发出 <code>01010100</code> · 收到 0</div><p class="result">R · A=4，B=0；缺 Q 的 3 个脉冲，点积未完成</p><a href="#connect">同一窗口重算，接通两路</a></section>
+<section id="connect" tabindex="-1"><h2>同时接通 P、Q</h2><p>用同样的 P、Q 序列从零重算。R 同时监听两个输入，脉冲每到一个就累加一次，到窗末得到完整点积。</p><div class="path"><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div class="path"><b>Q.out → Sᵩ（通）→ R.B</b>发出 <code>01010100</code> · 收到 3</div><p class="result">R · A=4，B=3；窗末 y₀=4+3=7</p><a href="#map">回到输入</a></section><p>R 是同一输出 y₀ 的教学求和节点，两端口直接接收脉冲。 Sₚ、Sᵩ 表示两个可配置连接点。每串的 1 表示一次脉冲，0 表示该时隙无脉冲。时序只用于手算。两种布线各从空计数重新运行同一窗口。</p></main></html>
