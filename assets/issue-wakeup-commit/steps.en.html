@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out-of-order issue and data dependences</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="dispatch" aria-labelledby="title-dispatch" tabindex="-1">
+    <h2 id="title-dispatch">Dispatch the four instructions</h2>
+<dl><div><dt>Can request</dt><dd>I1, I3</dd></div><div><dt>Selected</dt><dd>I1</dd></div><div><dt>Retired prefix</dt><dd>—</dd></div></dl>
+    <p>I1 and I3 both have operands. The selector picks I1 on this opportunity.</p>
+    <nav><a href="#short">Next step</a></nav>
+  </section>
+  <section class="state" id="short" aria-labelledby="title-short" tabindex="-1">
+    <h2 id="title-short">Issue the independent add</h2>
+<dl><div><dt>Can request</dt><dd>I3</dd></div><div><dt>Selected</dt><dd>I3</dd></div><div><dt>Retired prefix</dt><dd>—</dd></div></dl>
+    <p>The multiply is still running. I3 uses the add port.</p>
+    <nav><a href="#younger">Next step</a>
+<a href="#dispatch">Reset</a></nav>
+  </section>
+  <section class="state" id="younger" aria-labelledby="title-younger" tabindex="-1">
+    <h2 id="title-younger">Wake I4 with the short result</h2>
+<dl><div><dt>Can request</dt><dd>I4</dd></div><div><dt>Selected</dt><dd>I4</dd></div><div><dt>Retired prefix</dt><dd>—</dd></div></dl>
+    <p>P9 becomes available to I4. I2 is still waiting for P8.</p>
+    <nav><a href="#older">Next step</a>
+<a href="#dispatch">Reset</a></nav>
+  </section>
+  <section class="state" id="older" aria-labelledby="title-older" tabindex="-1">
+    <h2 id="title-older">Wake I2 with the long result</h2>
+<dl><div><dt>Can request</dt><dd>I2</dd></div><div><dt>Selected</dt><dd>I2</dd></div><div><dt>Retired prefix</dt><dd>I1</dd></div></dl>
+    <p>P8 is ready, so I2 issues. Completed I1 at the head can retire.</p>
+    <nav><a href="#retire">Next step</a>
+<a href="#dispatch">Reset</a></nav>
+  </section>
+  <section class="state" id="retire" aria-labelledby="title-retire" tabindex="-1">
+    <h2 id="title-retire">Retire the remaining results</h2>
+<dl><div><dt>Can request</dt><dd>—</dd></div><div><dt>Selected</dt><dd>—</dd></div><div><dt>Retired prefix</dt><dd>I1 → I2 → I3 → I4</dd></div></dl>
+    <p>After I2 completes, retirement can take I2, I3 and I4 in order. This frame spans multiple retirement opportunities.</p>
+    <nav>
+<a href="#dispatch">Reset</a></nav>
+  </section>
+</body>
+</html>
