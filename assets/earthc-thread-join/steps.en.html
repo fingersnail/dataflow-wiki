@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The EARTH-C Compiler</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
+    <h2 id="title-fork">Create an activation</h2>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>—</dd></div><div><dt>J events needed</dt><dd>2</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <p>Reserve u and v slots for this activation. Join thread J needs two completion events.</p>
+    <nav><a href="#g">Next step</a></nav>
+  </section>
+  <section class="state" id="g" aria-labelledby="title-g" tabindex="-1">
+    <h2 id="title-g">G returns first</h2>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>1</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <p>G writes 5 into v, then signals J. One event remains.</p>
+    <nav><a href="#f">Next step</a>
+<a href="#fork">Reset</a></nav>
+  </section>
+  <section class="state" id="f" aria-labelledby="title-f" tabindex="-1">
+    <h2 id="title-f">F returns next</h2>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <p>F writes u=9 and signals. J is now ready.</p>
+    <nav><a href="#join">Next step</a>
+<a href="#fork">Reset</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">Schedule J</h2>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>4</dd></div></dl>
+    <p>J reads both slots of this activation and computes 4 in source operand order.</p>
+    <nav>
+<a href="#fork">Reset</a></nav>
+  </section>
+</body>
+</html>

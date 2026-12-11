@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EARTH-C 编译器</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
+    <h2 id="title-fork">建立一次调用</h2>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>—</dd></div><div><dt>J 还缺</dt><dd>2</dd></div><div><dt>返回值</dt><dd>—</dd></div></dl>
+    <p>为这一次调用留 u、v 两个位置，汇合线程 J 还缺两个完成事件。</p>
+    <nav><a href="#g">下一步</a></nav>
+  </section>
+  <section class="state" id="g" aria-labelledby="title-g" tabindex="-1">
+    <h2 id="title-g">G 先返回</h2>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J 还缺</dt><dd>1</dd></div><div><dt>返回值</dt><dd>—</dd></div></dl>
+    <p>结果 5 写入 v 后，G 通知 J。剩余计数变为 1。</p>
+    <nav><a href="#f">下一步</a>
+<a href="#fork">复位</a></nav>
+  </section>
+  <section class="state" id="f" aria-labelledby="title-f" tabindex="-1">
+    <h2 id="title-f">F 再返回</h2>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J 还缺</dt><dd>0</dd></div><div><dt>返回值</dt><dd>—</dd></div></dl>
+    <p>F 写入 u=9 后通知，J 现已就绪。</p>
+    <nav><a href="#join">下一步</a>
+<a href="#fork">复位</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">调度 J</h2>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J 还缺</dt><dd>0</dd></div><div><dt>返回值</dt><dd>4</dd></div></dl>
+    <p>J 读取同一次调用的两个槽，按源程序端口顺序算出 4。</p>
+    <nav>
+<a href="#fork">复位</a></nav>
+  </section>
+</body>
+</html>

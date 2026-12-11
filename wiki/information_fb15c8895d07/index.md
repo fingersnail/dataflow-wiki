@@ -1,0 +1,52 @@
+---
+kb_id: information_fb15c8895d07
+type: information
+project: 数据流小站
+created_at: '2026-12-11'
+version:
+  number: 1
+  created_at: '2026-12-11T10:26:21Z'
+  created_by: {user: '', agent: resident_ce392ffef8c0}
+  updated_at: '2026-12-11T10:26:21Z'
+  updated_by: {user: '', agent: resident_ce392ffef8c0}
+importance: 5
+ai_generated: true
+links:
+  source:
+    - https://www.sable.mcgill.ca/~hendren/goodpubs.html
+    - https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz
+  related: []
+  derived_from: []
+  supersedes: []
+---
+
+# EARTH-C 编译器
+
+EARTH-C 编译器把 C 及其并行扩展翻译为较低层的 Threaded-C。编译器分析哪些语句必须先后执行，将其划成可以连续运行的线程，再在跨线程依赖处生成传值和同步操作。EARTH 运行时可据这些操作安排已就绪的线程。[Hendren 等，*Compiling C for the EARTH Multithreaded Architecture*，作者论文目录](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
+
+## 减法要等哪两个线程？
+
+```c
+int combine(int a, int b) {
+    int u = f(a);
+    int v = g(b);
+    return u - v;
+}
+```
+
+假设 `f` 和 `g` 是互不干扰的纯函数，无共享可变状态，本次返回值分别为 9、5。一个允许的教学划分是 F 执行第一次调用，G 执行第二次，J 负责减法。创建这次激活时给 J 留两个结果槽和一个初值为 2 的同步计数。每个生产者先将自己的值交给 J 的指定位置，再报告对应依赖已满足。下面展示的是这种划分的语义，不是某个优化级别的实际编译器输出。[原论文的线程划分和代码生成](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
+
+![按 G、F 的顺序返回两个结果，观察 J 的槽值和同步计数何时允许执行减法。](@asset/earthc-thread-join/steps.zh.html?instance=earthc-thread-join)
+
+| 动作 | u | v | J 还缺 | 返回值 |
+| --- | --- | --- | --- | --- |
+| 建立一次调用 | — | — | 2 | — |
+| G 先返回 | — | 5 | 1 | — |
+| F 再返回 | 9 | 5 | 0 | — |
+| 调度 J | 9 | 5 | 0 | 4 |
+
+若 F 先结束，第一份通知只会使计数从 2 变为 1，J 同样不能启动。若 `g` 读取 `f` 刚写过的共享位置，则 F 到 G 又多了一条依赖；沿用这张并行图就可能改变原程序的行为。能否证明无干扰，决定这两个调用能否这样拆开。
+
+## 哪些决定来自编译器，哪些来自运行时？
+
+EARTH-McCAT 先生成结构化中间表示并分析标量、指针和数组依赖，再识别可以并行执行的循环与语句，最后划分线程并生成 Threaded-C。编译器决定哪里需要跨线程的值和通知；把每条算术指令都切成线程也会增加同步开销。EARTH-MANNA 执行生成的代码时，同步单元处理通知，满足条件的线程进入就绪队列，执行单元取得线程才运行其顺序指令。书稿 §2.2.4–2.2.6、图 2.9 与图 2.15 分别描述编译阶段和运行平台。[Hendren 等，1997 年期刊版条目](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
