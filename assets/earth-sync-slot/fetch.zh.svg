@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="0 0 360 347" id="still" role="img" aria-labelledby="title">
+<title id="title">一次分阶段取数的两程：Q 发请求，P 把 6 送回 Q。</title>
+<style>
+text {font:13px system-ui,sans-serif;fill:#20343e} .boundary {fill:#fafafa;stroke:#aab8c1} .group {font-weight:650;fill:#3b5364} .unit {fill:white;stroke:#859aa7} .rider {text-anchor:middle;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:3px} .name,.field {text-anchor:middle} .name {font-weight:650} .field {fill:#364e60} .note {font-size:12px;fill:#385266} .data,.signal {fill:none;stroke-width:1.6} .data {stroke:#21649a} .signal {stroke:#94561b;stroke-dasharray:4 3} .dataDot {fill:#21649a} .signalDot {fill:#94561b} @media(prefers-reduced-motion:reduce){.pulse{display:none}} :root:target .pulse{display:none}
+</style>
+<defs><marker id="data" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#21649a" d="M0 0L8 4L0 8Z"/></marker><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#94561b" d="M0 0L8 4L0 8Z"/></marker></defs>
+<rect x="3" y="4" width="155" height="309" rx="4" class="boundary"/>
+<text x="12" y="22" class="group">Q · 请求方</text>
+<rect x="196" y="4" width="161" height="309" rx="4" class="boundary"/>
+<text x="205" y="22" class="group">P · 数据持有方</text>
+<path class="signal" d="M79,92 L79,136" marker-end="url(#signal)"/>
+<path class="signal" d="M148,159 L209,159" marker-end="url(#signal)"/>
+<path class="data" d="M277,92 L277,136" marker-end="url(#data)"/>
+<path class="data" d="M277,185 L277,267 L151,267" marker-end="url(#data)"/>
+<rect x="12" y="44" width="136" height="48" rx="4" class="unit"/>
+<text x="80.0" y="62" class="name">先行 fiber</text>
+<text x="80.0" y="79" class="field">src=P · dst=F.x</text>
+<rect x="209" y="44" width="136" height="48" rx="4" class="unit"/>
+<text x="277.0" y="62" class="name">源地址</text>
+<text x="277.0" y="79" class="field">value = 6</text>
+<rect x="13" y="137" width="135" height="48" rx="4" class="unit"/>
+<text x="80.5" y="155" class="name">Q · SU / EQ</text>
+<text x="80.5" y="172" class="field">FETCH</text>
+<rect x="210" y="137" width="134" height="48" rx="4" class="unit"/>
+<text x="277.0" y="155" class="name">P · SU</text>
+<text x="277.0" y="172" class="field">read → 6</text>
+<rect x="13" y="244" width="137" height="48" rx="4" class="unit"/>
+<text x="81.5" y="262" class="name">Q · frame F</text>
+<text x="81.5" y="279" class="field">F.x ← 6</text>
+<text x="176" y="235" class="note">返回数据</text>
+<text x="12" y="337" class="note">Q 落地后通知槽；C 等齐后才入队</text>
+<g class="pulse" opacity="0"><circle r="3.3" class="signalDot"/><text x="0" y="-6" class="rider">FETCH</text><animateMotion dur="8s" repeatCount="indefinite" path="M79,92 L79,136" keyTimes="0;0.04;0.18;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.04;0.18;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="signalDot"/><text x="0" y="-6" class="rider">addr</text><animateMotion dur="8s" repeatCount="indefinite" path="M148,159 L209,159" keyTimes="0;0.2;0.38;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;0.38;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">6</text><animateMotion dur="8s" repeatCount="indefinite" path="M277,92 L277,136" keyTimes="0;0.4;0.53;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.4;0.53;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">6</text><animateMotion dur="8s" repeatCount="indefinite" path="M277,185 L277,267 L151,267" keyTimes="0;0.56;0.8;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.56;0.8;1" values="0;1;0;0"/></g>
+</svg>
