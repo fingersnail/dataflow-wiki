@@ -1,62 +1,68 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The ICT Scientific Processing Unit (SPU)</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>The ICT Scientific Processing Unit (SPU)</h1>
-<p>The Scientific Processing Unit (SPU) is a fine-grained dataflow accelerator for scientific applications. A CPU starts the computation and arranges transfers. A microcontroller initializes an array of processing elements (PEs). The PEs hold instructions and operands, and send intermediate results to their consumers. <a href="https://doi.org/10.1007/s42514-019-00015-7">Ye et al., §3</a></p>
-<h2>What do the data and control buffers hold?</h2>
-<p>Map a multiply to PE0 and an addition to PE1 for one context. PE instruction storage holds the operation. Operand buffers hold inputs per context and control information tracks input validity and successor capacity. DMA under host control moves input to on-chip scratchpad memory (SPM). The MCU initiates mapping and initialization, then injects activation information.</p>
-<pre><code class="language-text">Memory ↔ DMA ↔ SPM → PE0[3,4] ──product──→ PE1[?,2] → SPM
-Host → MCU → config buffer → PE array   ←──availability──
-        ↑──────── final instruction completion ──────┘
-</code></pre>
-<p><iframe src="../../assets/ict-spu-context/trace.en.html?instance=ict-spu-context" title="Keep both inputs ready and vary downstream capacity. When can the multiply fire?"></iframe></p>
-<table>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The ICT Scientific Processing Unit (SPU)</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:32rem;border:0}pre{overflow-x:auto}.trace-table{overflow-x:auto}th,td{text-align:start}</style><body><nav><a href="index.html">中文</a></nav><main><h1>The ICT Scientific Processing Unit (SPU)</h1>
+<p>The Scientific Processing Unit (SPU) from the Institute of Computing Technology maps a scientific kernel’s dataflow graph onto processing elements (PEs). A context is one execution of that graph on a particular set of inputs. A multiply and an add can stay mapped to their PEs across successive independent inputs. <a href="https://doi.org/10.1007/s42514-019-00015-7">Ye et al., abstract</a> and <a href="https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/3">§3.2, Fig. 3, p. 181</a>.</p>
+<h2>Where do data and instructions go at launch?</h2>
+<p>The host CPU configures a direct memory access (DMA) controller to transfer blocks between off-chip memory and on-chip scratchpad memory (SPM). The data buffer (Dbuf) holds inputs and results. The configuration buffer (Cbuf) holds instructions and initial local register values for the PEs. On a start request from the CPU, the microcontroller (MicC) distributes the Cbuf contents to their assigned PEs over the on-chip network. <a href="https://link.springer.com/article/10.1007/s42514-019-00015-7/figures/2">Ye et al., §3.1, Fig. 2, pp. 180–181</a> · <a href="https://www.academia.edu/98365918/Applying_CNN_on_a_scientific_application_accelerator_based_on_dataflow_architecture">Article text</a></p>
+<p>The example launches one context C to compute 3 × 4 + 2. Its input data are 3 and 4. The constant 2 is an initial register value on PE1. The two paths identify where the multiply operands and the add instruction come from.</p>
+<ol>
+<li><strong>Inputs and result.</strong> Memory → DMA → Dbuf. PE0 receives 3 and 4. Its product 12 goes directly to PE1. PE1 adds 2 and writes 14 to the output location in Dbuf. DMA can then copy the result back to memory.</li>
+<li><strong>Instructions and initial values.</strong> Memory → DMA → Cbuf. MicC loads the multiply into PE0’s instruction buffer and sends the add instruction and the initial register value 2 to PE1.</li>
+</ol>
+<h2>Where does PE0 decide whether to issue the multiply?</h2>
+<p>At run time, PE0’s operand buffer holds 3 and 4 for C. The PE’s fire controller checks the operands for the mapped instruction. A ready instruction goes through decode to an execution unit. The forward network carries operands and the backward network carries control signals. <a href="https://www.academia.edu/98365918/Applying_CNN_on_a_scientific_application_accelerator_based_on_dataflow_architecture">§§3.1–3.2, pp. 180–181 and Figs. 2–3</a></p>
+<p>To isolate backpressure, the example gives PE1 one receive slot for an incoming product. Reserve it and then release it, or leave it open from the start. PE0 is eligible to issue once both operands are valid and the slot is open. Releasing the reservation only grants permission. PE1 still holds (?, 2) for C, where the question mark denotes its missing product. The completed/expected count covers only C in this task.</p>
+<p><iframe src="../../assets/ict-spu-context/trace.en.html?instance=ict-spu-context" title="Start with the receiver full or open and follow permission, delivery of 12 and writeback of 14."></iframe></p>
+<div class="trace-table"><table>
 <thead>
 <tr>
 <th>Event</th>
 <th>PE0 multiply</th>
-<th>PE1 add</th>
-<th>MCU completion count</th>
+<th>PE1 add · receive slot</th>
+<th>Dbuf output</th>
+<th>Done/expected</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Configure one context</td>
-<td>3,4</td>
-<td>?,2</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td>Consumer full</td>
-<td>3,4 waiting</td>
-<td>No capacity</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td>Consumer available</td>
-<td>Eligible</td>
-<td>?,2</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td>Allow issue and send product</td>
-<td>3×4 → 12</td>
-<td>12,2</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td>Write result and notify completion</td>
+<td>Configure C</td>
+<td>3, 4 present</td>
+<td>?, 2 · choose</td>
 <td>—</td>
-<td>14 → SPM</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td>Reserve the receive slot</td>
+<td>3, 4 · waiting</td>
+<td>?, 2 · full</td>
+<td>—</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td>Release the slot, or start with it open</td>
+<td>3, 4 · eligible</td>
+<td>?, 2 · open</td>
+<td>—</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td>Issue and deliver the product</td>
+<td>3 × 4 → 12</td>
+<td>12, 2 · received</td>
+<td>—</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td>Write the sum and notify MicC</td>
+<td>—</td>
+<td>12 + 2 → 14</td>
+<td>14</td>
 <td>1/1</td>
 </tr>
 </tbody>
-</table>
-<h2>Why can a multiply wait with both inputs present?</h2>
-<p>When PE0 sends a result, PE1 must have space for the corresponding context. Operands traverse the forward network. Return messages communicate consumption to predecessors. The last instruction reports completion. Once the count equals the configured number of contexts, the host can arrange DMA to retrieve the result. The worked example omits network contention and DMA latency.</p>
-<p>The example assumes that a busy destination cannot accept a second product. It illustrates how an occupied slot delays a producer. Section 3 of the SPU paper describes the instruction fire controller, operand buffers and the two network directions. <a href="https://doi.org/10.1007/s42514-019-00015-7">SPU</a></p>
-<h2>How does SPU control constrain its datapath?</h2>
-<h3>From host launch to the last completed context</h3>
-<p>The SPU here is the scientific accelerator proposed in the cited paper. A host arranges data movement and launches work. A microcontroller initializes execution state for the PE array. With arithmetic instructions mapped to PEs, several contexts can reuse an instruction for different operands. Input buffers hold pending data. Issue control must also consider whether a produced value has somewhere to go. The forward path carries results; return messages indicate consumption and allow resources to be reused. Batch completion requires the expected contexts to reach their endpoints. <a href="https://doi.org/10.1007/s42514-019-00015-7">SPU paper, §3</a></p>
-<h3>Why can a multiply with available inputs still stall?</h3>
+</table></div>
+<h2>When does MicC signal completion to the host?</h2>
+<p>MicC collects context termination messages and notifies the CPU when all expected contexts have finished. The final frame groups C’s last two actions: PE1 writes 14 to Dbuf, then completion is reported to MicC, taking the count from 0/1 to 1/1. Delivering 12 completes only the intermediate transfer. <a href="https://www.academia.edu/98365918/Applying_CNN_on_a_scientific_application_accelerator_based_on_dataflow_architecture">§3.1, pp. 180–181, MicC and DMA paragraphs</a></p>
+<h2>Sharing receive slots across contexts</h2>
 <p>Overwriting a single slot that still holds a prior product would lose a PE1 operand. The experiment models a bounded set of destination slots with immediate feedback. PE0 can generate one product per tick, and PE1 consumes one old entry at its specified interval. A tick processes consumption before new production. Extra slots can absorb bursts. Under sustained input the slower service rate ultimately limits throughput. Counts are for this bounded model and omit interconnect latency, DMA overlap and the paper’s benchmark workloads.</p>
 <p><iframe src="../../assets/ict-spu-context/experiment.en.html?instance=ict-spu-context-lab" title="Find issue stalls by changing downstream slots and service rate"></iframe></p>
 <p>Without scripts: Four contexts produce 14, 18, 22 and 26. With one slot and service every three ticks, tick 0 issues C0, ticks 1 and 2 stall, and tick 3 consumes 14 and issues C1. A second slot accepts C1 at tick 1, while service still occurs at ticks 3, 6, 9 and 12.</p>
