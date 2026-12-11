@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:14:27.084Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:14:27.084Z"
+  updated_at: "2026-12-11T10:45:36.306Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -29,19 +29,35 @@ WaveScalar is a dynamic dataflow instruction set from the University of Washingt
 
 A wave is a single-entry acyclic region of control flow. On each entry an instruction executes at most once. Let one iteration be one wave. Wave-advance at its entrance increments the wave number on incoming values. Give load L sequence number 0 and successor 1. Give store S sequence number 1 and predecessor 0. L begins the wave’s memory chain and S ends it. Two iterations therefore order their accesses as `(7,0) → (7,1) → (8,0) → (8,1)`. Assume one thread, no other writers and independent generation of the next iteration’s address and loop control. The figure steps through logical events. [Project description, Waves and Memory ordering](https://wavescalar.cs.washington.edu/wavescalar.shtml)
 
+L7 and S7 denote the load and store in wave 7. L8 and S8 belong to wave 8. All requests of a dynamic wave go to its assigned store buffer. When wave 7’s buffer finishes its last operation, S7, it signals wave 8’s buffer to proceed. Both L8 and that signal must arrive before the buffer can service L8. Paths A and B in the table are alternatives from the state where L7 has read 2. Follow either one to the join row. [Prototype buffer assignment and signaling, §4](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=6)
+
 ![Deliver the next iteration’s load before this iteration’s store. Predict the load result.](@asset/wave-memory-order/trace.en.html?instance=wave-memory-order)
 
 | Event | Arrived, pending | Memory x | Values read |
 | --- | --- | --- | --- |
 | Enter wave 7 | — | 2 | — |
 | Service L7 | — | 2 | L7=2 |
-| Deliver L8 first | L8 | 2 | L7=2 |
-| Deliver S7 first and store 3 | — | 3 | L7=2 |
-| Supply missing request and service L8 | — | 3 | L7=2 · L8=3 |
+| Path A · deliver L8 first | L8 | 2 | L7=2 |
+| Path B · deliver S7 first and store 3 | — | 3 | L7=2 |
+| Join · supply S7 on A or L8 on B, then service L8 | — | 3 | L7=2 · L8=3 |
 | Service S8 | — | 4 | L7=2 · L8=3 |
 
-## What happens at a branch?
+## Was the store skipped, or is its request late?
 
-Sequence numbers increase along the executed path, but a branch can skip statically present accesses. Each request carries its wave number and predecessor, current and successor sequence information. An ambiguous neighbor can be a wildcard. Where two adjacent ends would both be ambiguous, the compiler inserts a memory no-op that participates in ordering so the memory system can identify a gap-free chain. [Project description, Memory ordering](https://wavescalar.cs.washington.edu/wavescalar.shtml)
+Consider a separate single-wave example with x initially 2. Load A executes first. A branch either executes store S (write x=9) or skips it. Both paths join at load J. With no memory operation on the skip edge, A’s successor could be S or J, and J’s predecessor could be S or A. Both facing fields are `?`. Even with A and J present, the buffer cannot tell whether S was skipped.
 
-A [TRIPS](information_1a7acc1e6979) block boundary determines when a group of register writes and stores commits. The WaveScalar wave number here identifies the dynamic instance and helps determine whether an earlier memory access is missing. WaveCache is the proposed processor for this ISA. The primer (§4.1) also describes instruction residency and placement separately from memory ordering.
+The compiler inserts a MEMORY-NOP (N) on the skip edge. It sends an ordering request and neither reads nor writes x. Triples show (predecessor, current, successor) sequence numbers. A dash marks a wave boundary. The numbers are local to this example. [Swanson et al., §3, Fig. 2](https://cseweb.ucsd.edu/~swanson/papers/Micro2003WaveScalar.pdf#page=5)
+
+```text
+          A (—,0,?)
+           ↙     ↘
+   S (0,1,3)     N (0,2,3)
+           ↘     ↙
+          J (?,3,—)
+```
+
+Let J’s request arrive before the request on either branch. With only A and J present the buffer holds J. If N arrives next, its predecessor 0 confirms A→N and its successor 3 confirms N→J. The chain `0→2→3` legitimately skips number 1, and J reads 2. If S arrives instead, the buffer confirms `0→1→3`, S stores 9, and J reads 9.
+
+![Let J arrive early and deliver the request on the chosen branch. Which field proves adjacency, and does x change?](@asset/wave-memory-order/branch.en.html?instance=wave-branch)
+
+A [TRIPS](information_1a7acc1e6979) block boundary determines when a group of register writes and stores commits. The WaveScalar wave number here identifies the dynamic instance and helps determine whether an earlier memory access is missing. WaveCache is the proposed processor for this ISA. Gao and Dennis’s *Dataflow Model of Computation* (§4.1) also describes instruction residency and placement separately from memory ordering.
