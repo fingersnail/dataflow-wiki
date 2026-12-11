@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="0 0 360 382" id="still" role="img" aria-labelledby="title">
+<title id="title">同一处理单元有两条交付路径。跟踪普通包与块内寄存器值分别经过哪些级。</title>
+<style>
+text {font:13px system-ui,sans-serif;fill:#20343e} .boundary {fill:#fafafa;stroke:#aab8c1} .group {font-weight:650;fill:#3b5364} .unit {fill:white;stroke:#859aa7} .rider {text-anchor:middle;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:3px} .name,.field {text-anchor:middle} .name {font-weight:650} .field {fill:#364e60} .note {font-size:12px;fill:#385266} .data,.signal {fill:none;stroke-width:1.6} .data {stroke:#21649a} .signal {stroke:#94561b;stroke-dasharray:4 3} .dataDot {fill:#21649a} .signalDot {fill:#94561b} @media(prefers-reduced-motion:reduce){.pulse{display:none}} :root:target .pulse{display:none}
+</style>
+<defs><marker id="data" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#21649a" d="M0 0L8 4L0 8Z"/></marker><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#94561b" d="M0 0L8 4L0 8Z"/></marker></defs>
+
+<rect x="3" y="4" width="354" height="373" rx="4" class="boundary"/>
+<text x="12" y="22" class="group">EM-4 · EMC-R 处理单元</text>
+<path class="data" d="M90,88 L90,96" marker-end="url(#data)"/>
+<path class="data" d="M91,181 L91,202 L135,202 L135,224" marker-end="url(#data)"/>
+<path class="data" d="M273,88 L273,202 L228,202 L228,224" marker-end="url(#data)"/>
+<path class="data" d="M180,273 L180,306" marker-end="url(#data)"/>
+<rect x="15" y="40" width="148" height="48" rx="4" class="unit"/>
+<text x="89.0" y="58" class="name">普通弧 · 包 5</text>
+<text x="89.0" y="75" class="field">目的地址 + 值</text>
+<rect x="200" y="40" width="142" height="48" rx="4" class="unit"/>
+<text x="271.0" y="58" class="name">强连通弧</text>
+<text x="271.0" y="75" class="field">本块寄存器 u=5</text>
+<rect x="15" y="133" width="148" height="48" rx="4" class="unit"/>
+<text x="89.0" y="151" class="name">直接匹配</text>
+<text x="89.0" y="168" class="field">操作数段</text>
+<rect x="95" y="225" width="171" height="48" rx="4" class="unit"/>
+<text x="180.5" y="243" class="name">取指 / 译码</text>
+<text x="180.5" y="260" class="field">MUL · 另一路 2</text>
+<rect x="92" y="307" width="177" height="31" rx="4" class="unit"/>
+<text x="180.5" y="325" class="name">执行 · 5 × 2 → 10</text>
+<text x="15" y="364" class="note">两路为备选映射；寄存器路独占此 PE</text>
+<g><rect x="30" y="97" width="118" height="24" rx="3" fill="white" stroke="#859aa7"/><text x="89" y="113" class="name">链接</text><path d="M90 121L90 132" class="data" marker-end="url(#data)"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M90,88 L90,132" keyTimes="0;0.07;0.25;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.07;0.25;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider"></text><animateMotion dur="8s" repeatCount="indefinite" path="M91,181 L91,202 L135,202 L135,224" keyTimes="0;0.3;0.48;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.3;0.48;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M273,88 L273,202 L228,202 L228,224" keyTimes="0;0.35;0.48;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.35;0.48;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5,2</text><animateMotion dur="8s" repeatCount="indefinite" path="M180,273 L180,306" keyTimes="0;0.55;0.74;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.55;0.74;1" values="0;1;0;0"/></g>
+</svg>

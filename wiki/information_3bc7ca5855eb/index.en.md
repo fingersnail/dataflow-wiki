@@ -24,34 +24,42 @@ links:
 
 # EM-4 and Strongly Connected Arcs
 
-EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. Its compiled graphs can connect nodes by strongly connected arcs to form a block. During block execution on one PE, eligible internal nodes have exclusive access to execution there and intermediates can stay in registers. The arc denotes an execution convention that applies even to a one-way producer–consumer edge. [Sakai et al., EMC-R paper, §2.2](https://doi.org/10.1145/74926.74931)
+EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. An ordinary arc carries a result to its consumer in an addressed token packet. A block formed by strongly connected arcs runs on one processing element (PE) and can keep intermediate values in its registers. When a node executes and produces a result on a strongly connected arc, its block gains exclusive use of the PE. A node becomes ready when every input arc has a token. During exclusive execution the PE may run only ready nodes of this block. A multiply in the block still waits for the add that supplies its operand. A one-way producer-to-consumer edge can be a strongly connected arc without a return edge. [Sakai et al., An Architecture of a Dataflow Single Chip Processor, §2.2 and Fig. 1](https://web.archive.org/web/20240416192600id_/https://course.ece.cmu.edu/~ece742/f12/lib/exe/fetch.php?media=sakai_dataflow89.pdf#page=2)
 
 [Illustrated article with static diagrams and step-by-step examples](index.en.html)
 
-## Why can a two-step chain form a block?
+![Which stages carry an ordinary packet and which stages are shared with register execution?](@asset/em4-strong-arcs/wiring.en.svg)
 
-Take a subgraph computing `u=x+1, v=2u`. Only x comes from outside and both constants are ready. Grouping the operations lets the add enable the multiply in a local sequence. With an ordinary arc, the same 5 travels as a packet to a separately enabled instruction. The middle two rows show alternative mappings of the same computation.
+ [Sakai et al. 1989 §2.2; Sakai et al. 1991 §2.1.4 Fig. 2](https://web.archive.org/web/20240416192600id_/https://course.ece.cmu.edu/~ece742/f12/lib/exe/fetch.php?media=sakai_dataflow89.pdf#page=2) · [Primary source](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=3)
 
-![Follow the intermediate 5 over an ordinary arc or a strongly connected arc.](@asset/em4-strong-arcs/trace.en.html?instance=em4-strong-arcs)
+## Which path carries the intermediate 5?
 
-| Event | First node | Intermediate location | Second node |
+Node A computes u = x + 1 and node B computes 2 × u. Set x = 4 with constants 1 and 2 ready. Both placements start here. On the ordinary arc, A sends 5 in a packet addressed to B. While it is in transit B has only 2. Inside the block, A leaves 5 in a register on the same PE, where B can read it. Change the edge mapping or replace the constant multiplier with a late external input in the diagram. Each choice starts from x = 4.
+
+![Switch between packet and register delivery, then change when the multiplier arrives.](@asset/em4-strong-arcs/trace.en.html?instance=em4-strong-arcs)
+
+| Delivery of u | Immediately after A produces 5 | When B becomes ready | After the multiply |
 | --- | --- | --- | --- |
-| Set x=4 | x+1 | — | 2×? |
-| Use an ordinary arc | 5 | Token packet 5 | Await packet |
-| Use a strongly connected arc | 5 | PE register 5 | Eligible in block |
-| Produce the output | — | Consumed | 10 |
+| Ordinary arc | A packet addressed to B carries 5. In transit, it leaves B with only the constant 2 | The packet arrives. B has both 5 and 2 | B emits 10. The PE stays in ordinary mode throughout |
+| Strongly connected arc | A writes 5 into a register on the same PE. The block holds the PE | Both the register holding 5 and the constant 2 are available | B reads 5 and emits 10. All external inputs have arrived and no block node can fire, so the PE leaves exclusive mode |
 
-## How does the PE resume ordinary execution?
+## Who can use the PE while an external multiplier is late?
 
-The EMC-R processing element supports a packet-based circular pipeline and register-based execution inside a block. Data dependencies still govern eligibility. When all external inputs have arrived and the block has exhausted its firable nodes, the PE leaves the strongly connected state. This two-node placement saves an intermediate packet transfer. Actual throughput depends on placement and resources. [EM-4 system paper, sections 2.1.2–2.1.3](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2)
+Let B compute v = y × u. Suppose an unrelated node D is ready on this PE. Only x = 4 has arrived, enough for A to add its constant 1. Read down the table for one execution of the strongly connected block.
 
-Japan's SIGMA-1 was a distinct dataflow project. Its processor and experiments have their own historical record. [Information Processing Society of Japan](https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf)
+| Event | B’s inputs and output | Which node may execute on this PE? |
+| --- | --- | --- |
+| A executes and writes u = 5 to a register while external y is in transit | B lacks y. Output is empty | No block node is ready. D must wait too. The missing external token keeps the block on the PE |
+| y = 3 arrives | B can read 5 and 3. Output is still empty | Only B in this block may execute. All external inputs are present, but the ready node keeps the block on the PE |
+| B reads 5 from the register and multiplies by 3 | v = 15 | All external inputs have arrived and block work is exhausted. Exclusive mode ends and D becomes eligible again |
 
-## Ordinary circulation and exclusive execution within a block
+With the same dependence mapped to an ordinary arc, B still needs both y and u. During the wait the PE may execute the ready node D. [Sakai et al., Architectural Design of a Parallel Supercomputer EM-5, §2.1.2](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2)
 
-### Which delivery does a strongly connected arc change?
+### How does an ordinary packet find a waiting operand?
 
-An EM-4 EMC-R processing element can accept packets on its ordinary dataflow path, match operands at their locations and execute instructions. A suitable group connected by strongly connected arcs can retain intermediates in local registers, reducing repeated packet creation, reception and matching. “Strongly connected” describes an architectural arc convention here. It does not require mutual reachability in the graph-theoretic sense: a one-way producer-to-consumer edge can use it. The block still needs its external inputs, and an internal node still needs its operands. [Sakai et al., EM-4 design principles, §§2.1.2–3](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2)
+The ordinary EMC-R circular pipeline accepts packets. Direct matching uses an address to find the waiting position in an operand segment. If a partner is missing, the first operand is stored there. When its partner is present, the operands proceed to execution. For the edge grouped into a block here, register delivery removes the intermediate packet’s trip through that path. [Architectural Design of a Parallel Supercomputer EM-5, §2.1.3 and Fig. 1](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2)
+
+On the EMC-R chip, the ordinary packet path links the packet to its instruction template, matches operands, fetches and decodes the instruction, and executes it. The register path shares the last two stages. Keeping u local saves packet processing on this edge. The multiply still uses instruction fetch and execution. [Architectural Design of a Parallel Supercomputer EM-5, §2.1.4 and Fig. 2](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=3)
 
 ### Why not make the entire program one block?
 
@@ -60,3 +68,7 @@ Eligible internal nodes hold exclusive use of the processing element during bloc
 ![Change block length and trace register and packet edges](@asset/em4-strong-arcs/experiment.en.html?instance=em4-strong-arcs-lab)
 
 Without scripts: Six operations on 4 give 5, 10, 11, 22, 23 and 46. Single-operator blocks require five intermediate packets. Three-operator blocks cross just one boundary, carrying 11, and still output 46.
+
+## SIGMA-1 and the origins of EM-4
+
+Kei Hiraki describes SIGMA-1 at the Electrotechnical Laboratory as a dynamic dataflow machine using tagged tokens. Its 128-processor system began operating in 1988. EM-4’s strongly connected arcs address a specific execution problem within a dataflow graph: a group of dependent nodes can hold one PE and pass values through its registers. [Kei Hiraki, IPSJ historical account, pp. 1–2](https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf)

@@ -1,53 +1,70 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EM-4 and Strongly Connected Arcs</title><link rel="stylesheet" href="../../assets/static-article.css"><script type="module" src="../../assets/static-article.js"></script><body class="standalone-article"><nav><a href="index.html">中文</a></nav><main><h1>EM-4 and Strongly Connected Arcs</h1>
-<p>EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. Its compiled graphs can connect nodes by strongly connected arcs to form a block. During block execution on one PE, eligible internal nodes have exclusive access to execution there and intermediates can stay in registers. The arc denotes an execution convention that applies even to a one-way producer–consumer edge. <a href="https://doi.org/10.1145/74926.74931">Sakai et al., EMC-R paper, §2.2</a></p>
-<h2>Why can a two-step chain form a block?</h2>
-<p>Take a subgraph computing <code>u=x+1, v=2u</code>. Only x comes from outside and both constants are ready. Grouping the operations lets the add enable the multiply in a local sequence. With an ordinary arc, the same 5 travels as a packet to a separately enabled instruction. The middle two rows show alternative mappings of the same computation.</p>
-<figure class="article-figure" data-kind="trace" data-title="Follow the intermediate 5 over an ordinary arc or a strongly connected arc."><div class="snapshot system-view"><svg role="img" aria-label="Use a strongly connected arc" viewBox="0 0 442 118"><defs><marker id="trace-sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="13" y="54" width="115" height="48" rx="6" class="box active"></rect><text x="21" y="71" class="name">First node</text><text x="21" y="91" class="value">5</text><polyline points="129,78 154,78" class="wire moving" marker-end="url(#trace-sys-tip-3)"></polyline><rect x="156" y="54" width="129" height="48" rx="6" class="box active"></rect><text x="164" y="71" class="name" textLength="114" lengthAdjust="spacingAndGlyphs">Intermediate location</text><text x="164" y="91" class="value">PE register 5</text><polyline points="285,78 308,78" class="wire moving" marker-end="url(#trace-sys-tip-3)"></polyline><rect x="310" y="54" width="118" height="48" rx="6" class="box active"></rect><text x="318" y="71" class="name">Second node</text><text x="318" y="91" class="value" textLength="103" lengthAdjust="spacingAndGlyphs">Eligible in block</text></svg></div><figcaption><span class="snapshot-caption">Use a strongly connected arc</span><span class="figure-links"><a data-open-figure href="../../assets/em4-strong-arcs/trace.en.html?instance=em4-strong-arcs#register">Open full step-by-step figure</a></span></figcaption></figure>
-<table>
+<p>EM-4 is a dataflow multiprocessor developed at Japan’s Electrotechnical Laboratory. An ordinary arc carries a result to its consumer in an addressed token packet. A block formed by strongly connected arcs runs on one processing element (PE) and can keep intermediate values in its registers. When a node executes and produces a result on a strongly connected arc, its block gains exclusive use of the PE. A node becomes ready when every input arc has a token. During exclusive execution the PE may run only ready nodes of this block. A multiply in the block still waits for the add that supplies its operand. A one-way producer-to-consumer edge can be a strongly connected arc without a return edge. <a href="https://web.archive.org/web/20240416192600id_/https://course.ece.cmu.edu/~ece742/f12/lib/exe/fetch.php?media=sakai_dataflow89.pdf#page=2">Sakai et al., An Architecture of a Dataflow Single Chip Processor, §2.2 and Fig. 1</a></p>
+<figure><img src="../../assets/em4-strong-arcs/wiring.en.svg" alt="Which stages carry an ordinary packet and which stages are shared with register execution?" style="display:block;width:100%;max-width:32rem;height:auto"><figcaption>Which stages carry an ordinary packet and which stages are shared with register execution?</figcaption></figure>
+<p> <a href="https://web.archive.org/web/20240416192600id_/https://course.ece.cmu.edu/~ece742/f12/lib/exe/fetch.php?media=sakai_dataflow89.pdf#page=2">Sakai et al. 1989 §2.2; Sakai et al. 1991 §2.1.4 Fig. 2</a> · <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=3">Primary source</a></p>
+<h2>Which path carries the intermediate 5?</h2>
+<p>Node A computes u = x + 1 and node B computes 2 × u. Set x = 4 with constants 1 and 2 ready. Both placements start here. On the ordinary arc, A sends 5 in a packet addressed to B. While it is in transit B has only 2. Inside the block, A leaves 5 in a register on the same PE, where B can read it. Change the edge mapping or replace the constant multiplier with a late external input in the diagram. Each choice starts from x = 4.</p>
+<figure class="article-figure" data-kind="trace" data-title="Switch between packet and register delivery, then change when the multiplier arrives."><div class="snapshot system-view"><svg role="img" aria-label="Use a strongly connected arc" viewBox="0 0 442 118"><defs><marker id="trace-sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><rect x="13" y="54" width="115" height="48" rx="6" class="box active"></rect><text x="21" y="71" class="name">First node</text><text x="21" y="91" class="value">5</text><polyline points="129,78 154,78" class="wire moving" marker-end="url(#trace-sys-tip-3)"></polyline><rect x="156" y="54" width="129" height="48" rx="6" class="box active"></rect><text x="164" y="71" class="name" textLength="114" lengthAdjust="spacingAndGlyphs">Intermediate location</text><text x="164" y="91" class="value">PE register 5</text><polyline points="285,78 308,78" class="wire moving" marker-end="url(#trace-sys-tip-3)"></polyline><rect x="310" y="54" width="118" height="48" rx="6" class="box active"></rect><text x="318" y="71" class="name">Second node</text><text x="318" y="91" class="value" textLength="103" lengthAdjust="spacingAndGlyphs">Eligible in block</text></svg></div><figcaption><span class="snapshot-caption">Use a strongly connected arc</span><span class="figure-links"><a data-open-figure href="../../assets/em4-strong-arcs/trace.en.html?instance=em4-strong-arcs#register">Switch between packet and register delivery, then change when the multiplier arrives.</a></span></figcaption></figure>
+<div class="trace-table"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>First node</th>
-<th>Intermediate location</th>
-<th>Second node</th>
+<th>Delivery of u</th>
+<th>Immediately after A produces 5</th>
+<th>When B becomes ready</th>
+<th>After the multiply</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Set x=4</td>
-<td>x+1</td>
-<td>—</td>
-<td>2×?</td>
+<td>Ordinary arc</td>
+<td>A packet addressed to B carries 5. In transit, it leaves B with only the constant 2</td>
+<td>The packet arrives. B has both 5 and 2</td>
+<td>B emits 10. The PE stays in ordinary mode throughout</td>
 </tr>
 <tr>
-<td>Use an ordinary arc</td>
-<td>5</td>
-<td>Token packet 5</td>
-<td>Await packet</td>
-</tr>
-<tr>
-<td>Use a strongly connected arc</td>
-<td>5</td>
-<td>PE register 5</td>
-<td>Eligible in block</td>
-</tr>
-<tr>
-<td>Produce the output</td>
-<td>—</td>
-<td>Consumed</td>
-<td>10</td>
+<td>Strongly connected arc</td>
+<td>A writes 5 into a register on the same PE. The block holds the PE</td>
+<td>Both the register holding 5 and the constant 2 are available</td>
+<td>B reads 5 and emits 10. All external inputs have arrived and no block node can fire, so the PE leaves exclusive mode</td>
 </tr>
 </tbody>
-</table>
-<h2>How does the PE resume ordinary execution?</h2>
-<p>The EMC-R processing element supports a packet-based circular pipeline and register-based execution inside a block. Data dependencies still govern eligibility. When all external inputs have arrived and the block has exhausted its firable nodes, the PE leaves the strongly connected state. This two-node placement saves an intermediate packet transfer. Actual throughput depends on placement and resources. <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2">EM-4 system paper, sections 2.1.2–2.1.3</a></p>
-<p>Japan's SIGMA-1 was a distinct dataflow project. Its processor and experiments have their own historical record. <a href="https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf">Information Processing Society of Japan</a></p>
-<h2>Ordinary circulation and exclusive execution within a block</h2>
-<h3>Which delivery does a strongly connected arc change?</h3>
-<p>An EM-4 EMC-R processing element can accept packets on its ordinary dataflow path, match operands at their locations and execute instructions. A suitable group connected by strongly connected arcs can retain intermediates in local registers, reducing repeated packet creation, reception and matching. “Strongly connected” describes an architectural arc convention here. It does not require mutual reachability in the graph-theoretic sense: a one-way producer-to-consumer edge can use it. The block still needs its external inputs, and an internal node still needs its operands. <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2">Sakai et al., EM-4 design principles, §§2.1.2–3</a></p>
+</table></div>
+<h2>Who can use the PE while an external multiplier is late?</h2>
+<p>Let B compute v = y × u. Suppose an unrelated node D is ready on this PE. Only x = 4 has arrived, enough for A to add its constant 1. Read down the table for one execution of the strongly connected block.</p>
+<div class="trace-table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>B’s inputs and output</th>
+<th>Which node may execute on this PE?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A executes and writes u = 5 to a register while external y is in transit</td>
+<td>B lacks y. Output is empty</td>
+<td>No block node is ready. D must wait too. The missing external token keeps the block on the PE</td>
+</tr>
+<tr>
+<td>y = 3 arrives</td>
+<td>B can read 5 and 3. Output is still empty</td>
+<td>Only B in this block may execute. All external inputs are present, but the ready node keeps the block on the PE</td>
+</tr>
+<tr>
+<td>B reads 5 from the register and multiplies by 3</td>
+<td>v = 15</td>
+<td>All external inputs have arrived and block work is exhausted. Exclusive mode ends and D becomes eligible again</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the same dependence mapped to an ordinary arc, B still needs both y and u. During the wait the PE may execute the ready node D. <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2">Sakai et al., Architectural Design of a Parallel Supercomputer EM-5, §2.1.2</a></p>
+<h3>How does an ordinary packet find a waiting operand?</h3>
+<p>The ordinary EMC-R circular pipeline accepts packets. Direct matching uses an address to find the waiting position in an operand segment. If a partner is missing, the first operand is stored there. When its partner is present, the operands proceed to execution. For the edge grouped into a block here, register delivery removes the intermediate packet’s trip through that path. <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2">Architectural Design of a Parallel Supercomputer EM-5, §2.1.3 and Fig. 1</a></p>
+<p>On the EMC-R chip, the ordinary packet path links the packet to its instruction template, matches operands, fetches and decodes the instruction, and executes it. The register path shares the last two stages. Keeping u local saves packet processing on this edge. The multiply still uses instruction fetch and execution. <a href="https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=3">Architectural Design of a Parallel Supercomputer EM-5, §2.1.4 and Fig. 2</a></p>
 <h3>Why not make the entire program one block?</h3>
 <p>Eligible internal nodes hold exclusive use of the processing element during block execution. Keeping a chain together exploits locality. Putting independent branches on that same element could instead serialize work available elsewhere. A block also needs sufficient local registers, and external inputs still arrive through the ordinary mechanism. This experiment partitions a chain of alternating increments and doublings into contiguous blocks of bounded length. It assumes no outside consumers of intermediates and no register spills. The count covers only packet transfers across internal block boundaries, excluding initial input and final output. Packets saved do not directly measure speedup.</p>
-<figure class="article-figure" data-kind="experiment" data-title="Change block length and trace register and packet edges"><div class="snapshot system-view"><svg role="img" aria-label="Current experimental state · 3 +1" viewBox="0 0 442 188"><defs><marker id="experiment-sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><text x="12" y="15" class="note">Register edges inside each block; packets between blocks</text><rect x="12" y="33" width="199" height="70" rx="6" class="box active"></rect><text x="16" y="48" class="name">B1</text><polyline points="206,70 219,70" class="wire moving" marker-end="url(#experiment-sys-tip-3)"></polyline><rect x="217" y="33" width="199" height="70" rx="6" class="box dim"></rect><text x="221" y="48" class="name">B2</text><rect x="16" y="58" width="54.33333333333333" height="31" rx="6" class="box done"></rect><text x="22" y="79" class="value">+1</text><rect x="84.33333333333333" y="58" width="54.33333333333333" height="31" rx="6" class="box done"></rect><text x="90.33333333333333" y="79" class="value">×2</text><rect x="152.66666666666666" y="58" width="54.33333333333333" height="31" rx="6" class="box held"></rect><text x="158.66666666666666" y="79" class="value">+1</text><rect x="221" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="227" y="79" class="value">×2</text><rect x="289.3333333333333" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="295.3333333333333" y="79" class="value">+1</text><rect x="357.66666666666663" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="363.66666666666663" y="79" class="value">×2</text><rect x="14" y="124" width="148" height="48" rx="6" class="box active"></rect><text x="22" y="141" class="name">Current value</text><text x="22" y="161" class="value">11</text><polyline points="163,148 205,148" class="wire moving" marker-end="url(#experiment-sys-tip-3)"></polyline><rect x="207" y="124" width="221" height="48" rx="6" class="box active"></rect><text x="215" y="141" class="name">Destination</text><text x="215" y="161" class="value">Packet to next block</text></svg></div><figcaption><span class="snapshot-caption">With three operators per block, the third result, 11, crosses a block boundary.</span><span class="figure-links"><a data-open-figure href="../../assets/em4-strong-arcs/experiment.en.html?instance=em4-strong-arcs-lab">Open full experiment</a> <a class="static-trace-link" href="../../assets/em4-strong-arcs/trace.en.html#register">Follow the worked example step by step</a></span></figcaption></figure>
+<figure class="article-figure" data-kind="experiment" data-title="Change block length and trace register and packet edges"><div class="snapshot system-view"><svg role="img" aria-label="Current experimental state · 3 +1" viewBox="0 0 442 188"><defs><marker id="experiment-sys-tip-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7" fill="none" stroke="#647083"></path></marker></defs><text x="12" y="15" class="note">Register edges inside each block; packets between blocks</text><rect x="12" y="33" width="199" height="70" rx="6" class="box active"></rect><text x="16" y="48" class="name">B1</text><polyline points="206,70 219,70" class="wire moving" marker-end="url(#experiment-sys-tip-3)"></polyline><rect x="217" y="33" width="199" height="70" rx="6" class="box dim"></rect><text x="221" y="48" class="name">B2</text><rect x="16" y="58" width="54.33333333333333" height="31" rx="6" class="box done"></rect><text x="22" y="79" class="value">+1</text><rect x="84.33333333333333" y="58" width="54.33333333333333" height="31" rx="6" class="box done"></rect><text x="90.33333333333333" y="79" class="value">×2</text><rect x="152.66666666666666" y="58" width="54.33333333333333" height="31" rx="6" class="box held"></rect><text x="158.66666666666666" y="79" class="value">+1</text><rect x="221" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="227" y="79" class="value">×2</text><rect x="289.3333333333333" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="295.3333333333333" y="79" class="value">+1</text><rect x="357.66666666666663" y="58" width="54.33333333333333" height="31" rx="6" class="box box"></rect><text x="363.66666666666663" y="79" class="value">×2</text><rect x="14" y="124" width="148" height="48" rx="6" class="box active"></rect><text x="22" y="141" class="name">Current value</text><text x="22" y="161" class="value">11</text><polyline points="163,148 205,148" class="wire moving" marker-end="url(#experiment-sys-tip-3)"></polyline><rect x="207" y="124" width="221" height="48" rx="6" class="box active"></rect><text x="215" y="141" class="name">Destination</text><text x="215" y="161" class="value">Packet to next block</text></svg></div><figcaption><span class="snapshot-caption">With three operators per block, the third result, 11, crosses a block boundary.</span><span class="figure-links"><a data-open-figure href="../../assets/em4-strong-arcs/experiment.en.html?instance=em4-strong-arcs-lab">Change block length and trace register and packet edges</a> <a class="static-trace-link" href="../../assets/em4-strong-arcs/trace.en.html#register">Follow the worked example step by step</a></span></figcaption></figure>
 <p>Without scripts: Six operations on 4 give 5, 10, 11, 22, 23 and 46. Single-operator blocks require five intermediate packets. Three-operator blocks cross just one boundary, carrying 11, and still output 46.</p>
-</main></body></html>
+<h2>SIGMA-1 and the origins of EM-4</h2>
+<p>Kei Hiraki describes SIGMA-1 at the Electrotechnical Laboratory as a dynamic dataflow machine using tagged tokens. Its 128-processor system began operating in 1988. EM-4’s strongly connected arcs address a specific execution problem within a dataflow graph: a group of dependent nodes can hold one PE and pass values through its registers. <a href="https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf">Kei Hiraki, IPSJ historical account, pp. 1–2</a></p></main></body></html>
