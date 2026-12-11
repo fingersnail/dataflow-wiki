@@ -2,6 +2,12 @@
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dataflow-figure-height" content="420"><title>Naiad 与及时数据流</title>
 <link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<style>
+.trace-actions a { display: none; padding: .35em .2em; }
+#feedback:target ~ .trace-actions .deliver,
+#callback:target ~ .trace-actions .receive,
+#exit:target ~ .trace-actions .restart { display: inline-block; }
+</style>
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
 <script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
@@ -12,7 +18,11 @@
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
 <figure class="scene" id="scene-0" data-duration="9.4">
 <svg viewBox="0 0 504 230" role="img" aria-label="反馈的时间是 (0,1)，较早的回调可以先执行。最后一次接收返回时，(0,1) 通知具备交付条件。图在此结束。">
-<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker>
+<path id="feedback-send" d="M216.47 107 L215 34 H254"/>
+<path id="feedback-wait" d="M254 34 h0"/>
+<path id="feedback-receive" d="M254 34 H300 V133 H276.5"/>
+</defs>
 <path id="s0-i-v" class="wire" d="M 87.0 134.55 L 157.5 133.71" marker-end="url(#s0-arrow)"/>
 <path id="s0-loop" class="wire" d="M 216.47 107.0 L 215 34 L 300 34 L 300 133 L 276.5 133.0" marker-end="url(#s0-arrow)"/>
 <path id="s0-v-n0" class="wire" d="M 276.5 112.13 L 366.5 80.57" marker-end="url(#s0-arrow)"/>
@@ -38,11 +48,18 @@
 <text class="value" y="15" data-readings="[[0,&quot;等待&quot;],[8.4,&quot;可交付&quot;]]">可交付</text>
 </g>
 <g class="packet" data-wire="s0-i-v" data-start="0.1" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
-<g class="packet" data-wire="s0-loop" data-start="3.1" data-end="7.2"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
+<g class="packet" data-wire="feedback-send" data-start="3.1" data-end="3.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
+<g class="packet" data-wire="feedback-wait" data-start="3.5" data-end="5.9"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
+<g class="packet" data-wire="feedback-receive" data-start="5.9" data-end="7.2"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
 <g class="packet" data-wire="s0-v-n0" data-start="3.6" data-end="5.6"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">(0,0)</text></g>
 </svg>
 
 <figcaption>反馈的时间是 (0,1)，较早的回调可以先执行。最后一次接收返回时，(0,1) 通知具备交付条件。图在此结束。</figcaption></figure>
+<div class="trace-actions">
+<a class="deliver" href="#callback">交付 (0,0)，让回调无发送地返回</a>
+<a class="receive" href="#exit">让 v 接收并处理完 2</a>
+<a class="restart" href="#mode-0">从输入 1 重新观察</a>
+</div>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#input">处理首条记录</a></dt>
 <dd class="record"><div><div><small>记录位置</small><b>1 在 v</b></div><div><small>当前记录的逻辑时间</small><b>(0,0)</b></div><div><small>v 的 (0,0) 通知</small><b>等待</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>v 的接收回调尚未返回。</p></dd>
