@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:20:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:20:02Z'
+  updated_at: '2026-12-11T12:18:54Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Kahn 过程网络
 
 Kahn 过程网络用有向的先入先出通道（FIFO）连接按自身程序顺序运行的进程。每条通道有一个写者和一个读者。在经典抽象模型中，写入无界通道可以继续；读取指定的空通道时，进程停在该条读操作，直到有值到达。固定输入和确定性进程决定通道上可产生的值序列。[Gilles Kahn，*The Semantics of a Simple Language for Parallel Programming*](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+
+## 进程内次序与跨进程通道
+
+进程保存自己的程序位置和局部状态。每条通道连接一个写者和一个读者，读取由程序指定。读取空通道会暂停该进程；后来到达的令牌允许它完成同一条读指令。确定性进程只经这些通道通信时，同一输入历史决定每条通道的输出历史。调度器可以改变两个写入在墙钟上的先后。[Kahn，§1](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+
+## 实现死锁与通道容量
+
+下面的两条程序都先写两次，再从对方通道读两次。给每条通道一个槽时，两方会在第二次写时互等空间；调度任一方都无法走到读指令。给两条通道各两个槽即可跑完这一批。扩大容量消除了本例的写阻塞，不能据此推出任意过程网络都有固定内存上界。若先让 Q 单独运行到第一次读且 X 为空，它才会等 P。[Lee 与 Parks，对有限内存调度的讨论](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+
+![执行进程的下一条读写](@asset/kahn-two-fifos/lab.zh.html?instance=kahn-two-fifos-lab)
+
+容量 1，依次点 P、Q、P、Q，X=[1]，Y=[10]。把容量加到 2，再分别执行第二次写和四次读，P 得 [10,20]，Q 得 [1,2]。
 
 ## 等待空通道时，另一个进程还能做什么？
 

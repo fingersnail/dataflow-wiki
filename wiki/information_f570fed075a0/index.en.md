@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:20:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:20:02Z'
+  updated_at: '2026-12-11T12:18:54Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Kahn Process Networks
 
 A Kahn process network connects sequential processes with directed first-in, first-out channels (FIFOs). Each channel has one writer and one reader. In the classic abstract model a write to an unbounded channel can proceed. A read on a specified empty channel blocks that process at that instruction until a value arrives. Fixed inputs and deterministic processes determine the streams the network can produce. [Gilles Kahn, *The Semantics of a Simple Language for Parallel Programming*](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+
+## Process order and communication
+
+A process retains a program position and local state. Each channel connects a writer and a reader, and the program names its read channel. Reading an empty channel suspends that process; a later token lets the same instruction complete. For deterministic processes communicating this way, input histories determine output histories. A scheduler can still change the wall-clock order of writes. [Kahn, §1](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+
+## Implementation deadlock and channel capacity
+
+Both programs below write twice before reading twice from their partner. One slot per channel leaves each process waiting for room on its second write. Neither can reach its reads. Two slots per channel suffice for this batch. Removing this particular write stall does not establish a fixed memory bound for arbitrary process networks. If Q runs alone up to its first read while X is empty, it waits for P. [Lee and Parks on bounded-memory scheduling](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+
+![Execute the next read or write](@asset/kahn-two-fifos/lab.en.html?instance=kahn-two-fifos-lab)
+
+At capacity 1, run P, Q, P, Q. X holds [1] and Y holds [10]. Increase capacity to 2, finish the second writes and execute the four reads. P obtains [10,20] and Q obtains [1,2].
 
 ## What can the other process do while one waits?
 
