@@ -1,51 +1,59 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maxeler 数据流引擎</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>Maxeler 数据流引擎</h1>
-<p>Maxeler 数据流引擎用 FPGA 上配置好的运算电路处理主机送来的数据流。开发者用 MaxJ 描述内核的运算关系和接口，MaxCompiler 把它们构造成硬件流水。主机程序配置引擎、指定数据块并发起运行。对向量加法，第一对输入的和还在流水中时，下一对已经可以进入。<a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=9">MaxCompiler 教程</a></p>
+<p>Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好的电路。MaxJ 是描述硬件设计的语言。开发者用它写出内核的运算关系和流接口，MaxCompiler 据此构建流水电路。主机程序配置引擎并发起运行，管理器连接主机与内核的数据流，内核对流里的值执行运算。 <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5">MaxCompiler 2009.1 教程，§§1.1–1.3</a></p>
 <h2>两个向量怎样穿过引擎？</h2>
-<p>主机准备 A=[2,7]、B=[3,4]。管理器把两条输入流接到核的加法器，并把输出送回主机缓冲区。图对齐同一索引的一对值，假设下游一直可接收。教学电路取深度 2、启动间隔 1；选用器件、定点或浮点算术及编译结果会改变实物参数。<a href="https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/">Imperial 的向量示例及仿真入口</a></p>
-<p><iframe title="让第二对输入准时或推迟一拍，比较首项延迟与输出间隔。" src="../../assets/maxeler-vector-stream/trace.zh.html?instance=maxeler-vector-stream"></iframe></p>
-<table>
+<p>主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。Imperial 的 Vector Sum Example 给出了向量求和的构建、主机运行及仿真入口。 <a href="https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/">Imperial CAS, Vector Sum Example</a></p>
+<p>下面的时序是教学假设。每对输入被接收后两拍产生结果，前一对尚在流水中时，内核最快可在下一拍接收新的一对（启动间隔为一拍）。假设下游始终能接收结果。输入空拍仅表示这一拍没有接收新的一对，已经进入流水的项照常前进。</p>
+<p><iframe src="../../assets/maxeler-vector-stream/trace.zh.html?instance=maxeler-vector-stream" title="让第二对准时到达或晚一拍到达。比较拍 2、3、4 实际接收和输出的值。"></iframe></p>
+<p>表中每行是同一拍，两组列是两次独立运行。准时路径在拍 2、3 输出 5、11，相隔一拍。迟到路径在拍 2 输出 5，拍 3 输出为空，拍 4 才输出 11，相隔两拍。第二对的单项延迟在两路都是两拍。横线表示本拍没有有效值。</p>
+<div style="overflow-x:auto"><table>
 <thead>
 <tr>
-<th>事件</th>
-<th>输入流 (a,b)</th>
-<th>加法流水</th>
-<th>输出流</th>
+<th>拍</th>
+<th>准时 · 接收</th>
+<th>准时 · 输出</th>
+<th>迟到 · 接收</th>
+<th>迟到 · 输出</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>拍 0 · 接受第一对</td>
+<td>0</td>
 <td>(2,3)</td>
-<td>2+3</td>
+<td>—</td>
+<td>(2,3)</td>
 <td>—</td>
 </tr>
 <tr>
-<td>拍 1 · 接受第二对</td>
+<td>1</td>
 <td>(7,4)</td>
-<td>7+4 · 2+3</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
-<td>拍 1 · 输入缺一对</td>
+<td>2</td>
 <td>—</td>
-<td>2+3</td>
-<td>—</td>
-</tr>
-<tr>
-<td>拍 2 · 读首结果</td>
-<td>按路径接受或已接受 (7,4)</td>
-<td>7+4</td>
+<td>5</td>
+<td>(7,4)</td>
 <td>5</td>
 </tr>
 <tr>
-<td>送回第二个结果</td>
+<td>3</td>
+<td>—</td>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>11</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>何时受接口限制？</h2>
 <p>若每数 4 字节，每接受一对且交付一项，就需输入 8 字节、输出 4 字节。主机接口若每拍只能提供总共 4 字节输入，稳定状态平均至少两拍才能供齐一对；加深流水不会增加这条接口的供数率。这里的预算按块已在主机内存、忽略配置及传输启动费用计算。实际系统可用板上内存改变经过主机接口的数据量。</p>
 <p>电路的连线和延迟由编译配置决定。<a href="../../?lang=zh&amp;page=wiki&amp;id=information_8ea078700523">Monsoon</a> 的等待槽则需要区分运行时可能交错的调用实例。</p>

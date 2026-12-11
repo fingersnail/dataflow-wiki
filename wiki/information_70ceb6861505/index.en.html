@@ -1,51 +1,59 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maxeler Dataflow Engines</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Maxeler Dataflow Engines</h1>
-<p>A Maxeler dataflow engine processes host-supplied streams in a circuit configured on an FPGA. Developers describe kernel operations and interfaces in MaxJ. MaxCompiler builds the hardware pipeline. Host software configures the engine, specifies the data block and starts execution. A vector adder can accept another input pair while the first sum is still in flight. <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=9">MaxCompiler tutorial</a></p>
+<p>A Maxeler dataflow engine runs a configured circuit on a field-programmable gate array (FPGA). MaxJ is a language for describing hardware designs. Developers use it to specify kernel operations and stream interfaces, from which MaxCompiler builds a pipeline. The host configures the engine and starts a run, the manager connects the host and kernel streams, and the kernel operates on the values they carry. <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5">MaxCompiler 2009.1 tutorial, §§1.1–1.3</a></p>
 <h2>How do two vectors pass through the engine?</h2>
-<p>The host prepares A=[2,7] and B=[3,4]. The manager connects the input streams to the kernel adder and returns output to a host buffer. The figure pairs values by index and assumes the output is always accepted. For this teaching circuit take a latency of two ticks and an initiation interval of one. Device, numeric format and compilation determine actual parameters. <a href="https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/">Imperial vector example and simulation entry</a></p>
-<p><iframe title="Delay the second input pair by one tick and compare first-result latency with output spacing." src="../../assets/maxeler-vector-stream/trace.en.html?instance=maxeler-vector-stream"></iframe></p>
-<table>
+<p>The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. Imperial’s Vector Sum Example provides build, host execution and simulation instructions. <a href="https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/">Imperial CAS, Vector Sum Example</a></p>
+<p>Assume a teaching pipeline that produces a result two ticks after accepting its input pair. Its initiation interval is one tick, so it can accept another pair on the next tick while the first is in flight. The output is always accepted. An input bubble leaves the input slot empty for one tick. Items already in the pipeline keep advancing.</p>
+<p><iframe src="../../assets/maxeler-vector-stream/trace.en.html?instance=maxeler-vector-stream" title="Deliver the second pair on time or one tick late. Compare the inputs and outputs at ticks 2, 3 and 4."></iframe></p>
+<p>Each row compares the same tick in two separate runs. On time, the outputs 5 and 11 appear at ticks 2 and 3, one tick apart. With the late input, 5 appears at tick 2, tick 3 has no output, and 11 appears at tick 4, two ticks after 5. In both runs the latency of the second pair is two ticks. A dash marks a tick with no valid value.</p>
+<div style="overflow-x:auto"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Input streams (a,b)</th>
-<th>Add pipeline</th>
-<th>Output stream</th>
+<th>Tick</th>
+<th>On time · input</th>
+<th>On time · output</th>
+<th>Late · input</th>
+<th>Late · output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Tick 0 · accept first pair</td>
+<td>0</td>
 <td>(2,3)</td>
-<td>2+3</td>
+<td>—</td>
+<td>(2,3)</td>
 <td>—</td>
 </tr>
 <tr>
-<td>Tick 1 · accept second pair</td>
+<td>1</td>
 <td>(7,4)</td>
-<td>7+4 · 2+3</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
-<td>Tick 1 · input bubble</td>
+<td>2</td>
 <td>—</td>
-<td>2+3</td>
-<td>—</td>
-</tr>
-<tr>
-<td>Tick 2 · read first result</td>
-<td>Accept (7,4) now if delayed</td>
-<td>7+4</td>
+<td>5</td>
+<td>(7,4)</td>
 <td>5</td>
 </tr>
 <tr>
-<td>Return second result</td>
+<td>3</td>
+<td>—</td>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 <td>11</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>When does the interface limit throughput?</h2>
 <p>At four bytes per number, accepting a pair and returning one result costs eight input bytes and four output bytes. If the host link supplies four aggregate input bytes per tick, it needs at least two ticks per pair on average in steady state. Extra pipeline depth cannot increase that link’s delivery rate. This budget starts with blocks in host memory and omits configuration and transfer startup. Board memory can change how much traffic crosses the host link.</p>
 <p>Circuit wiring and latency follow from the compiled configuration. <a href="../../?lang=en&amp;page=wiki&amp;id=information_8ea078700523">Monsoon</a> instead needs to identify interleaved invocations in its waiting slots.</p>

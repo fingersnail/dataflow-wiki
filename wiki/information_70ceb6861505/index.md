@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:25:27.206Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:09:29.465513+00:00"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -23,21 +23,25 @@ links:
 
 # Maxeler 数据流引擎
 
-Maxeler 数据流引擎用 FPGA 上配置好的运算电路处理主机送来的数据流。开发者用 MaxJ 描述内核的运算关系和接口，MaxCompiler 把它们构造成硬件流水。主机程序配置引擎、指定数据块并发起运行。对向量加法，第一对输入的和还在流水中时，下一对已经可以进入。[MaxCompiler 教程](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=9)
+Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好的电路。MaxJ 是描述硬件设计的语言。开发者用它写出内核的运算关系和流接口，MaxCompiler 据此构建流水电路。主机程序配置引擎并发起运行，管理器连接主机与内核的数据流，内核对流里的值执行运算。 [MaxCompiler 2009.1 教程，§§1.1–1.3](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
 
 ## 两个向量怎样穿过引擎？
 
-主机准备 A=[2,7]、B=[3,4]。管理器把两条输入流接到核的加法器，并把输出送回主机缓冲区。图对齐同一索引的一对值，假设下游一直可接收。教学电路取深度 2、启动间隔 1；选用器件、定点或浮点算术及编译结果会改变实物参数。[Imperial 的向量示例及仿真入口](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
+主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。Imperial 的 Vector Sum Example 给出了向量求和的构建、主机运行及仿真入口。 [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
 
-![让第二对输入准时或推迟一拍，比较首项延迟与输出间隔。](@asset/maxeler-vector-stream/trace.zh.html?instance=maxeler-vector-stream)
+下面的时序是教学假设。每对输入被接收后两拍产生结果，前一对尚在流水中时，内核最快可在下一拍接收新的一对（启动间隔为一拍）。假设下游始终能接收结果。输入空拍仅表示这一拍没有接收新的一对，已经进入流水的项照常前进。
 
-| 事件 | 输入流 (a,b) | 加法流水 | 输出流 |
-| --- | --- | --- | --- |
-| 拍 0 · 接受第一对 | (2,3) | 2+3 | — |
-| 拍 1 · 接受第二对 | (7,4) | 7+4 · 2+3 | — |
-| 拍 1 · 输入缺一对 | — | 2+3 | — |
-| 拍 2 · 读首结果 | 按路径接受或已接受 (7,4) | 7+4 | 5 |
-| 送回第二个结果 | — | — | 11 |
+![让第二对准时到达或晚一拍到达。比较拍 2、3、4 实际接收和输出的值。](@asset/maxeler-vector-stream/trace.zh.html?instance=maxeler-vector-stream)
+
+表中每行是同一拍，两组列是两次独立运行。准时路径在拍 2、3 输出 5、11，相隔一拍。迟到路径在拍 2 输出 5，拍 3 输出为空，拍 4 才输出 11，相隔两拍。第二对的单项延迟在两路都是两拍。横线表示本拍没有有效值。
+
+| 拍 | 准时 · 接收 | 准时 · 输出 | 迟到 · 接收 | 迟到 · 输出 |
+| --- | --- | --- | --- | --- |
+| 0 | (2,3) | — | (2,3) | — |
+| 1 | (7,4) | — | — | — |
+| 2 | — | 5 | (7,4) | 5 |
+| 3 | — | 11 | — | — |
+| 4 | — | — | — | 11 |
 
 ## 何时受接口限制？
 

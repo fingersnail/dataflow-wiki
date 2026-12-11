@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:25:27.206Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:09:29.465513+00:00"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -23,21 +23,25 @@ links:
 
 # Maxeler Dataflow Engines
 
-A Maxeler dataflow engine processes host-supplied streams in a circuit configured on an FPGA. Developers describe kernel operations and interfaces in MaxJ. MaxCompiler builds the hardware pipeline. Host software configures the engine, specifies the data block and starts execution. A vector adder can accept another input pair while the first sum is still in flight. [MaxCompiler tutorial](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=9)
+A Maxeler dataflow engine runs a configured circuit on a field-programmable gate array (FPGA). MaxJ is a language for describing hardware designs. Developers use it to specify kernel operations and stream interfaces, from which MaxCompiler builds a pipeline. The host configures the engine and starts a run, the manager connects the host and kernel streams, and the kernel operates on the values they carry. [MaxCompiler 2009.1 tutorial, §§1.1–1.3](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
 
 ## How do two vectors pass through the engine?
 
-The host prepares A=[2,7] and B=[3,4]. The manager connects the input streams to the kernel adder and returns output to a host buffer. The figure pairs values by index and assumes the output is always accepted. For this teaching circuit take a latency of two ticks and an initiation interval of one. Device, numeric format and compilation determine actual parameters. [Imperial vector example and simulation entry](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
+The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. Imperial’s Vector Sum Example provides build, host execution and simulation instructions. [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
 
-![Delay the second input pair by one tick and compare first-result latency with output spacing.](@asset/maxeler-vector-stream/trace.en.html?instance=maxeler-vector-stream)
+Assume a teaching pipeline that produces a result two ticks after accepting its input pair. Its initiation interval is one tick, so it can accept another pair on the next tick while the first is in flight. The output is always accepted. An input bubble leaves the input slot empty for one tick. Items already in the pipeline keep advancing.
 
-| Event | Input streams (a,b) | Add pipeline | Output stream |
-| --- | --- | --- | --- |
-| Tick 0 · accept first pair | (2,3) | 2+3 | — |
-| Tick 1 · accept second pair | (7,4) | 7+4 · 2+3 | — |
-| Tick 1 · input bubble | — | 2+3 | — |
-| Tick 2 · read first result | Accept (7,4) now if delayed | 7+4 | 5 |
-| Return second result | — | — | 11 |
+![Deliver the second pair on time or one tick late. Compare the inputs and outputs at ticks 2, 3 and 4.](@asset/maxeler-vector-stream/trace.en.html?instance=maxeler-vector-stream)
+
+Each row compares the same tick in two separate runs. On time, the outputs 5 and 11 appear at ticks 2 and 3, one tick apart. With the late input, 5 appears at tick 2, tick 3 has no output, and 11 appears at tick 4, two ticks after 5. In both runs the latency of the second pair is two ticks. A dash marks a tick with no valid value.
+
+| Tick | On time · input | On time · output | Late · input | Late · output |
+| --- | --- | --- | --- | --- |
+| 0 | (2,3) | — | (2,3) | — |
+| 1 | (7,4) | — | — | — |
+| 2 | — | 5 | (7,4) | 5 |
+| 3 | — | 11 | — | — |
+| 4 | — | — | — | 11 |
 
 ## When does the interface limit throughput?
 
