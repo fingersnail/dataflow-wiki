@@ -18,5 +18,22 @@
     "summary_en": "Jack B. Dennis and David P. Misunas describe a dataflow processor that enables an instruction when the required operands arrive.",
     "links": [{"label":"DOI","url":"https://doi.org/10.1145/642089.642111"}],
     "related": ["information_8f7096e24c31"]
+  },
+  {
+    "id": "tool_3ba74e5d0a26",
+    "type": "tool",
+    "title_zh": "流图画板",
+    "title_en": "Flow graph editor",
+    "summary_zh": "在浏览器中创建和连接节点，绘制数据流图或控制流图。",
+    "summary_en": "Create nodes and connect them in the browser to draw a dataflow or control-flow graph.",
+    "links": [
+      {
+        "label": "打开画板 · Open editor",
+        "url": "?page=canvas"
+      }
+    ],
+    "related": [
+      "information_8f7096e24c31"
+    ]
   }
 ]
