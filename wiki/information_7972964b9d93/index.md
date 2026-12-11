@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:24:49.216Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:05:21.355Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -16,7 +16,8 @@ links:
   source:
     - https://modelado.org/DynAX
     - https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf
-    - https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf
+    - https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content
+    - https://patents.google.com/patent/US10620988B2/en
   related: ["information_d778dcca2a51"]
   derived_from: []
   supersedes: []
@@ -24,19 +25,24 @@ links:
 
 # DynAX 与 SWARM 运行时
 
-DynAX 是 ET International 牵头的面向超大规模计算的软件项目。它的 SWARM 运行时在先决条件满足后调度 codelet。调用者可以指定工作完成后交给哪个后继，以及后继执行时使用的上下文。[项目介绍](https://modelado.org/DynAX) · [Arteaga Molina，§2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
+DynAX（Dynamically Adaptive X-Stack）是 ET International 牵头的超大规模计算运行时软件研究项目。SWARM 位于其软件栈的运行时层，在应用程序与底层系统之间安排工作。一个 **codelet** 是运行时可调度的一小段工作。程序可以写明它依赖哪些输入，也可以指定它完成时把控制权交给哪个后继。[DynAX 项目介绍](https://modelado.org/DynAX) · [Arteaga Molina，§2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-## 结果发给谁？
+## 后继是谁？这次调用处理哪一块数据？
 
-多个 codelet 可以合作完成一个任务，共用一份私有上下文。发起方可以在提供输入的同时指定后继 codelet，并给出这个后继需要的上下文。这样，同一个任务就能服务于两个后续计算。[Arteaga Molina，§2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
+SWARM 的 chain 用一对指针描述后继：`NEXT` 指定后继 codelet，`NEXT_THIS` 指向供这次后继执行使用的上下文。设调用者要求对块 A 的 2 和 5 求和，指定 `NEXT = FinishTile`、`NEXT_THIS = ctxA`。这里 ctxA 指向块 A 的上下文，其中记录了结果位置和临时缓冲区。同一段 FinishTile 代码用于另一块时，调用者可以传入另一份上下文。[Suetterlein，§6.1.1，印刷页 92–93](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [Arteaga Molina，§2.2.3，印刷页 31](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-假设数据块里有 2 和 5 两项，求和任务算出 7。在开始前选择哪个后继接收结果，再观察结果的去向。
+## 同一个后继怎样处理成功和出错？
 
-![选择后继 codelet，观察相同的和被送到哪里。](@asset/swarm-chain/trace.zh.html?instance=swarm-chain)
+后继有正常入口 `run`，也可以提供错误处理入口 `cancel`。本例为 FinishTile 实现了两个入口，约定每次调用按求和任务的结果走其中一条路径。这是算例的控制流程。保存结果和释放缓冲区都是该后继的应用逻辑。[Suetterlein，§6.1.1](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [公开专利对 run 与 cancel 两个入口的说明](https://patents.google.com/patent/US10620988B2/en)
 
-| 选择 | 求和任务做什么 | 后继做什么 |
-| --- | --- | --- |
-| 收集结果 | 2 + 5 = 7 | 将 7 存入块 A 对应的结果位置 |
-| 检查阈值 | 2 + 5 = 7 | 将 7 与阈值 6 比较，记下结果为真 |
+![从块 A 的同一次待处理调用出发，选择成功或出错，观察结果位置与临时缓冲区。](@asset/swarm-chain/trace.zh.html?instance=swarm-chain)
 
-两种情况下，求和任务完成的运算相同，后继决定结果接下来给谁使用。[DARTS](information_d778dcca2a51) 也表达小任务之间的依赖，其线程化过程用来组织同一次调用中的 codelet。
+| 事件 | 后继 NEXT | 上下文 NEXT_THIS | 已执行入口 | A 的结果位置 | A 的临时缓冲区 |
+| --- | --- | --- | --- | --- | --- |
+| 等待块 A 的求和任务 | FinishTile | ctxA | — | — | 已分配 |
+| 成功：运行 run 并保存 7 | FinishTile | ctxA | run | 7 | 保留 |
+| 出错：运行 cancel 并释放缓冲区 | FinishTile | ctxA | cancel | — | 已释放 |
+
+表的后两行都是从待处理状态出发的终态。成功时，`run` 把 7 存到 ctxA 指定的位置，缓冲区留给调用者后续使用。若求和任务在交回有效结果前出错，`cancel` 用同一份 ctxA 找到并释放临时缓冲区，结果位置仍为空。复位会重新建立待处理状态，可以用相同的后继和上下文核对另一条路径。
+
+[DARTS 运行时](information_d778dcca2a51)展示了另一个调度问题：几个工作分别交付所需输入后，哪个线程会领取已就绪的后继。

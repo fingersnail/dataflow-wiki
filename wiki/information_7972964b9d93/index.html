@@ -1,30 +1,49 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DynAX 与 SWARM 运行时</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>DynAX 与 SWARM 运行时</h1>
-<p>DynAX 是 ET International 牵头的面向超大规模计算的软件项目。它的 SWARM 运行时在先决条件满足后调度 codelet。调用者可以指定工作完成后交给哪个后继，以及后继执行时使用的上下文。<a href="https://modelado.org/DynAX">项目介绍</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
-<h2>结果发给谁？</h2>
-<p>多个 codelet 可以合作完成一个任务，共用一份私有上下文。发起方可以在提供输入的同时指定后继 codelet，并给出这个后继需要的上下文。这样，同一个任务就能服务于两个后续计算。<a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
-<p>假设数据块里有 2 和 5 两项，求和任务算出 7。在开始前选择哪个后继接收结果，再观察结果的去向。</p>
-<p><iframe title="选择后继 codelet，观察相同的和被送到哪里。" src="../../assets/swarm-chain/trace.zh.html?instance=swarm-chain"></iframe></p>
-<table>
+<p>DynAX（Dynamically Adaptive X-Stack）是 ET International 牵头的超大规模计算运行时软件研究项目。SWARM 位于其软件栈的运行时层，在应用程序与底层系统之间安排工作。一个 <strong>codelet</strong> 是运行时可调度的一小段工作。程序可以写明它依赖哪些输入，也可以指定它完成时把控制权交给哪个后继。<a href="https://modelado.org/DynAX">DynAX 项目介绍</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
+<h2>后继是谁？这次调用处理哪一块数据？</h2>
+<p>SWARM 的 chain 用一对指针描述后继：<code>NEXT</code> 指定后继 codelet，<code>NEXT_THIS</code> 指向供这次后继执行使用的上下文。设调用者要求对块 A 的 2 和 5 求和，指定 <code>NEXT = FinishTile</code>、<code>NEXT_THIS = ctxA</code>。这里 ctxA 指向块 A 的上下文，其中记录了结果位置和临时缓冲区。同一段 FinishTile 代码用于另一块时，调用者可以传入另一份上下文。<a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105">Suetterlein，§6.1.1，印刷页 92–93</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3，印刷页 31</a></p>
+<h2>同一个后继怎样处理成功和出错？</h2>
+<p>后继有正常入口 <code>run</code>，也可以提供错误处理入口 <code>cancel</code>。本例为 FinishTile 实现了两个入口，约定每次调用按求和任务的结果走其中一条路径。这是算例的控制流程。保存结果和释放缓冲区都是该后继的应用逻辑。<a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105">Suetterlein，§6.1.1</a> · <a href="https://patents.google.com/patent/US10620988B2/en">公开专利对 run 与 cancel 两个入口的说明</a></p>
+<p><iframe src="../../assets/swarm-chain/trace.zh.html?instance=swarm-chain" title="从块 A 的同一次待处理调用出发，选择成功或出错，观察结果位置与临时缓冲区。"></iframe></p>
+<div style="overflow-x:auto"><table>
 <thead>
 <tr>
-<th>选择</th>
-<th>求和任务做什么</th>
-<th>后继做什么</th>
+<th>事件</th>
+<th>后继 NEXT</th>
+<th>上下文 NEXT_THIS</th>
+<th>已执行入口</th>
+<th>A 的结果位置</th>
+<th>A 的临时缓冲区</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>收集结果</td>
-<td>2 + 5 = 7</td>
-<td>将 7 存入块 A 对应的结果位置</td>
+<td>等待块 A 的求和任务</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>—</td>
+<td>—</td>
+<td>已分配</td>
 </tr>
 <tr>
-<td>检查阈值</td>
-<td>2 + 5 = 7</td>
-<td>将 7 与阈值 6 比较，记下结果为真</td>
+<td>成功：运行 run 并保存 7</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>run</td>
+<td>7</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>出错：运行 cancel 并释放缓冲区</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>cancel</td>
+<td>—</td>
+<td>已释放</td>
 </tr>
 </tbody>
-</table>
-<p>两种情况下，求和任务完成的运算相同，后继决定结果接下来给谁使用。<a href="../../?lang=zh&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS</a> 也表达小任务之间的依赖，其线程化过程用来组织同一次调用中的 codelet。</p>
+</table></div>
+<p>表的后两行都是从待处理状态出发的终态。成功时，<code>run</code> 把 7 存到 ctxA 指定的位置，缓冲区留给调用者后续使用。若求和任务在交回有效结果前出错，<code>cancel</code> 用同一份 ctxA 找到并释放临时缓冲区，结果位置仍为空。复位会重新建立待处理状态，可以用相同的后继和上下文核对另一条路径。</p>
+<p><a href="../../?lang=zh&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS 运行时</a>展示了另一个调度问题：几个工作分别交付所需输入后，哪个线程会领取已就绪的后继。</p>
 </main></body></html>

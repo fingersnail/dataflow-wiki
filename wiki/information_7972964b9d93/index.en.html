@@ -1,30 +1,49 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DynAX and the SWARM Runtime</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>DynAX and the SWARM Runtime</h1>
-<p>DynAX was an exascale software project led by ET International. Its SWARM runtime schedules a codelet once its prerequisites are satisfied. A caller can identify which codelet receives control next and supply the context it will need. <a href="https://modelado.org/DynAX">Project overview</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina, §2.2.3</a></p>
-<h2>Where does the result go?</h2>
-<p>A codelet complex can keep a private context while its codelets cooperate on a task. Along with the input, the caller may specify a next codelet and the context for it. A continuation lets the caller use the same computation in two places without writing two versions of it. <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina, §2.2.3</a></p>
-<p>Suppose a tile contains 2 and 5. A task sums them to produce 7. Before it starts, choose which consumer receives the result.</p>
-<p><iframe title="Choose the next codelet and trace the destination of the same sum." src="../../assets/swarm-chain/trace.en.html?instance=swarm-chain"></iframe></p>
-<table>
+<p>DynAX (Dynamically Adaptive X-Stack) was an exascale runtime software research project led by ET International. SWARM occupies the runtime layer in its software stack, scheduling work between the application and the underlying system. A <strong>codelet</strong> is a small piece of work the runtime can schedule. A program can specify its input dependencies and identify a successor to receive control when it finishes. <a href="https://modelado.org/DynAX">DynAX project overview</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina, §2.2.3</a></p>
+<h2>Which codelet runs next, and which tile does it handle?</h2>
+<p>A SWARM chain identifies its successor with two pointers. <code>NEXT</code> specifies the successor codelet. <code>NEXT_THIS</code> points to the context for this execution of that successor. Suppose a caller asks a task to sum 2 and 5 from tile A and supplies <code>NEXT = FinishTile</code> and <code>NEXT_THIS = ctxA</code>. Here ctxA points to the context holding the locations of A’s output and temporary buffer. The caller can reuse FinishTile for another tile by passing a different context. <a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105">Suetterlein, §6.1.1, printed pp. 92–93</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina, §2.2.3, printed p. 31</a></p>
+<h2>How does one successor handle success and error?</h2>
+<p>The successor has a normal entry, <code>run</code>, and can provide an error-handling entry, <code>cancel</code>. In this example FinishTile implements both. The caller’s convention selects one path per invocation according to the outcome of the sum task. Saving the value and releasing the buffer are application actions implemented by FinishTile. <a href="https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105">Suetterlein, §6.1.1</a> · <a href="https://patents.google.com/patent/US10620988B2/en">Patent description of the run and cancel entries</a></p>
+<p><iframe src="../../assets/swarm-chain/trace.en.html?instance=swarm-chain" title="Choose success or error for the same pending call on tile A. What changes in the output slot and the temporary buffer?"></iframe></p>
+<div style="overflow-x:auto"><table>
 <thead>
 <tr>
-<th>Choice</th>
-<th>Work performed by the tile task</th>
-<th>Work performed by the continuation</th>
+<th>Event</th>
+<th>Successor NEXT</th>
+<th>Context NEXT_THIS</th>
+<th>Entry executed</th>
+<th>Output for A</th>
+<th>Temporary buffer for A</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Collect a result</td>
-<td>2 + 5 = 7</td>
-<td>Store 7 in the output for tile A</td>
+<td>Await the sum task for tile A</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>—</td>
+<td>—</td>
+<td>Allocated</td>
 </tr>
 <tr>
-<td>Check a threshold</td>
-<td>2 + 5 = 7</td>
-<td>Compare 7 with limit 6 and record true</td>
+<td>Success · run and save 7</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>run</td>
+<td>7</td>
+<td>Retained</td>
+</tr>
+<tr>
+<td>Error · cancel and release buffer</td>
+<td>FinishTile</td>
+<td>ctxA</td>
+<td>cancel</td>
+<td>—</td>
+<td>Released</td>
 </tr>
 </tbody>
-</table>
-<p>The arithmetic is identical in both cases. The continuation describes who receives the result. <a href="../../?lang=en&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS</a> also expresses dependencies between small pieces of work; its threaded procedures organize the codelets of an invocation.</p>
+</table></div>
+<p>The last two rows are alternative terminal states reached from the pending call. On success, <code>run</code> stores 7 in the location identified by ctxA and leaves the buffer available to the caller. If the sum task fails before returning a valid result, <code>cancel</code> uses the same ctxA to release the temporary buffer, leaving the output empty. Reset restores the pending state so the other path can be checked with the same successor and context.</p>
+<p><a href="../../?lang=en&amp;page=wiki&amp;id=information_d778dcca2a51">The DARTS runtime</a> illustrates a related scheduling question. Once several workers have supplied the required inputs, which thread takes the ready successor?</p>
 </main></body></html>

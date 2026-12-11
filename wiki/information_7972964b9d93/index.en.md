@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:24:49.216Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:05:21.355Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -16,7 +16,8 @@ links:
   source:
     - https://modelado.org/DynAX
     - https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf
-    - https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf
+    - https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content
+    - https://patents.google.com/patent/US10620988B2/en
   related: ["information_d778dcca2a51"]
   derived_from: []
   supersedes: []
@@ -24,19 +25,24 @@ links:
 
 # DynAX and the SWARM Runtime
 
-DynAX was an exascale software project led by ET International. Its SWARM runtime schedules a codelet once its prerequisites are satisfied. A caller can identify which codelet receives control next and supply the context it will need. [Project overview](https://modelado.org/DynAX) · [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
+DynAX (Dynamically Adaptive X-Stack) was an exascale runtime software research project led by ET International. SWARM occupies the runtime layer in its software stack, scheduling work between the application and the underlying system. A **codelet** is a small piece of work the runtime can schedule. A program can specify its input dependencies and identify a successor to receive control when it finishes. [DynAX project overview](https://modelado.org/DynAX) · [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-## Where does the result go?
+## Which codelet runs next, and which tile does it handle?
 
-A codelet complex can keep a private context while its codelets cooperate on a task. Along with the input, the caller may specify a next codelet and the context for it. A continuation lets the caller use the same computation in two places without writing two versions of it. [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
+A SWARM chain identifies its successor with two pointers. `NEXT` specifies the successor codelet. `NEXT_THIS` points to the context for this execution of that successor. Suppose a caller asks a task to sum 2 and 5 from tile A and supplies `NEXT = FinishTile` and `NEXT_THIS = ctxA`. Here ctxA points to the context holding the locations of A’s output and temporary buffer. The caller can reuse FinishTile for another tile by passing a different context. [Suetterlein, §6.1.1, printed pp. 92–93](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [Arteaga Molina, §2.2.3, printed p. 31](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-Suppose a tile contains 2 and 5. A task sums them to produce 7. Before it starts, choose which consumer receives the result.
+## How does one successor handle success and error?
 
-![Choose the next codelet and trace the destination of the same sum.](@asset/swarm-chain/trace.en.html?instance=swarm-chain)
+The successor has a normal entry, `run`, and can provide an error-handling entry, `cancel`. In this example FinishTile implements both. The caller’s convention selects one path per invocation according to the outcome of the sum task. Saving the value and releasing the buffer are application actions implemented by FinishTile. [Suetterlein, §6.1.1](https://udspace.udel.edu/server/api/core/bitstreams/0f792429-977e-4d0d-ad25-3840dd6d2a13/content#page=105) · [Patent description of the run and cancel entries](https://patents.google.com/patent/US10620988B2/en)
 
-| Choice | Work performed by the tile task | Work performed by the continuation |
-| --- | --- | --- |
-| Collect a result | 2 + 5 = 7 | Store 7 in the output for tile A |
-| Check a threshold | 2 + 5 = 7 | Compare 7 with limit 6 and record true |
+![Choose success or error for the same pending call on tile A. What changes in the output slot and the temporary buffer?](@asset/swarm-chain/trace.en.html?instance=swarm-chain)
 
-The arithmetic is identical in both cases. The continuation describes who receives the result. [DARTS](information_d778dcca2a51) also expresses dependencies between small pieces of work; its threaded procedures organize the codelets of an invocation.
+| Event | Successor NEXT | Context NEXT_THIS | Entry executed | Output for A | Temporary buffer for A |
+| --- | --- | --- | --- | --- | --- |
+| Await the sum task for tile A | FinishTile | ctxA | — | — | Allocated |
+| Success · run and save 7 | FinishTile | ctxA | run | 7 | Retained |
+| Error · cancel and release buffer | FinishTile | ctxA | cancel | — | Released |
+
+The last two rows are alternative terminal states reached from the pending call. On success, `run` stores 7 in the location identified by ctxA and leaves the buffer available to the caller. If the sum task fails before returning a valid result, `cancel` uses the same ctxA to release the temporary buffer, leaving the output empty. Reset restores the pending state so the other path can be checked with the same successor and context.
+
+[The DARTS runtime](information_d778dcca2a51) illustrates a related scheduling question. Once several workers have supplied the required inputs, which thread takes the ready successor?
