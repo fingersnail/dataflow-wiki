@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="0 0 360 365" id="still" role="img" aria-labelledby="title">
+<title id="title">沿主机的两条流找到内核端口。在教学流水的输出停收时，哪一对保留在末级？</title>
+<style>
+text {font:13px system-ui,sans-serif;fill:#20343e} .boundary {fill:#fafafa;stroke:#aab8c1} .group {font-weight:650;fill:#3b5364} .unit {fill:white;stroke:#859aa7} .rider {text-anchor:middle;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:3px} .name,.field {text-anchor:middle} .name {font-weight:650} .field {fill:#364e60} .note {font-size:12px;fill:#385266} .data,.signal {fill:none;stroke-width:1.6} .data {stroke:#21649a} .signal {stroke:#94561b;stroke-dasharray:4 3} .dataDot {fill:#21649a} .signalDot {fill:#94561b} @media(prefers-reduced-motion:reduce){.pulse{display:none}} :root:target .pulse{display:none}
+</style>
+<defs><marker id="data" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#21649a" d="M0 0L8 4L0 8Z"/></marker><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#94561b" d="M0 0L8 4L0 8Z"/></marker></defs>
+<rect x="3" y="4" width="354" height="87" rx="4" class="boundary"/>
+<text x="12" y="22" class="group">主机内存</text>
+<rect x="3" y="107" width="354" height="84" rx="4" class="boundary"/>
+<text x="12" y="125" class="group">管理器 · 配置的流接口</text>
+<rect x="3" y="207" width="354" height="153" rx="4" class="boundary"/>
+<text x="12" y="225" class="group">内核 · 两级教学流水</text>
+<path class="data" d="M57,70 L57,141" marker-end="url(#data)"/>
+<path class="data" d="M175,70 L175,141" marker-end="url(#data)"/>
+<path class="data" d="M302,142 L302,71" marker-end="url(#data)"/>
+<path class="data" d="M55,173 L55,251" marker-end="url(#data)"/>
+<path class="data" d="M175,173 L175,230 L120,230 L120,251" marker-end="url(#data)"/>
+<path class="data" d="M160,276 L198,276" marker-end="url(#data)"/>
+<path class="data" d="M300,252 L300,174" marker-end="url(#data)"/>
+<rect x="11" y="39" width="99" height="31" rx="4" class="unit"/>
+<text x="60.5" y="57" class="name">A: 2,7</text>
+<rect x="129" y="39" width="97" height="31" rx="4" class="unit"/>
+<text x="177.5" y="57" class="name">B: 3,4</text>
+<rect x="259" y="39" width="86" height="31" rx="4" class="unit"/>
+<text x="302.0" y="57" class="name">out[0]</text>
+<rect x="14" y="142" width="86" height="31" rx="4" class="unit"/>
+<text x="57.0" y="160" class="name">in A</text>
+<rect x="132" y="142" width="86" height="31" rx="4" class="unit"/>
+<text x="175.0" y="160" class="name">in B</text>
+<rect x="260" y="142" width="84" height="31" rx="4" class="unit"/>
+<text x="302.0" y="160" class="name">out</text>
+<rect x="17" y="252" width="143" height="48" rx="4" class="unit"/>
+<text x="88.5" y="270" class="name">一级</text>
+<text x="88.5" y="287" class="field">valid · (7,4)</text>
+<rect x="199" y="252" width="142" height="48" rx="4" class="unit"/>
+<text x="270.0" y="270" class="name">二级</text>
+<text x="270.0" y="287" class="field">valid · (2,3) → 5</text>
+<text x="16" y="335" class="note">停收时两级保持；接收 5 时才前移</text>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">2</text><animateMotion dur="8s" repeatCount="indefinite" path="M57,70 L57,141" keyTimes="0;0.06;0.2;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.06;0.2;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">3</text><animateMotion dur="8s" repeatCount="indefinite" path="M175,70 L175,141" keyTimes="0;0.06;0.2;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.06;0.2;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M302,142 L302,71" keyTimes="0;0.82;0.93;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.82;0.93;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider"></text><animateMotion dur="8s" repeatCount="indefinite" path="M55,173 L55,251" keyTimes="0;0.25;0.4;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;0.4;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider"></text><animateMotion dur="8s" repeatCount="indefinite" path="M175,173 L175,230 L120,230 L120,251" keyTimes="0;0.25;0.4;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;0.4;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">7,4</text><animateMotion dur="8s" repeatCount="indefinite" path="M160,276 L198,276" keyTimes="0;0.68;0.78;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.68;0.78;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M300,252 L300,174" keyTimes="0;0.68;0.79;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.68;0.79;1" values="0;1;0;0"/></g>
+</svg>

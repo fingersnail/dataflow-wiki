@@ -26,6 +26,12 @@ A Maxeler dataflow engine runs a configured circuit on a field-programmable gate
 
 [Illustrated article with static diagrams and step-by-step examples](index.en.html)
 
+The tick diagram varies when the host supplies its second pair and keeps the output accepting results. The experiment below can also stall the output. Its global-stall rule makes each occupied stage retain its value.
+
+![Trace the host streams to the kernel ports. Which pair holds the final stage during a stall?](@asset/maxeler-vector-stream/wiring.en.svg)
+
+ [MaxCompiler 2009.1 §§1.1–1.3, Fig. 1](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
+
 ## How do two vectors pass through the engine?
 
 The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. The MaxCompiler 2009.1 tutorial supplies a runnable pass-through example. In its Makefile, `make sim` compiles the Java classes and runs PassThroughSimRunner. The `make hw` target builds the FPGA configuration and links the host executable. The vector sum below uses an assumed two-tick latency. [MaxCompiler 2009.1, Listing 5](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=15)

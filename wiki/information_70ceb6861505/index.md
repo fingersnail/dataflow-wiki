@@ -26,6 +26,12 @@ Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好�
 
 [独立图文页（含静态机制图和分步示例）](index.html)
 
+逐拍图只改变主机何时供给第二对数，结果端始终接收。后面的实验还可令结果端停收；该实验规定整条流水线保持，因此图中已占用的级不能腾空。
+
+![沿主机的两条流找到内核端口。在教学流水的输出停收时，哪一对保留在末级？](@asset/maxeler-vector-stream/wiring.zh.svg)
+
+ [MaxCompiler 2009.1 §§1.1–1.3, Fig. 1](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
+
 ## 两个向量怎样穿过引擎？
 
 主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。 MaxCompiler 2009.1 教程提供了一个原样传回输入流的示例。其 Makefile 中，`make sim` 编译 Java 类并启动 PassThroughSimRunner，`make hw` 生成 FPGA 配置并链接主机可执行程序。下文向量求和的两拍延迟是教学设定。 [MaxCompiler 2009.1，清单 5](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=15)

@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maxeler 数据流引擎</title><link rel="stylesheet" href="../../assets/static-article.css"><script type="module" src="../../assets/static-article.js"></script><body class="standalone-article"><nav><a href="index.en.html">English</a></nav><main><h1>Maxeler 数据流引擎</h1>
 <p>Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好的电路。MaxJ 是描述硬件设计的语言。开发者用它写出内核的运算关系和流接口，MaxCompiler 据此构建流水电路。主机程序配置引擎并发起运行，管理器连接主机与内核的数据流，内核对流里的值执行运算。 <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5">MaxCompiler 2009.1 教程，§§1.1–1.3</a></p>
+<p>逐拍图只改变主机何时供给第二对数，结果端始终接收。后面的实验还可令结果端停收；该实验规定整条流水线保持，因此图中已占用的级不能腾空。</p>
+<figure><img src="../../assets/maxeler-vector-stream/wiring.zh.svg" alt="沿主机的两条流找到内核端口。在教学流水的输出停收时，哪一对保留在末级？" style="display:block;width:100%;max-width:32rem;height:auto"><figcaption>沿主机的两条流找到内核端口。在教学流水的输出停收时，哪一对保留在末级？</figcaption></figure>
+<p> <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5">MaxCompiler 2009.1 §§1.1–1.3, Fig. 1</a></p>
 <h2>两个向量怎样穿过引擎？</h2>
 <p>主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。 MaxCompiler 2009.1 教程提供了一个原样传回输入流的示例。其 Makefile 中，<code>make sim</code> 编译 Java 类并启动 PassThroughSimRunner，<code>make hw</code> 生成 FPGA 配置并链接主机可执行程序。下文向量求和的两拍延迟是教学设定。 <a href="https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=15">MaxCompiler 2009.1，清单 5</a></p>
 <p>下面的时序是教学假设。每对输入被接收后两拍产生结果，前一对尚在流水中时，内核最快可在下一拍接收新的一对（启动间隔为一拍）。假设下游始终能接收结果。输入空拍仅表示这一拍没有接收新的一对，已经进入流水的项照常前进。</p>
