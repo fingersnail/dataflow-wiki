@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architecture and systems
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:10:25Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:16:27Z'
+  updated_at: '2026-12-11T12:21:20Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -60,3 +60,23 @@ After the final pair, `tile_regs_commit` and `tile_regs_wait` synchronize math w
 ## When can the writer return the slot?
 
 After `cb_wait_front(16, 1)` returns, the writer gets the source address with `get_read_ptr` and sends the tile to C’s DRAM address with `noc_async_write_tile`. The outstanding transfer still owns the source slot. The writer waits for `noc_async_write_barrier` before calling `cb_pop_front`. DRAM now holds the 7 in C’s upper left corner. Compare this with operand-driven firing in *Dataflow architecture*. Here the kernel loop and its waits determine who takes the next inputs. The reader’s indexing order determines which tiles meet at the two queue fronts. [Writer kernel](https://github.com/tenstorrent/tt-metal/blob/99979689ea41c31923082cf4682afb25bfbdb6a4/tt_metal/programming_examples/matmul/matmul_single_core/kernels/dataflow/writer_single_core_mm.cpp) · [Dataflow architecture](information_8f7096e24c31)
+
+## Circular-buffer capacity and backpressure
+
+A slot passes from free to reserved by the producer, then from published to released by the consumer. The write pointer identifies space in L1 for incoming bytes. The readable count covers published tiles still in the queue. The NoC barrier and queue instructions govern transfer completion and publication separately. The host-configured page size and slot count bound the storage used by this protocol. [TT-Metalium v0.70.0 single-core matmul](https://docs.tenstorrent.com/tt-metal/v0.70.0/tt-metalium/tt_metal/examples/matmul_single_core.html)
+
+### How a slow writer delays the next pack
+
+Let compute pack three consecutive results while the writer pauses. A two-slot CB16 accepts two results. The third reservation needs the writer to return a slot. After the writer gives the NoC the first tile's address, the transfer can still read that location. Completion followed by a pop allows reuse of the old page. A deeper queue absorbs short bursts at the cost of local SRAM. Sustained throughput is still limited by the slowest stage.
+
+### Pause the writer during a three-tile burst
+
+In this teaching schedule compute first tries to publish tiles 1–3. The writer handles the head, then compute retries. Vary capacity and writer progress to inspect tile IDs.
+
+![Pause the writer during a three-tile burst](@asset/tensix-tile-handoff/lab.en.html?instance=experiment)
+
+| CB16 slots | Writer progress | Total tiles published | Current queue | Tiles waiting to pack |
+| --- | --- | --- | --- | --- |
+| 2 | Write issued | 2 | [1,2] | 1 |
+| 2 | Barrier returned and popped | 3 | [2,3] | 0 |
+| 1 | Barrier returned and popped | 2 | [2] | 1 |
