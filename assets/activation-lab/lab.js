@@ -3,7 +3,6 @@ const t = (zh, english) => en ? english : zh;
 const input = [[2,3],[7,11]];
 const ids = ["A","B"];
 let slots, sent, output, delivered;
-const board = document.querySelector(".contexts");
 const tokens = document.querySelector("#tokens");
 const operations = document.querySelector("#operations");
 const trace = document.querySelector(".trace");
@@ -23,7 +22,7 @@ function log(message) {
   note.textContent = message;
 }
 const sendButtons = input.map((pair, row) => pair.map((value, col) => action(tokens,
-  ids[row] + " · " + ["a","b"][col] + " = " + value, () => {
+  t("送入 ", "Send ") + ids[row] + "." + ["a","b"][col] + " = " + value, () => {
     slots[row][col] = value;
     sent[row][col] = true;
     log(t("送入","Delivered") + " " + ids[row] + "." + ["a","b"][col] + " = " + value);
@@ -43,25 +42,33 @@ const take = action(operations,t("取走输出","Drain output"),() => {
   output=null; paint();
 });
 function paint() {
-  board.replaceChildren();
-  slots.forEach((pair,row) => {
-    const full = pair.every(v => v !== null);
-    const frame = document.createElement("div");
-    frame.className = "context"; frame.dataset.ready = full && !output;
-    const done = sent[row].every(Boolean) && pair.every(v => v === null);
-    const missing = ["a","b"].filter((_,i) => pair[i] === null).join(", ");
-    const state = done ? t("已触发","fired") : !full ? t("等待 ","waiting for ")+missing
-      : output ? t("等输出空位","waiting for output space") : t("可以触发","enabled");
-    frame.textContent = ids[row]+"　("+pair.map(v=>v ?? "—").join(", ")+") · "+state;
-    board.append(frame);
+  const descriptions = [];
+  slots.forEach((pair, row) => {
+    const lane = document.querySelector("#lane-" + row);
+    const full = pair.every(value => value !== null);
+    const done = sent[row].every(Boolean) && pair.every(value => value === null);
+    const missing = ["a", "b"].filter((_, i) => pair[i] === null).join(", ");
+    const state = done ? t("已触发", "fired")
+      : !full ? t("等 ", "needs ") + missing
+      : output ? t("等空位", "slot full") : t("就绪", "ready");
+    lane.querySelector(".wait").textContent = state;
+    lane.classList.toggle("ready", full && !output);
+    pair.forEach((value, col) => {
+      const pocket = document.querySelector("#p-" + row + "-" + col);
+      pocket.classList.toggle("occupied", value !== null);
+      pocket.querySelector("text").textContent = value ?? "";
+      sendButtons[row][col].disabled = sent[row][col];
+    });
+    descriptions.push(ids[row] + " (" + pair.map(v => v ?? "—").join(", ") + "), " + state);
     fire[row].disabled = !full || !!output;
-    pair.forEach((_,col) => { sendButtons[row][col].disabled=sent[row][col]; });
   });
-  const out=document.querySelector(".slot");
-  out.dataset.full=!!output;
-  out.textContent=t("输出槽","Output slot")+" · "+(output ? ids[output.row]+" = "+output.value : t("空","empty"));
-  take.disabled=!output;
-  document.querySelector(".results").textContent=t("下游已收到","Delivered downstream")+" · "+(delivered.join(", ") || "—");
+  const dock = document.querySelector(".dock");
+  dock.classList.toggle("occupied", !!output);
+  dock.querySelector("text").textContent = output ? ids[output.row] + "·" + output.value : "—";
+  document.querySelector(".received").textContent = delivered.length ? delivered.at(-1).split(" = ")[1] : "";
+  descriptions.push(t("输出", "Output") + ": " + (output ? ids[output.row] + " = " + output.value : t("空", "empty")));
+  document.querySelector("#map-state").textContent = descriptions.join(". ");
+  take.disabled = !output;
 }
 function reset() {
   slots=[[null,null],[null,null]];sent=[[false,false],[false,false]];output=null;delivered=[];

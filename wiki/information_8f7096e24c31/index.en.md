@@ -47,7 +47,7 @@ The first token waits at its input. Once both inputs are present, the node is **
 
 If 3 arrives first, it waits at the right input instead. Both arrival orders require the second token, and both produce a single 5. These steps describe a teaching example. Their spacing does not measure processor clock cycles.
 
-[Try the addition. Deliver either operand first, inspect the output when both are ready, then fire once.](@asset/addition-firing/states.en.html)
+[When does the addition produce 5?](@asset/addition-firing/states.en.html)
 
 ## How does the machine find this addition?
 

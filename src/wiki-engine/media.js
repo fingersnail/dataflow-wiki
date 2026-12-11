@@ -1,5 +1,20 @@
 import {el, t, lang, button, link, issue, publicURL, read, localized} from "../site.js";
 
+import "../../assets/figure-size.js";
+
+const sizedFrames = new WeakMap();
+function fitFrame(frame, height) {
+  if (Number.isFinite(height) && height > 0) {
+    frame.style.height = Math.min(8192, Math.ceil(height)) + "px";
+  }
+}
+window.addEventListener("message", event => {
+  if (event.data?.type !== DataflowFigureSize.messageType) return;
+  const frame = sizedFrames.get(event.source) || Array.from(document.querySelectorAll("figure.media iframe"))
+    .find(item => item.contentWindow === event.source);
+  if (frame) fitFrame(frame, event.data.height);
+});
+
 const assets = new URL("../../assets/", import.meta.url);
 export function assetURL(ref) {
   if (!ref.startsWith("@asset/")) return null;
@@ -75,11 +90,14 @@ async function htmlFigure(frame, url, id, alt) {
   if (!scripted) iframe.addEventListener("load", () => {
     const inner = iframe.contentWindow;
     if (!inner || !iframe.contentDocument) return;
+    DataflowFigureSize.observe(iframe.contentDocument, height => fitFrame(iframe, height));
     inner.addEventListener("hashchange", () => {
       if (ids.has(inner.location.hash.slice(1))) history.replaceState(null,"",stepPrefix(id)+inner.location.hash.slice(1));
     });
   });
-  frame.append(iframe, status); restore();
+  frame.append(iframe, status);
+  if (scripted) iframe.addEventListener("load", () => sizedFrames.set(iframe.contentWindow, iframe));
+  restore();
   return restore;
 }
 async function mediaFrame(ref, alt, base, id) {

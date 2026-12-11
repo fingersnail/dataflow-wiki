@@ -1,7 +1,49 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两次调用怎样配对并共享输出槽</title><link rel="stylesheet" href="lab.css">
-<body><p>先送入 A.a 和 B.b，观察能否相加。再补齐两对输入，选择谁先写入唯一的输出槽。</p><section id="model" hidden>
-<div class="actions" id="tokens"></div><div class="pipeline"><div class="contexts"></div><span aria-hidden="true" class="arrow">→</span><div class="slot"></div></div>
-<div id="operations" class="actions"></div><p class="results"></p><p class="note" role="status"></p>
-<details><summary>操作记录</summary><ol class="trace"></ol></details></section>
-<details><summary>手算过程</summary><ol><li>送入 A.a = 2、B.b = 11。两对槽分别为 (2, —)、(—, 11)。</li><li>送入 A.b = 3、B.a = 7。A (2, 3) 和 B (7, 11) 都已配齐。</li><li>先触发 A，输出为 5。B 必须等下游取走 5。</li><li>取走 A，触发 B，再取走 B，得到 A = 5、B = 18。若先触发 B，下游先收到 18。</li></ol></details>
-<script defer src="lab.js"></script></body></html>
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dataflow-figure-height" content="370"><meta name="dataflow-figure-height-narrow" content="458">
+  <title>两次调用怎样配对并共享输出槽</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <section id="model" hidden>
+    <svg viewBox="0 0 434 156" role="img" aria-labelledby="map-name map-state">
+      <title id="map-name">两次加法共用一个输出槽</title>
+      <desc id="map-state"></desc>
+  <g class="lane" id="lane-0">
+    <text class="lane-label" x="12" y="43">A</text>
+    <text class="port" x="36" y="27">a</text><path class="wire" d="M44 23H104 Q122 23 139 38"/><g class="pocket" id="p-0-0"><circle cx="83" cy="23" r="12"/><text x="83" y="23"></text></g>
+<text class="port" x="36" y="57">b</text><path class="wire" d="M44 53H104 Q122 53 139 38"/><g class="pocket" id="p-0-1"><circle cx="83" cy="53" r="12"/><text x="83" y="53"></text></g>
+
+    <path class="wire" d="M163 38H200 C230 38 230 78 259 78"/>
+    <circle class="operator" cx="151" cy="38" r="12"/><path class="cross" d="M145 38h12m-6-6v12"/>
+    <text class="wait" x="171" y="26"></text>
+  </g>
+  <g class="lane" id="lane-1">
+    <text class="lane-label" x="12" y="123">B</text>
+    <text class="port" x="36" y="107">a</text><path class="wire" d="M44 103H104 Q122 103 139 118"/><g class="pocket" id="p-1-0"><circle cx="83" cy="103" r="12"/><text x="83" y="103"></text></g>
+<text class="port" x="36" y="137">b</text><path class="wire" d="M44 133H104 Q122 133 139 118"/><g class="pocket" id="p-1-1"><circle cx="83" cy="133" r="12"/><text x="83" y="133"></text></g>
+
+    <path class="wire" d="M163 118H200 C230 118 230 78 259 78"/>
+    <circle class="operator" cx="151" cy="118" r="12"/><path class="cross" d="M145 118h12m-6-6v12"/>
+    <text class="wait" x="171" y="145"></text>
+  </g>
+      <path class="wire" d="M259 78h20m44 0h78m-7-4 7 4-7 4"/>
+      <text class="caption" x="301" y="46">输出槽</text>
+      <g class="dock"><rect x="279" y="64" width="44" height="28" rx="8"/><text class="stored" x="301" y="78"></text></g>
+      <text class="caption" x="395" y="111">下游</text>
+      <text class="received" x="393" y="60"></text>
+    </svg>
+    <div class="actions" id="tokens" role="group" aria-label="送入操作数"></div>
+    <div class="actions" id="operations" role="group" aria-label="触发与取走"></div>
+    <p class="note" role="status"></p>
+    <details><summary>操作记录</summary><ol class="trace"></ol></details>
+  </section>
+  <details><summary>手算过程</summary><ol><li>送入 A.a = 2、B.b = 11。两对槽分别为 (2, —)、(—, 11)。</li><li>送入 A.b = 3、B.a = 7。A (2, 3) 和 B (7, 11) 都已配齐。</li><li>先触发 A，输出为 5。B 必须等下游取走 5。</li><li>取走 A，触发 B，再取走 B，得到 A = 5、B = 18。若先触发 B，下游先收到 18。</li></ol></details>
+</main>
+<script defer src="lab.js"></script>
+<script defer src="../figure-size.js"></script>
+</body>
+</html>
