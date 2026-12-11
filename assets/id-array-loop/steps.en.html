@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Id and the translation of dataflow programs</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">Bind the array and seed</h2>
+<dl><div><dt>Read or write</dt><dd>a</dd></div><div><dt>Add destination</dt><dd>L/0.L</dd></div><div><dt>Partial sum</dt><dd>0</dd></div></dl>
+    <p>The array descriptor is bound. a[2]=3, a[1] is empty and the L/0 sum is 0.</p>
+    <nav><a href="#wait">Next step</a></nav>
+  </section>
+  <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
+    <h2 id="title-wait">Register the reader</h2>
+<dl><div><dt>Read or write</dt><dd>read a[1]</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + ?</dd></div></dl>
+    <p>Reading the empty element registers the L/0 add's right port as the destination. The left port holds 0.</p>
+    <nav><a href="#fill">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="fill" aria-labelledby="title-fill" tabindex="-1">
+    <h2 id="title-fill">Producer stores 4</h2>
+<dl><div><dt>Read or write</dt><dd>a[1] ← 4</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + 4 = 4</dd></div></dl>
+    <p>A single store delivers 4 to the deferred reader. The L/0 add can produce 4.</p>
+    <nav><a href="#next">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
+    <h2 id="title-next">Read 3 in the next iteration</h2>
+<dl><div><dt>Read or write</dt><dd>read a[2]</dd></div><div><dt>Add destination</dt><dd>L/1.R</dd></div><div><dt>Partial sum</dt><dd>4 + 3 = 7</dd></div></dl>
+    <p>The backedge delivers 4 on the left of L/1. Full element 2 returns 3 on the right.</p>
+    <nav><a href="#return">Next step</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
+    <h2 id="title-return">Exit and return</h2>
+<dl><div><dt>Read or write</dt><dd>—</dd></div><div><dt>Add destination</dt><dd>Caller</dd></div><div><dt>Partial sum</dt><dd>7</dd></div></dl>
+    <p>At i=3 the false test routes the final sum 7 to the caller.</p>
+    <nav>
+<a href="#seed">Reset</a></nav>
+  </section>
+</body>
+</html>

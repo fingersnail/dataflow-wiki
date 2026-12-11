@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Id 与数据流程序的翻译</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">绑定数组和初值</h2>
+<dl><div><dt>读或写地址</dt><dd>a</dd></div><div><dt>加法目的</dt><dd>L/0.L</dd></div><div><dt>部分和</dt><dd>0</dd></div></dl>
+    <p>数组描述符已绑定，a[2]=3，a[1] 仍空；L/0 的和为 0。</p>
+    <nav><a href="#wait">下一步</a></nav>
+  </section>
+  <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
+    <h2 id="title-wait">登记读取者</h2>
+<dl><div><dt>读或写地址</dt><dd>read a[1]</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + ?</dd></div></dl>
+    <p>读端向空元素发请求，记录 L/0 加法右端的返回目的。左端已持有 0。</p>
+    <nav><a href="#fill">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="fill" aria-labelledby="title-fill" tabindex="-1">
+    <h2 id="title-fill">生产者填入 4</h2>
+<dl><div><dt>读或写地址</dt><dd>a[1] ← 4</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + 4 = 4</dd></div></dl>
+    <p>一次写入将 4 交给挂起的读取者。L/0 的加法可以产生 4。</p>
+    <nav><a href="#next">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
+    <h2 id="title-next">下一轮读到 3</h2>
+<dl><div><dt>读或写地址</dt><dd>read a[2]</dd></div><div><dt>加法目的</dt><dd>L/1.R</dd></div><div><dt>部分和</dt><dd>4 + 3 = 7</dd></div></dl>
+    <p>回边把 4 送入 L/1 的左端，已满元素 2 给右端返回 3。</p>
+    <nav><a href="#return">下一步</a>
+<a href="#seed">复位</a></nav>
+  </section>
+  <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
+    <h2 id="title-return">条件转假，返回</h2>
+<dl><div><dt>读或写地址</dt><dd>—</dd></div><div><dt>加法目的</dt><dd>调用者</dd></div><div><dt>部分和</dt><dd>7</dd></div></dl>
+    <p>i=3 时退出测试把最终的和 7 送交调用者。</p>
+    <nav>
+<a href="#seed">复位</a></nav>
+  </section>
+</body>
+</html>
