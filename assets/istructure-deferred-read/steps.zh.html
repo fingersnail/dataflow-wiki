@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-structure</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">分配数组</h2>
+<dl><div><dt>槽 i</dt><dd>空</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <p>数组已有可传给读者的引用，元素 i 还没有值。</p>
+    <nav><a href="#read-a">下一步</a></nav>
+  </section>
+  <section class="state" id="read-a" aria-labelledby="title-read-a" tabindex="-1">
+    <h2 id="title-read-a">A 请求读 i</h2>
+<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <p>存储器记下回复目的地 A，A 的依赖运算等待。</p>
+    <nav><a href="#read-b">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="read-b" aria-labelledby="title-read-b" tabindex="-1">
+    <h2 id="title-read-b">B 也请求 i</h2>
+<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A, B</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <p>B 的回复目的地也被保存，两个读者都尚未收到值。</p>
+    <nav><a href="#write">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="write" aria-labelledby="title-write" tabindex="-1">
+    <h2 id="title-write">生产者写 7</h2>
+<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>A=7, B=7</dd></div></dl>
+    <p>槽置为已填并向 A、B 各发一份 7，清除待回复记录。</p>
+    <nav><a href="#late">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="late" aria-labelledby="title-late" tabindex="-1">
+    <h2 id="title-late">C 再读 i</h2>
+<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>C=7</dd></div></dl>
+    <p>槽已有值，存储器可以直接回复 C。读不会把槽清空。</p>
+    <nav>
+<a href="#empty">复位</a></nav>
+  </section>
+</body>
+</html>

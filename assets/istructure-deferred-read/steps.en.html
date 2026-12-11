@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-structures</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">Allocate the array</h2>
+<dl><div><dt>Slot i</dt><dd>Absent</dd></div><div><dt>Deferred destinations</dt><dd>—</dd></div><div><dt>Replies issued</dt><dd>—</dd></div></dl>
+    <p>Readers can hold a reference to the allocated array before element i has a value.</p>
+    <nav><a href="#read-a">Next step</a></nav>
+  </section>
+  <section class="state" id="read-a" aria-labelledby="title-read-a" tabindex="-1">
+    <h2 id="title-read-a">A requests i</h2>
+<dl><div><dt>Slot i</dt><dd>Waiting</dd></div><div><dt>Deferred destinations</dt><dd>A</dd></div><div><dt>Replies issued</dt><dd>—</dd></div></dl>
+    <p>Memory records reply destination A. Work that needs A’s reply waits.</p>
+    <nav><a href="#read-b">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="read-b" aria-labelledby="title-read-b" tabindex="-1">
+    <h2 id="title-read-b">B also requests i</h2>
+<dl><div><dt>Slot i</dt><dd>Waiting</dd></div><div><dt>Deferred destinations</dt><dd>A, B</dd></div><div><dt>Replies issued</dt><dd>—</dd></div></dl>
+    <p>Memory retains B’s reply destination as well. Neither reader has received a value.</p>
+    <nav><a href="#write">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="write" aria-labelledby="title-write" tabindex="-1">
+    <h2 id="title-write">Producer writes 7</h2>
+<dl><div><dt>Slot i</dt><dd>Present: 7</dd></div><div><dt>Deferred destinations</dt><dd>—</dd></div><div><dt>Replies issued</dt><dd>A=7, B=7</dd></div></dl>
+    <p>The slot becomes present, emits a copy of 7 to each destination, and clears the deferred requests.</p>
+    <nav><a href="#late">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="late" aria-labelledby="title-late" tabindex="-1">
+    <h2 id="title-late">C reads i later</h2>
+<dl><div><dt>Slot i</dt><dd>Present: 7</dd></div><div><dt>Deferred destinations</dt><dd>—</dd></div><div><dt>Replies issued</dt><dd>C=7</dd></div></dl>
+    <p>Memory can answer C directly from the present slot. A read leaves the value in place.</p>
+    <nav>
+<a href="#empty">Reset</a></nav>
+  </section>
+</body>
+</html>
