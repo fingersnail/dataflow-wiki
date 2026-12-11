@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parallel BFS and betweenness centrality</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>Parallel BFS and betweenness centrality</h1><nav aria-label="Select state"><a href="#root">1 · Source</a>
+<a href="#first">2 · a arrives</a>
+<a href="#second">3 · b arrives</a>
+<a href="#back">4 · Back-propagate</a></nav>
+<section id="root" tabindex="-1"><h2>1 · Source</h2><div class="route"><div><small>Expanding</small><b>s</b></div>
+<div><small>P[t]</small><b>∅</b></div>
+<div><small>σ[t]</small><b>0</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>s discovers a and b at the same level.</p><a href="#first">Next step →</a></section>
+<section id="first" tabindex="-1"><h2>2 · a arrives</h2><div class="route"><div><small>Expanding</small><b>a,b</b></div>
+<div><small>P[t]</small><b>{a}</b></div>
+<div><small>σ[t]</small><b>1</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>Lock t and enqueue it on first discovery.</p><a href="#second">Next step →</a></section>
+<section id="second" tabindex="-1"><h2>3 · b arrives</h2><div class="route"><div><small>Expanding</small><b>a,b</b></div>
+<div><small>P[t]</small><b>{a,b}</b></div>
+<div><small>σ[t]</small><b>2</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>Add the equal-distance predecessor with no second enqueue.</p><a href="#back">Next step →</a></section>
+<section id="back" tabindex="-1"><h2>4 · Back-propagate</h2><div class="route"><div><small>Expanding</small><b>t → a,b</b></div>
+<div><small>P[t]</small><b>{a,b}</b></div>
+<div><small>σ[t]</small><b>2</b></div>
+<div><small>δ[a], δ[b]</small><b>½, ½</b></div></div><p>Two shortest paths split one dependency equally.</p><a href="#root">Start again</a></section></main></html>
