@@ -1,3 +1,5 @@
+import {attachNavGlassDroplet} from "./components/portal/nav-glass.js";
+import {mountWikiTree} from "./components/wiki-tree.js";
 import {query, t, read, link, el, pageUrl, switchLanguage, resources, title, issue, button} from "./site.js";
 import {mountPortal} from "./components/portal/bridge.js";
 const wikiPage = () => import("./pages/wiki/index.js");
@@ -24,6 +26,9 @@ language.hidden = false; language.textContent = t("EN","中文"); language.lang 
 language.setAttribute("aria-label",t("Switch to English","切换到中文"));
 language.onclick = switchLanguage;
 const brand = t("数据流小站","Dataflow Wiki");
+document.querySelector(".brandName").textContent = brand;
+attachNavGlassDroplet(document.querySelector(".portalSiteHeader"), matchMedia("(prefers-reduced-motion: reduce)"), new AbortController().signal);
+main.dataset.page = page;
 function setTitle(label) { document.title = label ? label+" · "+brand : brand; }
 setTitle(name[page]);
 
@@ -52,6 +57,7 @@ async function render() {
       if (!record) { main.append(issue(t("找不到这个公开资源。","Public resource not found."))); return; }
       setTitle(title(record)); await (await wikiPage()).detail(main,record,rows);
     } else directory(main,rows,page === "wiki");
+    if (page === "wiki") mountWikiTree(rows);
   } catch (err) {
     loading.remove(); main.append(issue(t("页面加载失败","Could not load page"),err),button(t("重试","Retry"),render));
   }

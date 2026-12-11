@@ -1,0 +1,405 @@
+/* Portal · knowledge_board.css */
+
+.project {
+  min-width: 0;
+  /* The page margin; getProjectColumnCount() subtracts the same 36px. */
+  padding: 0 18px;
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 6px;
+}
+
+.projectHeader h2 { margin: 0; font-size: 14px; }
+
+.projectHeader[draggable="true"] {
+  cursor: grab;
+}
+
+.projectHeader[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.project.dragOverBefore { box-shadow: inset 0 3px 0 var(--accent); }
+.project.dragOverAfter { box-shadow: inset 0 -3px 0 var(--accent); }
+
+.projectHeaderActions {
+  min-width: 0;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.projectHeaderActions::after {
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--border);
+}
+
+.projectHeaderActions > .projectExpandBtn { order: 2; }
+
+.count { font-size: 12px; color: var(--muted); }
+.items {
+  display: grid;
+  /* 300px matches the column count in getProjectColumnCount(). */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+  padding: 4px 0 14px;
+}
+
+@media (max-width: 1200px) { .items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px)  { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px)  { .items { grid-template-columns: 1fr; } }
+
+.card[hidden] { display: none; }
+
+.card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 10px 12px 10px 16px;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(17, 24, 39, 0.02);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+/* A card's type is its color: the bar on its left edge and the type name in
+   its small print. */
+.card { --card-type-color: rgb(110, 118, 130); }
+.card[data-type="decision"]    { --card-type-color: rgb(100, 130, 195); }
+.card[data-type="question"]    { --card-type-color: rgb(190, 130,  85); }
+.card[data-type="thinking"]    { --card-type-color: rgb(150, 120, 200); }
+.card[data-type="insight"]     { --card-type-color: rgb( 70, 160, 130); }
+.card[data-type="information"] { --card-type-color: rgb(120, 125, 135); }
+.card[data-type="idea"]        { --card-type-color: rgb(175, 148,  60); }
+.card[data-type="concept"]     { --card-type-color: rgb( 55, 148, 170); }
+.card[data-type="plan"]        { --card-type-color: rgb( 92, 150, 115); }
+.card[data-type="task"]        { --card-type-color: rgb(190,  85, 100); }
+.card[data-type="experiment"]  { --card-type-color: rgb(120, 120, 200); }
+.card[data-type="hypothesis"]  { --card-type-color: rgb(195,  95, 150); }
+.card[data-type="risk"]        { --card-type-color: rgb(195,  95,  95); }
+.card[data-type="patent"]      { --card-type-color: rgb(165, 120,  75); }
+.card[data-type="skill"]       { --card-type-color: rgb( 60, 145, 135); }
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--card-type-color);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.knowledgeCardHeading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.knowledgeFavoriteSlot {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.cardMeta {
+  display: flex;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 7px;
+  min-width: 0;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.cardType {
+  color: var(--card-type-color);
+  font-weight: 600;
+}
+
+.cardResourceId {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--muted) 62%, transparent);
+  font-size: 10.5px;
+}
+
+.preview {
+  margin: 0;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--text) 72%, var(--muted));
+  line-height: 1.55;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--panel);
+}
+
+
+/* Portal · portal_workbench.css */
+.portalActivityRail, .portalActivityRail *, .portalActivityRail *::before, .portalActivityRail *::after { box-sizing: border-box; }
+
+.portalActivityRail {
+  position: absolute;
+  z-index: 7;
+  top: 14px;
+  bottom: 22px;
+  left: 18px;
+  width: 52px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--nav-divider);
+  border-radius: var(--radius);
+  background: var(--nav-surface);
+  box-shadow: var(--shadow);
+  color: var(--nav-text);
+  padding: 8px 6px;
+  overflow: hidden;
+}
+
+.portalActivityRailView {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--nav-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.portalActivityRailView:hover { background: var(--nav-hover); color: var(--nav-text-strong); }
+.portalActivityRailView.active { color: var(--nav-text-strong); background: var(--nav-selected); }
+.portalActivityRailView:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 1px; }
+.portalActivityRailView.active::before {
+  content: "";
+  position: absolute;
+  left: var(--portal-activity-indicator-left, -7px);
+  top: var(--portal-activity-indicator-inset, 8px);
+  bottom: var(--portal-activity-indicator-inset, 8px);
+  width: var(--portal-activity-indicator-width, 3px);
+  border-radius: var(--portal-activity-indicator-radius, 0 3px 3px 0);
+  background: var(--portal-activity-indicator-color, var(--nav-accent));
+}
+.portalActivityRailView .portalIcon {
+  width: var(--portal-activity-icon-size, 19px);
+  height: var(--portal-activity-icon-size, 19px);
+}
+
+/* Portal · resource_tabs.css */
+header.resourceSectionPageHeader {
+  --resource-band-bg: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  --resource-band-line: color-mix(in srgb, var(--border) 85%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: var(--portal-layer-sticky, 20);
+  border-bottom: 1px solid var(--resource-band-line);
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+}
+
+/* The section frame is the site navigation's second row: a faintly tinted
+   band joined to the row above, holding the category tabs and the page's
+   command controls. */
+header.resourceSectionPageHeader > .portalSiteHeader {
+  border-bottom: 0;
+}
+
+.resourceSectionFrame {
+  box-sizing: border-box;
+}
+
+header.resourceSectionPageHeader > .resourceSectionFrame {
+  padding: 0 18px;
+  background: var(--resource-band-bg);
+}
+
+header.resourceSectionPageHeader .portalBoardHeader {
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 0;
+  padding-bottom: 0;
+}
+
+header.resourceSectionPageHeader .portalBoardCommand {
+  grid-template-columns: minmax(290px, 1fr) auto;
+  padding-block: 5px;
+}
+
+
+/* Portal · workbench navigation tree */
+.portalNavTree { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; min-width: 0; }
+.portalNavTreeGroup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; min-width: 0; }
+.portalNavTreeChildren {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  margin-left: 15px;
+  padding-left: 9px;
+}
+/* Each child draws its stretch of the guide and an elbow into its row; the
+ * last child stops at its own row, so the guide ends in └. */
+.portalNavTreeChildren { grid-template-columns: minmax(0, 1fr); }
+.portalNavTreeChildren > * { position: relative; min-width: 0; }
+.portalNavTreeChildren > *::before,
+.portalNavTreeChildren > *::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  pointer-events: none;
+}
+.portalNavTreeChildren > *::before { top: -1px; bottom: 0; border-left: 1px solid var(--border); }
+.portalNavTreeChildren > *:last-child::before { bottom: auto; height: 17px; }
+.portalNavTreeChildren > *::after { top: 16px; width: 7px; border-top: 1px solid var(--border); }
+.portalNavRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+  border-radius: 7px;
+  color: var(--text);
+}
+.portalNavRow:hover,
+.portalNavRow.is-menu-open { background: var(--panel-2); }
+/* The selected row is a neutral tint of the text colour, deeper than hover. */
+.portalNavRow.is-active { background: color-mix(in srgb, var(--text) 8%, var(--panel-2)); }
+.portalNavRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 6px 6px 6px 6px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.portalNavRowMain:disabled { cursor: default; opacity: 1; }
+.portalNavRowMain:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.portalNavRowChevron { width: 12px; height: 12px; flex: 0 0 12px; color: var(--muted); }
+.portalNavRowMark {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 5px;
+  display: inline-grid;
+  place-items: center;
+  background: hsl(var(--portal-nav-mark-hue, 210) 46% 44%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.portalNavRowMark.is-neutral { background: color-mix(in srgb, var(--muted) 70%, var(--panel)); }
+/* Entry rows: a card with a larger mark beside a title over a kind line, for
+ * the standing entries above the tree (Which Resident, the personal assistant). */
+.portalNavRow.is-entry {
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
+}
+.portalNavRow.is-entry:hover,
+.portalNavRow.is-entry.is-menu-open { background: var(--panel-2); }
+.portalNavRow.is-entry.is-active {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+}
+.portalNavRow.is-entry .portalNavRowMain { gap: 10px; padding: 7px 8px; }
+.portalNavRow.is-entry .portalNavRowMark { width: 28px; height: 28px; flex-basis: 28px; border-radius: 8px; font-size: 12px; }
+.portalNavRowText { display: grid; gap: 1px; min-width: 0; }
+.portalNavRow.is-entry .portalNavRowLabel { font-size: 13.5px; font-weight: 650; }
+.portalNavRowMeta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.portalNavRow.is-entry.is-active .portalNavRowLabel { color: var(--accent); }
+/* A mark without a glyph stands only for a saved avatar (PortalUIPrimitives.paintAvatars). */
+.portalAvatarMark[data-avatar-glyph=""]:not(.has-avatar) { display: none; }
+.portalNavRowLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portalNavRow.is-group .portalNavRowLabel { font-weight: 600; }
+.portalNavRow.is-leaf { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+.portalNavRow.is-leaf.is-active { color: var(--text); font-weight: 600; }
+.portalNavRow.is-locked .portalNavRowLabel,
+.portalNavRow.is-unavailable .portalNavRowLabel { color: var(--muted); }
+.portalNavRowCount {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding-left: 6px;
+  color: color-mix(in srgb, var(--muted) 82%, transparent);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* A status dot before the label: quiet when idle, the theme's success colour
+ * while running. */
+.portalNavRowStatus {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.portalNavRowStatus.is-running {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
+}
