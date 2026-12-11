@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：可重叠窗口与固定轮次汇合</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>实验：可重叠窗口与固定轮次汇合</h2><div id="controls" hidden>
+<label>下一项<input type="number" id="sample" min="-99" max="99" value="1" step="1"></label>
+<label>窗口宽度（复位生效）<input type="number" id="width" min="1" max="6" value="2" step="1"></label>
+<label>步长（复位生效）<input type="number" id="stride" min="1" max="6" value="1" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="send">送入一项</button>
+<button type="button" data-action="fire">执行一次窗口求和</button>
+<button type="button" data-action="join">取下一分支项</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>输入队列</dt><dd id="v-q"></dd></div>
+<div><dt>查看 / 移出</dt><dd id="v-rates"></dd></div>
+<div><dt>保持 / 取负</dt><dd id="v-branches"></dd></div>
+<div><dt>下一轮分支</dt><dd id="v-next"></dd></div>
+<div><dt>已交付</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>宽度 2、步长 1，送入 1、2、4。两次求和先移出 1，再移出 2；队尾留下 [4]。保持队列为 [3,6]，负值队列为 [−3,−6]。连续取四项得到 [3,−3,6,−6]。同样输入改用步长 2，第一窗后只余 4，第二次求和须等第四个样本。</p></noscript></body></html>

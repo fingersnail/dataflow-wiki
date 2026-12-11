@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:28:08Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:28:08Z'
+  updated_at: '2026-12-11T12:26:40Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # COStream 语言
 
 COStream 把计算写在算子（operator）的 `work` 中，把它一次能查看、实际移走和产生的流元素数量写在窗口声明中。通过有向流连接算子，编译器可据这些速率分析调度。复合结构 pipeline 让上游的输出成为下游的输入，splitjoin 则把流分到多个分支，最后依指定规则合并。[Wei 等，*A Dataflow Programming Language and Its Compiler for Streaming Computing*，语言示例与图 1](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
+
+## 启动填充与稳态消耗量
+
+窗口宽度决定算子何时第一次拥有完整的输入视图。步长决定一次执行释放多少个旧位置。设宽度为 w、步长为 s，且 1≤s≤w；从空流开始，连续执行 k≥1 次至少要送入 w+(k−1)s 项。最后留下 w−s 项，还不足以再执行一次。若步长等于宽度，相邻窗口没有共享元素。这里算子每窗产生一个和，输入的重叠不会增加每窗的输出速率。[Wei 等，窗口声明及编译流程](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
+
+## 分支积压与可见的输出次序
+
+实验把分流和两个算术运算合并成一次按钮操作，每条分支各有一个独立队列。求和器可以先跑两次，让两个队列都积压。汇合每次只取当前轮次指定队列的队首，随后才把轮次交给另一分支。因此分支运行的先后和读者得到的流次序是两件事。实际有限缓冲还须为每次分发留出位置；本实验给两条分支足够空间。
+
+![实验：可重叠窗口与固定轮次汇合](@asset/costream-window-splitjoin/lab.zh.html?instance=costream-window-splitjoin-lab)
+
+宽度 2、步长 1，送入 1、2、4。两次求和先移出 1，再移出 2；队尾留下 [4]。保持队列为 [3,6]，负值队列为 [−3,−6]。连续取四项得到 [3,−3,6,−6]。同样输入改用步长 2，第一窗后只余 4，第二次求和须等第四个样本。
 
 ## 看两个数，为什么只消耗一个？
 
