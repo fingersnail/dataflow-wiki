@@ -1,46 +1,53 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Designing Spatial Dataflow Processors</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Designing Spatial Dataflow Processors</h1>
-<p>A spatial dataflow processor places graph operations on processing elements (PEs) and carries intermediate values over configured on-chip paths. Evaluating a mapping requires counting operations per PE, words per link and traffic per memory interface. Two mappings can produce identical results while consuming very different resources. <a href="https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf">Prabhakar et al., Plasticine compute, memory and interconnect design</a></p>
-<h2>Where should the two producers of a multiply go?</h2>
-<p>Each result consumes four independent input words, delivered directly to the PE that needs them. Output has a separate channel. Assume P0 and P1 can each issue one add or multiply per tick. Their one-way link carries one word per tick. Local intermediates can stay on a PE. Initially memory supplies four input words per tick. Mapping A places [u,v] on P0 and [w] on P1. Mapping B puts [u] on P0 and [v,w] on P1. In B only u crosses the link.</p>
-<p>For each resource divide demand per result by capacity per tick to obtain a lower bound on initiation interval. The figures omit startup and buffer conflicts.</p>
-<p><iframe src="../../assets/pe-placement-budget/trace.en.html?instance=pe-placement-budget" title="Change the placement of the same graph and tighten memory bandwidth. Which bound dominates?"></iframe></p>
-<table>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Designing Spatial Dataflow Processors</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}.budget{overflow-x:auto}th,td{text-align:start}iframe{height:32rem}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Designing Spatial Dataflow Processors</h1>
+<p>A spatial dataflow processor maps operations to processing elements (PEs) and routes intermediate values to their consumers. In Plasticine, pattern compute units (PCUs) execute pipelined operations, while pattern memory units (PMUs) generate addresses and access local scratchpads. Scalar, vector and control networks carry values or signals between units. Evaluating a mapping therefore requires separate accounts for compute, communication and input traffic. <a href="https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf">Prabhakar et al., §§3.1–3.3 and Figs. 3–5</a></p>
+<h2>Which intermediate values cross the link?</h2>
+<p>Four input words a, b, c and d produce one result. The two adds produce u = a + b and v = c + d. The multiply takes both intermediates and produces w = u × v. For inputs (2, 3, 4, 2), the adds produce 5 and 6 and the multiply produces 30. The whole graph requires two adds, one multiply and four input words per result.</p>
+<p>The two PEs, issue widths and bandwidths below are teaching assumptions. P0 and P1 can each issue one add or multiply per tick. An input port delivers four words per tick directly to their assigned PEs. A one-way link carries one word per tick from P0 to P1. Local values can stay in registers and output has its own channel.</p>
+<p>In A, P0 produces u and v and P1 multiplies them, so both words cross. In B, P0 produces u and P1 produces v and multiplies, so only u crosses. Both placements deliver 5 and 6 to the multiply. The busiest PE issues two operations per result in each case: two adds on P0 in A, one add and one multiply on P1 in B.</p>
+<p>The three arguments of max count ticks per result for the busiest PE, the PE link and the input port, in that order. Divide each demand by its capacity. The steady-state initiation interval must be at least the largest of the three bounds, so its reciprocal caps throughput. Tightening input alone changes the third term. Every result still needs four input words.</p>
+<p><iframe src="../../assets/pe-placement-budget/trace.en.html?instance=pe-placement-budget" title="Choose a placement and reduce input bandwidth from four words per tick to one. Track the crossing values and throughput cap."></iframe></p>
+<div class="budget"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Busiest PE demand</th>
-<th>Shared link demand</th>
-<th>Lower bound, cycles/result</th>
+<th>Placement · input (words/tick)</th>
+<th>Busiest PE per result</th>
+<th>Crossings (words/result)</th>
+<th>Interval bound (ticks/result)</th>
+<th>Throughput cap (results/tick)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Fix graph and traffic</td>
-<td>2 ADD + 1 MUL</td>
-<td>Placement dependent</td>
-<td>—</td>
-</tr>
-<tr>
-<td>Put both adds on P0</td>
-<td>2 ADD / result</td>
-<td>2 words / result</td>
+<td>A · 4</td>
+<td>P0 · 2 adds</td>
+<td>u, v (2)</td>
 <td>max(2,2,1)=2</td>
+<td>1/2</td>
 </tr>
 <tr>
-<td>Compute v and w together on P1</td>
-<td>1 ADD + 1 MUL / result</td>
-<td>1 word / result</td>
+<td>B · 4</td>
+<td>P1 · 1 add, 1 multiply</td>
+<td>u (1)</td>
 <td>max(2,1,1)=2</td>
+<td>1/2</td>
 </tr>
 <tr>
-<td>Limit input to one word per tick</td>
-<td>2 ops / result</td>
-<td>1 or 2 words / result</td>
-<td>max(2,≤2,4)=4</td>
+<td>A · 1</td>
+<td>P0 · 2 adds</td>
+<td>u, v (2)</td>
+<td>max(2,2,4)=4</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>B · 1</td>
+<td>P1 · 1 add, 1 multiply</td>
+<td>u (1)</td>
+<td>max(2,1,4)=4</td>
+<td>1/4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>What can the bound explain?</h2>
 <p>P0 and the link both constrain mapping A to at most one result every two ticks. B halves link occupancy but P1 still needs two issues per result. If the link carries a word only every two ticks, A’s link bound becomes four ticks and B’s two. At one input word per tick, both mappings require at least four ticks. A bound does not establish a conflict-free schedule. A real design must also provide storage when u and v arrive at different times.</p>
 <h2>Which decisions make a spatial mapping complete?</h2>

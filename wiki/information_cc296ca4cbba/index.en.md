@@ -22,22 +22,26 @@ links:
 
 # Designing Spatial Dataflow Processors
 
-A spatial dataflow processor places graph operations on processing elements (PEs) and carries intermediate values over configured on-chip paths. Evaluating a mapping requires counting operations per PE, words per link and traffic per memory interface. Two mappings can produce identical results while consuming very different resources. [Prabhakar et al., Plasticine compute, memory and interconnect design](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
+A spatial dataflow processor maps operations to processing elements (PEs) and routes intermediate values to their consumers. In Plasticine, pattern compute units (PCUs) execute pipelined operations, while pattern memory units (PMUs) generate addresses and access local scratchpads. Scalar, vector and control networks carry values or signals between units. Evaluating a mapping therefore requires separate accounts for compute, communication and input traffic. [Prabhakar et al., §§3.1–3.3 and Figs. 3–5](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
-## Where should the two producers of a multiply go?
+## Which intermediate values cross the link?
 
-Each result consumes four independent input words, delivered directly to the PE that needs them. Output has a separate channel. Assume P0 and P1 can each issue one add or multiply per tick. Their one-way link carries one word per tick. Local intermediates can stay on a PE. Initially memory supplies four input words per tick. Mapping A places [u,v] on P0 and [w] on P1. Mapping B puts [u] on P0 and [v,w] on P1. In B only u crosses the link.
+Four input words a, b, c and d produce one result. The two adds produce u = a + b and v = c + d. The multiply takes both intermediates and produces w = u × v. For inputs (2, 3, 4, 2), the adds produce 5 and 6 and the multiply produces 30. The whole graph requires two adds, one multiply and four input words per result.
 
-For each resource divide demand per result by capacity per tick to obtain a lower bound on initiation interval. The figures omit startup and buffer conflicts.
+The two PEs, issue widths and bandwidths below are teaching assumptions. P0 and P1 can each issue one add or multiply per tick. An input port delivers four words per tick directly to their assigned PEs. A one-way link carries one word per tick from P0 to P1. Local values can stay in registers and output has its own channel.
 
-![Change the placement of the same graph and tighten memory bandwidth. Which bound dominates?](@asset/pe-placement-budget/trace.en.html?instance=pe-placement-budget)
+In A, P0 produces u and v and P1 multiplies them, so both words cross. In B, P0 produces u and P1 produces v and multiplies, so only u crosses. Both placements deliver 5 and 6 to the multiply. The busiest PE issues two operations per result in each case: two adds on P0 in A, one add and one multiply on P1 in B.
 
-| Event | Busiest PE demand | Shared link demand | Lower bound, cycles/result |
-| --- | --- | --- | --- |
-| Fix graph and traffic | 2 ADD + 1 MUL | Placement dependent | — |
-| Put both adds on P0 | 2 ADD / result | 2 words / result | max(2,2,1)=2 |
-| Compute v and w together on P1 | 1 ADD + 1 MUL / result | 1 word / result | max(2,1,1)=2 |
-| Limit input to one word per tick | 2 ops / result | 1 or 2 words / result | max(2,≤2,4)=4 |
+The three arguments of max count ticks per result for the busiest PE, the PE link and the input port, in that order. Divide each demand by its capacity. The steady-state initiation interval must be at least the largest of the three bounds, so its reciprocal caps throughput. Tightening input alone changes the third term. Every result still needs four input words.
+
+![Choose a placement and reduce input bandwidth from four words per tick to one. Track the crossing values and throughput cap.](@asset/pe-placement-budget/trace.en.html?instance=pe-placement-budget)
+
+| Placement · input (words/tick) | Busiest PE per result | Crossings (words/result) | Interval bound (ticks/result) | Throughput cap (results/tick) |
+| --- | --- | --- | --- | --- |
+| A · 4 | P0 · 2 adds | u, v (2) | max(2,2,1)=2 | 1/2 |
+| B · 4 | P1 · 1 add, 1 multiply | u (1) | max(2,1,1)=2 | 1/2 |
+| A · 1 | P0 · 2 adds | u, v (2) | max(2,2,4)=4 | 1/4 |
+| B · 1 | P1 · 1 add, 1 multiply | u (1) | max(2,1,4)=4 | 1/4 |
 
 ## What can the bound explain?
 
