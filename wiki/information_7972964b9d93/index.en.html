@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DynAX and the SWARM Runtime</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>DynAX and the SWARM Runtime</h1>
+<p>DynAX was a research project on expressing concurrency, locality and resource needs on large heterogeneous systems. Gao and Dennis connect it with SWARM (SWift Adaptive Runtime Machine), a runtime developed by ET International. The project’s goals span programming models, compilation and scheduling. One concrete software operation is how a group of collaborating codelets tells its initiator that a result is available or the work was canceled. See <em>Dataflow Model of Computation</em>, §3.4, pp. 184–194. <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina, §2.2.3</a></p>
+<h2>Completing one tile</h2>
+<p>A SWARM codelet complex groups codelets that cooperate on a task. Its initiator readies an entry codelet and supplies input and an optional chain instance describing how to continue. A private context frame can retain information across codelets. The figure traces successful and failed processing of the same tile as alternatives. <a href="https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=104">Suetterlein, ch. 6</a></p>
+<p><iframe title="Choose success or cancellation and inspect the continuation." src="../../assets/swarm-chain/trace.en.html?instance=swarm-chain"></iframe></p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Initiator</th>
+<th>Codelet complex</th>
+<th>Chain instance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a chain</td>
+<td>Keep input live</td>
+<td>—</td>
+<td>run / cancel</td>
+</tr>
+<tr>
+<td>Ready the entry codelet</td>
+<td>Await outcome</td>
+<td>Process tile A</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Return normally</td>
+<td>Receive result</td>
+<td>Complete</td>
+<td>run</td>
+</tr>
+<tr>
+<td>Cancel on error</td>
+<td>Receive cancellation</td>
+<td>Terminated</td>
+<td>cancel</td>
+</tr>
+<tr>
+<td>Consume the chain</td>
+<td>May continue</td>
+<td>—</td>
+<td>Consumed once</td>
+</tr>
+</tbody>
+</table>
+<h2>Which step corresponds to DARTS?</h2>
+<p>Running or canceling a chain is an application protocol here. The runtime chooses the thread that executes the continuation. A locale describes placement for work and storage, and ready work can wait at its scheduler. <a href="../../?lang=en&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS</a> also assigns ready work to threads, using threaded procedures and codelet queues to organize context and dispatch. A SWARM chain has different semantics from a DARTS dependency count.</p>
+<p>Bibliography item [159] is the codelet model technical memo and [160] describes a model implementation. They provide project background. The branch convention in the table follows the SWARM chaining description in §3.4 of the primer. It provides a control trace without a performance measurement.</p>
+</main></body></html>
