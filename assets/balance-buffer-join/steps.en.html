@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataflow Graph Balancing and Buffer Allocation</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="t1" aria-labelledby="title-t1" tabindex="-1">
+    <h2 id="title-t1">Boundary 1</h2>
+<dl><div><dt>Fast arrival</dt><dd>a</dd></div><div><dt>Slow arrival</dt><dd>—</dd></div><div><dt>Joined pair</dt><dd>—</dd></div><div><dt>Fast queue</dt><dd>a</dd></div></dl>
+    <p>The fast path emits a; the slow path has no result yet.</p>
+    <nav><a href="#t2">Next step</a></nav>
+  </section>
+  <section class="state" id="t2" aria-labelledby="title-t2" tabindex="-1">
+    <h2 id="title-t2">Boundary 2</h2>
+<dl><div><dt>Fast arrival</dt><dd>b</dd></div><div><dt>Slow arrival</dt><dd>—</dd></div><div><dt>Joined pair</dt><dd>—</dd></div><div><dt>Fast queue</dt><dd>a,b</dd></div></dl>
+    <p>Both a and b are waiting on the fast side.</p>
+    <nav><a href="#t3">Next step</a>
+<a href="#t1">Reset</a></nav>
+  </section>
+  <section class="state" id="t3" aria-labelledby="title-t3" tabindex="-1">
+    <h2 id="title-t3">Boundary 3</h2>
+<dl><div><dt>Fast arrival</dt><dd>c</dd></div><div><dt>Slow arrival</dt><dd>a</dd></div><div><dt>Joined pair</dt><dd>a</dd></div><div><dt>Fast queue</dt><dd>b,c</dd></div></dl>
+    <p>Slow a arrives. The join takes the a pair while fast c enters.</p>
+    <nav><a href="#t4">Next step</a>
+<a href="#t1">Reset</a></nav>
+  </section>
+  <section class="state" id="t4" aria-labelledby="title-t4" tabindex="-1">
+    <h2 id="title-t4">Boundary 4</h2>
+<dl><div><dt>Fast arrival</dt><dd>—</dd></div><div><dt>Slow arrival</dt><dd>b</dd></div><div><dt>Joined pair</dt><dd>b</dd></div><div><dt>Fast queue</dt><dd>c</dd></div></dl>
+    <p>Slow b arrives and the b pair leaves.</p>
+    <nav><a href="#t5">Next step</a>
+<a href="#t1">Reset</a></nav>
+  </section>
+  <section class="state" id="t5" aria-labelledby="title-t5" tabindex="-1">
+    <h2 id="title-t5">Boundary 5</h2>
+<dl><div><dt>Fast arrival</dt><dd>—</dd></div><div><dt>Slow arrival</dt><dd>c</dd></div><div><dt>Joined pair</dt><dd>c</dd></div><div><dt>Fast queue</dt><dd>∅</dd></div></dl>
+    <p>The last c pair leaves, emptying the queue.</p>
+    <nav>
+<a href="#t1">Reset</a></nav>
+  </section>
+</body>
+</html>
