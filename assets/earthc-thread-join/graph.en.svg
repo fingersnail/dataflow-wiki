@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desc" viewBox="0 0 400 310">
+<title id="desc">F and G write distinct slots for J and each notify after the write. A zero count makes J eligible for scheduling.</title>
+<style>text{font:15px system-ui,sans-serif;text-anchor:middle;fill:#183846}.label{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}</style>
+<defs><marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#315d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M55 41V100" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M343 41V100" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M103 135H131" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M297 135H269" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M200 154V204" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M52 150V223H97" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M343 150V223H303" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M200 253V271" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<g><rect x="14" y="10" width="154" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="91" y="29">F: f(a) → 9</text></g>
+<g><rect x="232" y="10" width="154" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="309" y="29">G: g(b) → 5</text></g>
+<g><rect x="10" y="101" width="95" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="57.5" y="120">Left u</text><text x="57.5" y="137">9</text></g>
+<g><rect x="296" y="101" width="94" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="343" y="120">Right v</text><text x="343" y="137">5</text></g>
+<g><rect x="132" y="105" width="136" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="124">J sync count</text><text x="200" y="141">2 → 1 → 0</text></g>
+<g><rect x="98" y="205" width="204" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="224">Schedule J</text><text x="200" y="241">read u, v</text></g>
+<g><rect x="133" y="272" width="134" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="291">9 − 5 = 4</text></g>
+<text class="label" x="107" y="91">notify</text>
+<text class="label" x="290" y="91">notify</text>
+</svg>

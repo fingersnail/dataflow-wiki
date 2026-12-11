@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:26:21Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:26:21Z'
+  updated_at: '2026-12-11T10:40:42Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -15,7 +15,7 @@ links:
   source:
     - https://www.sable.mcgill.ca/~hendren/goodpubs.html
     - https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz
-  related: []
+  related: ["information_5bb3e31e1f33"]
   derived_from: []
   supersedes: []
 ---
@@ -36,6 +36,8 @@ int combine(int a, int b) {
 
 假设 `f` 和 `g` 是互不干扰的纯函数，无共享可变状态，本次返回值分别为 9、5。一个允许的教学划分是 F 执行第一次调用，G 执行第二次，J 负责减法。创建这次激活时给 J 留两个结果槽和一个初值为 2 的同步计数。每个生产者先将自己的值交给 J 的指定位置，再报告对应依赖已满足。下面展示的是这种划分的语义，不是某个优化级别的实际编译器输出。[原论文的线程划分和代码生成](https://www.sable.mcgill.ca/~hendren/ftp/ying/pact96.ps.gz)
 
+![F 和 G 将返回值写到 J 的不同槽，写完各发一次通知。计数归零后，J 可以被调度。](@asset/earthc-thread-join/graph.zh.svg)
+
 ![按 G、F 的顺序返回两个结果，观察 J 的槽值和同步计数何时允许执行减法。](@asset/earthc-thread-join/steps.zh.html?instance=earthc-thread-join)
 
 | 动作 | u | v | J 还缺 | 返回值 |
@@ -50,3 +52,5 @@ int combine(int a, int b) {
 ## 哪些决定来自编译器，哪些来自运行时？
 
 EARTH-McCAT 先生成结构化中间表示并分析标量、指针和数组依赖，再识别可以并行执行的循环与语句，最后划分线程并生成 Threaded-C。编译器决定哪里需要跨线程的值和通知；把每条算术指令都切成线程也会增加同步开销。EARTH-MANNA 执行生成的代码时，同步单元处理通知，满足条件的线程进入就绪队列，执行单元取得线程才运行其顺序指令。书稿 §2.2.4–2.2.6、图 2.9 与图 2.15 分别描述编译阶段和运行平台。[Hendren 等，1997 年期刊版条目](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
+
+[EARTH 多线程架构](../information_5bb3e31e1f33/index.md)沿一次跨节点通知追踪同步单元与执行单元的分工。
