@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:37:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:41:48Z'
+  updated_at: '2026-12-11T12:31:50Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Id 与数据流程序的翻译
 
 Id Nouveau 允许程序先拿到数组的引用，后来才有具体元素的值。读一个尚空的 I-structure 元素时，机器可以登记读取者，等生产者填入元素后再交付值。一个依赖该值的加法会等待，其他已经获得输入的节点仍可执行。[Traub，§2.3](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=16)。[Arvind、Nikhil 与 Pingali 的 I-structures 报告](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf)
+
+## 非严格求值与各操作的输入要求
+
+函数可以先接到数组引用，元素生产者和使用者分别推进。循环的索引可用时即可向数组发读请求；若该槽尚空，读取者的返回目的随请求登记。其他元素可以先定义，已经请求的元素稍后才填入。整数加法却需要两个具体数值：本轮的和与所请求元素的回复。程序没有查看槽空满再选输出的操作，存储控制器检查状态只为决定立即回复还是挂起。[I-structures，§5](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+## 迭代上下文、反馈与退出值
+
+把长度推广为 n，各轮共享一段代码，但本轮读请求、加法端口和下一轮入口各有目的地。新和沿反馈送往下一轮；当 i 超出上界，退出端取当前和，不再请求元素。单次激活的这个实验一次只发一项读取；编译器可在保存依赖和返回目的的条件下使用不同调度。若生产者永远没有定义当前读槽，其他槽填满也不能推出返回值。空数组则在入口直接返回初值，两者要分别判断。[Traub，Id Nouveau 循环与生成的代码](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=20)
+
+![实验：由哪个元素唤醒哪一轮？](@asset/id-array-loop/lab.zh.html?instance=id-array-loop-lab)
+
+n=2，先读第 1 项，再定义第 2 项为 −3。读仍挂在 1，和为 0。定义第 1 项为 7 只递送回复，和仍为 0；消费后和为 7。第 2 项已存在，读取立即得到 −3，消费后返回 4。第二次向任一已定义槽写入同值也被拒绝。若 n=0，入口直接返回 0。
 
 ## 从循环表达式画出哪些边？
 

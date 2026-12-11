@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:37:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:41:48Z'
+  updated_at: '2026-12-11T12:31:50Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Id and the translation of dataflow programs
 
 An Id Nouveau program can hold an array reference before its elements have values. A read of an empty I-structure element can register a reader. When a producer fills the element, the reader receives the value. An addition that needs that value waits while other nodes with available inputs can proceed. [Traub, §2.3](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=16). [Arvind, Nikhil and Pingali on I-structures](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf)
+
+## Non-strict evaluation and local operand requirements
+
+A function can receive an array reference while element producers and consumers proceed independently. Once the loop index is known it can request that element. An empty slot records the read destination. Other elements may be defined before the requested one. Integer addition requires two actual numbers: this iteration’s incoming sum and the reply to its read. The program cannot branch on slot occupancy. The storage controller checks occupancy to reply immediately or defer the request. [I-structures, section 5](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+## Iteration context, feedback and exit value
+
+Generalize the length to n. Iterations share code, but the read, the addition input and the next iteration’s entry have distinct destinations. Feedback carries the new sum. When i exceeds the bound, the exit takes the current sum and requests no further element. This single activation issues one read at a time; a compiler can choose another schedule if it preserves dependencies and return destinations. If the requested element stays undefined, defining every other slot cannot produce a return value. An empty array instead exits immediately with the initial sum. [Traub, Id Nouveau loops and compilation](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=20)
+
+![Experiment: which element wakes which iteration?](@asset/id-array-loop/lab.en.html?instance=id-array-loop-lab)
+
+For n=2, read element 1, then define element 2 as −3. The read still waits on 1 and the sum is 0. Defining element 1 as 7 delivers a reply; the sum remains 0 until consumption changes it to 7. Reading the already present element 2 immediately returns −3. Consume it to return 4. Even rewriting a defined slot with the same value is rejected. With n=0 the entry returns 0 immediately.
 
 ## Which edges come from the loop?
 

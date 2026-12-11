@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：由哪个元素唤醒哪一轮？</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>实验：由哪个元素唤醒哪一轮？</h2><div id="controls" hidden>
+<label>循环长度（复位生效）<input type="number" id="n" min="0" max="6" value="2" step="1"></label>
+<label>写下标<input type="number" id="k" min="1" max="6" value="1" step="1"></label>
+<label>写入值<input type="number" id="x" min="-99" max="99" value="7" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="write">定义该元素</button>
+<button type="button" data-action="read">发出本轮读取</button>
+<button type="button" data-action="add">消费回复并推进</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>数组槽</dt><dd id="v-arr"></dd></div>
+<div><dt>当前下标</dt><dd id="v-iteration"></dd></div>
+<div><dt>等待读取的下标</dt><dd id="v-pending"></dd></div>
+<div><dt>已投递的回复</dt><dd id="v-reply"></dd></div>
+<div><dt>循环携带的和</dt><dd id="v-s"></dd></div>
+<div><dt>函数返回</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>n=2，先读第 1 项，再定义第 2 项为 −3。读仍挂在 1，和为 0。定义第 1 项为 7 只递送回复，和仍为 0；消费后和为 7。第 2 项已存在，读取立即得到 −3，消费后返回 4。第二次向任一已定义槽写入同值也被拒绝。若 n=0，入口直接返回 0。</p></noscript></body></html>
