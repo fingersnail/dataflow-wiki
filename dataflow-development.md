@@ -10,6 +10,12 @@
 
 按工程目录规范放置代码。页面负责组织读者看到的内容，Wiki 页面引擎解析 Markdown 和资源引用，通用流图画板负责绘图与编辑，同一教学示例的图定义、数据和静态说明一同维护。优先复用已有组件和 Portal 已约定的协议。PostgreSQL 保存资源索引，词条正文和素材随仓库管理，公开页面直接反映 Release 中的当前源码。具体功能边界以 SPEC.md 索引到的专题设计为准。
 
+## Portal 页面组件
+
+全站顶栏、Wiki 和资源看板、Wiki 目录侧栏共用 Portal 的液态玻璃主题。组件源码放在 `src/components/portal/`。本次样式来自 Portal 提交 `8e32f56ef` 下的 `management_portal/static/`。`portal_design_system.css` 提供控件与对话框，`liquid-glass.css` 取自 `portal_themes.css`。`board.css` 的分组、卡片、侧栏树和工具栏分别取自 `knowledge_board.css`、`portal_workbench.css` 和 `resource_tabs.css`。`nav-glass.js` 复用 `portal_theme.js` 的顶栏选中动画，按浏览器的动态效果偏好运行。
+
+更新这些组件时，用当前小站数据分别打开 Wiki 目录、资源目录和一篇词条，在桌面和窄屏上与 Portal 对照。用鼠标、键盘和触屏检查目录展开、词条搜索、预览和返回正文。
+
 ## 验证与短发布
 
 在仓库根目录运行 `uv sync --locked` 准备测试环境。运行 `uv run pytest` 执行全部测试，或运行 `uv run pytest tests/test_wiki_assets.py` 检查共享素材引用行为。测试从 `tests/` 自动发现，使用 pytest 的 `tmp_path` 构造独立词条与素材，并按实际输出判断结果。代码和规范一同演进时，给新行为补充相应测试。
