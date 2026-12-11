@@ -1,5 +1,130 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systolic arrays</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><h1>Systolic arrays</h1><p>Pause on beat 1. Follow A=1 right and B=5 down. Which cells start on beat 2, and which adds its second product?</p><table><thead><tr><th>Step</th><th>PE(0,0)</th><th>PE(0,1)</th><th>PE(1,0)</th><th>PE(1,1)</th></tr></thead><tbody><tr><td>Beat 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>Beat 1</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>Beat 2</td><td>19</td><td>6</td><td>15</td><td>0</td></tr>
-<tr><td>Beat 3</td><td>19</td><td>22</td><td>43</td><td>18</td></tr>
-<tr><td>Beat 4</td><td>19</td><td>22</td><td>43</td><td>50</td></tr></tbody></table><ol start="0"><li>All four sums start at zero.</li><li>Next beat, 1 goes right and meets 6, and 5 goes down and meets 3. The upper left receives the next boundary pair, 2 and 7.</li><li>The upper right and lower left start. The upper left adds its second product.</li><li>The lower right starts. The upper right and lower left finish, and the upper left holds 19.</li><li>The lower right finishes with 18+4×8=50.</li></ol><p><a href="index.en.md">Full article (Markdown)</a> · <a href="index.html">中文</a></p><h2>Inspect beats at different reduction lengths</h2><p>Fix a 2×2 array with A[i,k]=i+k+1 and B[k,j]=k+j+1, indexed from zero. Select K and a beat. Read this beat’s products and end-of-beat sums in row order.</p><table><thead><tr><th scope="col">K</th><th scope="col">Beat</th><th scope="col">Products this beat</th><th scope="col">End-of-beat sums</th><th scope="col">Valid MACs / all cell-beats</th></tr></thead><tbody><tr><td>2</td><td>2</td><td>4,2,2,·</td><td>5,2,2,0</td><td>8/16</td></tr><tr><td>1</td><td>3</td><td>·,·,·,4</td><td>1,2,2,4</td><td>4/12</td></tr><tr><td>4</td><td>6</td><td>·,·,·,25</td><td>30,40,40,54</td><td>16/24</td></tr></tbody></table></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Systolic arrays</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><main><h1>Systolic arrays</h1>
+<p>A systolic array distributes a computation across regularly connected cells. Data enter at the boundary and pass between neighbors for repeated local use. One boundary injection can therefore serve several cells. The example below chooses a lockstep two-dimensional multiply, one hop per beat and one resident output sum per cell. <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung, Fig. 1</a></p>
+<p>Here each cell keeps one output sum. The first-generation TPU illustrates a different mapping. It loads weights from above and reuses them as activations enter from the left. <a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi et al., Fig. 4</a></p>
+<h2>Predict a beat from the previous exits</h2>
+<p>Take A=[[1,2],[3,4]] and B=[[5,6],[7,8]]. Each cell is a processing element (PE). Its Σ is the running sum for one output entry. With output positions fixed, A travels right and B down. Three pairs meet on beat 2: the new 2 and 7 meet at upper left, while the previous 1 moves right to meet 6 and the previous 5 moves down to meet 3. The bottom-right cell waits another beat. Changing 1 to zero still delivers a valid pair to the upper-right cell and consumes a MAC there, with zero product. <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung on boundary reuse; timing diagram is a worked example</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/systolic-wavefront/beat-two.en.svg" alt="Where do the 1 and 5 from the upper-left cell go on beat 2?"><figcaption>Where do the 1 and 5 from the upper-left cell go on beat 2?</figcaption></figure>
+<p>A one-dimensional filter can also use neighbor links. Let each of two stages retain a different tap. A sample visits both and contributes its two weighted products to different output positions; accumulation must align terms for the same output. Boundary reuse and short links are common to both arrays. The choice of which weight, sample or partial sum stays local can change. <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung</a></p>
+<h2>Mapping a recurrence to space and time</h2>
+<p>For matrix multiplication start with the recurrence Cᵏ⁺¹[i,j] = Cᵏ[i,j] + A[i,k] × B[k,j], with C⁰[i,j] = 0. It names three loop indices. Assign (i,j) to a cell and k to successive beats. Now the recurrence edge carrying C stays at one cell, the uses of A[i,k] lie on one row, and the uses of B[k,j] lie on one column. Registers between adjacent cells account for the time taken to reach the next use. A different assignment of loop indices to cells and beats would implement the same mathematical operation with different traffic.</p>
+<h2>Why delay the second row?</h2>
+<p>On each valid beat, PE(i,j) takes entry A[i,k] from row i of A and entry B[k,j] from column j of B and adds their product to output C[i,j]. The shared index k runs over the columns of A and the rows of B. Each PE keeps its own partial sum from the initial zero through the final value. This is an <strong>output-stationary</strong> mapping.</p>
+<p>A moves one cell right per beat and B moves one cell down. Number rows, columns and terms from zero. Inject A[i,k] at the left edge on beat 1+i+k and B[k,j] at the top edge on beat 1+j+k. A travels another j hops and B another i hops, so they meet at PE(i,j) on beat <strong>1+i+j+k</strong>. A bubble is an empty beat for that cell. Without a valid pair, its sum holds.</p>
+<p><a href="../../assets/systolic-wavefront/steps.en.html?instance=systolic-wavefront">Pause on beat 1. Follow A=1 right and B=5 down. Which cells start on beat 2, and which adds its second product?</a></p>
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>PE(0,0)</th>
+<th>PE(0,1)</th>
+<th>PE(1,0)</th>
+<th>PE(1,1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beat 0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Beat 1</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Beat 2</td>
+<td>19</td>
+<td>6</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Beat 3</td>
+<td>19</td>
+<td>22</td>
+<td>43</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Beat 4</td>
+<td>19</td>
+<td>22</td>
+<td>43</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>On beat 2, the upper left finishes with 5+2×7=19. The upper right reuses 1 from its left neighbor and receives 6 from the top edge, giving 0+1×6=6. The lower left reuses 5 from above and receives 3 from the left edge, giving 0+3×5=15. On beat 3 the upper left holds 19 while the lower right starts with 3×6=18. On beat 4 the lower right finishes with 18+4×8=50.</p>
+<p>Injecting the second row a beat early would deliver 3 before 5 reaches the lower left. A tagged-token machine can look for inputs with matching tags. Pairing here follows wiring, injection time and fixed travel time.</p>
+<h2>How many beats does one tile take?</h2>
+<p>An R-by-S array holding one output per cell performs R×S×K valid multiply-accumulates (MACs) when each output has K terms. The first output finishes on beat K. The bottom-right cell finishes R+S−2 beats later. In the 2×2 example with K=2, the counts of active cells over the four beats are 1, 3, 3 and 1: eight MACs altogether. Three cells are idle at the beginning because the first operands are on their way; three are idle at the end because the last operands have passed through them.</p>
+<table>
+<thead>
+<tr>
+<th>Isolated tile</th>
+<th>Final accumulation beat</th>
+<th>Valid MACs / available cell-beats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full array, no stalls</td>
+<td>K+R+S−2</td>
+<td>RSK / [RS(K+R+S−2)]</td>
+</tr>
+<tr>
+<td>2×2, K=1</td>
+<td>3</td>
+<td>4/12</td>
+</tr>
+<tr>
+<td>2×2, K=4</td>
+<td>6</td>
+<td>16/24</td>
+</tr>
+</tbody>
+</table>
+<p>A cell-beat is the opportunity for one PE to work for one beat. A sufficiently long K gives a middle interval in which every cell computes. The table starts with the first injection and ends with the last local accumulation. Preparing inputs, reading out outputs and loading the next tile take resources outside this interval. If hardware streams the next tile as each accumulator becomes free, consecutive wavefronts can overlap. One tile's latency therefore does not by itself give the initiation interval for a sequence of tiles or the rate at which completed results can be written back.</p>
+<h2>Valid bits and operand pairing</h2>
+<p>Zero is a valid operand. A bubble marks an invalid position and must leave the sum alone. In a fixed schedule, a valid bit can follow the same register path as its value. To insert a gap before term k, delay all boundary injections for this and subsequent terms by one beat on <strong>both</strong> input streams, keeping their original offsets. The gap travels through the array, and all outputs still match the matrix product. Delaying just one row of A while B continues to move can instead pair A[i,k] with B[k+1,j]. Testing whether both inputs contain a number cannot repair such a mismatch. A stall must hold the affected streams and state together, or buffering must retain unmatched operands until the correct pair is available.</p>
+<p>Choose the input timing and inspect the upper-left cell on beat 2. In the one-sided delay model, B keeps moving down its column. Each cell can buffer a local copy until the A with the matching k arrives. With the default matrices, the next two beats use one boundary delivery of B[1,0].</p>
+<table>
+<thead>
+<tr>
+<th>Beat</th>
+<th>New input at PE(0,0)</th>
+<th>B pairing port</th>
+<th>Local calculation</th>
+<th>Active MACs across the array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>B[1,0]=7</td>
+<td>Holds 7 for A[0,1]</td>
+<td>Sum stays 5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A[0,1]=2</td>
+<td>Supplies the saved 7</td>
+<td>5 + 2×7 = 19</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Select on-time inputs and change A[0,1] to 0. On beat 2 the upper-left sum is also 5, but all three pairs are valid. The upper-left cell executes 0×7.</p>
+<p><a href="../../assets/systolic-wavefront/lab.en.html?instance=experiment">Edit A and B and inspect the grid and reduction index on every beat</a></p>
+<h2>Boundary bandwidth, tiling and a real implementation</h2>
+<p>At full occupancy the left edge can require R new A values per beat and the top edge S new B values. The interior can perform RS MACs in that beat because each A continues right and each B continues down. Neighbor transfers replace many longer-distance reads. Increasing the number of cells only helps when the boundaries can supply the schedule. <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf">Kung, balancing computation with I/O</a></p>
+<p>Some physical cells can be idle for a whole edge tile. For example, a 1×2 output on a 2×2 array needs only its first row. Splitting a long reduction across several input tiles has a different cost: each unfinished output must stay local between tiles or be written out and read back. Accumulator width and writeback bandwidth affect that choice.</p>
+<p>The first-generation Google TPU used another schedule. Its 256×256 array of 8-bit MACs preloaded weights from above, received activations from the left, computed along a diagonal wavefront and delivered results to 32-bit accumulators below the array. Both designs exploit neighboring transfers, but different values stay local. <strong>Systolic</strong> describes how values travel through the cells. <strong>Output stationary</strong> and <strong>weight stationary</strong> name a choice about which values remain local. Convolution offers another choice: compute a row contribution in a PE and reduce it with contributions from other PEs. <a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi et al., Figs. 1, 2 and 4</a> · <a href="../information_b1f86ec58c43/index.en.html">First-generation TPU matrix unit</a> · <a href="../information_fee78f936173/index.en.html">Eyeriss and row-stationary dataflow</a></p>
+</main></html>

@@ -5,7 +5,7 @@ project: 数据流小站
 section: Architecture and systems
 created_at: '2026-12-11'
 version:
-  number: 4
+  number: 5
   created_at: '2026-12-11T10:17:10Z'
   created_by: {user: '', agent: resident_881e88394eaa}
   updated_at: "2026-12-11T12:34:30Z"
@@ -23,7 +23,17 @@ links:
 
 # Systolic arrays
 
-A systolic array maps a recurring local operation onto a regular arrangement of processing elements (PEs). On a beat, a cell receives data, updates local state and passes data to a neighbor. One value injected at the boundary can do work at several cells. Kung used this rhythmic transfer to explain how to increase computation under limited I/O bandwidth. [Kung, p. 38, Fig. 1 and “Balancing computation with I/O”](https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2)
+A systolic array distributes a computation across regularly connected cells. Data enter at the boundary and pass between neighbors for repeated local use. One boundary injection can therefore serve several cells. The example below chooses a lockstep two-dimensional multiply, one hop per beat and one resident output sum per cell. [Kung, Fig. 1](https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2)
+
+Here each cell keeps one output sum. The first-generation TPU illustrates a different mapping. It loads weights from above and reuses them as activations enter from the left. [Jouppi et al., Fig. 4](https://arxiv.org/pdf/1704.04760#page=4)
+
+## Predict a beat from the previous exits
+
+Take A=[[1,2],[3,4]] and B=[[5,6],[7,8]]. Each cell is a processing element (PE). Its Σ is the running sum for one output entry. With output positions fixed, A travels right and B down. Three pairs meet on beat 2: the new 2 and 7 meet at upper left, while the previous 1 moves right to meet 6 and the previous 5 moves down to meet 3. The bottom-right cell waits another beat. Changing 1 to zero still delivers a valid pair to the upper-right cell and consumes a MAC there, with zero product. [Kung on boundary reuse; timing diagram is a worked example](https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2)
+
+![Where do the 1 and 5 from the upper-left cell go on beat 2?](@asset/systolic-wavefront/beat-two.en.svg)
+
+A one-dimensional filter can also use neighbor links. Let each of two stages retain a different tap. A sample visits both and contributes its two weighted products to different output positions; accumulation must align terms for the same output. Boundary reuse and short links are common to both arrays. The choice of which weight, sample or partial sum stays local can change. [Kung](https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2)
 
 ## Mapping a recurrence to space and time
 
@@ -33,7 +43,7 @@ For matrix multiplication start with the recurrence Cᵏ⁺¹[i,j] = Cᵏ[i,j] +
 
 On each valid beat, PE(i,j) takes entry A[i,k] from row i of A and entry B[k,j] from column j of B and adds their product to output C[i,j]. The shared index k runs over the columns of A and the rows of B. Each PE keeps its own partial sum from the initial zero through the final value. This is an **output-stationary** mapping.
 
-Take A=[[1,2],[3,4]] and B=[[5,6],[7,8]]. A moves one cell right per beat and B moves one cell down. Number rows, columns and terms from zero. Inject A[i,k] at the left edge on beat 1+i+k and B[k,j] at the top edge on beat 1+j+k. A travels another j hops and B another i hops, so they meet at PE(i,j) on beat **1+i+j+k**. A bubble is an empty beat for that cell. Without a valid pair, its sum holds.
+A moves one cell right per beat and B moves one cell down. Number rows, columns and terms from zero. Inject A[i,k] at the left edge on beat 1+i+k and B[k,j] at the top edge on beat 1+j+k. A travels another j hops and B another i hops, so they meet at PE(i,j) on beat **1+i+j+k**. A bubble is an empty beat for that cell. Without a valid pair, its sum holds.
 
 ![Pause on beat 1. Follow A=1 right and B=5 down. Which cells start on beat 2, and which adds its second product?](@asset/systolic-wavefront/steps.en.html?instance=systolic-wavefront)
 
@@ -67,7 +77,14 @@ A cell-beat is the opportunity for one PE to work for one beat. A sufficiently l
 
 Zero is a valid operand. A bubble marks an invalid position and must leave the sum alone. In a fixed schedule, a valid bit can follow the same register path as its value. To insert a gap before term k, delay all boundary injections for this and subsequent terms by one beat on **both** input streams, keeping their original offsets. The gap travels through the array, and all outputs still match the matrix product. Delaying just one row of A while B continues to move can instead pair A[i,k] with B[k+1,j]. Testing whether both inputs contain a number cannot repair such a mismatch. A stall must hold the affected streams and state together, or buffering must retain unmatched operands until the correct pair is available.
 
-Edit the matrices in the experiment and step through the products and running sums. First set A’s upper-left entry to zero: the first MAC is still valid. Then insert a gap and find a cell that reports an actual bubble.
+Choose the input timing and inspect the upper-left cell on beat 2. In the one-sided delay model, B keeps moving down its column. Each cell can buffer a local copy until the A with the matching k arrives. With the default matrices, the next two beats use one boundary delivery of B[1,0].
+
+| Beat | New input at PE(0,0) | B pairing port | Local calculation | Active MACs across the array |
+|---|---|---|---|---|
+| 2 | B[1,0]=7 | Holds 7 for A[0,1] | Sum stays 5 | 2 |
+| 3 | A[0,1]=2 | Supplies the saved 7 | 5 + 2×7 = 19 | 2 |
+
+Select on-time inputs and change A[0,1] to 0. On beat 2 the upper-left sum is also 5, but all three pairs are valid. The upper-left cell executes 0×7.
 
 ![Edit A and B and inspect the grid and reduction index on every beat](@asset/systolic-wavefront/lab.en.html?instance=experiment)
 

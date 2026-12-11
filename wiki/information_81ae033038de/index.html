@@ -1,5 +1,130 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>脉动阵列</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><h1>脉动阵列</h1><p>停在拍 1，沿着向右的 A=1 和向下的 B=5 看。拍 2 哪些格首次累加？哪一格还要加第二项？</p><table><thead><tr><th>步骤</th><th>PE(0,0)</th><th>PE(0,1)</th><th>PE(1,0)</th><th>PE(1,1)</th></tr></thead><tbody><tr><td>拍 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>拍 1</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>拍 2</td><td>19</td><td>6</td><td>15</td><td>0</td></tr>
-<tr><td>拍 3</td><td>19</td><td>22</td><td>43</td><td>18</td></tr>
-<tr><td>拍 4</td><td>19</td><td>22</td><td>43</td><td>50</td></tr></tbody></table><ol start="0"><li>四格的部分和均从零开始。</li><li>下一拍，1 向右遇到 6，5 向下遇到 3；左上还将收到从边缘注入的 2 和 7。</li><li>右上和左下首次累加，左上加第二项。</li><li>右下首次累加，右上和左下完成第二项，左上保持 19。</li><li>右下完成第二项，得到 18+4×8=50。</li></ol><p><a href="index.md">词条全文（Markdown）</a> · <a href="index.en.html">English</a></p><h2>逐拍改变归约长度</h2><p>固定 2×2，A[i,k]=i+k+1，B[k,j]=k+j+1，下标从 0 起。选择 K 与拍号；按行读取各格本拍的乘积与拍末和。</p><table><thead><tr><th scope="col">K</th><th scope="col">拍号</th><th scope="col">本拍乘积</th><th scope="col">拍末和</th><th scope="col">有效乘加 / 全部格拍</th></tr></thead><tbody><tr><td>2</td><td>2</td><td>4,2,2,·</td><td>5,2,2,0</td><td>8/16</td></tr><tr><td>1</td><td>3</td><td>·,·,·,4</td><td>1,2,2,4</td><td>4/12</td></tr><tr><td>4</td><td>6</td><td>·,·,·,25</td><td>30,40,40,54</td><td>16/24</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>脉动阵列</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><main><h1>脉动阵列</h1>
+<p>脉动阵列把运算分布在规则相连的单元之间。数据从边界注入，沿邻接连线反复参与局部计算；边界的一次供数因此可以服务多个单元。本例为二维锁步矩阵乘：约定每拍走一格，输出部分和留在负责它的格内。 <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung, Fig. 1</a></p>
+<p>本例让每格保留一个输出的部分和。第一代 TPU 采用权重驻留，从上方装入权重，让从左边进入的激活值复用这些权重。<a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi 等，图 4</a></p>
+<h2>从前一拍的出口推到下一拍</h2>
+<p>取 A=[[1,2],[3,4]]、B=[[5,6],[7,8]]。每一格是一个处理单元（PE）。格内的 Σ 是它负责的那个输出元素的累计值。固定输出位置后，A 的复用边沿行向右，B 的复用边沿列向下。拍 2 有三个有效输入对：新注入的 2 和 7 在左上相遇，上一拍向右传的 1 在右上配到 6，向下传的 5 在左下配到 3。此时右下要再等一拍。若把 1 改成 0，右上仍接到一对有效数并完成一次乘加，只是乘积为零。 <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung，边界输入的复用；图为原创时序</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/systolic-wavefront/beat-two.zh.svg" alt="拍 1 左上用过的 1 与 5，在拍 2 各去哪个格？"><figcaption>拍 1 左上用过的 1 与 5，在拍 2 各去哪个格？</figcaption></figure>
+<p>一维滤波也能用邻接传递。设两级各保留一个权重，样本 x 依次经过两级，在不同输出的计算中分别与两个权重相乘；各项仍须按输出位置对齐后相加。与二维例共享的是一次注入、多次取用和短邻接连接，权重、样本、部分和可以选择不同的驻留位置。 <a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf#page=2">Kung</a></p>
+<h2>把递推关系分配到位置与拍号</h2>
+<p>矩阵乘法可以写成 Cᵏ⁺¹[i,j] = Cᵏ[i,j] + A[i,k] × B[k,j]，初值 C⁰[i,j] = 0。式中有三个循环下标。把 (i,j) 分配给单元位置，把 k 分配给连续的计算拍号，同一输出的前一次和就留在原单元。A[i,k] 的所有使用位置排在一行，B[k,j] 的所有使用位置排在一列。相邻单元之间的寄存器决定了送往下一使用位置要经过多少拍。同样的矩阵乘法，可以因空间和时间采用不同的下标分配而产生不同的数据搬运。</p>
+<h2>为何第二行要晚一拍？</h2>
+<p>每当一对输入到齐，PE(i,j) 就取 A 的第 i 行元素 A[i,k] 与 B 的第 j 列元素 B[k,j] 相乘，把乘积加到输出 C[i,j] 上。求和下标 k 同时选定 A 的列和 B 的行。每个 PE 从初值 0 到算完为止都保存自己负责的输出部分和，这称为<strong>输出驻留</strong>。</p>
+<p>A 每拍向右一格，B 每拍向下一格。行、列和求和下标都从 0 起。A[i,k] 在第 1+i+k 拍从左边缘注入，B[k,j] 在第 1+j+k 拍从上边缘注入。A 再走 j 格，B 再走 i 格，两者便在第 <strong>1+i+j+k</strong> 拍于 PE(i,j) 相遇。空拍时该格没有收到有效的一对输入，部分和保持原值。</p>
+<p><a href="../../assets/systolic-wavefront/steps.zh.html?instance=systolic-wavefront">停在拍 1，沿着向右的 A=1 和向下的 B=5 看。拍 2 哪些格首次累加？哪一格还要加第二项？</a></p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>PE(0,0)</th>
+<th>PE(0,1)</th>
+<th>PE(1,0)</th>
+<th>PE(1,1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拍 0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>拍 1</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>拍 2</td>
+<td>19</td>
+<td>6</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td>拍 3</td>
+<td>19</td>
+<td>22</td>
+<td>43</td>
+<td>18</td>
+</tr>
+<tr>
+<td>拍 4</td>
+<td>19</td>
+<td>22</td>
+<td>43</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>拍 2，左上完成第二项，得到 5+2×7=19。右上复用左邻传来的 1，配上从上边缘注入的 6，首次累加得到 0+1×6=6。左下复用上邻传来的 5，配上从左边缘注入的 3，首次累加得到 0+3×5=15。拍 3 左上保持 19，右下才开始累加，得到 3×6=18。拍 4 右下完成第二项，得到 18+4×8=50。</p>
+<p>若把第二行提前一拍而其他输入照旧，3 会在 5 到左下前出现，违反该排程的对齐条件。标记令牌机可以按标记寻找属于同次计算的一对输入。这个阵列的配对依据是布线、注入时刻和固定传播延迟。</p>
+<h2>一块矩阵需要多少拍？</h2>
+<p>设阵列有 R 行、S 列，每格保留一个输出。若归约长度是 K，单块共执行 R×S×K 次有效乘加。第一个输出在拍 K 完成；右下角比它晚 R+S−2 拍。例如，2×2 阵列、K=2 时，四拍内活跃格数依次为 1、3、3、1，总共 8 次乘加。两头各有三个格子空着，原因分别是首对输入还在路上、最后一对已经通过。</p>
+<table>
+<thead>
+<tr>
+<th>单块条件</th>
+<th>最后一次累加</th>
+<th>有效乘加数 / 可用格拍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>满阵列、无停顿</td>
+<td>K+R+S−2</td>
+<td>RSK / [RS(K+R+S−2)]</td>
+</tr>
+<tr>
+<td>2×2、K=1</td>
+<td>3</td>
+<td>4/12</td>
+</tr>
+<tr>
+<td>2×2、K=4</td>
+<td>6</td>
+<td>16/24</td>
+</tr>
+</tbody>
+</table>
+<p>一个格拍指一个 PE 工作一拍的机会。K 足够大时，中段可由所有格同时计算。以上计时从边缘第一次注入开始，在最后一次本地累加结束；驱动程序准备输入、读走结果和装载下一块都另计。如果硬件允许在每个 PE 释放累加器时紧接着送入下一块，前后两块的波前还能重叠。因此单块延迟、连续送块的启动间隔以及每秒写回多少结果，要分别确定。</p>
+<h2>有效位与配对</h2>
+<p>算术值 0 仍然是合法输入。空拍则表示该位置的值无效，既不应执行乘加，也不应覆盖已有结果。固定节奏的阵列可以让有效位和数值经过相同数量的寄存器。若要在归约项 k 之前插入一个空隙，可以将<strong>两边</strong>从这一项起的边界注入一起推迟一拍。空隙依次经过各格，结果仍与原矩阵乘积相同。若只拖慢一行 A，而各 B 列继续前进，就可能把 A[i,k] 配给 B[k+1,j]。仅仅检查两条输入“都有数”不足以纠正这次错配。接口必须共同停住相关数据和状态，或保存未配对的数据，等可以对应的另一项到达。</p>
+<p>选择输入时序，在第 2 拍观察左上格。仅 A 迟到时，B 仍沿列下传，每格的配对端口可以保留本地副本，等相同 k 的 A 到达。默认矩阵中，B[1,0] 只从边界读入一次，连续两拍的变化如下。</p>
+<table>
+<thead>
+<tr>
+<th>拍号</th>
+<th>左上格新到输入</th>
+<th>B 配对端口</th>
+<th>左上格计算</th>
+<th>全阵列本拍有效乘加</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>B[1,0]=7</td>
+<td>保留 7，等 A[0,1]</td>
+<td>部分和保持 5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A[0,1]=2</td>
+<td>取出暂存的 7</td>
+<td>5 + 2×7 = 19</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>选「正常」，把 A[0,1] 改成 0。第 2 拍左上格的和也保持 5，此时三对输入都有效，左上格实际执行了 0×7。</p>
+<p><a href="../../assets/systolic-wavefront/lab.zh.html?instance=experiment">编辑 A、B，逐拍查看网格和当前归约项</a></p>
+<h2>边界带宽、分块与实际机器</h2>
+<p>在满负荷的一拍，左边缘最多要提供 R 个新的 A 元素，上边缘最多提供 S 个新的 B 元素。阵列里面却能执行 RS 次乘加，因为同一个 A 会继续向右、同一个 B 会继续向下。这种局部转发把很多长距离的读取换成相邻单元间的传递。边界供数不足时，增加单元数不会按比例增加吞吐。<a href="https://eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf">Kung，计算与 I/O 的平衡</a></p>
+<p>输出块不足以铺满物理阵列时，某些物理格从头到尾没有任务。例如把 1×2 输出放进 2×2 阵列，只用第一行。若 K 太长而输入必须分批供给，同一输出还要跨批次保留部分和，或先写回、以后再读出继续累加。数据位宽、部分和位宽和写回带宽都会影响这种选择。</p>
+<p>第一代 Google TPU 给出了另一种具体安排。其 256×256 个 8 位乘加单元从上方预装权重，从左方接收激活，计算沿对角波前进行，阵列下方的 32 位累加器接收结果。它和本例都利用相邻传递，却让不同的量留在阵列中。<strong>脉动</strong>说明值如何规律地流经单元；<strong>输出驻留、权重驻留</strong>说明映射选择将哪一类值保存在局部。对于卷积，还可以让一段行卷积在单元内完成，再跨单元归约。<a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi 等，图 1、2、4</a> · <a href="../information_b1f86ec58c43/index.html">TPU 第一代的矩阵乘单元</a> · <a href="../information_fee78f936173/index.html">Eyeriss 与行驻留数据流</a></p>
+</main></html>

@@ -23,7 +23,8 @@ function draw() {
     if (K !== B.length || K > 8 || R > 4 || S > 4) {
       throw new Error(t("A 的列数须等于 B 的行数。请检查矩阵是否超过上面的尺寸。", "A’s column count must equal B’s row count. Check the size limits above."));
     }
-    const gap = get("gap").checked;
+    const held = get("timing").value === "hold";
+    const gap = get("timing").value !== "normal";
     const cut = Math.floor(K / 2);
     const end = K + R + S - 2 + Number(gap);
     const slider = get("beat");
@@ -55,7 +56,21 @@ function draw() {
       for (let j = 0; j < S; j++) {
         const cell = row.insertCell();
         let action = t("空拍", "Bubble");
-        const sample = {active:false,a:null,b:null,sum:0};
+        const stalled = gap && beat === 1+i+j+cut;
+        const nominalK = beat - 1 - i - j;
+        const arrivingK = nominalK - Number(!held && gap && nominalK >= cut);
+        const bArrives = (held || !stalled) && arrivingK >= 0 && arrivingK < K;
+        const sample = {
+          active:false, a:null, b:null, sum:0, k:null,
+          arrivingB:bArrives ? B[arrivingK][j] : null,
+          arrivingK:bArrives ? arrivingK : null, fromPort:false, stalled
+        };
+        if (stalled) {
+          action = held
+            ? t("已收 ", "Received ") + `B[${cut},${j}]=${sample.arrivingB}` +
+              t("，等 ", ", waiting for ") + `A[${i},${cut}]`
+            : t("A、B 均未到达", "Neither A nor B has arrived");
+        }
         let sum = 0;
         for (let k = 0; k < K; k++) {
           const arrive = 1 + i + j + k + Number(gap && k >= cut);
@@ -63,11 +78,15 @@ function draw() {
           sum += A[i][k] * B[k][j];
           macs++;
           if (arrive === beat) {
-            sample.active=true;
+            sample.active=true; sample.k=k;
             sample.a=A[i][k]; sample.b=B[k][j];
+            sample.fromPort = held && k >= cut;
             active++;
             cell.className = "active";
             action = 'k='+k+' · '+A[i][k]+' × '+B[k][j];
+            if (sample.fromPort) {
+              action += t(' · B 取自上一拍的端口暂存', ' · B from the port on the previous beat');
+            }
           }
         }
         const detail = document.createElement("div");
@@ -81,17 +100,17 @@ function draw() {
       }
     }
     result.append(table);
-    drawLabFigure({grid,beat,gap,cut});
+    drawLabFigure({grid,beat,held,cut});
     get("metrics").textContent = t("拍 ","Beat ")+beat+" / "+end+" · "+t("本拍有效格 ","Active cells ")+active+" / "+R*S;
     get("foot").textContent = t("已完成乘加 ","Completed MACs ")+macs+" / "+R*S*K+" · "+t("单块总占用率 ","Tile utilization ")+R*S*K+" / "+R*S*end+
-      (gap ? t(" · 从 k="," · Delay from k=")+cut+t(" 起两边一起延迟。"," on both inputs.") : "");
+      (held ? t(" · A 延迟，B 在端口等待同 k。"," · B waits for A with the same k.") : gap ? t(" · 从 k="," · Delay from k=")+cut+t(" 起两边一起延迟。"," on both inputs.") : "");
   } catch (err) {
     get("error").textContent = err.message;
     get("prev").disabled = get("next").disabled = true;
   }
 }
 
-for (const id of ["a","b","beat","gap"]) get(id).addEventListener("input", draw);
+for (const id of ["a","b","beat","timing"]) get(id).addEventListener("input", draw);
 get("prev").addEventListener("click", () => { get("beat").stepDown(); draw(); });
 get("next").addEventListener("click", () => { get("beat").stepUp(); draw(); });
 draw();

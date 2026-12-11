@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><p class="error" role="alert" id="error"></p><div id="lab-figure"></div>
+<noscript><style>.probe,.fields,.lab-notes{display:none}</style><p>仅 A 延迟时，第 2 拍左上格收到 B[1,0]=7，在端口等待 A[0,1]，部分和保持 5。第 3 拍该格只新到 A[0,1]=2，端口送出暂存的 7，得到 5 + 2×7 = 19。</p></noscript>
 <div class="probe"><button id="prev">上一拍</button><label>拍号 <input id="beat" type="range" min="0" max="4" value="2"></label><button id="next">下一拍</button></div>
-<div class="fields"><label class="">A<input id="a" value="1 2; 3 4" autocomplete="off" spellcheck="false"></label><label class="">B<input id="b" value="5 6; 7 8" autocomplete="off" spellcheck="false"></label></div><div class="inline-option"><label><input type="checkbox" id="gap">中间插入一拍</label></div>
+<div class="fields"><label class="">A<input id="a" value="1 2; 3 4" autocomplete="off" spellcheck="false"></label><label class="">B<input id="b" value="5 6; 7 8" autocomplete="off" spellcheck="false"></label></div><div class="fields"><label>输入时序<select id="timing"><option value="normal">正常</option><option value="both">两边同时延迟</option><option value="hold">仅 A 延迟，B 暂存</option></select></label></div>
 <details class="lab-notes"><summary>输入约定与完整计算</summary><p class="note">空格分隔元素，分号分隔行。A 最多 4 行，B 最多 4 列，归约长度最多 8。</p><section class="output" aria-live="polite" aria-atomic="true"><p id="metrics" class="metrics"></p><div id="result"></div><p id="foot" class="foot"></p></section></details>
 </main><script src="../accelerator-motion/lab-plot.js"></script><script src="./lab-view.js"></script><script src="./experiment.js"></script></body></html>

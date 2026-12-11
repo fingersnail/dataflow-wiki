@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><p class="error" role="alert" id="error"></p><div id="lab-figure"></div>
+<noscript><style>.probe,.fields,.lab-notes{display:none}</style><p>With A delayed, on beat 2 PE(0,0) receives B[1,0]=7 and holds it for A[0,1]. The sum stays 5. On beat 3 only A[0,1]=2 arrives at this cell. The port supplies its saved 7, giving 5 + 2×7 = 19.</p></noscript>
 <div class="probe"><button id="prev">Previous</button><label>Beat <input id="beat" type="range" min="0" max="4" value="2"></label><button id="next">Next</button></div>
-<div class="fields"><label class="">A<input id="a" value="1 2; 3 4" autocomplete="off" spellcheck="false"></label><label class="">B<input id="b" value="5 6; 7 8" autocomplete="off" spellcheck="false"></label></div><div class="inline-option"><label><input type="checkbox" id="gap">Insert a one-beat gap</label></div>
+<div class="fields"><label class="">A<input id="a" value="1 2; 3 4" autocomplete="off" spellcheck="false"></label><label class="">B<input id="b" value="5 6; 7 8" autocomplete="off" spellcheck="false"></label></div><div class="fields"><label>Input timing<select id="timing"><option value="normal">On time</option><option value="both">Delay both inputs</option><option value="hold">Delay A only, hold B</option></select></label></div>
 <details class="lab-notes"><summary>Inputs and full calculation</summary><p class="note">Separate entries with spaces and rows with semicolons. At most 4 rows in A, 4 columns in B and 8 terms per output.</p><section class="output" aria-live="polite" aria-atomic="true"><p id="metrics" class="metrics"></p><div id="result"></div><p id="foot" class="foot"></p></section></details>
 </main><script src="../accelerator-motion/lab-plot.js"></script><script src="./lab-view.js"></script><script src="./experiment.js"></script></body></html>
