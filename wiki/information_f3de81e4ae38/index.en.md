@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:35:26Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:35:26Z'
+  updated_at: '2026-12-11T10:42:08Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -26,6 +26,8 @@ A single addition in a graph can execute many times. An edge identifies the rece
 ## How does a backedge supply the next iteration?
 
 Start at i=0. While i<2, give the next iteration the value i+1. Return i on exit. The entry injects the seed 0. A true test routes the current value to the increment. Its first result travels back to the test with value 1 and iteration number 1. The second backedge carries value 2 and iteration number 2. The false test routes 2 to the exit and supplies no further iteration. Value and iteration number happen to agree here. Starting at 10 and testing i<12 would still use iteration numbers starting at zero. Traub first derives the graph with a sufficiently wide iteration field, then addresses finite tags and loop constants. [TR-370, §7.4, p. 80 onward](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=80)
+
+![One loop test receives L/0, L/1 and L/2. Two calls to the same function carry distinct destinations in their parent.](@asset/loop-call-tags/graph.en.svg)
 
 ![Trace two loop backedges, then follow two recursive children to separate slots in their parent.](@asset/loop-call-tags/steps.en.html?instance=loop-call-tags)
 

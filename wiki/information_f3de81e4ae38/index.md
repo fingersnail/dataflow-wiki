@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:35:26Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:35:26Z'
+  updated_at: '2026-12-11T10:42:08Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -26,6 +26,8 @@ links:
 ## 回边上的值怎样成为下一轮的输入？
 
 考虑 `i=0；当 i<2 时令下一轮的 i 等于 i+1；返回 i`。入口送入一个值为 0 的初始令牌。测试节点将真分支送到加一节点。回边把产生的 1 送回测试，同时将迭代编号从 0 改成 1。第二次回边携带值 2 和编号 2。条件转假，出口收到 2，回边不再产生新一轮输入。这里数值和编号恰好相等；把初值改成 10 并测试 i<12，编号仍从 0 开始。Traub §7.4 先画出迭代字段足够大的简图，再讨论有限字段及循环常量。[TR-370，第 80 页起](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=80)
+
+![上图同一测试节点依次收到 L/0、L/1、L/2。下图两次递归共享代码，各自保留投递到父调用的返回目的。](@asset/loop-call-tags/graph.zh.svg)
 
 ![计数循环沿回边推进两次；两个递归子调用分别投递到父调用的左右槽。](@asset/loop-call-tags/steps.zh.html?instance=loop-call-tags)
 
