@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="560">
+<title>两项作业能否同时运行？</title><link rel="stylesheet" href="lab.css">
+<script defer src="../../src/components/portal/vendor/d3/d3.min.js"></script><script defer src="lab.js"></script></head>
+<body>
+<header><h1>两项作业能否同时运行？</h1><nav aria-label="资源规则"><a href="#independent" data-mode="independent">独立执行</a><a href="#shared" data-mode="shared">共享许可</a><a href="#leak" data-mode="leak">漏还许可</a></nav></header>
+<main id="lab" hidden>
+<div class="settings"><p id="prompt"></p>
+<label id="budget" hidden>初始许可数<select id="capacity"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div class="views">
+<section class="net" aria-labelledby="netLabel"><h2 id="netLabel">网图</h2>
+<svg id="network" viewBox="0 0 476 207" role="img" aria-labelledby="netLabel netDesc"><desc id="netDesc"></desc></svg>
+<div class="actions" aria-label="尝试触发变迁"></div>
+<p class="notice" id="notice" role="status"></p></section>
+<section class="reach" aria-labelledby="reachLabel"><div class="heading"><h2 id="reachLabel">可达标识</h2><span id="count"></span></div>
+<svg id="space" viewBox="0 0 280 174" role="group" aria-labelledby="reachLabel reachDesc"><desc id="reachDesc"></desc></svg>
+<p class="key">深圈为当前标识，蓝线为已走路径，叉号表示不可达。</p>
+<p class="probe"><span id="probeText"></span> <button type="button" id="loadPath" hidden>走这条路径</button></p>
+</section></div>
+<div class="trace"><h2>触发序列</h2><output id="trace"></output><button id="undo" type="button">退一步</button><button id="reset" type="button">复位</button></div>
+<details open><summary>标记核算</summary><div class="math"><p id="equation"></p><p id="conservation"></p></div></details>
+</main>
+<div id="fallback"><p>A+、B+ 表示启动，A−、B− 表示完成。F 是余下的许可数。</p><section id="independent"><h3>独立执行</h3><p>启动 A 后仍可启动 B。从两者都就绪到两者都运行，A+、B+ 与 B+、A+ 得到相同的标识。每项作业可以处于就绪、运行或完成，九种组合都能达到。</p></section><section id="shared"><h3>共享许可</h3><p>共两枚许可，A 启动取两枚，B 启动取一枚。A+ 让 F 从 2 变成 0，B+ 因缺一枚许可而等待。A− 归还两枚后，B+ 才能使 F 从 2 变成 1。两者同时运行的格子不可达，其余八种组合可达。调整初始许可数时，F=1、2、3 分别有 3、8、9 种可达标识。F=1 时 A 从未使能；F=3 时可同时启动两项。</p></section><section id="leak"><h3>漏还许可</h3><p>移除 A− 到 F 的输出弧。沿 A+、A− 走到 A 已完成、B 仍就绪、F=0，已无变迁使能。退回初始状态，先让 B+、B− 完成，再做 A+、A−，两项都能完成，F 最后仍为 0。失败路径和完成路径来自同一张网。</p><table><caption>同一初态的两条路径</caption><thead><tr><th scope="col">触发序列</th><th scope="col">A</th><th scope="col">B</th><th scope="col">剩余许可 F</th></tr></thead><tbody><tr><td>A+ → A−</td><td>完成</td><td>就绪</td><td>0</td></tr><tr><td>B+ → B−</td><td>就绪</td><td>完成</td><td>2</td></tr><tr><td>B+ → B− → A+ → A−</td><td>完成</td><td>完成</td><td>0</td></tr></tbody></table></section></div>
+</body></html>
