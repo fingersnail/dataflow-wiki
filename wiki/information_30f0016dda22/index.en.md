@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:26:51.205Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:28:54.383Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -49,3 +49,17 @@ Host → MCU → config buffer → PE array   ←──availability──
 When PE0 sends a result, PE1 must have space for the corresponding context. Operands traverse the forward network. Return messages communicate consumption to predecessors. The last instruction reports completion. Once the count equals the configured number of contexts, the host can arrange DMA to retrieve the result. The worked example omits network contention and DMA latency.
 
 The example assumes that a busy destination cannot accept a second product. It illustrates how an occupied slot delays a producer. Section 3 of the SPU paper describes the instruction fire controller, operand buffers and the two network directions. [SPU](https://doi.org/10.1007/s42514-019-00015-7)
+
+## How does SPU control constrain its datapath?
+
+### From host launch to the last completed context
+
+The SPU here is the scientific accelerator proposed in the cited paper. A host arranges data movement and launches work. A microcontroller initializes execution state for the PE array. With arithmetic instructions mapped to PEs, several contexts can reuse an instruction for different operands. Input buffers hold pending data. Issue control must also consider whether a produced value has somewhere to go. The forward path carries results; return messages indicate consumption and allow resources to be reused. Batch completion requires the expected contexts to reach their endpoints. [SPU paper, §3](https://doi.org/10.1007/s42514-019-00015-7)
+
+### Why can a multiply with available inputs still stall?
+
+Overwriting a single slot that still holds a prior product would lose a PE1 operand. The experiment models a bounded set of destination slots with immediate feedback. PE0 can generate one product per tick, and PE1 consumes one old entry at its specified interval. A tick processes consumption before new production. Extra slots can absorb bursts. Under sustained input the slower service rate ultimately limits throughput. Counts are for this bounded model and omit interconnect latency, DMA overlap and the paper’s benchmark workloads.
+
+![Find issue stalls by changing downstream slots and service rate](@asset/ict-spu-context/experiment.en.html?instance=ict-spu-context-lab)
+
+Without scripts: Four contexts produce 14, 18, 22 and 26. With one slot and service every three ticks, tick 0 issues C0, ticks 1 and 2 stall, and tick 3 consumes 14 and issues C1. A second slot accepts C1 at tick 1, while service still occurs at ticks 3, 6, 9 and 12.
