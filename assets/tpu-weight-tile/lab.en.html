@@ -5,13 +5,15 @@
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><div id="lab-figure"></div>
+<p>The matrix dimensions determine the useful MAC count. Each in-range product counts once, even when it is zero. Padding rows are excluded. At K=257, W1 contributes one term per output and contains 256 valid weight positions across the 256 columns.</p>
 <form><label>Input width K<select id="k"><option value="256">256</option><option value="255">255</option><option value="257">257</option><option value="512">512</option></select></label>
 <label>Activation rows M<select id="m"><option value="1">1</option><option value="4">4</option><option value="8">8</option></select></label>
+<label>Inspect accumulator<select id="tile"><option value="0">After W0</option><option value="1">After W1</option></select></label>
 <button type="reset">Reset</button></form>
 <details class="lab-notes"><summary>Model and numbers</summary>
 <p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p>
 <output aria-live="polite"></output></details>
-<noscript><style>form,.lab-notes{display:none}</style><p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p><table><thead><tr><th scope="col">Input width K</th><th scope="col">Activation rows M</th><th scope="col">Weight tiles</th><th scope="col">Occupied / available positions</th><th scope="col">Useful MACs</th><th scope="col">Partial dot products per output</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript></main>
+<noscript><style>form,.lab-notes{display:none}</style><p>Fix N=256 and load each weight tile once for reuse across the batch. Compare weight occupancy, useful MACs and partial dot products per output.</p><p>Follow row i=0 and column j=0 throughout this experiment. In W0 the first two terms are 2×3 and 4×5. All remaining products in that tile are zero, so C[0,0] holds 26 after W0. For K=256 the reduction ends here. For K=257, W1 has one valid term, X[0,256] × W[256,0] = 1×2. Select “After W1” to see the same address hold 26+2=28. For K=512 the other 255 products in W1 are zero in this example. Changing M changes the number of activation rows processed. The earlier two-row example writes its 13 to C[1,0].</p><table><thead><tr><th scope="col">Input width K</th><th scope="col">Activation rows M</th><th scope="col">Weight tiles</th><th scope="col">Occupied / available positions</th><th scope="col">Useful MACs</th><th scope="col">Partial dot products per output</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -21,11 +23,14 @@ const zh = document.documentElement.lang === "zh";
 const tr = (cn, en) => zh ? cn : en;
 function calculate() {
   const value = name => form.elements.namedItem(name).value;
-const K=Number(value("k")), M=Number(value("m")), N=256;
+  const K=Number(value("k")), M=Number(value("m")), N=256;
   const tiles=Math.ceil(K/256);
+  const tile = form.elements.namedItem("tile");
+  tile.options[1].disabled = tiles === 1;
+  if (tiles === 1) tile.value = "0";
   const readings=[tiles,K*N+"/"+(tiles*256*N),M*K*N,tiles];
   const names = ["权重块~Weight tiles", "占用位置 / 可用位置~Occupied / available positions", "有效 MAC~Useful MACs", "部分点积 / 输出~Partial dot products per output"] ;
-  drawLabFigure({K,M,N,tiles});
+  drawLabFigure({K,M,N,tiles,completedTile:Number(tile.value)});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

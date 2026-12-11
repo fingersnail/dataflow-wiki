@@ -1,4 +1,98 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TPU 第一代的矩阵乘单元</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><h1>TPU 第一代的矩阵乘单元</h1><p>从上单元的 6 向下追踪，哪一格加上 20？第二行算完时，26 和 13 各存在哪里？</p><table><thead><tr><th>步骤</th><th>列权重</th><th>部分和</th><th>累加器位置</th></tr></thead><tbody><tr><td>装权重</td><td>3, 5</td><td>—</td><td>—, —</td></tr>
-<tr><td>第一项</td><td>3, 5</td><td>6</td><td>—, —</td></tr>
-<tr><td>完成第一行</td><td>3, 5</td><td>6 + 20</td><td>26, —</td></tr>
-<tr><td>复用权重</td><td>3, 5</td><td>3 + 10</td><td>26, 13</td></tr></tbody></table><ol><li>权重 FIFO 按先入先出的顺序供块。矩阵乘单元从队首取块，从上方给上单元装入 3、给下单元装入 5。</li><li>6 从上单元向下传。下单元接下来会用左侧的 4 乘以权重 5，两个输出位置此时仍空。</li><li>下单元加上 4×5=20，把 26 送入第一行的累加器位置。</li><li>第二行复用权重。下单元将 13 送入第二行的位置，第一行的位置保留 26。</li></ol><p><a href="index.md">词条全文（Markdown）</a> · <a href="index.en.html">English</a></p><h2>跨过 256 的分块边界</h2><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><table><thead><tr><th scope="col">输入维 K</th><th scope="col">激活行 M</th><th scope="col">权重块</th><th scope="col">占用位置 / 可用位置</th><th scope="col">有效 MAC</th><th scope="col">部分点积 / 输出</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TPU 第一代的矩阵乘单元</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}</style><main><h1>TPU 第一代的矩阵乘单元</h1>
+<p>主机通过 PCIe 向第一代 TPU 发送指令。激活矩阵 X[M,K] 乘以权重矩阵 W[K,N]，得到输出 C[M,N]。M 是激活行数，K 是每个点积的项数，N 是输出列数。一个输出 C[i,j] 是第 i 行激活与第 j 列权重沿 K 项的点积。换一行激活，i 和输出地址随之改变。沿 K 切块时，(i,j) 固定，下一块的部分点积续加到同一个 32 位累加位置。 <a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi et al., §2</a></p>
+<p>Google 第一代张量处理器（TPU）用一个 256×256 的 8 位整数乘加阵列执行神经网络推理。每个单元先装入权重；统一缓冲区向阵列送入激活值，部分和依次经过持有相应权重的单元。阵列下方的 32 位累加器保存结果或继续合并后续块的贡献。一组权重可供多行激活反复使用。<a href="https://arxiv.org/pdf/1704.04760">Jouppi 等，§2、图 1–2</a></p>
+<h2>从权重内存到累加器地址</h2>
+<p>主机把指令交给 TPU。Read_Weights 把权重从板上内存送入 FIFO；阵列装好权重后，MatrixMultiply/Convolve 从统一缓冲区读取激活。在放大的一列中，权重 3、5 保持不动。部分和 6 传给下一单元，加上 20 后把 26 写到第一行的累加器位置。Activate 可以把处理后的结果送回统一缓冲区供下一层使用。 <a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi 等，§2 与图 4</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/tpu-weight-tile/board-to-column.zh.svg" alt="权重和激活从哪里进入阵列？沿一列追到累加器中的 26。"><figcaption>权重和激活从哪里进入阵列？沿一列追到累加器中的 26。</figcaption></figure>
+<p>令 N=1、K=2，两行 X 为 [2,4] 与 [1,2]，W 的一列为 [3,5]。统一缓冲区容量为 24 MiB，阵列下方的 32 位累加器共 4 MiB。图中只跟踪其中两个输出位置。槽 1 保存 C[0,0]=26，槽 2 保存 C[1,0]=13。实验改到 K=257 时，第 257 行权重的贡献仍加回各自的 C[i,j]。</p>
+<h2>同一列怎样形成点积？</h2>
+<p>把阵列的一列缩成上下两个单元。本例的权重是 3、5，两行输入激活值分别是 [2,4] 和 [1,2]。主机发出 <code>Read_Weights</code> 指令，把权重块从权重存储器读入片上的权重 FIFO。FIFO 是按先入先出顺序向阵列供给权重块的队列。矩阵乘单元从队首取块，从阵列顶部装入权重，上单元保留 3，下单元保留 5。<a href="https://arxiv.org/pdf/1704.04760#page=3">Jouppi 等，§2，PDF 第 3–4 页</a></p>
+<p><code>MatrixMultiply/Convolve</code> 指令让矩阵乘单元从统一缓冲区接收激活值，把结果写到阵列下方的累加器。第一行从左侧送入 2 和 4。上单元把 2×3=6 向下传，下单元把自己的乘积 4×5=20 加到 6 上，将 26 写入第一行的位置。第二行复用相同的权重，将 1×3+2×5=13 写入另一个位置。矩阵乘指令也可指定累加到已有结果。<code>Activate</code> 指令随后从累加器取值，将处理后的数据送回统一缓冲区。图中四帧只表示一列的因果顺序。<a href="https://arxiv.org/pdf/1704.04760#page=4">§2，图 4</a></p>
+<p><a href="../../assets/tpu-weight-tile/steps.zh.html?instance=tpu-weight-tile">从上单元的 6 向下追踪，哪一格加上 20？第二行算完时，26 和 13 各存在哪里？</a></p>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>列权重</th>
+<th>部分和</th>
+<th>累加器位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>装权重</td>
+<td>3, 5</td>
+<td>—</td>
+<td>—, —</td>
+</tr>
+<tr>
+<td>第一项</td>
+<td>3, 5</td>
+<td>6</td>
+<td>—, —</td>
+</tr>
+<tr>
+<td>完成第一行</td>
+<td>3, 5</td>
+<td>6 + 20</td>
+<td>26, —</td>
+</tr>
+<tr>
+<td>复用权重</td>
+<td>3, 5</td>
+<td>3 + 10</td>
+<td>26, 13</td>
+</tr>
+</tbody>
+</table>
+<h2>峰值和负载之间的差距</h2>
+<p>若每个单元在一拍都完成乘和加，700 MHz 的 65,536 个单元约为 92 万亿整数操作/秒。即使形状合适，流入权重的速度也可能限制阵列。论文考察当时数据中心的六个生产推理应用，涵盖多层感知器、长短期记忆网络和卷积网络。六个中四个受内存带宽制约。延迟目标还限制可合并的请求数。形状占用率只算块里有效位置，实际运算利用率还取决于供数和停顿。<a href="https://arxiv.org/pdf/1704.04760">§§3–4、7</a> · <a href="../information_81ae033038de/index.html">脉动阵列的邻居传递</a></p>
+<p>论文 §7 的 600×600 来自 LSTM1。用 256×256 单元铺九块，有效权重位置比例为 600²/(9×256²)≈61%。作者在该阵列尺寸对比中给九步合计 18 μs；改用 512×512 时是四步合计 32 μs。面积比的分母是铺开的权重位置，此处每步耗时也随阵列边长从 2 μs 增至 8 μs。 <a href="https://arxiv.org/pdf/1704.04760#page=12">Jouppi et al., §7</a></p>
+<h2>按矩阵形状分块与复用已装权重</h2>
+<p>以 X[M,K] 乘 W[K,N] 为例，一块权重占据阵列的行与列。固定权重后，连续送入 M 行激活，可在不同输出行上复用相同权重。K 超过阵列边长时，需要按 K 分段并把后来各段的点积加到相同输出地址；N 超限时，下一列块写入另一组输出列。例如 N=257 时，第 257 列写入 C[i,256]。<a href="https://arxiv.org/pdf/1704.04760#page=4">Jouppi 等，§2 图 4</a></p>
+<h3>有效 MAC、峰值与端到端延迟</h3>
+<p>只按形状计，权重位置总量为向上取整后的 K 与 N 之积。257 个输入跨两块，第二块仅有一条有效输入行。增大批量 M 可以摊薄每次装权重的成本，却不会填满这一块的空行。计算峰值按每个 MAC 两次操作计，实际延迟还包括权重读取、流水填充、激活和主机开销。比较推理服务时需同时给出批量与延迟约束。</p>
+<h3>跨过 256 的分块边界</h3>
+<p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。有效 MAC 按矩阵形状计数。范围内的乘积即使为零也计一次，补齐的空行不计。K=257 时，W1 对每个输出只贡献一项，横跨 256 个输出列共有 256 个有效权重位置。</p>
+<p>实验始终观察第 0 行、第 0 列。W0 的前两项是 2×3 和 4×5，该块其余各项乘积均为零，所以 W0 完成后 C[0,0] 保存 26。K=256 时归约到此结束。K=257 时，W1 只有一项有效乘积 X[0,256] × W[256,0] = 1×2。选择 W1 完成后的时刻，同一地址保存 26+2=28。K=512 时，本例令 W1 其余 255 项乘积均为零。改变 M 会改变参与计算的激活行数。前面两行激活的例子把 13 写在 C[1,0]。</p>
+<p><a href="../../assets/tpu-weight-tile/lab.zh.html?instance=experiment">跨过 256 的分块边界</a></p>
+<table>
+<thead>
+<tr>
+<th>输入维 K</th>
+<th>激活行 M</th>
+<th>权重块</th>
+<th>占用位置 / 可用位置</th>
+<th>有效 MAC</th>
+<th>部分点积 / 输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256</td>
+<td>1</td>
+<td>1</td>
+<td>65536/65536</td>
+<td>65536</td>
+<td>1</td>
+</tr>
+<tr>
+<td>257</td>
+<td>1</td>
+<td>2</td>
+<td>65792/131072</td>
+<td>65792</td>
+<td>2</td>
+</tr>
+<tr>
+<td>257</td>
+<td>4</td>
+<td>2</td>
+<td>65792/131072</td>
+<td>263168</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</main></html>

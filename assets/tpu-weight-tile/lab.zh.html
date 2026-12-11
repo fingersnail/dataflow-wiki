@@ -5,13 +5,15 @@
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><div id="lab-figure"></div>
+<p>有效 MAC 按矩阵形状计数。范围内的乘积即使为零也计一次，补齐的空行不计。K=257 时，W1 对每个输出只贡献一项，横跨 256 个输出列共有 256 个有效权重位置。</p>
 <form><label>输入维 K<select id="k"><option value="256">256</option><option value="255">255</option><option value="257">257</option><option value="512">512</option></select></label>
 <label>激活行 M<select id="m"><option value="1">1</option><option value="4">4</option><option value="8">8</option></select></label>
+<label>查看累加位置<select id="tile"><option value="0">完成 W0</option><option value="1">完成 W1</option></select></label>
 <button type="reset">复位</button></form>
 <details class="lab-notes"><summary>模型与数值</summary>
 <p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p>
 <output aria-live="polite"></output></details>
-<noscript><style>form,.lab-notes{display:none}</style><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><table><thead><tr><th scope="col">输入维 K</th><th scope="col">激活行 M</th><th scope="col">权重块</th><th scope="col">占用位置 / 可用位置</th><th scope="col">有效 MAC</th><th scope="col">部分点积 / 输出</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript></main>
+<noscript><style>form,.lab-notes{display:none}</style><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><p>实验始终观察第 0 行、第 0 列。W0 的前两项是 2×3 和 4×5，该块其余各项乘积均为零，所以 W0 完成后 C[0,0] 保存 26。K=256 时归约到此结束。K=257 时，W1 只有一项有效乘积 X[0,256] × W[256,0] = 1×2。选择 W1 完成后的时刻，同一地址保存 26+2=28。K=512 时，本例令 W1 其余 255 项乘积均为零。改变 M 会改变参与计算的激活行数。前面两行激活的例子把 13 写在 C[1,0]。</p><table><thead><tr><th scope="col">输入维 K</th><th scope="col">激活行 M</th><th scope="col">权重块</th><th scope="col">占用位置 / 可用位置</th><th scope="col">有效 MAC</th><th scope="col">部分点积 / 输出</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
 <script>
@@ -21,11 +23,14 @@ const zh = document.documentElement.lang === "zh";
 const tr = (cn, en) => zh ? cn : en;
 function calculate() {
   const value = name => form.elements.namedItem(name).value;
-const K=Number(value("k")), M=Number(value("m")), N=256;
+  const K=Number(value("k")), M=Number(value("m")), N=256;
   const tiles=Math.ceil(K/256);
+  const tile = form.elements.namedItem("tile");
+  tile.options[1].disabled = tiles === 1;
+  if (tiles === 1) tile.value = "0";
   const readings=[tiles,K*N+"/"+(tiles*256*N),M*K*N,tiles];
   const names = ["权重块~Weight tiles", "占用位置 / 可用位置~Occupied / available positions", "有效 MAC~Useful MACs", "部分点积 / 输出~Partial dot products per output"] ;
-  drawLabFigure({K,M,N,tiles});
+  drawLabFigure({K,M,N,tiles,completedTile:Number(tile.value)});
   output.textContent = readings.map((v,i) => {
     const parts = names[i].split("~");
     const label = zh ? parts[0] : (parts[1] || parts[0]);

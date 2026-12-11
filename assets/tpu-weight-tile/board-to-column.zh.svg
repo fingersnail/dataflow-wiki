@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="376" viewBox="0 0 420 376" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">权重和激活从哪里进入阵列？沿一列追到累加器中的 26。</title><desc id="desc">主机把指令交给 TPU。Read_Weights 把权重从板上内存送入 FIFO；阵列装好权重后，MatrixMultiply/Convolve 从统一缓冲区读取激活。在放大的一列中，权重 3、5 保持不动。部分和 6 传给下一单元，加上 20 后把 26 写到第一行的累加器位置。Activate 可以把处理后的结果送回统一缓冲区供下一层使用。</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<text x="12" y="22" text-anchor="start" font-size="15" font-weight="650" fill="#192f42">主机 · PCIe 指令</text>
+<rect x="6" y="40" width="408" height="327" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="16" y="59" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">芯片内 · 推理数据通路</text>
+<text x="316" y="22" font-size="14" text-anchor="middle">板上 DDR3 权重内存</text><path d="M320 27V83" fill="none" stroke="#345e77" marker-end="url(#tip)"/>
+<rect x="18" y="86" width="146" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="91.0" y="106" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">统一缓冲区 · 24 MiB</text>
+<text x="91.0" y="124" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">激活 [2,4]</text>
+<rect x="249" y="86" width="144" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="321.0" y="106" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Weight FIFO</text>
+<text x="321.0" y="124" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">列权重 [3,5]</text>
+
+<rect x="206" y="161" width="185" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="298.5" y="181" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">矩阵乘单元</text>
+<text x="298.5" y="199" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">256 × 256 MACs</text>
+<path d="M319 133V159" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.18;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M319 133V159" keyPoints="0;0;1;1" keyTimes="0;0.05;0.18;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M90 133V184H204" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.19;0.35;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M90 133V184H204" keyPoints="0;0;1;1" keyTimes="0;0.19;0.35;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="75" y="214" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">读出一列</text>
+<rect x="38" y="230" width="118" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="97.0" y="250" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">2 × 3</text>
+<text x="97.0" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">列内部分和 6</text>
+<rect x="204" y="230" width="174" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="291.0" y="250" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">6 + 4 × 5</text>
+<text x="291.0" y="268" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">26</text>
+<path d="M290 208V218H99V229" fill="none" stroke="#8a6138" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#tip)"/>
+<path d="M156 252H202" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.37;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M156 252H202" keyPoints="0;0;1;1" keyTimes="0;0.37;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="202" y="307" width="176" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="290.0" y="327" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">4 MiB · 32 位累加器</text>
+<text x="290.0" y="345" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">槽 1 · C[0,0] = 26</text>
+<path d="M288 277V306" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.58;0.72;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M288 277V306" keyPoints="0;0;1;1" keyTimes="0;0.58;0.72;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="22" y="307" width="131" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="87.5" y="327" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Activate</text>
+<path d="M202 322H155" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.73;0.82;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M202 322H155" keyPoints="0;0;1;1" keyTimes="0;0.73;0.82;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M22 322H12V110H17" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+</svg>
