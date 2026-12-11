@@ -4,17 +4,17 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:16:44Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:16:44Z'
+  updated_at: '2026-12-11T10:40:23Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
     - https://circt.llvm.org/docs/Dialects/Handshake/
-  related: ["repo_d39acaff3af2"]
+  related: ["repo_d39acaff3af2", "information_e340c7a177fe"]
   derived_from: []
   supersedes: []
 ---
@@ -28,6 +28,8 @@ CIRCT 的 Handshake 方言是一种用于描述可停顿数据流电路的中间
 取 `x=4`，每次只有一个调用在图中。用两个 `handshake.cond_br` 分别路由整数 x 和一次进入分支的控制令牌。谓词 p 是可取真或假的一位数据，提供给两项使用时需要分发两份。类型为 `none` 的控制令牌只表示一次事件，不能充当数值 0 或布尔假。有输入和谓词且下游可接收时，每个条件分支把自己的输入交给选中路径；该次调用在另一条路径上不产生令牌。[官方操作定义：cond_br、fork、func](https://circt.llvm.org/docs/Dialects/Handshake/)
 
 真、假两个前驱分别接到 `handshake.control_merge` 的端口 0、1。它接收可用的前驱控制令牌，发出一枚控制令牌，并给出它选中的输入编号。并行的数据通道把 `x+1` 和 `x−1` 的结果分别接到 `handshake.mux` 的数据端口 0、1。mux 需要索引和被指定的数据；未执行那条路径不会提供结果。这里前驱的编号由接线决定，所以“真”得到索引 0。[官方操作定义：control_merge 与 mux](https://circt.llvm.org/docs/Dialects/Handshake/)
+
+![同一个谓词路由入口事件和整数。control_merge 给 mux 提供前驱索引，两个算术节点分别提供端口 0、1 的数据。](@asset/handshake-predecessor/graph.zh.svg)
 
 ![分别递送控制和数据，用同一个 4 比较假前驱和真前驱的索引及结果。](@asset/handshake-predecessor/steps.zh.html?instance=handshake-predecessor)
 
@@ -46,3 +48,5 @@ CIRCT 的 Handshake 方言是一种用于描述可停顿数据流电路的中间
 ## 汇合与等待全部输入有何不同？
 
 两个前驱只会有一个被这次分支激活。若在此处用要求所有输入到齐的 `handshake.join`，另一路缺少令牌，便会一直等。control_merge 在多个输入同时有效时允许选择其中一个；本例中每个调用只有一个有效前驱。具体编译流程怎样从源程序生成这些操作、怎样将通道落到硬件，属于工具的转换过程。[Handshake 的 join 与 control_merge](https://circt.llvm.org/docs/Dialects/Handshake/) · [站内 CIRCT 仓库与工程入口](repo_d39acaff3af2)
+
+[Dynamatic 的条件循环](../information_e340c7a177fe/index.md)沿数据与控制通道追到电路，展示接收端怎样让一次传递停顿。

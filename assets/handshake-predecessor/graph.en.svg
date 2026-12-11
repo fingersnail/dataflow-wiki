@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desc" viewBox="0 0 400 350">
+<title id="desc">The predicate routes both an entry event and an integer. The control merge sends a predecessor index to the mux, and arithmetic results feed its two data ports.</title>
+<style>text{font:15px system-ui,sans-serif;text-anchor:middle;fill:#183846}.label{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}</style>
+<defs><marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#315d6b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M70 60V134" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M128 60V134" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M287 60V89H239V134" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M317 60V90H343V134" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M94 183V215H208V244" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M238 183V244" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M343 183V244" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M277 293V313" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
+<g><rect x="16" y="12" width="158" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="95" y="31">Entry event</text><text x="95" y="48">cond_br(p, none)</text></g>
+<g><rect x="222" y="12" width="162" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="303" y="31">Integer x = 4</text><text x="303" y="48">cond_br(p, x)</text></g>
+<g><rect x="10" y="135" width="174" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="97" y="154">control_merge</text><text x="97" y="171">T = 0, F = 1</text></g>
+<g><rect x="196" y="135" width="86" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="239" y="154">T</text><text x="239" y="171">x + 1</text></g>
+<g><rect x="300" y="135" width="86" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="343" y="154">F</text><text x="343" y="171">x − 1</text></g>
+<g><rect x="194" y="245" width="166" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="277" y="264">mux</text><text x="277" y="281">index, d0, d1</text></g>
+<g><rect x="194" y="314" width="166" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="277" y="333">Result: 5 or 3</text></g>
+<text class="label" x="69" y="98">T</text>
+<text class="label" x="129" y="98">F</text>
+<text class="label" x="140" y="210">index</text>
+<text class="label" x="248" y="218">d0</text>
+<text class="label" x="353" y="218">d1</text>
+</svg>

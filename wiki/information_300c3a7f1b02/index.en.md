@@ -4,17 +4,17 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:16:44Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:16:44Z'
+  updated_at: '2026-12-11T10:40:23Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
 links:
   source:
     - https://circt.llvm.org/docs/Dialects/Handshake/
-  related: ["repo_d39acaff3af2"]
+  related: ["repo_d39acaff3af2", "information_e340c7a177fe"]
   derived_from: []
   supersedes: []
 ---
@@ -28,6 +28,8 @@ CIRCT’s Handshake dialect is an intermediate representation for circuits whose
 Set `x=4` and allow one invocation in the graph at a time. Two `handshake.cond_br` operations route the integer x and an entry control token respectively. The predicate p is a one-bit data value that can be true or false. Its two uses require copies. A control token of type `none` signals an event and carries no numeric or Boolean payload. Given its input, predicate and an accepting destination, each conditional branch passes its input along the selected path. The other path receives no token for this invocation. [Official cond_br, fork and func definitions](https://circt.llvm.org/docs/Dialects/Handshake/)
 
 Wire the true and false predecessor controls to ports 0 and 1 of `handshake.control_merge`. It accepts an available predecessor token and emits a control token plus the index of the selected input. On separate data channels the results of `x+1` and `x−1` connect to ports 0 and 1 of `handshake.mux`. The mux needs the index and its selected data. The untaken path produces no result. The wiring assigns index 0 to the true predecessor here. [Official control_merge and mux definitions](https://circt.llvm.org/docs/Dialects/Handshake/)
+
+![The predicate routes both an entry event and an integer. The control merge sends a predecessor index to the mux, and arithmetic results feed its two data ports.](@asset/handshake-predecessor/graph.en.svg)
 
 ![Deliver control and data separately and compare predecessor indices and results for the same input 4.](@asset/handshake-predecessor/steps.en.html?instance=handshake-predecessor)
 
@@ -46,3 +48,5 @@ The index and output columns record which input was selected and whether a resul
 ## Why would waiting for every predecessor fail?
 
 Only one predecessor is active for this branch decision. A `handshake.join` that waited for all inputs here would wait indefinitely for a token on the other path. A control merge can choose among simultaneously available inputs. In this example each invocation supplies exactly one active predecessor. Translating a source program into these operations and lowering their channels to hardware are separate compiler tasks. [Handshake join and control_merge](https://circt.llvm.org/docs/Dialects/Handshake/) · [CIRCT project and repository](repo_d39acaff3af2)
+
+[Dynamatic's conditional loop](../information_e340c7a177fe/index.en.md) follows the data and control channels to a circuit and shows a transfer delayed by its receiver.
