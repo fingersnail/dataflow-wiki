@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 import psycopg
-from flask import Flask, abort, jsonify, request
+from flask import Flask, abort, jsonify, redirect, request
 from psycopg.rows import dict_row
 from werkzeug.exceptions import HTTPException
 
@@ -33,6 +33,20 @@ def resources():
                   ORDER BY alias) AS aliases
             FROM resource_index_records r WHERE listed ORDER BY resource_type,resource_id""")
         return jsonify(resources=[dict(row["item"], aliases=row["aliases"]) for row in rows])
+
+
+@app.get("/r/<rid>")
+def resource_address(rid):
+    with connect() as conn:
+        refresh(conn)
+        row = conn.execute("""SELECT record_json->'source'->>'adapter' AS adapter
+            FROM resource_index_records WHERE resource_id=%s AND listed""", (rid,)).fetchone()
+    if row is None:
+        abort(404, "unknown_resource")
+    page = "wiki" if row["adapter"] == "knowledge" else "resources"
+    locale = request.args.get("lang", "")
+    query = f"&lang={locale}" if locale in ("zh", "en") else ""
+    return redirect(f"../?page={page}&id={rid}{query}")
 
 
 def article(conn, rid):
