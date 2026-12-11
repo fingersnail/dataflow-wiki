@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petri 网与数据流图</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">只有 p 有标记</h2>
+<svg viewBox="0 0 360 130" role="img" aria-label="标识 1, 0, 0"><defs><marker id="e-0" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-0)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-0)"/><path class="edge" d="M184 67H269" marker-end="url(#e-0)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37">●</text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107"> </text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72"> </text><text x="329" y="54">r</text></svg>
+    <p>q 为空，t 暂不可触发。</p>
+    <nav><a href="#enabled">放入 q</a></nav>
+  </section>
+  <section class="state" id="enabled" aria-labelledby="title-enabled" tabindex="-1">
+    <h2 id="title-enabled">q 也有标记</h2>
+<svg viewBox="0 0 360 130" role="img" aria-label="标识 1, 1, 0"><defs><marker id="e-1" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-1)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-1)"/><path class="edge" d="M184 67H269" marker-end="url(#e-1)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37">●</text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107">●</text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72"> </text><text x="329" y="54">r</text></svg>
+    <p>两枚输入标记仍在原处。使能本身不移动标记。</p>
+    <nav><a href="#fired">触发 t</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="fired" aria-labelledby="title-fired" tabindex="-1">
+    <h2 id="title-fired">触发一次</h2>
+<svg viewBox="0 0 360 130" role="img" aria-label="标识 0, 0, 1"><defs><marker id="e-2" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-2)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-2)"/><path class="edge" d="M184 67H269" marker-end="url(#e-2)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37"> </text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107"> </text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72">●</text><text x="329" y="54">r</text></svg>
+    <p>两个输入各少一枚，r 多一枚。</p>
+    <nav><a href="#refill">补充 p、q</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="refill" aria-labelledby="title-refill" tabindex="-1">
+    <h2 id="title-refill">为第二次补齐输入</h2>
+<svg viewBox="0 0 360 130" role="img" aria-label="标识 1, 1, 1"><defs><marker id="e-3" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-3)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-3)"/><path class="edge" d="M184 67H269" marker-end="url(#e-3)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37">●</text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107">●</text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72">●</text><text x="329" y="54">r</text></svg>
+    <p>环境给 p、q 各补一枚。普通无限容量网允许 t 继续触发。</p>
+    <nav><a href="#again">触发 t</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="again" aria-labelledby="title-again" tabindex="-1">
+    <h2 id="title-again">再触发一次</h2>
+<svg viewBox="0 0 360 130" role="img" aria-label="标识 0, 0, 2"><defs><marker id="e-4" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-4)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-4)"/><path class="edge" d="M184 67H269" marker-end="url(#e-4)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37"> </text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107"> </text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72">●●</text><text x="329" y="54">r</text></svg>
+    <p>r 有两枚标记。按容量为一的数据弧建模时，第二次本应等待。</p>
+    <nav>
+<a href="#start">复位</a></nav>
+  </section>
+</body>
+</html>
