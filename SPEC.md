@@ -2,6 +2,7 @@
 
 ## 开发方式
 
+- [小站开发者工作指南](dataflow-development.md)
 - [数据流小站的规范驱动开发与 SPEC.md 索引](/r/decision_c27e99662ff2)
 - [数据流小站的双工作树与快速短发布](/r/decision_6b85ce398802)
 - [数据流小站源码仓库的工程目录结构](/r/decision_16da098508c1)
