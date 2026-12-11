@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从速率方程到可执行的周期</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>从速率方程到可执行的周期</h2><div id="controls" hidden>
+<label>每次生产<input type="number" id="p" min="1" max="10" value="2" step="1"></label>
+<label>每次消费<input type="number" id="c" min="1" max="10" value="3" step="1"></label>
+<label>槽数<input type="number" id="cap" min="1" max="30" value="4" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="configure">应用参数，清空队列</button>
+<button type="button" data-action="produce">触发生产者</button>
+<button type="button" data-action="consume">触发消费者</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>最小周期 (P,C)</dt><dd id="v-vector"></dd></div>
+<div><dt>队列</dt><dd id="v-q"></dd></div>
+<div><dt>实际次数 (P,C)</dt><dd id="v-counts"></dd></div>
+<div><dt>峰值 / 容量</dt><dd id="v-peak"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>改为生产 4、消费 6，最小次数仍为 (3,2)。容量 8 时按 P P C P C，队长依次 4、8、2、6、0。容量 7 时，第一批 4 枚放入后，既不够读出 6 枚，也没有空间再放入 4 枚。</p></noscript></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From rate equations to an executable period</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>From rate equations to an executable period</h2><div id="controls" hidden>
+<label>Produced per firing<input type="number" id="p" min="1" max="10" value="2" step="1"></label>
+<label>Consumed per firing<input type="number" id="c" min="1" max="10" value="3" step="1"></label>
+<label>Slots<input type="number" id="cap" min="1" max="30" value="4" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="configure">Apply rates and empty FIFO</button>
+<button type="button" data-action="produce">Fire producer</button>
+<button type="button" data-action="consume">Fire consumer</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>Minimum period (P,C)</dt><dd id="v-vector"></dd></div>
+<div><dt>FIFO</dt><dd id="v-q"></dd></div>
+<div><dt>Actual firings (P,C)</dt><dd id="v-counts"></dd></div>
+<div><dt>Peak / capacity</dt><dd id="v-peak"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>Set production to 4 and consumption to 6. The minimum counts remain (3,2). At capacity 8, P P C P C gives occupancies 4,8,2,6,0. At capacity 7 the first four tokens leave too few tokens to read six and too little space to write four.</p></noscript></body></html>
