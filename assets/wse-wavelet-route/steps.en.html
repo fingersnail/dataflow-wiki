@@ -3,27 +3,35 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Wavelets and tasks on the Cerebras WSE</h1><nav aria-label="Select state"><a href="#bind">1 · Bind</a>
-<a href="#send">2 · Send</a>
-<a href="#receive">3 · Arrive</a>
-<a href="#dispatch">4 · Activate</a>
-<a href="#store">5 · Store</a>
-<a href="#east">6 · Forward EAST instead</a></nav>
-<section id="bind" tabindex="-1"><h2>1 · Bind</h2><div class="route"><div><small>Left PE</small><b>RAMP → EAST</b></div>
-<div><small>Right PE</small><b>WEST → RAMP</b></div>
-<div><small>Right variable</small><b>0</b></div></div><p>Routes and binding are installed before injection.</p><a href="#send">Next step →</a></section>
-<section id="send" tabindex="-1"><h2>2 · Send</h2><div class="route"><div><small>Left PE</small><b>42 → EAST</b></div>
-<div><small>Right PE</small><b>WEST</b></div>
-<div><small>Right variable</small><b>0</b></div></div><p>The left engine injects a wavelet into its router.</p><a href="#receive">Next step →</a></section>
-<section id="receive" tabindex="-1"><h2>3 · Arrive</h2><div class="route"><div><small>Left PE</small><b>→</b></div>
-<div><small>Right PE</small><b>WEST → RAMP · 42</b></div>
-<div><small>Right variable</small><b>0</b></div></div><p>Color 0 selects local delivery at the right router.</p><a href="#dispatch">Next step →</a></section>
-<section id="dispatch" tabindex="-1"><h2>4 · Activate</h2><div class="route"><div><small>Left PE</small><b>—</b></div>
-<div><small>Right PE</small><b>Activated, runnable</b></div>
-<div><small>Right variable</small><b>0</b></div></div><p>The local delivery makes the bound handler eligible. The store has yet to execute.</p><a href="#store">Next step →</a></section>
-<section id="store" tabindex="-1"><h2>5 · Store</h2><div class="route"><div><small>Left PE</small><b>—</b></div>
-<div><small>Right PE</small><b>global ← 42</b></div>
-<div><small>Right variable</small><b>42</b></div></div><p>The handler executes its local store.</p><a href="#east">Next step →</a></section>
-<section id="east" tabindex="-1"><h2>6 · Forward EAST instead</h2><div class="route"><div><small>Left PE</small><b>42 →</b></div>
-<div><small>Right PE</small><b>WEST → EAST · 42</b></div>
-<div><small>Right variable</small><b>0</b></div></div><p>Replay arrival of the same 42 at the right router with an east-only route. No local delivery occurs and the local task stays inactive.</p><a href="#bind">Start again</a></section></main></html>
+</style><main><h1>Wavelets and tasks on the Cerebras WSE</h1><p>This is a hand trace for WSE-2. Each run starts with global=0. The left router routes color 0 from RAMP to EAST. The right PE binds main_task with @bind_data_task. The data task starts unblocked. After the right route is selected, the left PE injects one payload, 42.</p>
+<section id="bind" tabindex="-1"><h2>Choose the right route before injection</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#ramp-config">WEST → RAMP</a>
+<a href="#east-config">WEST → EAST</a></section>
+<section id="ramp-config" tabindex="-1"><h2>WEST → RAMP · Route configured</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#send">Inject 42 from the left PE</a></section>
+<section id="send" tabindex="-1"><h2>WEST → RAMP · Send</h2><div class="route"><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#receive">Let 42 reach right WEST</a></section>
+<section id="receive" tabindex="-1"><h2>WEST → RAMP · Arrive at right router</h2><div class="route"><div><small>Payload location</small><b>42 at WEST, destined for RAMP</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#dispatch">Deliver to RAMP and activate the data task</a></section>
+<section id="dispatch" tabindex="-1"><h2>WEST → RAMP · Activate</h2><div class="route"><div><small>Payload location</small><b>42 delivered to right PE via RAMP</b></div>
+<div><small>Bound data task on right PE</small><b>Activated, runnable</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#store">Schedule main_task and execute the assignment</a></section>
+<section id="store" tabindex="-1"><h2>WEST → RAMP · Execute assignment</h2><div class="route"><div><small>Payload location</small><b>main_task argument is 42</b></div>
+<div><small>Bound data task on right PE</small><b>Executed global = wavelet_data</b></div>
+<div><small>global</small><b>42</b></div></div><a href="#bind">Reset and choose a route</a></section>
+<section id="east-config" tabindex="-1"><h2>WEST → EAST · Route configured</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east-send">Inject 42 from the left PE</a></section>
+<section id="east-send" tabindex="-1"><h2>WEST → EAST · Send</h2><div class="route"><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east-receive">Let 42 reach right WEST</a></section>
+<section id="east-receive" tabindex="-1"><h2>WEST → EAST · Arrive at right router</h2><div class="route"><div><small>Payload location</small><b>42 at WEST, destined for EAST</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east">Forward 42 through EAST</a></section>
+<section id="east" tabindex="-1"><h2>WEST → EAST · Forward east</h2><div class="route"><div><small>Payload location</small><b>42 forwarded through EAST, no RAMP delivery</b></div>
+<div><small>Bound data task on right PE</small><b>Inactive</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#bind">Reset and choose a route</a></section></main></html>

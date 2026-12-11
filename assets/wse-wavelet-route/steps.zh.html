@@ -3,27 +3,35 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Cerebras WSE 的 wavelet 与任务</h1><nav aria-label="选择状态"><a href="#bind">1 · 绑定</a>
-<a href="#send">2 · 发送</a>
-<a href="#receive">3 · 到达</a>
-<a href="#dispatch">4 · 激活</a>
-<a href="#store">5 · 执行赋值</a>
-<a href="#east">6 · 改走 EAST</a></nav>
-<section id="bind" tabindex="-1"><h2>1 · 绑定</h2><div class="route"><div><small>左 PE</small><b>RAMP → EAST</b></div>
-<div><small>右 PE</small><b>WEST → RAMP</b></div>
-<div><small>右端变量</small><b>0</b></div></div><p>表项和任务已配置，尚未发送。</p><a href="#send">下一步 →</a></section>
-<section id="send" tabindex="-1"><h2>2 · 发送</h2><div class="route"><div><small>左 PE</small><b>42 → EAST</b></div>
-<div><small>右 PE</small><b>WEST</b></div>
-<div><small>右端变量</small><b>0</b></div></div><p>左端计算引擎交给本地路由器一个载荷。</p><a href="#receive">下一步 →</a></section>
-<section id="receive" tabindex="-1"><h2>3 · 到达</h2><div class="route"><div><small>左 PE</small><b>→</b></div>
-<div><small>右 PE</small><b>WEST → RAMP · 42</b></div>
-<div><small>右端变量</small><b>0</b></div></div><p>右路由器按颜色 0 选择本地端口。</p><a href="#dispatch">下一步 →</a></section>
-<section id="dispatch" tabindex="-1"><h2>4 · 激活</h2><div class="route"><div><small>左 PE</small><b>—</b></div>
-<div><small>右 PE</small><b>已激活，可调度</b></div>
-<div><small>右端变量</small><b>0</b></div></div><p>载荷到达本地，绑定的任务可被选择，赋值尚未执行。</p><a href="#store">下一步 →</a></section>
-<section id="store" tabindex="-1"><h2>5 · 执行赋值</h2><div class="route"><div><small>左 PE</small><b>—</b></div>
-<div><small>右 PE</small><b>global ← 42</b></div>
-<div><small>右端变量</small><b>42</b></div></div><p>接收任务执行本地存储。</p><a href="#east">下一步 →</a></section>
-<section id="east" tabindex="-1"><h2>6 · 改走 EAST</h2><div class="route"><div><small>左 PE</small><b>42 →</b></div>
-<div><small>右 PE</small><b>WEST → EAST · 42</b></div>
-<div><small>右端变量</small><b>0</b></div></div><p>从右端收到同一个 42 的时刻重新选择路由。仅向东转发，右端没有本地投递也没有任务激活。</p><a href="#bind">回到起点</a></section></main></html>
+</style><main><h1>Cerebras WSE 的 wavelet 与任务</h1><p>这是 WSE-2 的组合手推例。每次运行都从 global=0 开始。左端颜色 0 固定从 RAMP 发往 EAST；右 PE 用 @bind_data_task 绑定 main_task，初始未阻塞。选择右端表项后，左端只注入一个载荷 42。</p>
+<section id="bind" tabindex="-1"><h2>注入前选择右端路由</h2><div class="route"><div><small>载荷位置</small><b>尚未注入</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#ramp-config">WEST → RAMP</a>
+<a href="#east-config">WEST → EAST</a></section>
+<section id="ramp-config" tabindex="-1"><h2>WEST → RAMP · 表项已配置</h2><div class="route"><div><small>载荷位置</small><b>尚未注入</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#send">从左 PE 注入 42</a></section>
+<section id="send" tabindex="-1"><h2>WEST → RAMP · 发送</h2><div class="route"><div><small>载荷位置</small><b>42 正从左端 EAST 发往右端 WEST</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#receive">让 42 到达右端 WEST</a></section>
+<section id="receive" tabindex="-1"><h2>WEST → RAMP · 到达右路由器</h2><div class="route"><div><small>载荷位置</small><b>42 已到 WEST，目的端口 RAMP</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#dispatch">向 RAMP 投递并激活数据任务</a></section>
+<section id="dispatch" tabindex="-1"><h2>WEST → RAMP · 激活</h2><div class="route"><div><small>载荷位置</small><b>42 经 RAMP 交给右 PE</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>已激活，可调度</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#store">调度 main_task，执行赋值</a></section>
+<section id="store" tabindex="-1"><h2>WEST → RAMP · 执行赋值</h2><div class="route"><div><small>载荷位置</small><b>main_task 的参数为 42</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>已执行 global = wavelet_data</b></div>
+<div><small>global</small><b>42</b></div></div><a href="#bind">复位，重新选择路由</a></section>
+<section id="east-config" tabindex="-1"><h2>WEST → EAST · 表项已配置</h2><div class="route"><div><small>载荷位置</small><b>尚未注入</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east-send">从左 PE 注入 42</a></section>
+<section id="east-send" tabindex="-1"><h2>WEST → EAST · 发送</h2><div class="route"><div><small>载荷位置</small><b>42 正从左端 EAST 发往右端 WEST</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east-receive">让 42 到达右端 WEST</a></section>
+<section id="east-receive" tabindex="-1"><h2>WEST → EAST · 到达右路由器</h2><div class="route"><div><small>载荷位置</small><b>42 已到 WEST，目的端口 EAST</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#east">从 EAST 转发 42</a></section>
+<section id="east" tabindex="-1"><h2>WEST → EAST · 向东转发</h2><div class="route"><div><small>载荷位置</small><b>42 从 EAST 发出，未送到 RAMP</b></div>
+<div><small>右 PE 上绑定的数据任务</small><b>未激活</b></div>
+<div><small>global</small><b>0</b></div></div><a href="#bind">复位，重新选择路由</a></section></main></html>
