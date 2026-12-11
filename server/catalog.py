@@ -5,9 +5,11 @@ import threading
 from pathlib import Path
 
 import yaml
+from markdown_it import MarkdownIt
 from psycopg.types.json import Jsonb
 
 ROOT = Path(__file__).resolve().parents[1]
+_markdown = MarkdownIt("commonmark")
 _lock = threading.Lock()
 _signature = None
 
@@ -18,10 +20,15 @@ def read_entry(path):
     meta = yaml.safe_load(header)
     if meta["kb_id"] != path.parent.name or meta["type"] != path.parent.name.split("_")[0]:
         raise ValueError(f"Resource ID mismatch in {path}")
-    lines = body.strip().splitlines()
-    title = next(line[2:].strip() for line in lines if line.startswith("# "))
-    summary = next((line.strip() for line in lines if line.strip() and line[0] not in "#![>|"), "")
-    return title, summary[:250], meta
+    tokens = _markdown.parse(body)
+    title = next(tokens[i + 1].content for i, token in enumerate(tokens)
+                 if token.type == "heading_open" and token.tag == "h1")
+    lead = next((tokens[i + 1] for i, token in enumerate(tokens)
+                 if token.type == "paragraph_open"), None)
+    plain = "".join(t.content for t in (lead.children if lead else [])
+                    if t.type in ("text", "code_inline")).strip()
+    summary = re.split(r"(?<=。)|(?<=[.!?])\s+", plain, maxsplit=1)[0]
+    return title, summary if len(summary) <= 240 else summary[:239] + "…", meta
 
 
 def records(root):
