@@ -2,6 +2,9 @@
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoon 与显式令牌存储</title><link rel="stylesheet" href="../../assets/static-article.css"><script type="module" src="../../assets/static-article.js"></script><body class="standalone-article"><nav><a href="index.en.html">English</a></nav><main><h1>Monsoon 与显式令牌存储</h1>
 <p>Monsoon 是 MIT 与 Motorola 研制的数据流多处理机。假设两次调用都在算 <code>左值 − 右值</code>，第一次调用的右值 3 提早到达。机器怎样在另一次调用也开始后找回这个 3？<strong>显式令牌存储</strong>（Explicit Token Store，ETS）给每次调用分配一块工作存储，称为激活帧。编译器为这条减法指定帧内偏移，处理器凭令牌里的帧指针找到这一次减法等待的位置。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2">Papadopoulos 与 Culler，§2</a></p>
 <p>编译器很难预知一次访存或通信要多久，因此也难预知哪一侧的操作数先到。Monsoon 把两项决定分开。编译器提前选好槽的偏移量，运行时在调用开始时分配帧。等令牌真的到达，处理器才根据槽的状态决定这次能不能算。一个调用迟迟等不到数据时，另一个调用的令牌仍可推进。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2">Papadopoulos 和 Culler 对设计动机及 ETS 的说明</a></p>
+<p>P 表示这个槽是否有一个可用操作数。P=1 时可读出保存的值；改为 0 后，即使存储字仍残留原来的位型，下一次匹配也把这个槽看作空。</p>
+<p>算术逻辑单元（ALU）执行减法。新令牌的 PORT 位指定它的值应送入左端还是右端，另一个端口接收槽里读出的旧值。</p><figure><img src="../../assets/monsoon-frames/wiring.zh.svg" alt="沿一次 A 调用追踪新到的 8。槽 103 的旧值从哪个口进入减法器？" style="display:block;width:100%;max-width:32rem;height:auto"><figcaption>沿一次 A 调用追踪新到的 8。槽 103 的旧值从哪个口进入减法器？</figcaption></figure>
+<p> <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5">Monsoon §3.1–3.2, Fig. 2</a></p>
 <h2>同一条指令怎样找到两个槽？</h2>
 <p>设处理单元上的两次调用 A、B 执行同一条减法指令。令牌是携带数值和目的地的一条消息。每枚输入令牌给出值、指令指针 IP、帧指针 FP 和目的输入端口。IP 让处理器取出指令，从中读到偏移 3。A 的 FP 是 100，B 的 FP 是 200，因此本地帧存储的两个有效地址分别为 103 和 203。IP 的最高位编码目的端口 PORT。匹配时，处理器用当前到达令牌的 PORT 把新值接到相应算术输入，把槽中的旧值接到另一输入，即使右端口先收到令牌，运算次序仍然确定。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4">原论文，§3.1</a></p>
 <h2>两个槽都满时可以计算哪一次减法？</h2>
@@ -65,13 +68,13 @@
 <p>读到“送 B 的左输入 20”时，两槽都有数据，但 20 和 3 属于不同调用，各自还缺一个输入。接下来有两条可选路径。若 A 的 8 先到，处理器访问满槽 103，取出 3、将槽标空，把两个值交给算术单元，随后把结果 5 和后继目的地址组成新令牌。若 B 的 7 先到，计算的就是 20 − 7。表中这两行是从同一状态分出的两种选择。</p>
 <h2>谁回收槽，谁回收帧？</h2>
 <p>槽在匹配时就恢复为空，调用的其他指令仍可使用同一帧。编译器生成的图在这次调用的所有帧用途结束后显式释放整帧。若旧令牌还会访问 103 就把基址 100 交给新调用，旧令牌可能读到新调用的值。这就是帧复用必须等待完成的原因。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2">原论文，§2</a></p>
-<h3>作者测量的是哪台机器？</h3>
+<h2>处理单元之间怎样路由结果？</h2><p>多处理机设计通过包交换网络连接处理单元（PE）与 I-structure 模块。后者保存共享结构的数据元素。调用的操作数则等在目标 PE 的本地帧槽中。 <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4">§3</a> · <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5">图 2</a></p><figure><img src="../../assets/monsoon-frames/network-routes.zh.svg" alt="沿 8 找到目标 PE。若同时形成两枚本地结果令牌，分别走哪里？" style="width:100%;max-width:32rem;height:auto"><figcaption>沿 8 找到目标 PE。若同时形成两枚本地结果令牌，分别走哪里？</figcaption></figure><p>两枚令牌可以使用相同的 IP。网络先选目标 PE，目标内再用 FP 和减法的偏移选槽。形成结果令牌时，PE 将目标标记中的 PE 号与本机号比较。远端令牌送入网络。一枚本地令牌可以直接回送取指；若同一条指令形成两枚本地令牌，另一枚就进入系统或用户令牌队列。 <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6">§3.2</a></p><h3>作者测量的是哪台机器？</h3>
 <p>在多处理机设计中，包交换网络把处理单元彼此相连，也把它们接到保存共享数据的 I-structure 存储单元。例子中的 103 和 203 都是目标处理单元的本地帧地址。1990 年论文实际测量的是 MIT 从 1988 年 10 月起运行的一台单处理单元原型机。它尚未接入处理器间网络，也没有独立的 I-structure 存储单元，因此调用的帧和堆中的数据要分用同一块物理存储器。作者写论文时正在同 Motorola 合作开发多处理机原型。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4">体系结构，第 3 节</a> · <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6">实测原型，第 4 节</a></p>
 <p><a href="../../?lang=zh&amp;page=wiki&amp;id=information_685084a79cbf">MIT 机器的关联查找</a>用目的指令与调用上下文搜索等待池。<a href="../../?lang=zh&amp;page=wiki&amp;id=information_bbcd15c0fc5b">曼彻斯特数据流机器</a>展示两组输入交错时，这个池会同时保存几项。在 ETS 中，调用开始时分配的帧已经给出了等待位置。代价是每个活跃调用都要预留帧空间，即使某些槽在大部分时间里为空。</p>
 <h2>显式令牌存储改变了哪项硬件工作？</h2>
 <h3>从指令地址到下一枚令牌</h3>
 <p>同一条减法的两枚输入分别经过流水线。取指阶段按 IP 读指令，地址阶段用 FP 加编译器给的偏移，存在位阶段根据该槽的旧状态决定这次读还是写。空槽接收第一个值后，这一趟就终止；满槽读出旧值后，才需要算术单元和构造结果令牌的阶段。因此一次二元运算占用两次输入处理机会，即使它只产生一个结果。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6">Papadopoulos 与 Culler，§3.2</a></p>
-<p>在本地执行的后继节点可以经回送通路或令牌队列接收结果令牌。在多处理机设计中，发往远端的结果则须经包交换网络。本地帧槽的存在状态只能告诉处理器是否已有操作数在这里等候，远端请求何时会得到答复，还得看实际到达的令牌。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5">原论文，第 3 节与图 2</a></p>
+<p>处理器把减法结果 5 和后继标记组成令牌，标记中带有目标 PE 号。进入本地队列的令牌稍后可被取出，供下一次取指。 <a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6">§3.2</a></p>
 <h3>从一对操作数扩大到四个调用</h3>
 <p>下面只为每个调用画出一个减法槽，所有帧先分配好，最后统一归还。第 i 个调用（从 0 数起）的左值为 8+12i，右值为 3+4i。四个右值先到会占满地址 103、203、303、403；若逐调用配对，同样八枚输入的峰值只有一个满槽。两种次序都必须预留四份帧空间。于是<strong>已经分配的槽数</strong>和<strong>实际存着未配对值的槽数</strong>是两个不同的资源指标。硬件免去了按标签搜索全池的工作，编译器和帧分配器承担了定位及寿命管理。<a href="https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2">原论文，§2</a></p>
 <p>若扣住最后一个左值，其他调用仍可完成，最后一个右值会一直占槽；提前释放该帧会使尚未来到的令牌指向被重用的地址。实验只数令牌事件，不据此推算处理器周期数。</p>

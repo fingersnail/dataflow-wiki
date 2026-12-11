@@ -28,9 +28,17 @@ Monsoon, a dataflow multiprocessor developed by MIT and Motorola, can run two ca
 
 Memory and communication delays make it difficult for a compiler to predict which operand will arrive first. Monsoon divides this problem in two. The compiler selects a slot offset before execution, and the runtime allocates a frame when a call starts. The processor decides whether it can execute the operation only when a token actually arrives at that frame. A delayed call can therefore wait while a token for a different call advances. [Papadopoulos and Culler, motivation and ETS model](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
+P records whether the slot holds a valid operand. With P=1 the stored value can participate in a match. Clearing P makes the slot empty for the next arrival even if the old bit pattern remains in memory.
+
+The arithmetic logic unit (ALU) performs the subtraction. The arriving token’s PORT bit selects the left or right input for its value. The other input takes the value read from the slot.
+
+![Follow 8 through invocation A. Which arithmetic input port receives the old value from slot 103?](@asset/monsoon-frames/wiring.en.svg)
+
+ [Monsoon §3.1–3.2, Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)
+
 ## How does one instruction address two slots?
 
-Calls A and B run the same subtract instruction on one processing element. A token is a message carrying a value and its destination. Each input token supplies a value, an instruction pointer (IP), a frame pointer (FP), and a destination input port. Fetching the instruction at IP gives the processor an offset of 3. With FP equal to 100 for A and 200 for B, the effective local frame-store addresses are 103 and 203. PORT occupies the high bit of IP. During a match it steers the arriving value to the designated ALU input and the stored value to the other input even when the right operand arrives first. [Original paper, §3.1](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4)
+Calls A and B run the same subtract instruction on one processing element. A token is a message carrying a value and its destination. Each input token supplies a value, an instruction pointer (IP), a frame pointer (FP), and a destination input port. Fetching the instruction at IP gives the processor an offset of 3. With FP equal to 100 for A and 200 for B, the effective local frame-store addresses are 103 and 203. PORT occupies the high bit of IP. During a match it steers the arriving value to the designated arithmetic logic unit (ALU) input and the stored value to the other input even when the right operand arrives first. [Original paper, §3.1](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4)
 
 ## Which subtraction can run when both slots are full?
 
@@ -56,6 +64,14 @@ Stop after delivering B’s 20. Both slots contain data, yet neither call has bo
 
 Matching empties the slot while other instructions may still use the frame. The compiler emits an explicit frame release after all uses of that invocation’s frame finish. Reassigning base address 100 while an old token could still access 103 would let that token encounter the new call’s data. [Original paper, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
+## How does a result reach its successor?
+
+The multiprocessor design connects processing elements (PEs) and I-structure modules over a packet network. These modules store elements of shared data structures. An operand waiting for its partner occupies a local frame slot at the destination PE. [§3](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4) · [Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)
+
+![Follow 8 to PE 1. How are two local result tokens handled?](@asset/monsoon-frames/network-routes.en.svg)
+
+Both inputs can name the same SUB instruction. The network selects the destination PE first. Within that PE, FP and the subtraction’s offset select the slot. When forming a result token, the PE compares the PE number in the destination tag with its own. A remote target uses the network. One local token can bypass directly to instruction fetch. If the instruction forms two local tokens, the other enters the system or user token queue. [§3.2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
+
 ### Which machine did the authors measure?
 
 In the multiprocessor design, a packet network connects processing elements to one another and to I-structure memory modules for shared data. Addresses 103 and 203 in the example belong to the target processor’s local frame store. The machine evaluated in the 1990 paper was a single processing element operating at MIT since October 1988. It had neither the interprocessor link nor a separate I-structure module. Frames and heap data therefore competed for space in the same physical memory. The authors were developing multiprocessor prototypes with Motorola when they wrote the paper. [Architecture, §3](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4) · [Prototype, §4](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
@@ -68,7 +84,7 @@ In the multiprocessor design, a packet network connects processing elements to o
 
 Each operand traverses the pipeline separately. Fetch uses IP to retrieve the instruction. Address calculation adds its offset to FP. The presence stage consults the old state to select a read or a write. A first arrival writes an empty slot and its trip ends there. A second arrival reads the waiting value and proceeds to arithmetic and result-token formation. A binary operation thus uses two input processing opportunities even when it emits just one result. [Papadopoulos and Culler, §3.2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
 
-A local successor can receive its result token through recirculation or a token queue. In the multiprocessor design a remote destination receives it over the packet network. The presence state in a local frame slot says whether an operand is waiting there. It gives no indication of when a remote reply will arrive. [Original paper, §3 and Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)
+The processor combines the subtraction result 5 with its successor tag. That tag identifies the destination PE. A queued local token can supply a later instruction fetch. [§3.2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
 
 ### Scaling one operand pair to four calls
 

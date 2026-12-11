@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="0 0 360 365" id="still" role="img" aria-labelledby="title">
+<title id="title">结果令牌的目标是本地还是远端？</title>
+<style>
+text {font:13px system-ui,sans-serif;fill:#20343e} .boundary {fill:#fafafa;stroke:#aab8c1} .group {font-weight:650;fill:#3b5364} .unit {fill:white;stroke:#859aa7} .rider {text-anchor:middle;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:3px} .name,.field {text-anchor:middle} .name {font-weight:650} .field {fill:#364e60} .note {font-size:12px;fill:#385266} .data,.signal {fill:none;stroke-width:1.6} .data {stroke:#21649a} .signal {stroke:#94561b;stroke-dasharray:4 3} .dataDot {fill:#21649a} .signalDot {fill:#94561b} @media(prefers-reduced-motion:reduce){.pulse{display:none}} :root:target .pulse{display:none}
+</style>
+<defs><marker id="data" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#21649a" d="M0 0L8 4L0 8Z"/></marker><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#94561b" d="M0 0L8 4L0 8Z"/></marker></defs>
+<rect x="3" y="3" width="354" height="99" rx="4" class="boundary"/>
+<text x="12" y="21" class="group">多处理机设计 · 包交换网络</text>
+<rect x="3" y="125" width="354" height="235" rx="4" class="boundary"/>
+<text x="12" y="143" class="group">放大 PE 1 · 结果形成与路由</text>
+<path class="data" d="M102,54 L131,54" marker-end="url(#data)"/>
+<path class="data" d="M225,54 L249,54" marker-end="url(#data)"/>
+<path class="data" d="M178,69 L178,150 L81,150 L81,168" marker-end="url(#data)"/>
+<path class="data" d="M163,192 L199,192" marker-end="url(#data)"/>
+<rect x="10" y="38" width="92" height="31" rx="4" class="unit"/>
+<text x="56.0" y="56" class="name">PE 0</text>
+<rect x="132" y="38" width="93" height="31" rx="4" class="unit"/>
+<text x="178.5" y="56" class="name">PE 1</text>
+<rect x="250" y="38" width="96" height="31" rx="4" class="unit"/>
+<text x="298.0" y="56" class="name">I-structure</text>
+<text x="11" y="90" class="note">目标令牌 PE1:(FP=100, IP=SUB.L), 8</text>
+<rect x="11" y="169" width="152" height="48" rx="4" class="unit"/>
+<text x="87.0" y="187" class="name">ETS · 100+3</text>
+<text x="87.0" y="204" class="field">R=3 · P: 1→0</text>
+<rect x="200" y="169" width="145" height="48" rx="4" class="unit"/>
+<text x="272.5" y="187" class="name">ALU</text>
+<text x="272.5" y="204" class="field">8 − 3 = 5</text>
+<path class="data" d="M272 217V236H120V253M272 236H301V253" marker-end="url(#data)"/><rect x="8" y="253" width="219" height="92" class="unit"/><text x="117.5" y="274" class="name">本地 · 目标也是 PE 1</text><text x="117.5" y="295" class="field">一枚可直接回送取指。</text><text x="117.5" y="315" class="field">若形成两枚本地令牌，</text><text x="117.5" y="335" class="field">另一枚入系统或用户队列。</text><rect x="232" y="253" width="122" height="92" class="unit"/><text x="293.0" y="274" class="name">远端 · 其他 PE</text><text x="293.0" y="295" class="field">送往网络</text><text x="293.0" y="315" class="field">按目标投递</text>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">8</text><animateMotion dur="8s" repeatCount="indefinite" path="M102,54 L131,54" keyTimes="0;0.04;0.16;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.04;0.16;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">8</text><animateMotion dur="8s" repeatCount="indefinite" path="M178,69 L178,150 L81,150 L81,168" keyTimes="0;0.17;0.31;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.17;0.31;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">3</text><animateMotion dur="8s" repeatCount="indefinite" path="M163,192 L199,192" keyTimes="0;0.33;0.49;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.33;0.49;1" values="0;1;0;0"/></g>
+
+</svg>
