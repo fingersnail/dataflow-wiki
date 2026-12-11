@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:21:56.913Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T11:40:48.876Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -23,29 +23,42 @@ links:
 
 # Cyclops64、TiNy Threads 与 MAGMA
 
-IBM Cyclops64（C64）把多个简单线程单元和分布式片上 SRAM 集成在一个芯片上。处理单元上的代码顺序执行，程序和运行时可以显式安排把数据搬到哪一级存储、何时启动计算。TiNy Threads（TNT）管理硬件线程资源，MAGMA 在这一基础上描述带数据依赖的工作如何准备、执行和写回。[TNT 原论文，架构图与线程映射](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf)
+IBM Cyclops64（C64）提供执行指令的硬件线程单元。TiNy Threads（TNT）管理软件线程与这些单元的映射。MAGMA（Memory Adaptive Multithreaded Architecture）是程序执行模型，允许程序指定一项工作要等哪些参数，以及输入块应先搬到哪一级存储。求和工作即使拿到了开始信号，也可能仍在等本地数据。[del Cuvillo，博士论文第 5、6 章](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=60)
 
-## 从存储层次到执行位置
+## 一个求和工作怎样占用线程单元？
 
-一个芯片有 80 个处理器，每个有两个线程单元并共享浮点单元。片上 SRAM 提供线程单元可利用的暂存区及全局可寻址区，片上互连和内存控制器通往片外 DRAM。以下教学任务对两个整数求和。为了看出激活条件，另设一个独立的控制依赖。
+假设片外动态随机存储器（DRAM）中有源数组 `[3,5]` 和单独的输出位置 `out`。片上静态随机存储器（SRAM）的一部分用作本地暂存区。本例要求把源数组复制到暂存区，并收到独立的控制信号。搬入完成后，运行时将本地副本的地址填入工作的参数槽。只有参数和控制依赖就绪、要求的数据也已在本地，这项工作才可运行。[del Cuvillo，§6.1.3，块传送与本地指针](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=69)
 
 ```text
-DRAM → 内存控制器 → 片上互连 → SRAM 中的块 → 线程单元
-MAGMA 工作与依赖 → TNT 线程运行时 ─────────────→ 硬件线程上下文
+片外 DRAM 的源数组
+  ↓ 经内存控制器、片上互连搬入
+片上 SRAM 暂存块 → 本地指针 ┐
+独立控制信号 ──────────────┴→ MAGMA 工作可运行
+  ↓ TNT 管理的虚拟线程获得执行位置
+一个 C64 处理器
+  ├ T0：读取本地参数，执行整数加法
+  ├ T1：另一个硬件线程单元
+  └ T0、T1 共享一个浮点单元
 ```
 
-![让输入块与另一项依赖以不同顺序就绪，再派发线程。](@asset/c64-tile-percolation/trace.zh.html?instance=c64-tile-percolation)
+图中的 T0 是为这个例子选取的空闲单元。派发前，求和工作只是在等待执行。派发后，计算线程才在 T0 上沿参数指针读取两个整数。加法产生本地和，随后写出操作把它复制到片外的 `out`。[del Cuvillo，§5.2.2–5.2.3，虚拟线程与调度](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=57)
 
-| 事件 | 片外数组 | 本地暂存 | 线程状态 |
-| --- | --- | --- | --- |
-| 创建汇总工作 | [3,5] | — | 等待 |
-| 先搬入数据 | [3,5] | [3,5] | 等依赖 |
-| 先释放依赖 | [3,5] | — | 等搬入 |
-| 两条件到齐 | [3,5] | [3,5] | 可运行 |
-| 计算后写出 | [3,5] | 3+5=8 | 完成 |
+![改变输入块与控制信号的到达顺序。哪一步占用线程单元，哪一步才写入 out？](@asset/c64-tile-percolation/trace.zh.html?instance=c64-tile-percolation)
 
-## 模型、线程与实验平台
+| 事件 | 片外源 | 本地输入 | 求和工作的状态 | 本地和 | 片外 out |
+| --- | --- | --- | --- | --- | --- |
+| 共同起点 · 创建求和工作 | [3,5] | — | 等块和信号 | — | — |
+| 路径一 · 先搬入块 | [3,5] | [3,5] | 等信号 | — | — |
+| 路径二 · 先送信号 | [3,5] | — | 等本地块 | — | — |
+| 合流 · 补齐另一条件 | [3,5] | [3,5] | 可运行，尚未派发 | — | — |
+| 派发给可用的 T0 | [3,5] | [3,5] | T0 读取 3、5 | — | — |
+| T0 相加 | [3,5] | [3,5] | 本地和已就绪 | 8 | — |
+| 写出到 out | [3,5] | [3,5] | 写出完成 | 8 | 8 |
 
-硬件线程单元提供寄存器及指令执行资源。TNT 的线程虚拟机提供创建、同步和管理执行线程的接口。MAGMA 的工作在所需数据搬入并满足依赖后可激活；运行时可以在启动前准备好参数位置，计算结束后按需要将结果搬出。本例的单个标量结果只是最小情形。
+表中两条路径从同一起点出发，任选其一，再接「合流」行往下读。两路都保留片外源数组。横线表示该位置尚无有效值。
 
-Del Cuvillo 描述了 MAGMA 怎样用多个 C64 线程在计算前搬运数据。上面的步骤用于跟踪依赖，表中没有为它们指定执行时间。[TNT 与 MAGMA](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=13)
+## 两组模拟配置如何区分？
+
+**2005 年 TNT 论文。** del Cuvillo 等在 §2 图 2 描述每片 75 个处理器、每处理器两个线程单元，共 150 个。§5.2 和表 1 给出实验平台，C 和 Fortran 编译器移植自 GCC 3.2.3，生成的程序在 FAST 模拟器上运行。文中的时间数据属于该配置下的模拟估计。[架构与图 2](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf#page=2) · [§5.2 编译器](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf#page=4) · [表 1 模拟参数](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf#page=5)
+
+**del Cuvillo 的博士论文。** §3.3 图 3.3 描述的配置为 80 个处理器，每个有两个线程单元，共 160 个。第 7 章的实验平台使用 Cyclops-64 工具集 2.4、C64 GCC 4.1 和 FAST。应按这套模拟环境解读该章的实验数据。上面的求和示例只跟踪值和执行次序。[图 3.3 芯片结构](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=30) · [第 7 章实验平台，印刷页 85](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=98)
