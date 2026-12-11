@@ -30,7 +30,7 @@ export async function mountWikiTree(rows) {
   map.title = mapName;
   map.setAttribute("aria-label", mapName);
   if (query.get("page") === "explore") map.setAttribute("aria-current", "page");
-  map.append(window.PortalUIPrimitives.createIcon("branch"), el("span", t("地图", "Map")));
+  map.append(window.PortalUIPrimitives.createIcon("branch"), el("span", mapName));
   rail.append(trigger, map);
 
   const panel = el("nav", null, "wikiTree");

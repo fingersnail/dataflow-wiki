@@ -1,86 +1,67 @@
-/* Route colors identify the same family in the overview and its onward readings. */
-.atlas, .atlasContinue {--track:#42344e}
-.atlas [data-route="execution"] {--track:#775184}
-.atlas [data-route="streams"] {--track:#137773}
-.atlas [data-route="programs"] {--track:#4066a2}
-.atlas [data-route="space"] {--track:#a15328}
-.wikiMapLink[aria-current="page"] {background:var(--nav-selected);color:var(--text)}
-.atlas {max-width:1180px;margin:0 auto;padding:clamp(1.25rem,3.2vw,3rem) clamp(1rem,3vw,3rem) 5rem max(78px,4vw);color:var(--text)}
-.atlasHeader {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.9fr);column-gap:3rem;align-items:center;margin-bottom:1.35rem}
-.atlasHeader>a,.atlasBack {color:var(--muted);font-size:.86rem;text-decoration:underline;text-underline-offset:.25em}
-.atlasHeader>a {grid-column:1/-1;justify-self:start;margin-bottom:.6rem}
-.atlasHeader h1 {margin:0;font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.08;letter-spacing:-.057em}
-.atlasLead p {margin:0 0 .45rem;line-height:1.52;color:var(--muted);font-size:.95rem}
-.atlasBegin,.atlasTurn strong {display:inline-flex;align-items:center;gap:.5rem;color:var(--text)}
-.atlasBegin {font-weight:650;font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--border-strong)}
-.atlasBegin svg,.atlasTurn svg,.atlasContinue svg {width:1em;height:1em;flex-shrink:0}
-.atlasDiagram {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(110px,18%) minmax(0,1fr);align-items:center;padding:1.25rem clamp(1rem,3vw,2rem);background:#faf9f6;border-block:1px solid #dcd8d0;scroll-margin-top:5rem}
-.atlasLanes {display:grid;gap:1rem}
-.atlasLane {min-width:0}
-.atlasLane h2 {font-size:.79rem;line-height:1.15;letter-spacing:.015em;font-weight:650;color:var(--track);margin:0 0 .25rem 0}
-.atlasStations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-.atlasStation {display:flex;flex-direction:column;align-items:flex-start;gap:.32rem;justify-self:start;min-width:0;max-width:100%;border-radius:4px;text-decoration:none;color:#28262b;line-height:1.25;font-size:clamp(.82rem,1.2vw,1rem);font-weight:580;position:relative;padding:.2rem .22rem .15rem 0}
-.atlasStation:hover .atlasStationName,.atlasStation:focus-visible .atlasStationName {text-decoration:underline;text-underline-offset:.2em}
-.atlasPin {width:12px;height:12px;margin:1px 0 0 1px;border-radius:50%;background:#faf9f6;border:2px solid var(--track);box-shadow:0 0 0 2px #faf9f6}
-.atlasStation[aria-current] .atlasPin {background:var(--track);outline:1px solid var(--track);outline-offset:3px}
-.atlasStation[aria-current] .atlasStationName {font-weight:750}
-.atlasOrigin {margin-right:1.8rem}
-.atlasOrigin .atlasPin {width:17px;height:17px}
-.atlasTracks {position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;pointer-events:none}
-.atlasTracks path {stroke:var(--track);stroke-width:1.6;fill:none;opacity:.73}
-.atlasDetail {scroll-margin-top:5rem;padding:clamp(1.6rem,3vw,2.8rem) 0 0}
-.atlasCurrent {display:flex;align-items:center;gap:.5rem;color:var(--track);font-size:.84rem;font-weight:650}
-.atlasCurrent::before {content:"";width:1.6em;border-top:3px solid currentColor}
-.atlasStopHeader h2 {margin:.5rem 0 .4rem;font-size:clamp(1.45rem,2.3vw,2rem);letter-spacing:-.035em;line-height:1.25}
-.atlasStopHeader p {margin:0;max-width:74ch;color:var(--muted)}
-.atlasStudy {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);margin:1.65rem 0}
-.atlasStudy h3 {margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);font-size:1.02rem}
-.atlasReadings ol,.atlasReadings ul {margin:0;padding-inline-start:1.7rem}
-.atlasReadings li {padding:.38rem 0 .38rem .22rem}
-.atlasReadings li::marker {font-size:.85rem;color:var(--track);font-weight:700;font-variant-numeric:tabular-nums}
-.atlasReadings li a,.atlasChoices>a:last-child:not(.atlasTurn) {color:var(--text);text-underline-offset:.2em}
-.atlasReadings li a {font-weight:650}
-.atlasReadings li p,.atlasTurn span {margin:.18rem 0 0;line-height:1.45;color:var(--muted);font-size:.92rem}
-.atlasCases {margin-top:.8rem}
-.atlasCases summary {cursor:pointer;color:var(--text);font-weight:600;font-size:.9rem}
-.atlasCases .atlasReadings h3 {display:none}
-.atlasChoices {display:flex;flex-direction:column;align-items:stretch}
-.atlasTurn {display:block;border-inline-start:3px solid var(--track);margin:.4rem 0 .65rem;padding-left:.8rem;text-decoration:none}
-.atlasTurn strong {color:var(--track)}
-.atlasTurn span {display:block}
-.atlasTurn:hover strong {text-decoration:underline}
-.atlasChoices>a:last-child:not(.atlasTurn) {margin-top:.45rem;font-size:.88rem}
-.atlasContinue {margin:2rem 0;padding:1rem 0;border-block:1px solid var(--border);display:grid;gap:.5rem}
+.atlas {
+  max-width:1480px;
+  margin:0 auto;
+  padding:clamp(1.2rem, 3vw, 2.8rem) clamp(1rem, 3.4vw, 4rem) 4rem max(76px, 5vw);
+}
+.atlas h1 {font-size:clamp(1.25rem, 2.1vw, 1.8rem);margin:0 0 1.3rem;letter-spacing:-.035em}
+.atlasIndex {
+  --atlas-ink:#25232b;
+  --atlas-wire:#c5c1c7;
+  --atlas-active:#633458;
+  position:relative;
+  isolation:isolate;
+  color:var(--atlas-ink);
+}
+.atlasLines {position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;overflow:visible}
+.atlasLines path {fill:none;stroke:var(--atlas-wire);stroke-width:1.25;stroke-linejoin:round}
+.atlasLines .atlasAdjacent,.atlasLines .atlasTransfer {stroke:var(--atlas-active);stroke-width:1.65}
+.atlasLines .atlasTransfer {stroke-dasharray:3 4}
+.atlasFoundation,.atlasRoutes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(.8rem,2vw,2rem);padding-inline:20px 0}
+.atlasFoundation {row-gap:1rem;margin-bottom:2.5rem}
+.atlasFoundation .atlasOrigin {grid-column:1/-1}
+.atlasRoutes {padding-left:36px;row-gap:2.5rem}
+.atlasLane {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0}
+.atlasGroup {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.atlasNode {
+  position:relative;display:inline-flex;align-items:baseline;align-self:start;justify-self:start;
+  max-width:100%;gap:.55rem;padding:.4rem 0;
+  color:inherit;text-decoration:none;font-size:.93rem;line-height:1.35;
+  scroll-margin-top:5rem;border-radius:2px;
+}
+.atlasNode>span:last-child {min-width:0;overflow-wrap:anywhere}
+.atlasPin {
+  display:inline-block;flex:0 0 9px;width:9px;height:9px;
+  border:1.4px solid #514d59;border-radius:50%;background:var(--bg,white);
+}
+.atlasNode.atlasHub,.atlasNode.atlasMain {font-weight:630}
+.atlasHub .atlasPin {background:#514d59}
+.atlasOrigin {font-size:1.2rem;font-weight:720}
+.atlasOrigin .atlasPin {background:var(--atlas-active);border-color:var(--atlas-active)}
+.atlasGroup .atlasSide {margin-inline-start:18px;max-width:calc(100% - 18px)}
+.atlasSide {font-weight:400;color:#4e4a53}
+.atlasSide .atlasPin {border-color:#948e99}
+.atlasNode:is(:hover,:focus-visible,[aria-current="location"]) {color:var(--atlas-active);text-decoration:underline;text-underline-offset:3px}
+.atlasNode:is(:hover,:focus-visible,[aria-current="location"]) .atlasPin {background:var(--atlas-active);outline:1px solid var(--atlas-active);outline-offset:2px}
+.atlasContinue {margin:2rem 0;padding:1rem 0;border-block:1px solid var(--border);display:grid;gap:.45rem}
 .atlasContinue a {justify-self:start}
-.atlasContinue a:first-child {display:flex;align-items:center;gap:.5rem;font-weight:650;text-decoration:none}
-@media (max-width:700px) {
-  .atlas {padding:1.15rem .85rem 3.5rem 49px}
-  .atlasHeader {display:block;margin-bottom:1rem}
-  .atlasHeader h1 {margin:.5rem 0 .75rem;font-size:2.1rem}
-  .atlasDiagram {display:block;padding:.85rem .5rem 1rem .65rem}
-  .atlasOrigin {margin-bottom:.85rem;display:inline-flex;flex-direction:row;align-items:center;gap:.6rem}
-  .atlasLanes {padding-left:1.7rem;gap:.95rem}
-  .atlasStations {gap:.45rem}
-  .atlasStation {font-size:.8rem;line-height:1.22}
-  .atlasLane h2 {font-size:.77rem}
-  .atlasStudy {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.atlasContinue a:first-child {font-weight:650}
+.wikiRail .wikiMapLink {flex-direction:column;gap:2px;text-decoration:none;font-size:10px;font-weight:600;line-height:1.1;height:auto;min-height:47px;flex-basis:auto}
+.wikiRail .wikiMapLink span {display:block;padding:0;text-align:center;line-height:1.15}
+:lang(zh-CN) .wikiRail .wikiMapLink span {width:2.15em;word-break:break-all}
+.wikiRail .wikiMapLink {height:54px;min-height:54px;flex:0 0 54px;padding:0}
+.wikiMapLink[aria-current="page"] {background:var(--nav-selected);color:var(--text)}
+@media (min-width:640px) and (max-width:959px) {
+  .atlasFoundation {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .atlasRoutes {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:701px) {
-  .atlasOrigin {justify-self:end;margin-right:clamp(2.3rem,5vw,5rem);flex-direction:column-reverse;align-items:flex-end}
-  .atlasOrigin .atlasStationName {position:absolute;right:0;bottom:100%;min-width:7.8em;text-align:right}
+@media (max-width:639px) {
+  .atlas {padding:1.1rem .85rem 3.5rem 47px}
+  .atlas h1 {margin-bottom:.8rem}
+  .atlasFoundation,.atlasRoutes {grid-template-columns:minmax(0,1fr);row-gap:0}
+  .atlasFoundation {padding-left:14px;margin-bottom:1.7rem}
+  .atlasFoundation .atlasSide {margin-left:18px}
+  .atlasRoutes {padding-left:34px;row-gap:2.1rem}
+  .atlasNode {padding:.52rem 0;font-size:.94rem}
+  .atlasOrigin {font-size:1.13rem}
+  .wikiRail .wikiMapLink:lang(en) span {font-size:9px;letter-spacing:-.03em}
 }
-.atlasTracks .atlasTransfer {stroke-dasharray:3 4;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
-.atlasKey {display:flex;align-items:center;gap:.55em;margin:.5rem 0 0;color:var(--muted);font-size:.8rem}
-.atlasKey::before {content:"";width:1.8em;border-bottom:1.5px dashed currentColor}
-.atlasTransferLabel {font-size:.7rem;color:var(--muted);font-weight:500}
-@media (max-width:700px) {
-  .atlasKey {display:none}
-  .atlasStation {min-height:42px}
-  .atlasOrigin {min-height:30px}
-}
-.atlasKeyBar {display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
-.atlasKeyBar>a {margin:.5rem 0 0 auto;color:var(--text);font-size:.83rem}
-
-.wikiRail .wikiMapLink {flex-direction:column;gap:1px;text-decoration:none;line-height:1.1;font-size:10px;font-weight:600}
-
-.atlasHere {margin-inline-start:.55em;color:var(--track);font-size:.78rem}
