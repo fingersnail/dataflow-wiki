@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:18:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:11:36Z'
+  updated_at: '2026-12-11T12:18:18Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # Determinacy of Dataflow Graphs
 
 With the inputs, initial tokens and observed outputs fixed, **determinacy** asks what result each completed execution produces. In the subtraction below, every order that completes delivers −2. **Liveness** asks whether the required result will eventually be produced. If the scheduler never runs B, the right operand never arrives and S produces no result. S has no output in that execution. When observing a stream, the result includes the order of values on its channel.
+
+## Observations: values, channel histories and side effects
+
+Choose an observation boundary before comparing runs. A port history records values and their order on that port. Two separate ports do not yet define a combined order. Adding a shared log creates an output that records which writer wins. Even with FIFO order on every edge, choosing which edge to read according to arrival timing can change the external stream. [Lee and Parks, §2.2](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=9)
+
+## When equal values conceal a scheduling choice
+
+For input x, A emits x+1 and B emits 2x. Fixed-port subtraction yields 1−x. The merger allows two orders, but an observer can distinguish them only if x+1 differs from 2x. Try 1: both paths emit 2. One indistinguishable pair of runs does not establish determinacy for every input. Running only A while starving the enabled B prevents the subtraction from delivering a value.
+
+![Schedule two producers and compare observations](@asset/determinacy-orders/lab.en.html?instance=determinacy-orders-lab)
+
+Fork 3 and schedule B, A, S. The merged stream is 6, 4 and the difference is −2. Fork 3 again and run A, B, S. The stream is 4, 6 and the difference is still −2. With input 1, both merged streams are 2, 2.
 
 ## Does it matter which side of a subtraction finishes first?
 

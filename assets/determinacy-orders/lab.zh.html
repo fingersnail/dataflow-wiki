@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调度两个生产者，选择观察对象</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>调度两个生产者，选择观察对象</h2><div id="controls" hidden>
+<label>输入<input type="number" id="seed" min="-50" max="50" value="3" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="start">复制当前输入</button>
+<button type="button" data-action="A">执行 A</button>
+<button type="button" data-action="B">执行 B</button>
+<button type="button" data-action="S">执行减法</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>减法端口 L、R</dt><dd id="v-pair"></dd></div>
+<div><dt>减法输出</dt><dd id="v-answer"></dd></div>
+<div><dt>按到达归并的流</dt><dd id="v-log"></dd></div>
+<div><dt>可执行节点</dt><dd id="v-ready"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>输入 3，按 B、A、S 调度，归并输出 6、4，减法得 −2。重新复制 3 后按 A、B、S，归并输出 4、6，减法仍得 −2。输入 1 时，两种归并序列均为 2、2。</p></noscript></body></html>

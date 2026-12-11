@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:18:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:11:36Z'
+  updated_at: '2026-12-11T12:18:18Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # 数据流图的确定性
 
 固定输入、初始令牌和要观察的输出后，**确定性**问的是：无论按哪种合法次序完成计算，得到的结果是否相同？下例里，只要减法 S 完成，结果都是 −2。**活性**问的是：所需结果最终能否产生？如果调度器始终不给 B 执行机会，S 的右输入就一直为空。于是 S 一直没有输出，也就没有另一个减法结果可供比较。若观察的是一条输出流，还要比较这条通道上各值的先后顺序。
+
+## 观察边界：数值、通道历史和副作用
+
+要比较两次运行，先指定观察边界。单个端口上的历史包含数值和它们在该端口的先后；两个独立端口还没有共同的先后记录。把两个写者接入一个可观察的日志，相当于增加了一个会记录竞争结果的输出。即使每条边都遵守先进先出，把哪条边先读留给当前到达时序，也会改变对外行为。[Lee 与 Parks，§2.2](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=9)
+
+## 用相等值检验反例的边界
+
+对输入 x，A 输出 x+1，B 输出 2x，固定端口减法得到 1−x。归并器有两种可能次序，但只有在 x+1 与 2x 不同时，观察者才看得出差别。把输入改为 1，两条路径都给出 2；一次观察不到差别不足以证明对所有输入确定。若只运行 A，一直不选已就绪的 B，则减法不会交付任何数值。
+
+![调度两个生产者，选择观察对象](@asset/determinacy-orders/lab.zh.html?instance=determinacy-orders-lab)
+
+输入 3，按 B、A、S 调度，归并输出 6、4，减法得 −2。重新复制 3 后按 A、B、S，归并输出 4、6，减法仍得 −2。输入 1 时，两种归并序列均为 2、2。
 
 ## 先完成哪一边会改变减法吗？
 
