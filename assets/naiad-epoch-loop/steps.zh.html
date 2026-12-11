@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naiad 与及时数据流</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>Naiad 与及时数据流</h1><nav aria-label="选择状态"><a href="#input">1 · 首次输入</a>
+<a href="#feedback">2 · 反馈在途</a>
+<a href="#exit">3 · 退出循环</a></nav>
+<section id="input" tabindex="-1"><h2>1 · 首次输入</h2><div class="route"><div><small>图中位置</small><b>v</b></div>
+<div><small>在途时间</small><b>(0,0)</b></div>
+<div><small>可完成的时间</small><b>—</b></div></div><p>顶点处理初始记录，仍可产生反馈。</p><a href="#feedback">下一步 →</a></section>
+<section id="feedback" tabindex="-1"><h2>2 · 反馈在途</h2><div class="route"><div><small>图中位置</small><b>v → v</b></div>
+<div><small>在途时间</small><b>(0,1)</b></div>
+<div><small>可完成的时间</small><b>(0,0)</b></div></div><p>旧轮次已排尽，但下一轮仍有一条记录。</p><a href="#exit">下一步 →</a></section>
+<section id="exit" tabindex="-1"><h2>3 · 退出循环</h2><div class="route"><div><small>图中位置</small><b>v → exit</b></div>
+<div><small>在途时间</small><b>—</b></div>
+<div><small>可完成的时间</small><b>(0,0), (0,1)</b></div></div><p>下一轮记录已处理，无更多循环内消息或待办。</p><a href="#input">回到起点</a></section></main></html>
