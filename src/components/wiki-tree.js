@@ -16,8 +16,10 @@ export async function mountWikiTree(rows) {
   const entries = rows.filter(isWiki);
   const name = t("Wiki 目录", "Wiki contents");
   const rail = el("aside", null, "portalActivityRail wikiRail");
-  const trigger = el("button", null, "portalActivityRailView");
-  trigger.type = "button";
+  const trigger = link("", pageUrl("wiki"));
+  trigger.className = "portalActivityRailView";
+  if (query.get("page") === "wiki" && !query.has("id")) trigger.setAttribute("aria-current", "page");
+  trigger.setAttribute("aria-keyshortcuts", "ArrowDown");
   trigger.title = name;
   trigger.setAttribute("aria-label", name);
   trigger.setAttribute("aria-controls", "wiki-tree");
@@ -30,7 +32,7 @@ export async function mountWikiTree(rows) {
   map.title = mapName;
   map.setAttribute("aria-label", mapName);
   if (query.get("page") === "explore") map.setAttribute("aria-current", "page");
-  map.append(window.PortalUIPrimitives.createIcon("branch"), el("span", mapName));
+  map.append(window.PortalUIPrimitives.createIcon("branch"));
   rail.append(trigger, map);
 
   const panel = el("nav", null, "wikiTree");
@@ -110,7 +112,13 @@ export async function mountWikiTree(rows) {
     trigger.setAttribute("aria-expanded", "false");
   }
   const hover = window.PortalUIPrimitives.bindMenuPreview(trigger, panel, show, hide);
-  trigger.onclick = hover.toggle;
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      hover.reset();
+      show();
+    }
+  });
   dismiss.onclick = hide;
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !panel.hidden && !document.querySelector("dialog[open]")) { hide(); hover.reset(); }

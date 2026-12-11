@@ -45,7 +45,20 @@ async function check(origin) {
       await node.focus(); await page.keyboard.press("Enter");
       await page.locator(".reader h1").waitFor();
       assert.equal(new URL(page.url()).searchParams.get("id"),sample);
-      await page.goBack();
+      const book = page.getByRole("link",{name:lang === "en" ? "Wiki contents" : "Wiki 目录",exact:true});
+      const map = page.getByRole("link",{name:lang === "en" ? "Explore map" : "探索地图",exact:true});
+      await book.click();
+      await page.locator(".boardGroups").waitFor();
+      assert.equal(await book.getAttribute("aria-current"),"page");
+      assert.equal(new URL(page.url()).searchParams.get("lang"),lang);
+      assert.equal(new URL(page.url()).searchParams.has("id"),false);
+      assert.equal(await map.innerText(),"");
+      await map.click();
+      await index.waitFor();
+      await book.focus();
+      await page.keyboard.press("Enter");
+      await page.locator(".boardGroups").waitFor();
+      await map.click();
       await node.waitFor({state:"attached"});
     }
     await page.goto(origin+"?page=explore&lang=en&stop=reuse#reading-stop");

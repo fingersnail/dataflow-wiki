@@ -117,9 +117,9 @@ async function check() {
     assert.equal(await page.getByText("GitHub").getAttribute("href"),"https://github.com/llvm/circt");
     await page.getByRole("link",{name:"Wiki",exact:true}).click();
     await page.getByRole("heading",{name:"Mechanisms"}).waitFor();
-    const contents = page.getByRole("button",{name:"Wiki contents",exact:true});
+    const contents = page.getByRole("link",{name:"Wiki contents",exact:true});
     await contents.focus();
-    await page.keyboard.press("Enter");
+    await page.keyboard.press("ArrowDown");
     const tree = page.getByRole("navigation",{name:"Wiki contents"});
     await tree.getByRole("searchbox").fill("DFG");
     await tree.getByRole("link").first().waitFor();

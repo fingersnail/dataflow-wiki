@@ -128,6 +128,8 @@ body:has(.wikiRail) .reader {padding-inline-start:max(70px,4vw)}
 .cardPreview svg {width:15px;height:15px}
 .card .preview {margin:2px 0;min-height:3.1em}
 .wikiRail.portalActivityRail {position:fixed;top:var(--wiki-tree-top);bottom:10px;left:12px;width:48px;padding:6px 3px;z-index:5}
+.wikiRail a {text-decoration:none}
+.wikiRail a[aria-current="page"] {background:var(--nav-selected)}
 .wikiTree {position:fixed;z-index:8;inset:var(--wiki-tree-top) auto 10px 70px;width:min(305px,calc(100vw - 84px));padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;border:1px solid var(--lg-frame-border);border-radius:var(--radius);background:var(--lg-surface-panel-glass),var(--header-bg);box-shadow:var(--liquid-glass-edge),var(--shadow);backdrop-filter:var(--lg-blur-panel-glass)}
 .treeHeading {display:flex;align-items:center;justify-content:space-between}
 .treeHeading h2 {margin:0;font:700 14px/1.3 var(--portal-font)}

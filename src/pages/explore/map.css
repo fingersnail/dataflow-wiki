@@ -45,11 +45,6 @@
 .atlasContinue {margin:2rem 0;padding:1rem 0;border-block:1px solid var(--border);display:grid;gap:.45rem}
 .atlasContinue a {justify-self:start}
 .atlasContinue a:first-child {font-weight:650}
-.wikiRail .wikiMapLink {flex-direction:column;gap:2px;text-decoration:none;font-size:10px;font-weight:600;line-height:1.1;height:auto;min-height:47px;flex-basis:auto}
-.wikiRail .wikiMapLink span {display:block;padding:0;text-align:center;line-height:1.15}
-:lang(zh-CN) .wikiRail .wikiMapLink span {width:2.15em;word-break:break-all}
-.wikiRail .wikiMapLink {height:54px;min-height:54px;flex:0 0 54px;padding:0}
-.wikiMapLink[aria-current="page"] {background:var(--nav-selected);color:var(--text)}
 @media (min-width:640px) and (max-width:959px) {
   .atlasFoundation {grid-template-columns:repeat(3,minmax(0,1fr))}
   .atlasRoutes {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -63,5 +58,4 @@
   .atlasRoutes {padding-left:34px;row-gap:2.1rem}
   .atlasNode {padding:.52rem 0;font-size:.94rem}
   .atlasOrigin {font-size:1.13rem}
-  .wikiRail .wikiMapLink:lang(en) span {font-size:9px;letter-spacing:-.03em}
 }
