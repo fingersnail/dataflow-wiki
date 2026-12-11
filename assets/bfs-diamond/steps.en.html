@@ -3,23 +3,61 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Parallel BFS and betweenness centrality</h1><nav aria-label="Select state"><a href="#root">1 · Source</a>
-<a href="#first">2 · a arrives</a>
-<a href="#second">3 · b arrives</a>
-<a href="#back">4 · Back-propagate</a></nav>
-<section id="root" tabindex="-1"><h2>1 · Source</h2><div class="route"><div><small>Expanding</small><b>s</b></div>
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.diamond{font:600 1rem/1.12 monospace;margin:.4rem 0;color:#466364}.diamond strong{background:#d0eadd;color:#083c30}.frontier{margin:.2rem 0}
+</style><main><h1>Parallel BFS and betweenness centrality</h1><nav aria-label="Select step"><a href="#root">1 · After expanding s</a> <a href="#first">2 · A discovers t</a> <a href="#wait">3 · B retries</a> <a href="#second">4 · B adds predecessor</a> <a href="#back">5 · Reverse pass</a></nav>
+<p>δ denotes dependency for the current source s.</p><section id="root" tabindex="-1"><h2>1 · After expanding s</h2><pre class="diamond" role="img" aria-label="Directed diamond from s through a or b to t">    a
+  ↗   ↘
+s       t
+  ↘   ↗
+    b</pre><p class="frontier">Frontier {a,b}</p><div class="route">
+<div><small>Lock on t and updater</small><b>Free</b></div>
+<div><small>d[t]</small><b>−1</b></div>
+<div><small>Next queue</small><b>[]</b></div>
 <div><small>P[t]</small><b>∅</b></div>
 <div><small>σ[t]</small><b>0</b></div>
-<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>s discovers a and b at the same level.</p><a href="#first">Next step →</a></section>
-<section id="first" tabindex="-1"><h2>2 · a arrives</h2><div class="route"><div><small>Expanding</small><b>a,b</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>Both a and b are one edge from s, each with one shortest path.</p><a href="#first">Next step →</a></section>
+<section id="first" tabindex="-1"><h2>2 · A discovers t</h2><pre class="diamond" role="img" aria-label="Directed diamond from s through a or b to t">    <strong>a</strong>
+  ↗   <strong>↘</strong>
+s       t
+  ↘   ↗
+    b</pre><p class="frontier">Frontier {a,b}</p><div class="route">
+<div><small>Lock on t and updater</small><b>A holds and updates</b></div>
+<div><small>d[t]</small><b>2</b></div>
+<div><small>Next queue</small><b>[t]</b></div>
 <div><small>P[t]</small><b>{a}</b></div>
 <div><small>σ[t]</small><b>1</b></div>
-<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>Lock t and enqueue it on first discovery.</p><a href="#second">Next step →</a></section>
-<section id="second" tabindex="-1"><h2>3 · b arrives</h2><div class="route"><div><small>Expanding</small><b>a,b</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>A finds d[t]=−1, sets the distance to 2, enqueues t for the next level and records the path via a.</p><a href="#wait">Next step →</a></section>
+<section id="wait" tabindex="-1"><h2>3 · B retries</h2><pre class="diamond" role="img" aria-label="Directed diamond from s through a or b to t">    <strong>a</strong>
+  ↗   <strong>↘</strong>
+s       t
+  ↘   ↗
+    b</pre><p class="frontier">Frontier {a,b}</p><div class="route">
+<div><small>Lock on t and updater</small><b>A holds, B waits</b></div>
+<div><small>d[t]</small><b>2</b></div>
+<div><small>Next queue</small><b>[t]</b></div>
+<div><small>P[t]</small><b>{a}</b></div>
+<div><small>σ[t]</small><b>1</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>B sees an equal-distance visit and retries the lock. A still holds it, so B makes no write.</p><a href="#second">Next step →</a></section>
+<section id="second" tabindex="-1"><h2>4 · B adds predecessor</h2><pre class="diamond" role="img" aria-label="Directed diamond from s through a or b to t">    a
+  ↗   ↘
+s       t
+  ↘   <strong>↗</strong>
+    <strong>b</strong></pre><p class="frontier">Frontier {a,b}</p><div class="route">
+<div><small>Lock on t and updater</small><b>A released, B holds and updates</b></div>
+<div><small>d[t]</small><b>2</b></div>
+<div><small>Next queue</small><b>[t]</b></div>
 <div><small>P[t]</small><b>{a,b}</b></div>
 <div><small>σ[t]</small><b>2</b></div>
-<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>Add the equal-distance predecessor with no second enqueue.</p><a href="#back">Next step →</a></section>
-<section id="back" tabindex="-1"><h2>4 · Back-propagate</h2><div class="route"><div><small>Expanding</small><b>t → a,b</b></div>
+<div><small>δ[a], δ[b]</small><b>0, 0</b></div></div><p>B acquires the same lock, adds σ[b]=1 to σ[t], records b and then releases the lock.</p><a href="#back">Next step →</a></section>
+<section id="back" tabindex="-1"><h2>5 · Reverse pass</h2><pre class="diamond" role="img" aria-label="Directed diamond from s through a or b to t">    a
+  ↗   ↘
+s       t
+  ↘   ↗
+    b</pre><p class="frontier">Reverse t → {a,b}</p><div class="route">
+<div><small>Lock on t and updater</small><b>Released</b></div>
+<div><small>d[t]</small><b>2</b></div>
+<div><small>Next queue</small><b>[]</b></div>
 <div><small>P[t]</small><b>{a,b}</b></div>
 <div><small>σ[t]</small><b>2</b></div>
-<div><small>δ[a], δ[b]</small><b>½, ½</b></div></div><p>Two shortest paths split one dependency equally.</p><a href="#root">Start again</a></section></main></html>
+<div><small>δ[a], δ[b]</small><b>½, ½</b></div></div><p>The forward search has dequeued t and finished. In reverse distance order, t passes half the credit for this endpoint pair to each predecessor.</p><a href="#root">Start again</a></section>
+</main></html>
