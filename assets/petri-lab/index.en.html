@@ -1,26 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="dataflow-figure-height" content="560">
-<title>Can both jobs run at once?</title><link rel="stylesheet" href="lab.css">
+<meta name="dataflow-figure-height" content="560"><title>Can two tasks run at once?</title><link rel="stylesheet" href="lab.css">
 <script defer src="../../src/components/portal/vendor/d3/d3.min.js"></script><script defer src="lab.js"></script></head>
-<body>
-<header><h1>Can both jobs run at once?</h1><nav aria-label="Resource rule"><a href="#independent" data-mode="independent">Independent</a><a href="#shared" data-mode="shared">Shared permits</a><a href="#leak" data-mode="leak">Lost permits</a></nav></header>
-<main id="lab" hidden>
-<div class="settings"><p id="prompt"></p>
-<label id="budget" hidden>Initial permits<select id="capacity"><option>1</option><option selected>2</option><option>3</option></select></label></div>
-<div class="views">
-<section class="net" aria-labelledby="netLabel"><h2 id="netLabel">Petri net</h2>
-<svg id="network" viewBox="0 0 476 207" role="img" aria-labelledby="netLabel netDesc"><desc id="netDesc"></desc></svg>
-<div class="actions" aria-label="Try a transition"></div>
+<body><header><h1>Can two tasks run at once?</h1><nav aria-label="Choose a rule"><a href="#independent" data-mode="independent">Independent tasks</a><a href="#shared" data-mode="shared">Shared slots</a><a href="#leak" data-mode="leak">Slots lost</a></nav></header>
+<main id="lab" hidden><div class="settings"><p id="prompt"></p>
+<label id="budget" hidden>Total slots <select id="capacity"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div class="views"><section class="net" aria-label="Tasks and slots">
+<svg id="network" viewBox="0 0 476 207" role="img" aria-label="Tasks and slots" aria-describedby="netDesc"><desc id="netDesc"></desc></svg>
+<div class="actions" role="group" aria-label="Choose a task action"></div>
 <p class="notice" id="notice" role="status"></p></section>
-<section class="reach" aria-labelledby="reachLabel"><div class="heading"><h2 id="reachLabel">Reachable markings</h2><span id="count"></span></div>
-<svg id="space" viewBox="0 0 280 174" role="group" aria-labelledby="reachLabel reachDesc"><desc id="reachDesc"></desc></svg>
-<p class="key">Dark ring: current marking. Blue: path taken. Cross: unreachable.</p>
-<p class="probe"><span id="probeText"></span> <button type="button" id="loadPath" hidden>Follow this path</button></p>
-</section></div>
-<div class="trace"><h2>Firing sequence</h2><output id="trace"></output><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button></div>
-<details open><summary>Token accounting</summary><div class="math"><p id="equation"></p><p id="conservation"></p></div></details>
-</main>
-<div id="fallback"><p>A+ and B+ start a job; A− and B− finish it. F counts the permits still available.</p><section id="independent"><h3>Independent jobs</h3><p>B can still start after A starts. Both orders A+, B+ and B+, A+ reach the marking where both jobs run. Each job can be ready, running or done. All nine combinations are reachable.</p></section><section id="shared"><h3>Shared permits</h3><p>There are two permits. Starting A consumes two, starting B consumes one. A+ takes F from 2 to 0, so B+ lacks one permit. A− restores both permits. B+ can now take F from 2 to 1. Both running is unreachable. The other eight combinations are reachable. Vary the pool size: F=1, 2 and 3 give 3, 8 and 9 reachable markings. A never starts with one permit; both jobs can run with three.</p></section><section id="leak"><h3>Lost permits</h3><p>Remove the output arc from A− to F. After A+, A−, A is done, B is ready and F=0. No transition is enabled. From the same initial marking, the order B+, B−, A+, A− completes both jobs but leaves F=0. The two paths are executions of the same net.</p><table><caption>Two paths from the same initial marking</caption><thead><tr><th scope="col">Firing sequence</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Free permits F</th></tr></thead><tbody><tr><td>A+ → A−</td><td>done</td><td>ready</td><td>0</td></tr><tr><td>B+ → B−</td><td>ready</td><td>done</td><td>2</td></tr><tr><td>B+ → B− → A+ → A−</td><td>done</td><td>done</td><td>0</td></tr></tbody></table></section></div>
-</body></html>
+<section class="reach" aria-labelledby="reachLabel"><div class="heading"><h2 id="reachLabel">Which states can you reach?</h2><span id="count"></span></div>
+<svg id="space" viewBox="0 0 280 166" role="group" aria-labelledby="reachLabel reachDesc"><desc id="reachDesc"></desc></svg>
+<p class="key">The solid dot is your position. Select a point to find a route. A cross marks a state you cannot reach.</p>
+<p class="probe"><span id="probeText"></span> <button type="button" id="loadPath" hidden>Take this route</button></p></section></div>
+<div class="trace"><h2>Your path</h2><output id="trace"></output><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button></div>
+<details><summary>Inspect the token counts</summary><div class="math"><p id="equation"></p><p id="conservation"></p></div></details>
+</main><div id="fallback"><section id="independent"><h2>Independent tasks</h2><p>Starting A then B, or B then A, leaves both running. Each task can be ready, running or finished. All nine combinations are reachable.</p></section><section id="shared"><h2>Shared slots</h2><p>With two slots, starting A takes both. B waits for A to finish. Give them three slots and both can run. With one, two and three slots, the tasks can reach three, eight and nine combinations respectively.</p></section><section id="leak"><h2>Slots lost</h2><p>Start and finish A first and the two slots disappear. B has not started and the system is deadlocked. Start and finish B first instead: B returns its slot, and A can then start and finish. Both tasks finish on this path.</p></section></div></body></html>
