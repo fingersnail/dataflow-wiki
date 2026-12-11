@@ -31,7 +31,8 @@
     <h2 id="title-refill">为第二次补齐输入</h2>
 <svg viewBox="0 0 360 130" role="img" aria-label="标识 1, 1, 1"><defs><marker id="e-3" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#345e52"/></marker></defs><path class="edge" d="M75 37L165 65" marker-end="url(#e-3)"/><path class="edge" d="M75 96L165 70" marker-end="url(#e-3)"/><path class="edge" d="M184 67H269" marker-end="url(#e-3)"/><rect x="169" y="43" width="12" height="50" style="fill:#37695b"/><text x="176" y="120">t</text><circle cx="53" cy="32" r="22" fill="white" stroke="#467967"/><text x="53" y="37">●</text><text x="88" y="19">p</text><circle cx="53" cy="102" r="22" fill="white" stroke="#467967"/><text x="53" y="107">●</text><text x="88" y="89">q</text><circle cx="294" cy="67" r="22" fill="white" stroke="#467967"/><text x="294" y="72">●</text><text x="329" y="54">r</text></svg>
     <p>环境给 p、q 各补一枚。普通无限容量网允许 t 继续触发。</p>
-    <nav><a href="#again">触发 t</a>
+    <nav><a href="#again">r 容量无限：触发 t</a>
+<a href="#slot-full">对照 r 容量为一</a>
 <a href="#start">复位</a></nav>
   </section>
   <section class="state" id="again" aria-labelledby="title-again" tabindex="-1">
@@ -40,6 +41,66 @@
     <p>r 有两枚标记。按容量为一的数据弧建模时，第二次本应等待。</p>
     <nav>
 <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="slot-full" aria-labelledby="title-slot-full" tabindex="-1">
+    <h2 id="title-slot-full">单槽已满，t 等待</h2>
+    <svg viewBox="0 0 350 225" role="img" aria-label="单槽网 (p,q,r,f) = (1,1,1,0)">
+      <defs><marker id="edge-slot-full" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#345e52"/></marker></defs>
+      <g class="arcs" fill="none" stroke="#345e52" stroke-width="2" marker-end="url(#edge-slot-full)">
+        <path d="M65 52L142 67"/><path d="M64 110L142 83"/>
+        <path d="M117 168L146 99"/><path d="M157 73L254 63"/>
+        <path d="M277 84V160"/><path d="M270 171L134 189"/>
+      </g>
+      <rect x="144" y="49" width="12" height="50" style="fill:#37695b"/><text x="149" y="39">t</text>
+      <rect x="257" y="161" width="40" height="10" style="fill:#37695b"/><text x="277" y="199">c（消费）</text>
+      <g><circle cx="43" cy="51" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="43" cy="51" r="6" fill="#143e4b"/><text x="19" y="36">p</text></g>
+      <g><circle cx="43" cy="113" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="43" cy="113" r="6" fill="#143e4b"/><text x="19" y="98">q</text></g>
+      <g><circle cx="277" cy="62" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="277" cy="62" r="6" fill="#143e4b"/><text x="253" y="47">r</text></g>
+      <g><circle cx="111" cy="190" r="21" fill="white" stroke="#467967" stroke-width="2"/><text x="87" y="175">f</text></g>
+    </svg>
+    <p><strong>(p, q, r, f) = (1, 1, 1, 0)</strong> · r + f = 1 + 0 = 1</p>
+    <p>p、q 各有一枚。r 已满，f 没有标记，t 未使能；两个输入留在原处。</p>
+    <nav><a href="#slot-free">触发消费变迁 c</a> <a href="#refill">比较两种容量</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="slot-free" aria-labelledby="title-slot-free" tabindex="-1">
+    <h2 id="title-slot-free">消费完成，t 已使能</h2>
+    <svg viewBox="0 0 350 225" role="img" aria-label="单槽网 (p,q,r,f) = (1,1,0,1)">
+      <defs><marker id="edge-slot-free" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#345e52"/></marker></defs>
+      <g class="arcs" fill="none" stroke="#345e52" stroke-width="2" marker-end="url(#edge-slot-free)">
+        <path d="M65 52L142 67"/><path d="M64 110L142 83"/>
+        <path d="M117 168L146 99"/><path d="M157 73L254 63"/>
+        <path d="M277 84V160"/><path d="M270 171L134 189"/>
+      </g>
+      <rect x="144" y="49" width="12" height="50" style="fill:#37695b"/><text x="149" y="39">t</text>
+      <rect x="257" y="161" width="40" height="10" style="fill:#37695b"/><text x="277" y="199">c（消费）</text>
+      <g><circle cx="43" cy="51" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="43" cy="51" r="6" fill="#143e4b"/><text x="19" y="36">p</text></g>
+      <g><circle cx="43" cy="113" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="43" cy="113" r="6" fill="#143e4b"/><text x="19" y="98">q</text></g>
+      <g><circle cx="277" cy="62" r="21" fill="white" stroke="#467967" stroke-width="2"/><text x="253" y="47">r</text></g>
+      <g><circle cx="111" cy="190" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="111" cy="190" r="6" fill="#143e4b"/><text x="87" y="175">f</text></g>
+    </svg>
+    <p><strong>(p, q, r, f) = (1, 1, 0, 1)</strong> · r + f = 0 + 1 = 1</p>
+    <p>c 从 r 取走一枚，向 f 归还一枚。p、q 的标记仍在，t 可以触发。</p>
+    <nav><a href="#slot-fired">触发生产变迁 t</a> <a href="#refill">比较两种容量</a> <a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="slot-fired" aria-labelledby="title-slot-fired" tabindex="-1">
+    <h2 id="title-slot-fired">t 已触发，单槽再次占用</h2>
+    <svg viewBox="0 0 350 225" role="img" aria-label="单槽网 (p,q,r,f) = (0,0,1,0)">
+      <defs><marker id="edge-slot-fired" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#345e52"/></marker></defs>
+      <g class="arcs" fill="none" stroke="#345e52" stroke-width="2" marker-end="url(#edge-slot-fired)">
+        <path d="M65 52L142 67"/><path d="M64 110L142 83"/>
+        <path d="M117 168L146 99"/><path d="M157 73L254 63"/>
+        <path d="M277 84V160"/><path d="M270 171L134 189"/>
+      </g>
+      <rect x="144" y="49" width="12" height="50" style="fill:#37695b"/><text x="149" y="39">t</text>
+      <rect x="257" y="161" width="40" height="10" style="fill:#37695b"/><text x="277" y="199">c（消费）</text>
+      <g><circle cx="43" cy="51" r="21" fill="white" stroke="#467967" stroke-width="2"/><text x="19" y="36">p</text></g>
+      <g><circle cx="43" cy="113" r="21" fill="white" stroke="#467967" stroke-width="2"/><text x="19" y="98">q</text></g>
+      <g><circle cx="277" cy="62" r="21" fill="white" stroke="#467967" stroke-width="2"/><circle cx="277" cy="62" r="6" fill="#143e4b"/><text x="253" y="47">r</text></g>
+      <g><circle cx="111" cy="190" r="21" fill="white" stroke="#467967" stroke-width="2"/><text x="87" y="175">f</text></g>
+    </svg>
+    <p><strong>(p, q, r, f) = (0, 0, 1, 0)</strong> · r + f = 1 + 0 = 1</p>
+    <p>t 从 p、q、f 各取一枚，向 r 放入一枚。新结果占据唯一的槽。</p>
+    <nav><a href="#refill">比较两种容量</a> <a href="#start">复位</a></nav>
   </section>
 </body>
 </html>
