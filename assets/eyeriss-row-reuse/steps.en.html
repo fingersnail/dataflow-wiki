@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eyeriss and row-stationary dataflow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>Eyeriss and row-stationary dataflow</h1><nav aria-label="Select state"><a href="#row">1 · Row stationary</a>
+<a href="#weight">2 · Weight stationary</a>
+<a href="#output">3 · Output stationary</a></nav>
+<section id="row" tabindex="-1"><h2>1 · Row stationary</h2><div class="route"><div><small>Weight deliveries</small><b>2</b></div>
+<div><small>Activation deliveries</small><b>3</b></div>
+<div><small>Inter-PE partial sums</small><b>0</b></div></div><p>PE0 keeps [2,3]. The window slides [1,2] → [2,4] with the middle 2 retained.</p><a href="#weight">Next step →</a></section>
+<section id="weight" tabindex="-1"><h2>2 · Weight stationary</h2><div class="route"><div><small>Weight deliveries</small><b>2</b></div>
+<div><small>Activation deliveries</small><b>4</b></div>
+<div><small>Inter-PE partial sums</small><b>2</b></div></div><p>PE0 keeps 2 and PE1 keeps 3. Partial sums 2 and 4 cross PE0 → PE1.</p><a href="#output">Next step →</a></section>
+<section id="output" tabindex="-1"><h2>3 · Output stationary</h2><div class="route"><div><small>Weight deliveries</small><b>4</b></div>
+<div><small>Activation deliveries</small><b>4</b></div>
+<div><small>Inter-PE partial sums</small><b>0</b></div></div><p>PE0 accumulates 8 and PE1 accumulates 16. Each needs the full weight row.</p><a href="#row">Start again</a></section></main></html>
