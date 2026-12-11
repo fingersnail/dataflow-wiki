@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architecture and systems
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:12:21Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:27:43Z'
+  updated_at: '2026-12-11T12:21:20Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -52,3 +52,24 @@ The figure combines these mechanisms in a hand trace. Keep the two-PE color-0 ro
 | Forward EAST instead | 42 → | WEST → EAST · 42 | 0 |
 
 The variable changes from 0 to 42 only when the local task executes its assignment. If the right router were configured to forward the color east without local delivery, it would still see the payload but the local task would receive no argument. Ports, color and binding suffice to decide the outcome without assigning cycles to a hop or a handler. Compare the reader publishing a tile on Tensix with directed delivery and task dispatch here. [Dataflow on Tensix](information_71909be1c8e5)
+
+## From fabric routes to task dispatch
+
+The compiled layout assigns coordinates, colors and port directions to PEs. A sender injects a wavelet and each router consults its local configuration. Two wavelets of one color can carry different payloads. Local delivery also needs a consumer, such as a bound data task or an operation on a fabric input. WSE-2 derives the data task ID from color and WSE-3 from an input queue, which matters when porting the program. [CSL Topic 3 receiver](https://github.com/Cerebras/sdk-examples/blob/d19f2ca3e51285fc5904c78643b38819a2f26c44/tutorials/topic-03-streaming-wavelet-data/pe_program.csl)
+
+### Last assignment versus accumulation
+
+The Topic 3 handler assigns its argument. Deliver 42 and then 17. Dispatching once exposes 42, and executing both handlers leaves 17. A handler that added its argument would leave 59. Identical routes and traffic counts can therefore produce different program results. The model keeps assignment semantics, assumes arrival-order service and provides room for both messages.
+
+### Route and dispatch two same-color wavelets
+
+The right router receives 42 then 17. Initially global is zero. Choose the destination port and a budget for local assignments.
+
+![Route and dispatch two same-color wavelets](@asset/wse-wavelet-route/lab.en.html?instance=experiment)
+
+| Destination port | Dispatch budget | Forwarded east | Local pending payloads | global |
+| --- | --- | --- | --- | --- |
+| RAMP | 0 | 0 | [42,17] | 0 |
+| RAMP | 1 | 0 | [17] | 42 |
+| RAMP | 2 | 0 | [] | 17 |
+| EAST | 2 | 2 | [] | 0 |

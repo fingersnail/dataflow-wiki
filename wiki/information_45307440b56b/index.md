@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:12:21Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:27:43Z'
+  updated_at: '2026-12-11T12:21:20Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -52,3 +52,24 @@ SDK 的两核矩阵向量乘示例在相邻位置 (0,0)、(1,0) 放置 PE。布�
 | 改走 EAST | 42 → | WEST → EAST · 42 | 0 |
 
 只有右端本地任务执行赋值后，变量才从 0 变为 42。如果同一颜色被配置为继续向东转发，且没有向本地接口投递，右端路由器仍会看见载荷，本地任务却收不到这个参数。这个判断只需要核对端口、颜色和绑定三项，无需假定一跳或一次任务各耗几个周期。与 Tensix 的 reader 发布一个可读块相比，这里的控制点是定向投递和数据任务的调度。[Tensix 的数据流](information_71909be1c8e5)
+
+## 从布线到任务调度
+
+编译布局为 PE 指定坐标、颜色和端口方向。发送方注入 wavelet，沿途路由器读取本地配置；颜色相同的两条记录可以携带不同载荷。接收配置为本地投递时，目标程序还需绑定数据任务或使用 fabric 输入操作。WSE-2 的数据任务标识来自颜色，WSE-3 来自输入队列，移植时必须核对架构分支。[CSL Topic 3 接收程序](https://github.com/Cerebras/sdk-examples/blob/d19f2ca3e51285fc5904c78643b38819a2f26c44/tutorials/topic-03-streaming-wavelet-data/pe_program.csl)
+
+### 覆盖变量与累加器的观察差别
+
+Topic 3 的处理函数执行赋值。依次给它两个载荷 42、17，先调度一次可看到 42，两次都执行后读到 17。若把处理函数改成加法，末值才会成为 59。同一组消息因此可以有相同路由计数和不同程序结果。下面保留赋值语义，假定按到达顺序逐条执行，缓冲足以容纳两条消息。
+
+### 给两条同色消息分配路由与执行机会
+
+右路由器按序收到 42、17，global 初值为 0。选择目的端口和最多执行几次本地赋值。
+
+![给两条同色消息分配路由与执行机会](@asset/wse-wavelet-route/lab.zh.html?instance=experiment)
+
+| 目的端口 | 执行预算 | 向东转发 | 本地待处理载荷 | global |
+| --- | --- | --- | --- | --- |
+| RAMP | 0 | 0 | [42,17] | 0 |
+| RAMP | 1 | 0 | [17] | 42 |
+| RAMP | 2 | 0 | [] | 17 |
+| EAST | 2 | 2 | [] | 0 |
