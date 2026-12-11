@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:13:02.484Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:19:44.988Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -48,3 +48,19 @@ EARTH（Efficient Architecture for Running THreads）把一段可连续执行的
 ## MANNA 怎样承担这两个角色？
 
 EARTH-MANNA-D 用应用处理器执行 EU 工作，通信处理器运行承担大部分 SU 职责的运行时；两个处理器可访问共享的事件队列和就绪队列。EARTH-MANNA-S 在一个处理器上承担两种职责。由此可以在两种映射上追踪同一次“数据落地、计数归零、fiber 入队”，而处理信号与执行用户指令能否同时进行则取决于具体平台。[Theobald，第 7 章](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=182)[单处理器映射](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=185)。
+
+## 同步计数、帧地址与线程执行的三个边界
+
+### 信号计数如何代替指令级匹配
+
+EARTH 把一段可顺序运行的代码交给 EU，把“哪些前驱已完成”交给 SU。同步槽包含当前计数、复位值和要唤醒的线程信息。生产者按协议先把数据写到目标激活帧，再同步通知指定槽。SU 只统计通知，不检查数组的每个元素。因此编译器必须使通知与逻辑前驱一一对应。丢一份通知会使已经填满的帧继续等待；同一前驱错误地重复通知则可能过早唤醒消费者。[Theobald，EARTH 模型与同步槽](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content)
+
+### 就绪的线程可以等在哪儿？
+
+一次激活中多个 fiber 可以共享同一帧，队列项只要能标识帧与入口即可。SU 将消费者放入就绪队列后，EU 可能仍在完成另一个 fiber。此时同步计数已复位供后续一轮使用，队列中的工作及其数据仍属于本轮。复用帧必须保证旧消费者读完。若只看忙碌的 EU，就分不清它是缺数据还是已有工作在队列里排队。
+
+细分线程使更多工作可以重叠，同时增加事件、同步和派发次数。MANNA-D 把相关工作交给两个处理器可使一部分操作重叠；MANNA-S 的一个处理器需在两种职责间分时。不能用一次逻辑计数减一推断某个平台的执行时间。[Theobald，MANNA 实现](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content)
+
+![改变信号到达与 EU 忙闲，观察就绪队列](@asset/earth-sync-slot/experiment.zh.html?instance=earth-sync-slot-lab)
+
+无脚本读数：三个生产者依次写 2、4、6。前两份信号令计数 3→2→1。第三份信号使计数到零、复位为 3 并入队；EU 再忙两步也不会改变三个数。取走后输出 12。扣住第三份信号时队列一直空。
