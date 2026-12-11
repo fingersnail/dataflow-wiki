@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Determinacy of Dataflow Graphs</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">Duplicate input 3</h2>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>∅</dd></div></dl>
+    <p>A and B each have a copy of 3. Either may go first.</p>
+    <nav><a href="#a">Run A first</a>
+<a href="#b">Run B first</a></nav>
+  </section>
+  <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
+    <h2 id="title-a">Run A first</h2>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4</dd></div></dl>
+    <p>A produces 4. Subtraction lacks its right input. A first-arrival merger would emit 4 first.</p>
+    <nav><a href="#ab">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="ab" aria-labelledby="title-ab" tabindex="-1">
+    <h2 id="title-ab">Then run B</h2>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    <p>B produces 6. Both designated inputs to subtraction are now present.</p>
+    <nav><a href="#end-ab">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="end-ab" aria-labelledby="title-end-ab" tabindex="-1">
+    <h2 id="title-end-ab">A→B→S</h2>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    <p>S consumes left 4 and right 6 and emits −2.</p>
+    <nav>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
+    <h2 id="title-b">Run B first</h2>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6</dd></div></dl>
+    <p>B produces 6. Subtraction lacks its left input. A first-arrival merger emits 6 first.</p>
+    <nav><a href="#ba">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="ba" aria-labelledby="title-ba" tabindex="-1">
+    <h2 id="title-ba">Then run A</h2>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    <p>A’s 4 reaches the left port. The earlier 6 is still on the right.</p>
+    <nav><a href="#end-ba">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="end-ba" aria-labelledby="title-end-ba" tabindex="-1">
+    <h2 id="title-end-ba">B→A→S</h2>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    <p>S again emits −2. The merger’s output stream starts with 6.</p>
+    <nav>
+<a href="#start">Reset</a></nav>
+  </section>
+</body>
+</html>

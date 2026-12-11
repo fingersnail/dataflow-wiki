@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据流图的确定性</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">复制输入 3</h2>
+<dl><div><dt>S 左</dt><dd>—</dd></div><div><dt>S 右</dt><dd>—</dd></div><div><dt>S 输出</dt><dd>—</dd></div><div><dt>合并器输出序列</dt><dd>∅</dd></div></dl>
+    <p>A 和 B 各有一份 3，两者都可以先运行。</p>
+    <nav><a href="#a">让 A 先运行</a>
+<a href="#b">让 B 先运行</a></nav>
+  </section>
+  <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
+    <h2 id="title-a">先运行 A</h2>
+<dl><div><dt>S 左</dt><dd>4</dd></div><div><dt>S 右</dt><dd>—</dd></div><div><dt>S 输出</dt><dd>—</dd></div><div><dt>合并器输出序列</dt><dd>4</dd></div></dl>
+    <p>A 产生 4，减法缺右输入。到达即转发的合并器会先输出 4。</p>
+    <nav><a href="#ab">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="ab" aria-labelledby="title-ab" tabindex="-1">
+    <h2 id="title-ab">再运行 B</h2>
+<dl><div><dt>S 左</dt><dd>4</dd></div><div><dt>S 右</dt><dd>6</dd></div><div><dt>S 输出</dt><dd>—</dd></div><div><dt>合并器输出序列</dt><dd>4, 6</dd></div></dl>
+    <p>B 产生 6。减法的两个指定位置均已到齐。</p>
+    <nav><a href="#end-ab">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="end-ab" aria-labelledby="title-end-ab" tabindex="-1">
+    <h2 id="title-end-ab">A→B→S</h2>
+<dl><div><dt>S 左</dt><dd>—</dd></div><div><dt>S 右</dt><dd>—</dd></div><div><dt>S 输出</dt><dd>−2</dd></div><div><dt>合并器输出序列</dt><dd>4, 6</dd></div></dl>
+    <p>S 消耗左 4、右 6，输出 −2。</p>
+    <nav>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
+    <h2 id="title-b">先运行 B</h2>
+<dl><div><dt>S 左</dt><dd>—</dd></div><div><dt>S 右</dt><dd>6</dd></div><div><dt>S 输出</dt><dd>—</dd></div><div><dt>合并器输出序列</dt><dd>6</dd></div></dl>
+    <p>B 产生 6，减法缺左输入。到达即转发的合并器先输出 6。</p>
+    <nav><a href="#ba">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="ba" aria-labelledby="title-ba" tabindex="-1">
+    <h2 id="title-ba">再运行 A</h2>
+<dl><div><dt>S 左</dt><dd>4</dd></div><div><dt>S 右</dt><dd>6</dd></div><div><dt>S 输出</dt><dd>—</dd></div><div><dt>合并器输出序列</dt><dd>6, 4</dd></div></dl>
+    <p>A 的 4 进入左端口，早到的 6 仍在右端口。</p>
+    <nav><a href="#end-ba">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="end-ba" aria-labelledby="title-end-ba" tabindex="-1">
+    <h2 id="title-end-ba">B→A→S</h2>
+<dl><div><dt>S 左</dt><dd>—</dd></div><div><dt>S 右</dt><dd>—</dd></div><div><dt>S 输出</dt><dd>−2</dd></div><div><dt>合并器输出序列</dt><dd>6, 4</dd></div></dl>
+    <p>S 同样输出 −2；合并器的输出序列却以 6 开头。</p>
+    <nav>
+<a href="#start">复位</a></nav>
+  </section>
+</body>
+</html>

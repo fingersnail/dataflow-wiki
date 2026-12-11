@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tagged-Token Dataflow</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">No tokens</h2>
+<dl><div><dt>Ports only</dt><dd>—</dd></div><div><dt>Call A</dt><dd>—</dd></div><div><dt>Call B</dt><dd>—</dd></div></dl>
+    <p>Two calls share node S. Each subtraction needs its own left and right operands.</p>
+    <nav><a href="#a-left">Deliver A left 10</a></nav>
+  </section>
+  <section class="state" id="a-left" aria-labelledby="title-a-left" tabindex="-1">
+    <h2 id="title-a-left">A left 10</h2>
+<dl><div><dt>Ports only</dt><dd>L10</dd></div><div><dt>Call A</dt><dd>10 / —</dd></div><div><dt>Call B</dt><dd>— / —</dd></div></dl>
+    <p>Call A’s 10 reaches the left port. Both matchers wait for a right operand.</p>
+    <nav><a href="#b-right">Deliver B right 7</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="b-right" aria-labelledby="title-b-right" tabindex="-1">
+    <h2 id="title-b-right">B right 7</h2>
+<dl><div><dt>Ports only</dt><dd>10−7 = 3</dd></div><div><dt>Call A</dt><dd>10 / —</dd></div><div><dt>Call B</dt><dd>— / 7</dd></div></dl>
+    <p>Port-only matching wrongly subtracts 7 from 10. With tags, A still lacks its right input and B its left.</p>
+    <nav><a href="#a-right">Deliver A right 1</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="a-right" aria-labelledby="title-a-right" tabindex="-1">
+    <h2 id="title-a-right">A right 1</h2>
+<dl><div><dt>Ports only</dt><dd>R1</dd></div><div><dt>Call A</dt><dd>10−1 = 9</dd></div><div><dt>Call B</dt><dd>— / 7</dd></div></dl>
+    <p>A now has a pair for S. B’s right operand is still 7.</p>
+    <nav><a href="#b-left">Deliver B left 20</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="b-left" aria-labelledby="title-b-left" tabindex="-1">
+    <h2 id="title-b-left">B left 20</h2>
+<dl><div><dt>Ports only</dt><dd>20−1 = 19</dd></div><div><dt>Call A</dt><dd>Done: 9</dd></div><div><dt>Call B</dt><dd>20−7 = 13</dd></div></dl>
+    <p>B’s pair produces 13. The other port-only pair wrongly subtracts 1 from 20.</p>
+    <nav>
+<a href="#empty">Reset</a></nav>
+  </section>
+</body>
+</html>

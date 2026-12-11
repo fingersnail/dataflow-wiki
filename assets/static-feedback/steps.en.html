@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Dataflow Model</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
+    <h2 id="title-seed">Start · both outputs have room</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-seed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-seed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-seed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-seed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-seed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-seed)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 2</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 0</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+</svg>
+    <p>The external input is 2. A seed token carrying 0 supplies the previous sum.</p>
+    <nav><a href="#first">Fire P</a></nav>
+  </section>
+  <section class="state" id="first" aria-labelledby="title-first" tabindex="-1">
+    <h2 id="title-first">First firing · two copies of 2</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-first" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-first)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-first)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-first)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-first)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-first)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 2</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P consumes 2 and 0, sending a separate copy of 2 to R and to C.</p>
+    <nav><a href="#returned">Return via R and supply 3</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="returned" aria-labelledby="title-returned" tabindex="-1">
+    <h2 id="title-returned">The next pair has arrived</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-returned" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-returned)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-returned)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-returned)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-returned)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-returned)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>R has returned 2 and the source has supplied 3. The first result still occupies C’s input.</p>
+    <nav><a href="#blocked">Try firing P again</a>
+<a href="#consumed">Let C take 2</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="blocked" aria-labelledby="title-blocked" tabindex="-1">
+    <h2 id="title-blocked">P waits · every slot keeps its value</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-blocked" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-blocked)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-blocked)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-blocked)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-blocked)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-blocked)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = 2</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P cannot write to the occupied slot at C. Both new inputs stay in place.</p>
+    <nav><a href="#consumed">Let C take 2</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="consumed" aria-labelledby="title-consumed" tabindex="-1">
+    <h2 id="title-consumed">Slot empty · acknowledgement in transit</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-consumed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-consumed)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-consumed)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-consumed)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-consumed)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-consumed)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  …</text>
+</svg>
+    <p>C consumes 2 and sends its acknowledgement to P. Receipt is a separate step in this implementation.</p>
+    <nav><a href="#ready">Deliver the acknowledgement</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="ready" aria-labelledby="title-ready" tabindex="-1">
+    <h2 id="title-ready">P has permission to fire again</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-ready" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-ready)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-ready)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-ready)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-ready)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-ready)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = 3</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = 2</text><text x="222" y="84">r = —</text><text x="251" y="104">y = —</text><text x="251" y="183">ACK  ✓</text>
+</svg>
+    <p>Both data outputs have room. The two input tokens still carry 3 and 2.</p>
+    <nav><a href="#second">Fire P again</a>
+<a href="#seed">Reset</a></nav>
+  </section>
+  <section class="state" id="second" aria-labelledby="title-second" tabindex="-1">
+    <h2 id="title-second">Second firing · the result is 5</h2>
+<svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">
+<defs><marker id="tip-second" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3e7469"/></marker></defs>
+<path class="edge" d="M42 110H135" marker-end="url(#tip-second)"/><path class="edge" d="M193 110H310" marker-end="url(#tip-second)"/><path class="edge" d="M180 89V48H217" marker-end="url(#tip-second)"/><path class="edge" d="M240 31V20H148V88" marker-end="url(#tip-second)"/><path class="edge" stroke-dasharray="5 4" d="M332 130V160H162V132" marker-end="url(#tip-second)"/>
+<rect x="139" y="91" width="54" height="39" rx="6"/><rect x="220" y="32" width="41" height="32" rx="5"/><rect x="313" y="91" width="39" height="39" rx="6"/>
+<text x="17" y="115">x</text><text x="86" y="102">x = —</text><text x="166" y="116">P (+)</text><text x="240" y="54">R</text><text x="333" y="116">C</text><text x="107" y="43">v = —</text><text x="222" y="84">r = 5</text><text x="251" y="104">y = 5</text><text x="251" y="183">ACK  —</text>
+</svg>
+    <p>P consumes 3 and 2 and emits two copies of 5. C sees 2 then 5 on its input.</p>
+    <nav>
+<a href="#seed">Reset</a></nav>
+  </section>
+</body>
+</html>

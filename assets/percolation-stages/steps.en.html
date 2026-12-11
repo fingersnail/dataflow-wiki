@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The percolation execution model</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>The percolation execution model</h1><nav aria-label="Select state"><a href="#p0">1 · Interval 1</a>
+<a href="#p1">2 · Interval 2</a>
+<a href="#p2">3 · Interval 3</a>
+<a href="#p3">4 · Interval 4</a>
+<a href="#p4">5 · Interval 5</a></nav>
+<section id="p0" tabindex="-1"><h2>1 · Interval 1</h2><div class="route"><div><small>Read DMA</small><b>A</b></div>
+<div><small>Local compute</small><b>—</b></div>
+<div><small>Write DMA</small><b>—</b></div></div><p>A enters slot 0.</p><a href="#p1">Next step →</a></section>
+<section id="p1" tabindex="-1"><h2>2 · Interval 2</h2><div class="route"><div><small>Read DMA</small><b>B</b></div>
+<div><small>Local compute</small><b>A</b></div>
+<div><small>Write DMA</small><b>—</b></div></div><p>B enters slot 1 as A reads slot 0.</p><a href="#p2">Next step →</a></section>
+<section id="p2" tabindex="-1"><h2>3 · Interval 3</h2><div class="route"><div><small>Read DMA</small><b>C</b></div>
+<div><small>Local compute</small><b>B</b></div>
+<div><small>Write DMA</small><b>A</b></div></div><p>C reuses input 0, B reads input 1, A drains.</p><a href="#p3">Next step →</a></section>
+<section id="p3" tabindex="-1"><h2>4 · Interval 4</h2><div class="route"><div><small>Read DMA</small><b>—</b></div>
+<div><small>Local compute</small><b>C</b></div>
+<div><small>Write DMA</small><b>B</b></div></div><p>C computes while B drains.</p><a href="#p4">Next step →</a></section>
+<section id="p4" tabindex="-1"><h2>5 · Interval 5</h2><div class="route"><div><small>Read DMA</small><b>—</b></div>
+<div><small>Local compute</small><b>—</b></div>
+<div><small>Write DMA</small><b>C</b></div></div><p>C drains and the pipeline empties.</p><a href="#p0">Start again</a></section></main></html>
