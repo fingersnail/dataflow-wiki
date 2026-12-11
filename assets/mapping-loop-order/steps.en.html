@@ -3,13 +3,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
+.trace{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem}.trace th,.trace td{text-align:start;padding:.3rem;border-bottom:1px solid #bccdca;overflow-wrap:anywhere}.trace thead,.trace tbody tr:nth-child(4n+1){background:#e6f2ef}
 </style><main><h1>Mapping and evaluating dataflow on AI accelerators</h1><nav aria-label="Select state"><a href="#sample">1 · Sample first</a>
 <a href="#weight">2 · Weight first</a></nav>
-<section id="sample" tabindex="-1"><h2>1 · Sample first</h2><div class="route"><div><small>(b,k) order</small><b>00 01 10 11</b></div>
+<p>Each PE has two physical accumulator slots in both schedules.</p>
+<section id="sample" tabindex="-1"><h2>1 · Sample first</h2><div class="route"><div><small>(b,k) order</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>
 <div><small>Read X / W</small><b>4 / 8</b></div>
 <div><small>Write Y</small><b>4</b></div>
-<div><small>Accumulators / PE</small><b>1</b></div></div><p>Both samples load the weights separately.</p><a href="#weight">Next step →</a></section>
-<section id="weight" tabindex="-1"><h2>2 · Weight first</h2><div class="route"><div><small>(b,k) order</small><b>00 10 01 11</b></div>
+<div><small>Peak live accumulator slots per PE</small><b>1</b></div></div><p>Both samples load the weights separately.</p><a href="#weight">Next step →</a></section>
+<section id="weight" tabindex="-1"><h2>2 · Weight first</h2><div class="route"><div><small>(b,k) order</small><b>(0,0) (1,0) (0,1) (1,1)</b></div>
 <div><small>Read X / W</small><b>4 / 4</b></div>
 <div><small>Write Y</small><b>4</b></div>
-<div><small>Accumulators / PE</small><b>2</b></div></div><p>Update both samples before replacing each weight.</p><a href="#sample">Start again</a></section></main></html>
+<div><small>Peak live accumulator slots per PE</small><b>2</b></div></div><p>Update both samples before replacing each weight.</p><a href="#sample">Start again</a></section><h3>After each of the first two iterations</h3><p>Each schedule starts with empty slots. W reads and Y writes count both PEs cumulatively. The weight and accumulator slots belong to the PE for column 0. Slots A and B identify the samples whose partial sums are still live.</p><table class="trace"><thead><tr><th scope="col">End-of-iteration state</th><th scope="col">Sample first</th><th scope="col">Weight first</th></tr></thead><tbody>
+<tr><th scope="row">First (b,k)</th><td>(0,0)</td><td>(0,0)</td></tr>
+<tr><th scope="row">Weight slot</th><td>W[0,0]</td><td>W[0,0]</td></tr>
+<tr><th scope="row">Slots A / B</th><td>sample 0 / empty</td><td>sample 0 / empty</td></tr>
+<tr><th scope="row">Total W reads / Y writes</th><td>2 / 0</td><td>2 / 0</td></tr>
+<tr><th scope="row">Second (b,k)</th><td>(0,1)</td><td>(1,0)</td></tr>
+<tr><th scope="row">Weight slot</th><td>W[1,0]</td><td>W[0,0]</td></tr>
+<tr><th scope="row">Slots A / B</th><td>empty / empty</td><td>sample 0 / sample 1</td></tr>
+<tr><th scope="row">Total W reads / Y writes</th><td>4 / 2</td><td>2 / 0</td></tr>
+</tbody></table><p>With sample first, the PEs have written both columns of sample 0 and slot A is free for sample 1. With weight first, the second iteration reuses the k=0 weight. Both samples still need the k=1 term, so both slots in each PE remain occupied.</p>
+</main></html>

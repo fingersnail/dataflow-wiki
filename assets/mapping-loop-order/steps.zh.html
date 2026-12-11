@@ -3,13 +3,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
+.trace{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem}.trace th,.trace td{text-align:start;padding:.3rem;border-bottom:1px solid #bccdca;overflow-wrap:anywhere}.trace thead,.trace tbody tr:nth-child(4n+1){background:#e6f2ef}
 </style><main><h1>AI 加速器的数据流映射与评价</h1><nav aria-label="选择状态"><a href="#sample">1 · 逐样本</a>
 <a href="#weight">2 · 逐权重</a></nav>
-<section id="sample" tabindex="-1"><h2>1 · 逐样本</h2><div class="route"><div><small>(b,k) 次序</small><b>00 01 10 11</b></div>
+<p>硬件容量固定为每 PE 两个累加槽。</p>
+<section id="sample" tabindex="-1"><h2>1 · 逐样本</h2><div class="route"><div><small>(b,k) 次序</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>
 <div><small>读 X / W</small><b>4 / 8</b></div>
 <div><small>写 Y</small><b>4</b></div>
-<div><small>累加槽 / PE</small><b>1</b></div></div><p>两个样本分别重装权重。</p><a href="#weight">下一步 →</a></section>
-<section id="weight" tabindex="-1"><h2>2 · 逐权重</h2><div class="route"><div><small>(b,k) 次序</small><b>00 10 01 11</b></div>
+<div><small>每 PE 同时占用的累加槽峰值</small><b>1</b></div></div><p>两个样本分别重装权重。</p><a href="#weight">下一步 →</a></section>
+<section id="weight" tabindex="-1"><h2>2 · 逐权重</h2><div class="route"><div><small>(b,k) 次序</small><b>(0,0) (1,0) (0,1) (1,1)</b></div>
 <div><small>读 X / W</small><b>4 / 4</b></div>
 <div><small>写 Y</small><b>4</b></div>
-<div><small>累加槽 / PE</small><b>2</b></div></div><p>每次换权重前，更新两个样本的部分和。</p><a href="#sample">回到起点</a></section></main></html>
+<div><small>每 PE 同时占用的累加槽峰值</small><b>2</b></div></div><p>每次换权重前，更新两个样本的部分和。</p><a href="#sample">回到起点</a></section><h3>前两次迭代结束时</h3><p>两种排程各自从空槽开始。表中 W 读和 Y 写是两个 PE 的累计次数。权重和累加槽取自负责第 0 列的 PE。槽 A、B 显示尚未写回的部分和属于哪个样本。</p><table class="trace"><thead><tr><th scope="col">迭代末状态</th><th scope="col">逐样本</th><th scope="col">逐权重</th></tr></thead><tbody>
+<tr><th scope="row">第 1 对 (b,k)</th><td>(0,0)</td><td>(0,0)</td></tr>
+<tr><th scope="row">权重槽</th><td>W[0,0]</td><td>W[0,0]</td></tr>
+<tr><th scope="row">槽 A / B</th><td>样本 0 / 空</td><td>样本 0 / 空</td></tr>
+<tr><th scope="row">累计读 W / 写 Y</th><td>2 / 0</td><td>2 / 0</td></tr>
+<tr><th scope="row">第 2 对 (b,k)</th><td>(0,1)</td><td>(1,0)</td></tr>
+<tr><th scope="row">权重槽</th><td>W[1,0]</td><td>W[0,0]</td></tr>
+<tr><th scope="row">槽 A / B</th><td>空 / 空</td><td>样本 0 / 样本 1</td></tr>
+<tr><th scope="row">累计读 W / 写 Y</th><td>4 / 2</td><td>2 / 0</td></tr>
+</tbody></table><p>逐样本时，两个 PE 写完样本 0 的两列，槽 A 可供样本 1 使用。逐权重时，第二次迭代沿用 k=0 的权重，两个样本都还缺 k=1 的贡献，所以每个 PE 的两个槽都被占用。</p>
+</main></html>
