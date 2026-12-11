@@ -3,10 +3,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>BSim and spiking-network simulation on GPUs</h1><nav aria-label="Select state"><a href="#emit">1 · Source fires</a>
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}th,td{text-align:start;padding:.3rem;border-bottom:1px solid #99b2b1;overflow-wrap:anywhere}</style><main><h1>BSim and spiking-network simulation on GPUs</h1><nav aria-label="Select state"><a href="#emit">1 · Source fires</a>
 <a href="#due">2 · Deliver and integrate</a>
 <a href="#fire">3 · Threshold and reset</a>
-<a href="#silent">4 · Silent alternative</a></nav>
+<a href="#silent">4 · Silent alternative</a></nav><p>Teaching parameters for t+1: q starts at 0.6, with no leak this step, threshold 1 and reset to 0.</p>
 <section id="emit" tabindex="-1"><h2>1 · Source fires</h2><div class="route"><div><small>Pending</small><b>s→q @ t+1</b></div>
 <div><small>Integrated potential</small><b>0.6</b></div>
 <div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Record s in the fired list. Delivery is due at t+1.</p><a href="#due">Next step →</a></section>
@@ -15,7 +15,10 @@
 <div><small>q spike / final potential</small><b>Pending test</b></div></div><p>Add the active synapse’s contribution to q.</p><a href="#fire">Next step →</a></section>
 <section id="fire" tabindex="-1"><h2>3 · Threshold and reset</h2><div class="route"><div><small>Pending</small><b>—</b></div>
 <div><small>Integrated potential</small><b>1.1</b></div>
-<div><small>q spike / final potential</small><b>1 / 0</b></div></div><p>The new q event can schedule its outgoing synapses.</p><a href="#silent">Next step →</a></section>
+<div><small>q spike / final potential</small><b>1 / 0</b></div></div><p>The new q event can schedule its outgoing synapses.</p><a href="#silent">Recompute t+1 from 0.6 (no due input)</a></section>
 <section id="silent" tabindex="-1"><h2>4 · Silent alternative</h2><div class="route"><div><small>Pending</small><b>—</b></div>
 <div><small>Integrated potential</small><b>0.6</b></div>
-<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Repeat t+1 from the same starting state without the input.</p><a href="#emit">Start again</a></section></main></html>
+<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Repeat t+1 from the same starting state without the input.</p><a href="#emit">Start again</a></section><h3>GPU work at t+1</h3><p>A={s,p} and B={r,q}. Connections between populations form projections: A→B contains s→q, and B→A contains r→p. Both delays are one step. All four neurons share a model with no refractory period in this example.</p><table><thead><tr><th scope="col">Work</th><th scope="col">s fires, r silent</th><th scope="col">Both silent</th></tr></thead><tbody>
+<tr><td>Same-model neuron updates</td><td>s, p, r, q (4)</td><td>s, p, r, q (4)</td></tr>
+<tr><td>Firing list at t (delay 1)</td><td>{s}</td><td>∅</td></tr>
+<tr><td>Synaptic contributions</td><td>s→q adds 0.5, r→p idle (1 total)</td><td>Both edges idle (0 total)</td></tr></tbody></table></main></html>

@@ -3,10 +3,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>BSIM 与 GPU 上的脉冲网络仿真</h1><nav aria-label="选择状态"><a href="#emit">1 · 源发放</a>
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}th,td{text-align:start;padding:.3rem;border-bottom:1px solid #99b2b1;overflow-wrap:anywhere}</style><main><h1>BSIM 与 GPU 上的脉冲网络仿真</h1><nav aria-label="选择状态"><a href="#emit">1 · 源发放</a>
 <a href="#due">2 · 到期并累加</a>
 <a href="#fire">3 · 过阈复位</a>
-<a href="#silent">4 · 无事件对照</a></nav>
+<a href="#silent">4 · 无事件对照</a></nav><p>教学参数：t+1 从 q=0.6 开始，本步无泄漏，阈值为 1，发放后复位为 0。</p>
 <section id="emit" tabindex="-1"><h2>1 · 源发放</h2><div class="route"><div><small>待投递</small><b>s→q @ t+1</b></div>
 <div><small>积分后电位</small><b>0.6</b></div>
 <div><small>q 发放 / 步末电位</small><b>0 / 0.6</b></div></div><p>发放表记录 s，目标投递延至 t+1。</p><a href="#due">下一步 →</a></section>
@@ -15,7 +15,10 @@
 <div><small>q 发放 / 步末电位</small><b>待判定</b></div></div><p>将激活突触的权重贡献加到 q。</p><a href="#fire">下一步 →</a></section>
 <section id="fire" tabindex="-1"><h2>3 · 过阈复位</h2><div class="route"><div><small>待投递</small><b>—</b></div>
 <div><small>积分后电位</small><b>1.1</b></div>
-<div><small>q 发放 / 步末电位</small><b>1 / 0</b></div></div><p>q 的新事件可调度其后继突触。</p><a href="#silent">下一步 →</a></section>
+<div><small>q 发放 / 步末电位</small><b>1 / 0</b></div></div><p>q 的新事件可调度其后继突触。</p><a href="#silent">从 0.6 重算 t+1（无到期输入）</a></section>
 <section id="silent" tabindex="-1"><h2>4 · 无事件对照</h2><div class="route"><div><small>待投递</small><b>—</b></div>
 <div><small>积分后电位</small><b>0.6</b></div>
-<div><small>q 发放 / 步末电位</small><b>0 / 0.6</b></div></div><p>从相同初态重算 t+1，去掉输入。</p><a href="#emit">回到起点</a></section></main></html>
+<div><small>q 发放 / 步末电位</small><b>0 / 0.6</b></div></div><p>从相同初态重算 t+1，去掉输入。</p><a href="#emit">回到起点</a></section><h3>t+1 的 GPU 工作</h3><p>群 A={s,p}，群 B={r,q}。两群间的突触连接组成投射：A→B 有 s→q，B→A 有 r→p。两条边均延迟一步。四个神经元同模型且本例设无不应期。</p><table><thead><tr><th scope="col">工作</th><th scope="col">s 发放、r 沉默</th><th scope="col">两源均沉默</th></tr></thead><tbody>
+<tr><td>同模型神经元更新</td><td>s, p, r, q (4)</td><td>s, p, r, q (4)</td></tr>
+<tr><td>取 t 的发放表（延迟 1）</td><td>{s}</td><td>∅</td></tr>
+<tr><td>实际突触贡献</td><td>s→q 加 0.5；r→p 无交付（共 1 项）</td><td>两边均无交付（0 项）</td></tr></tbody></table></main></html>
