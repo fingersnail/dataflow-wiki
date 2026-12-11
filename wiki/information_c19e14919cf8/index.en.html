@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plasticine and Reconfigurable Spatial Architectures</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Plasticine and Reconfigurable Spatial Architectures</h1>
+<p>2–4](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)</p>
+<h2>Where does the sum of squares run?</h2>
+<p>The host prepares input and output addresses, loads a compiled configuration and launches the kernel. On-chip control advances loop counters and transfers. Suppose a PMU stages the off-chip input and can serve an adjacent pair in parallel. The vector network delivers the pair to PCU lanes. A multiply stage squares each lane, and a reduction stage combines values. Two logical lanes keep the trace small. Pipeline fill cycles are omitted.</p>
+<pre><code class="language-text">Host configuration → counters and address generation
+DRAM → banked PMU → vector network → PCU square → local sum → accumulator → output
+</code></pre>
+<p><iframe title="Pass two batches through map and reduction. Track the batch sums and final scalar." src="../../assets/plasticine-map-reduce/trace.en.html?instance=plasticine-map-reduce"></iframe></p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>PMU supplies</th>
+<th>PCU map and local reduction</th>
+<th>Running sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configure and stage</td>
+<td>[1,2] · [3,4]</td>
+<td>x → x²</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Send [1,2] first</td>
+<td>[1,2]</td>
+<td>[1,4] → 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Send [3,4] first</td>
+<td>[3,4]</td>
+<td>[9,16] → 25</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Send the other batch and write back</td>
+<td>Complete</td>
+<td>5 + 25</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<h2>What keeps the pipeline supplied?</h2>
+<p>If both addresses hit one bank serving one word per tick, two idle multiply lanes still cannot receive the pair together. Banking and routing must support the selected parallelism. The inter-batch reduction must also sequence updates to its running sum. The 30 here is hand-computed integer arithmetic. The paper evaluates its architecture separately using simulation and specified benchmark workloads. <a href="https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf">Original paper, PMU design and evaluation methodology</a>. See <a href="../../?lang=en&amp;page=wiki&amp;id=information_cc296ca4cbba">spatial processor design</a> for a placement-dependent communication budget.</p>
+</main></body></html>
