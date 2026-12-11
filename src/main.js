@@ -27,10 +27,14 @@ const brand = t("数据流小站","Dataflow Wiki");
 function setTitle(label) { document.title = label ? label+" · "+brand : brand; }
 setTitle(name[page]);
 
+const portalReady = mountPortal(async (...args) => (await wikiPage()).previewDocument(...args),
+  async (...args) => (await wikiPage()).preview(...args));
+
 async function render() {
   main.replaceChildren();
   if (page === "home") return home(main);
   if (page === "agent-dock") return dock(main);
+  await portalReady;
   if (page === "canvas") {
     const {flowCanvas,emptyGraph} = await import("./components/flow-canvas/index.js");
     const example = query.get("example") === "arithmetic";
@@ -52,6 +56,4 @@ async function render() {
     loading.remove(); main.append(issue(t("页面加载失败","Could not load page"),err),button(t("重试","Retry"),render));
   }
 }
-await mountPortal(async (...args) => (await wikiPage()).previewDocument(...args),
-  async (...args) => (await wikiPage()).preview(...args));
-await render();
+await Promise.all([render(), portalReady]);

@@ -16,9 +16,6 @@ const reference = r => ({resource_id: r.id, resource_type: r.type, title: title(
 
 export async function mountPortal(previewDocument, renderDocument) {
   window.PortalI18n = {t: translate, html: template, text: (parts, ...values) => template(parts.map(translate), ...values)};
-  await import("./portal_ui_primitives.js");
-  await import("./portal_preview_contract.js");
-  await import("./portal_preview_runtime.js");
   window.PortalInstructionClient = {async execute(name, args = {}) {
     const rows = await resources(name === "RefreshResourceIndex");
     switch (name) {
@@ -35,6 +32,10 @@ export async function mountPortal(previewDocument, renderDocument) {
     }
   }};
   window.PortalResourceChips = {loadPreview: previewDocument};
+
+  // These Portal modules read their dependencies as soon as they execute.
+  await Promise.all([import("./portal_ui_primitives.js"), import("./portal_preview_contract.js")]);
+  await import("./portal_preview_runtime.js");
   window.PortalPreview.registerRenderer({id: "dataflow-resource", accepts: doc => !!doc.record,
     render(root, doc) { return {promise: renderDocument(root, doc)}; }
   });

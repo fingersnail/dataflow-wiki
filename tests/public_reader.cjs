@@ -37,7 +37,22 @@ async function check() {
     if (process.env.TEST_WEBM) {
       await page.route("**/assets/test/clip.webm",route => route.fulfill({contentType:"video/webm",path:process.env.TEST_WEBM}));
     }
-    await page.goto(origin);
+    // A cold Portal download must not hold the homepage or its step controls blank.
+    let resumePortal;
+    const download = new Promise(resolve => { resumePortal = resolve; });
+    await page.route("**/portal_ui_primitives.js", async route => {
+      await download;
+      await route.continue();
+    }, {times:1});
+    try {
+      await page.goto(origin,{waitUntil:"commit"});
+      await page.locator("main h1").waitFor();
+      await page.getByRole("button",{name:"步骤 1"}).click();
+      assert.equal(await page.locator(".position").textContent(),"01 / 05");
+    } finally {
+      resumePortal();
+    }
+    await page.locator(".portalCommandLauncher").waitFor();
     await page.getByRole("button",{name:"下一步"}).click();
     await page.getByRole("button",{name:"下一步"}).click();
     assert.match(await page.locator(".control .phaseText").innerText(),/等待指令/);
