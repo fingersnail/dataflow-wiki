@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:16:44Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:00:25Z'
+  updated_at: '2026-12-11T12:27:57Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # CIRCT Handshake 方言
 
 CIRCT（Circuit IR Compilers and Tools）是一套电路编译工具。“方言”给编译器提供一组操作和类型，供它描述某类电路或变换。Handshake 方言描述的电路允许数据流操作停下来等候。[CIRCT 项目说明](https://circt.llvm.org/)操作之间的通道携带一次传递：有的传递一个整数，有的只通知接收者某条控制路径已到达。例如执行 `if p then x+1 else x−1` 时，汇合点要知道这次走了哪条路径，才能从相应输入取回一个结果。[CIRCT 官方 Handshake 方言说明](https://circt.llvm.org/docs/Dialects/Handshake/)
+
+## 索引的生命周期与互斥前驱
+
+一次调用只激活两个前驱之一。前驱编号是接线上的位置：交换 control_merge 的两个输入，就必须同步交换 mux 的数据输入或重新编码索引。否则即使两条线的类型都合法，消费者也可能一直等未执行分支的数据。控制令牌没有整数载荷；索引则是把控制决定传给数据选择器的值。[Handshake 操作定义](https://circt.llvm.org/docs/Dialects/Handshake/)
+
+## 通道占用、反压与接收
+
+实验每次仅容纳一个调用。开始时锁存 x 和谓词，之后改变输入框只影响下一个调用。可以先送数据、后送控制，也可以反过来；两个通道分别保存已经到达的值。在选中数据和索引俱全时，mux 可以交付；若接收端暂缓接收，这个组合保持占用，新调用须等。旁边的双输入检查显示若把这里换成等待全部输入的 join 会怎样：未采用路径永远不会给这次调用补第二枚令牌。这是单调用缓冲模型，实际硬件可有更多在途工作。
+
+![实验：分开发送索引和算术结果](@asset/handshake-predecessor/lab.zh.html?instance=handshake-predecessor-lab)
+
+x=4，假调用先送控制，索引为 1、两个数据槽都空；接收仍无结果。传数据使端口 1 保存 3，此时输出可用，接收后记录 [3]。再以真谓词调用，先传数据，端口 0 保存 5；索引 0 到达并接收后记录 [3,5]。两次均只用一个数据端口。
 
 ## 同一个条件如何引导数据和控制？
 
