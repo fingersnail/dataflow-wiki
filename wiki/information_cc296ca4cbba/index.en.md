@@ -26,6 +26,10 @@ A spatial dataflow processor maps operations to processing elements (PEs) and ro
 
 [Illustrated article with static diagrams and step-by-step examples](index.en.html)
 
+![Move the add for v from P0 to P1. Count the words crossing the link for each product.](@asset/pe-placement-budget/wiring.en.svg)
+
+ [Prabhakar et al. §§3.1–3.4; two-PE teaching placement](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
+
 ## Which intermediate values cross the link?
 
 Four input words a, b, c and d produce one result. The two adds produce u = a + b and v = c + d. The multiply takes both intermediates and produces w = u × v. For inputs (2, 3, 4, 2), the adds produce 5 and 6 and the multiply produces 30. The whole graph requires two adds, one multiply and four input words per result.
@@ -55,9 +59,22 @@ P0 and the link both constrain mapping A to at most one result every two ticks. 
 
 Assigning arithmetic nodes to PEs places them. Intermediate values still need ports and routes, or a local register for reuse. For (a+b)×(c+d), fix the multiply on P1. Two adds on P0 produce two crossing edges on one link. Moving the second add to P1 makes its result local but now costs two issues on P1 per result. The experiment delivers the four raw inputs directly to their assigned operators, charging them to one aggregate interface. A different input partition can change that premise. Plasticine illustrates the joint configuration of compute, local memory and interconnect; the two-PE port budget here is illustrative. [Prabhakar et al., architecture and compilation](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
-### From capacity bounds to a feasible schedule
+### Scheduling two successive items
 
-Count the services demanded from each resource per result and divide by the service capacity per tick. A sustainable launch interval must satisfy all these constraints, giving their maximum. This experiment assumes a fixed integer launch interval and rounds bounds up. A loop-carried dependency could impose a larger bound. A late right operand could also require buffering for its early left partner. Those constraints may prevent reaching a resource bound. Conversely the latency of a single result includes filling the stages and cannot be inferred from the steady-state interval alone.
+For each resource divide demand per result by capacity per tick. Take the largest quotient and round up for an integer launch interval. An early operand needs buffer space, and a loop-carried dependence may impose a longer interval.
+
+Choose a schedule for placement B. Each item has four input words (a,b,c,d) held in local buffers. Each PE issues one operation per tick. Arithmetic and transfer each take one tick, with the result available at the next tick. The link can operate while either PE computes. P1 has one operand slot for a received u and a separate place for v. Item 0, (2,3,4,2), gives u=5 and v=6. Item 1, (1,3,2,5), gives u=4 and v=7. Assume the four-word interface stages an item before it starts.
+
+| Tick | P0 issues | Transfer to P1 | P1 issue and operand slot |
+| --- | --- | --- | --- |
+| 0 | u₀=2+3 | — | Idle |
+| 1 | — | u₀=5 | Idle |
+| 2 | u₁=1+3 | — | Slot holds u₀=5. Compute v₀=4+2 |
+| 3 | — | u₁=4 | Read u₀ and v₀. Multiply to get 30 |
+| 4 | Next item can start | — | Slot holds u₁=4. Compute v₁=2+5 |
+| 5 | — | Link available to next item | Read u₁ and v₁. Multiply to get 28 |
+
+The products appear at the ends of ticks 3 and 5. Repeating the issue and transfer pattern of ticks 2–3 every two ticks preserves this spacing. Each item crosses the link once, its u is present before the multiply, and the two issues on P1 occupy different ticks. Now limit input to one word per tick. Stage the two items in ticks 0–3 and 4–7. Issue their adds for u at ticks 4 and 8, transfer at 5 and 9, compute v at 6 and 10, and multiply at 7 and 11. The products now arrive four ticks apart, attaining the input bound under the stated buffering, independent-link and unit-latency assumptions.
 
 ![Recompute resource bounds under different placements and capacities](@asset/pe-placement-budget/experiment.en.html?instance=pe-placement-budget-lab)
 

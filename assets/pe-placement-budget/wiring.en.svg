@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" viewBox="0 0 360 360" id="still" role="img" aria-labelledby="title">
+<title id="title">Move the add for v from P0 to P1. Count the words crossing the link for each product.</title>
+<style>
+text {font:13px system-ui,sans-serif;fill:#20343e} .boundary {fill:#fafafa;stroke:#aab8c1} .group {font-weight:650;fill:#3b5364} .unit {fill:white;stroke:#859aa7} .rider {text-anchor:middle;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:3px} .name,.field {text-anchor:middle} .name {font-weight:650} .field {fill:#364e60} .note {font-size:12px;fill:#385266} .data,.signal {fill:none;stroke-width:1.6} .data {stroke:#21649a} .signal {stroke:#94561b;stroke-dasharray:4 3} .dataDot {fill:#21649a} .signalDot {fill:#94561b} @media(prefers-reduced-motion:reduce){.pulse{display:none}} :root:target .pulse{display:none}
+</style>
+<defs><marker id="data" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#21649a" d="M0 0L8 4L0 8Z"/></marker><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="5" markerHeight="5"><path fill="#94561b" d="M0 0L8 4L0 8Z"/></marker></defs>
+<rect x="3" y="4" width="354" height="163" rx="4" class="boundary"/>
+<text x="12" y="22" class="group">A · both adds on P0</text>
+<rect x="3" y="184" width="354" height="171" rx="4" class="boundary"/>
+<text x="12" y="202" class="group">B · v is produced on the multiply’s PE</text>
+<path class="data" d="M155,62 L183,62 L183,69 L210,69" marker-end="url(#data)"/>
+<path class="data" d="M155,89 L184,89 L184,92 L210,92" marker-end="url(#data)"/>
+<path class="data" d="M134,241 L173,241 L173,304 L199,304" marker-end="url(#data)"/>
+<path class="data" d="M269,251 L269,287" marker-end="url(#data)"/>
+<rect x="12" y="42" width="143" height="65" rx="4" class="unit"/>
+<text x="83.5" y="60" class="name">P0 · adds</text>
+<text x="83.5" y="77" class="field">2+3 → u=5</text>
+<text x="83.5" y="94" class="field">4+2 → v=6</text>
+<rect x="211" y="55" width="130" height="48" rx="4" class="unit"/>
+<text x="276.0" y="73" class="name">P1 · multiply</text>
+<text x="276.0" y="90" class="field">5 × 6 → 30</text>
+<text x="14" y="145" class="note">One shared link: 2 words per result</text>
+<rect x="12" y="225" width="122" height="31" rx="4" class="unit"/>
+<text x="73.0" y="243" class="name">P0 · u=5</text>
+<rect x="200" y="220" width="142" height="31" rx="4" class="unit"/>
+<text x="271.0" y="238" class="name">P1 · v=4+2=6</text>
+<rect x="200" y="288" width="142" height="31" rx="4" class="unit"/>
+<text x="271.0" y="306" class="name">P1 · 5 × 6 = 30</text>
+<text x="14" y="338" class="note">1 word crosses; P1 issues twice</text>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M155,62 L183,62 L183,69 L210,69" keyTimes="0;0.05;0.2;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.05;0.2;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">6</text><animateMotion dur="8s" repeatCount="indefinite" path="M155,89 L184,89 L184,92 L210,92" keyTimes="0;0.24;0.39;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.24;0.39;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">5</text><animateMotion dur="8s" repeatCount="indefinite" path="M134,241 L173,241 L173,304 L199,304" keyTimes="0;0.46;0.68;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.46;0.68;1" values="0;1;0;0"/></g>
+<g class="pulse" opacity="0"><circle r="3.3" class="dataDot"/><text x="0" y="-6" class="rider">6</text><animateMotion dur="8s" repeatCount="indefinite" path="M269,251 L269,287" keyTimes="0;0.53;0.68;1" keyPoints="0;0;1;1" calcMode="linear"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.53;0.68;1" values="0;1;0;0"/></g>
+</svg>
