@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When can the addition fire?</title>
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <h1>When can the addition fire?</h1>
+  <p>Choose which operand arrives first, then decide when to fire. A dash marks an empty slot.</p>
+  <section class="state" id="empty" tabindex="-1" aria-labelledby="empty-title">
+    <h2 id="empty-title">Waiting for inputs</h2>
+    <dl>
+      <div><dt>Input a</dt><dd>—</dd></div>
+      <div><dt>Input b</dt><dd>—</dd></div>
+      <div><dt>Output</dt><dd>—</dd></div>
+    </dl>
+    <p>Both inputs to the addition are empty.</p>
+    <nav aria-label="Available actions">
+      <a href="#left">Deliver a = 2</a>
+      <a href="#right">Deliver b = 3</a>
+    </nav>
+  </section>
+  <section class="state" id="left" tabindex="-1" aria-labelledby="left-title">
+    <h2 id="left-title">Waiting for b</h2>
+    <dl>
+      <div><dt>Input a</dt><dd>2</dd></div>
+      <div><dt>Input b</dt><dd>—</dd></div>
+      <div><dt>Output</dt><dd>—</dd></div>
+    </dl>
+    <p>The node holds 2 until a token reaches the right input.</p>
+    <nav aria-label="Available actions">
+      <a href="#ready">Deliver b = 3</a>
+      <a href="#empty">Reset</a>
+    </nav>
+  </section>
+  <section class="state" id="right" tabindex="-1" aria-labelledby="right-title">
+    <h2 id="right-title">Waiting for a</h2>
+    <dl>
+      <div><dt>Input a</dt><dd>—</dd></div>
+      <div><dt>Input b</dt><dd>3</dd></div>
+      <div><dt>Output</dt><dd>—</dd></div>
+    </dl>
+    <p>The node holds 3 until a token reaches the left input.</p>
+    <nav aria-label="Available actions">
+      <a href="#ready">Deliver a = 2</a>
+      <a href="#empty">Reset</a>
+    </nav>
+  </section>
+  <section class="state" id="ready" tabindex="-1" aria-labelledby="ready-title">
+    <h2 id="ready-title">Ready to fire</h2>
+    <dl>
+      <div><dt>Input a</dt><dd>2</dd></div>
+      <div><dt>Input b</dt><dd>3</dd></div>
+      <div><dt>Output</dt><dd>—</dd></div>
+    </dl>
+    <p>Both inputs are present. The output is empty. Predict which two slots will empty when you fire.</p>
+    <nav aria-label="Available actions">
+      <a href="#fired">Fire once</a>
+      <a href="#empty">Reset</a>
+    </nav>
+  </section>
+  <section class="state" id="fired" tabindex="-1" aria-labelledby="fired-title">
+    <h2 id="fired-title">After firing</h2>
+    <dl>
+      <div><dt>Input a</dt><dd>—</dd></div>
+      <div><dt>Input b</dt><dd>—</dd></div>
+      <div><dt>Output</dt><dd>5</dd></div>
+    </dl>
+    <p>The addition consumed both input tokens. A downstream operation can now take the token carrying 5.</p>
+    <nav aria-label="Available actions">
+      <a href="#empty">Reset</a>
+    </nav>
+  </section>
+</body>
+</html>

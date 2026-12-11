@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次加法怎样触发？</title>
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <h1>一次加法怎样触发？</h1>
+  <p>任选先送哪个操作数，再决定何时触发。破折号表示该位置为空。</p>
+  <section class="state" id="empty" tabindex="-1" aria-labelledby="empty-title">
+    <h2 id="empty-title">等待输入</h2>
+    <dl>
+      <div><dt>输入 a</dt><dd>—</dd></div>
+      <div><dt>输入 b</dt><dd>—</dd></div>
+      <div><dt>输出</dt><dd>—</dd></div>
+    </dl>
+    <p>加法节点的两个输入都空着。</p>
+    <nav aria-label="可执行操作">
+      <a href="#left">送入 a = 2</a>
+      <a href="#right">送入 b = 3</a>
+    </nav>
+  </section>
+  <section class="state" id="left" tabindex="-1" aria-labelledby="left-title">
+    <h2 id="left-title">等待 b</h2>
+    <dl>
+      <div><dt>输入 a</dt><dd>2</dd></div>
+      <div><dt>输入 b</dt><dd>—</dd></div>
+      <div><dt>输出</dt><dd>—</dd></div>
+    </dl>
+    <p>节点保留 2，直到右输入收到令牌。</p>
+    <nav aria-label="可执行操作">
+      <a href="#ready">送入 b = 3</a>
+      <a href="#empty">重新开始</a>
+    </nav>
+  </section>
+  <section class="state" id="right" tabindex="-1" aria-labelledby="right-title">
+    <h2 id="right-title">等待 a</h2>
+    <dl>
+      <div><dt>输入 a</dt><dd>—</dd></div>
+      <div><dt>输入 b</dt><dd>3</dd></div>
+      <div><dt>输出</dt><dd>—</dd></div>
+    </dl>
+    <p>节点保留 3，直到左输入收到令牌。</p>
+    <nav aria-label="可执行操作">
+      <a href="#ready">送入 a = 2</a>
+      <a href="#empty">重新开始</a>
+    </nav>
+  </section>
+  <section class="state" id="ready" tabindex="-1" aria-labelledby="ready-title">
+    <h2 id="ready-title">已就绪</h2>
+    <dl>
+      <div><dt>输入 a</dt><dd>2</dd></div>
+      <div><dt>输入 b</dt><dd>3</dd></div>
+      <div><dt>输出</dt><dd>—</dd></div>
+    </dl>
+    <p>两个输入都在，输出为空。触发前预测一下，哪两个位置会变空？</p>
+    <nav aria-label="可执行操作">
+      <a href="#fired">触发一次</a>
+      <a href="#empty">重新开始</a>
+    </nav>
+  </section>
+  <section class="state" id="fired" tabindex="-1" aria-labelledby="fired-title">
+    <h2 id="fired-title">触发后</h2>
+    <dl>
+      <div><dt>输入 a</dt><dd>—</dd></div>
+      <div><dt>输入 b</dt><dd>—</dd></div>
+      <div><dt>输出</dt><dd>5</dd></div>
+    </dl>
+    <p>两枚输入令牌已消耗。下游现在可以从输出取走值为 5 的令牌。</p>
+    <nav aria-label="可执行操作">
+      <a href="#empty">重新开始</a>
+    </nav>
+  </section>
+</body>
+</html>

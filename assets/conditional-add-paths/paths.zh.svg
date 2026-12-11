@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="462" viewBox="0 0 420 462" role="img" aria-labelledby="title desc">
+  <title id="title">同一条件怎样决定加法是否发生</title>
+  <desc id="desc">上图按条件选择执行加法或跳过。下图两个真值门各接收一份条件值，仅在条件为真时分别把 a 和 b 传给加法节点。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#365666"/></marker>
+  </defs>
+  <style>
+    text { font: 16px sans-serif; fill: #16384b; text-anchor: middle }
+    .heading { font-size: 21px; font-weight: bold; text-anchor: start }
+    .legend { text-anchor: start; font-size: 15px }
+    .node { fill: #fff; stroke: #7795a0; stroke-width: 1.5 }
+    .value { fill: #dff4ec; stroke: #48856b; stroke-width: 1.5 }
+    .edge { fill: none; stroke: #365666; stroke-width: 2; marker-end: url(#arrow) }
+  </style>
+  <rect width="420" height="209" rx="12" fill="#eef3f7"/>
+  <text class="heading" x="18" y="31">控制流</text>
+  <text class="legend" x="18" y="56">箭头指向下一条可能执行的指令。</text>
+  <rect class="node" x="145" y="71" width="130" height="34" rx="7"/>
+  <text x="210" y="94">条件?</text>
+  <path class="edge" d="M183 106 113 155"/>
+  <path class="edge" d="M237 106 307 155"/>
+  <text x="115" y="128">是</text><text x="305" y="128">否</text>
+  <rect class="node" x="55" y="159" width="110" height="34" rx="7"/>
+  <text x="110" y="182">ADD</text>
+  <rect class="node" x="247" y="159" width="130" height="34" rx="7"/>
+  <text x="312" y="182">跳过加法</text>
+  <rect y="218" width="420" height="244" rx="12" fill="#eef6f2"/>
+  <text class="heading" x="18" y="249">数据流</text>
+  <text class="legend" x="18" y="274">箭头传送操作数或布尔条件值。</text>
+  <text x="78" y="306">a</text><text x="210" y="306">条件</text><text x="342" y="306">b</text>
+  <path class="edge" d="M78 313v26"/><path class="edge" d="M342 313v26"/>
+  <path class="edge" d="M198 313 116 340"/><path class="edge" d="M222 313 304 340"/>
+  <rect class="value" x="42" y="344" width="104" height="32" rx="7"/>
+  <rect class="value" x="274" y="344" width="104" height="32" rx="7"/>
+  <text x="94" y="366">真值门</text><text x="326" y="366">真值门</text>
+  <path class="edge" d="M94 377 182 413"/><path class="edge" d="M326 377 238 413"/>
+  <rect class="node" x="168" y="417" width="84" height="32" rx="7"/>
+  <text x="210" y="439">+</text>
+</svg>
