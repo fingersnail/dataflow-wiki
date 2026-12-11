@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:22:38.022Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:45:33.722Z"
+  updated_at: "2026-12-11T12:25:02.997Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -61,3 +61,17 @@ Both drop paths start with O and N live. The table counts **direct edges from li
 In the design proposed by Dennis and Lim, **memory unit hardware** maintains a reference count for each chunk. Suppose O is dropped first. Its count reaches zero when the last handle to O is released. The hardware marks O free and decrements the counts of its children L and R. R can now be reclaimed. N still holds L. Dropping N first instead releases R′, while O can still be used to read 5 from R. [Dennis and Lim, §5.4, reference counting and reclamation](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=5)
 
 In a stream, a producer can use a sync chunk to pass the handle of a completed chunk to a consumer task. The consumer’s handle keeps the chunk readable while the producer prepares the next one. Synchronization determines when the consumer can run. The lifetime of the handle determines how long the data must remain available. [Dennis and Lim, §3.2, producer–consumer synchronization](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=2)
+
+## Tree height, version lifetime and live storage
+
+### Which path determines update cost?
+
+Any task holding a handle can continue reading a frozen shared chunk. Replacing one leaf also changes its parent’s child handle, and that change propagates to the root. Subtrees outside that path retain their identity and one allocation serves both versions. In a teaching model with a full binary tree and d edges from root to leaf, an update copies d+1 chunks. This differs from copying every element. A real 128-byte chunk can hold multiple items or handles, so its representation determines actual fan-out and depth. [Dennis and Lim, §3.1](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=2)
+
+### Sharing saves space and can delay reclamation
+
+A slow consumer retaining an old root keeps the old path live independently of whether the producer of the new root has finished. A memory unit releasing a parent can decrement counts on its child handles. A shared subtree becomes reclaimable only after its last incoming reference disappears. The experiment traverses both roots and counts the union and intersection by object identity. These are stable reachability observations. They exclude transient register handles and do not measure reference-count traffic. Versioning lets concurrent readers retain old values at the cost of path copying and reference maintenance. [Same paper, §5.4](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=5)
+
+![Copy a path and count the chunks shared by two roots](@asset/fresh-breeze-chunks/experiment.en.html?instance=fresh-breeze-chunks-lab)
+
+Without scripts: A depth-two tree starts with 7 chunks and copies 3. Two roots reach 10 distinct chunks, sharing 4. Dropping either root leaves 7; dropping the last leaves 0.

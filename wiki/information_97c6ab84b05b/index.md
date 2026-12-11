@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:22:38.022Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:45:33.721Z"
+  updated_at: "2026-12-11T12:25:02.997Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -61,3 +61,17 @@ Fresh Breeze 把共享数组等复合值表示成由固定大小内存块（chun
 在 Dennis 与 Lim 提出的设计中，**内存单元硬件**为每个块维护引用计数。以先丢 O 为例，O 的最后一个句柄被释放后，其计数归零。硬件将 O 标记为空闲，并分别递减子块 L 和 R 的计数。R 随之可回收，L 仍由 N 引用。若先丢 N，同样的过程会释放 R′，而经 O 仍能读取 R 中的 5。[Dennis 与 Lim，§5.4，引用计数与回收](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=5)
 
 流处理也可以通过同步块把已完成块的句柄交给消费任务。消费者持有句柄时可以继续读取这块数据，同时生产者准备下一块。同步决定消费者何时可运行，句柄的寿命决定数据要保留多久。[Dennis 与 Lim，§3.2，生产者与消费者同步](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=2)
+
+## 树高、版本寿命与实际占用
+
+### 复制成本由哪段路径决定？
+
+冻结后共享的块仍能被任意持有句柄的任务读取。更新单个叶时，替换叶的父块也必须改变指向子块的句柄；这个变化逐层传到根。未在这条路径上的子树保持原样，一份存储能服务两个版本。以二叉满树为教学缩图，若根到叶有 d 条边，复制 d+1 个块，与树里共有多少个元素不是同一个数量。原设计的 128 字节块可装多个数据项或句柄，因此实际扇出和树高要由数据表示决定。[Dennis 与 Lim，§3.1](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=2)
+
+### 共享节约空间，也会延迟回收
+
+一个慢消费者只要还持有旧根，旧路径就不能全部回收；这与生产新根的任务是否已经结束无关。内存单元可在释放父块时沿着子句柄递减引用计数，共享子树只有在最后一条引用也消失后才可回收。实验遍历两个根，按对象身份统计并集和交集；这是**稳定时刻的可达性**。它不计硬件寄存器中的瞬时句柄，也不测量引用计数更新流量。与原地改写数组相比，多版本允许并发读者继续看到旧值，代价是复制路径和维护引用。[同文 §5.4](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf#page=5)
+
+![复制一条路径，数两个根共同可达的块](@asset/fresh-breeze-chunks/experiment.zh.html?instance=fresh-breeze-chunks-lab)
+
+无脚本读数：深度 2 的树原有 7 块，更新复制 3 块。双根可达 10 块，其中 4 块共享。撤去一根后只剩 7 块；再撤去最后一根后可达数为 0。
