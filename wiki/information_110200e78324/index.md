@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:24:10Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:01:05Z'
+  updated_at: '2026-12-11T12:22:39Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # 数据流图平衡与缓冲分配
 
 一组输入分到两条延迟不同的路径时，先到汇合点的结果要等同组的另一份结果。图平衡可以在短路上插入**恒等传值级**：每级接收一项，经过延迟后将这一项原样传出。缓冲分配要确定途中需要保存多少项，以及保存在哪里。[Gao，《Algorithmic Aspects of Pipeline Balancing》，第 3 章公开摘要](https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3)
+
+## 路径延迟方程与对齐目标
+
+把有向无环区域内从分叉到汇合的各级延迟相加，可以得到每条路径的到达时刻。在相同的输入启动时刻，要让两路同时到达，增加的级数必须补齐延迟差。这个目标按组对齐数据；循环回边还有跨迭代的初始值和依赖，不能直接把一条普通前向路径的配平公式套到回边上。[Gao，第 3 章](https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3)
+
+## 配平过量与缓冲峰值
+
+下面实验允许填入比延迟差更多的级。两路一旦同组到齐便配对，峰值在该边界配对结束后计数，只统计汇合前等待的项。增加两级可能把 FIFO 排队消去，但传值级本身仍需存储。若增加过多，反而是长路原有的结果先到，等待队列移到另一侧。扩大启动间隔也能减少在途组数，代价是单位时间的输入更少。
+
+![改变延迟差，测量等待空间](@asset/balance-buffer-join/lab.zh.html?instance=balance-buffer-join-lab)
+
+长路三拍，短路一拍，每拍启动一组，峰值为 2。短路加两级后峰值为 0；若加四级，第 3 拍长侧组 1 先到，峰值转到长侧且为 2。
 
 ## 同一组的两份结果相差几拍？
 

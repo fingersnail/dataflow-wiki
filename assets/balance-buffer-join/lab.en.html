@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vary path skew and measure waiting storage</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Vary path skew and measure waiting storage</h2><div id="controls" hidden>
+<label>Long latency<input type="number" id="slow" min="1" max="8" value="3" step="1"></label>
+<label>Extra short-path stages<input type="number" id="extra" min="0" max="7" value="0" step="1"></label>
+<label>Initiation interval<input type="number" id="interval" min="1" max="5" value="1" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="apply">Apply and restart five groups</button>
+<button type="button" data-action="tick">Advance one boundary</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>Time</dt><dd id="v-time"></dd></div>
+<div><dt>Short / long arrivals</dt><dd id="v-arr"></dd></div>
+<div><dt>Unpaired queues</dt><dd id="v-q"></dd></div>
+<div><dt>Peak unmatched at join</dt><dd id="v-peak"></dd></div>
+<div><dt>Joined groups</dt><dd id="v-pairs"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>A three-cycle long path and a one-cycle short path starting one group per cycle peak at two waiting items. Two extra stages reduce that peak to zero. With four extra stages, group 1 arrives first on the long side at time 3 and that side peaks at two.</p></noscript></body></html>

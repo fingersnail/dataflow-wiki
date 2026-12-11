@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:24:10Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:01:05Z'
+  updated_at: '2026-12-11T12:22:39Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Dataflow Graph Balancing and Buffer Allocation
 
 When one input forks onto paths with different latencies, the earlier result must wait for its partner at the join. A graph can be balanced by inserting an **identity stage** on the shorter path: it accepts one item and forwards that same item unchanged after a delay. Buffer allocation asks how much storage the items in flight need and where to put it. [Gao, “Algorithmic Aspects of Pipeline Balancing,” chapter 3 abstract](https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3)
+
+## Path-latency equations and alignment
+
+In an acyclic region, summing stage delays from fork to join gives the arrival time on each path. For common input starts, inserted stages must account for the latency difference to align arrivals. This aligns corresponding groups. Feedback edges additionally carry initial values and cross-iteration dependences, so a forward-path alignment calculation alone does not establish a correct loop transformation. [Gao, chapter 3](https://link.springer.com/chapter/10.1007/978-1-4615-3988-9_3)
+
+## Over-balancing and peak queue occupancy
+
+Try inserting more stages than the latency difference. A matching pair leaves on arrival; the peak counts unmatched items after each boundary, excluding storage inside delay stages. Inserting two stages can eliminate a join queue while still requiring stage storage. Excess delay makes the original long path arrive first and shifts the queue to that side. Increasing the initiation interval can also reduce occupancy at the cost of fewer input groups per unit time.
+
+![Vary path skew and measure waiting storage](@asset/balance-buffer-join/lab.en.html?instance=balance-buffer-join-lab)
+
+A three-cycle long path and a one-cycle short path starting one group per cycle peak at two waiting items. Two extra stages reduce that peak to zero. With four extra stages, group 1 arrives first on the long side at time 3 and that side peaks at two.
 
 ## How far apart are the results from one input?
 
