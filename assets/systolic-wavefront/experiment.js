@@ -1,0 +1,87 @@
+const get = id => document.getElementById(id);
+const t = (zh, en) => document.documentElement.lang === "en" ? en : zh;
+
+function matrix(id) {
+  const rows = get(id).value.trim().split(/[;；\n]/).map(row => row.trim().split(/[\s,，]+/));
+  if (rows.some(row => row.length !== rows[0].length || row.some(v => !/^[+-]?\d{1,4}$/.test(v)))) {
+    throw new Error(t("各行须等长，每个元素须为最多四位的整数。", "Use rectangular rows of integers with up to four digits."));
+  }
+  return rows.map(row => row.map(Number));
+}
+
+function draw() {
+  const result = get("result");
+  result.replaceChildren();
+  get("error").textContent = "";
+  get("metrics").textContent = "";
+  get("foot").textContent = "";
+  try {
+    const A = matrix("a");
+    const B = matrix("b");
+    const R = A.length, K = A[0].length, S = B[0].length;
+    if (K !== B.length || K > 8 || R > 4 || S > 4) {
+      throw new Error(t("A 的列数须等于 B 的行数。请检查矩阵是否超过上面的尺寸。", "A’s column count must equal B’s row count. Check the size limits above."));
+    }
+    const gap = get("gap").checked;
+    const cut = Math.floor(K / 2);
+    const end = K + R + S - 2 + Number(gap);
+    const slider = get("beat");
+    slider.max = end;
+    const beat = Number(slider.value);
+    get("prev").disabled = beat === 0;
+    get("next").disabled = beat === end;
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    header.insertCell().textContent = "PE";
+    for (let j = 0; j < S; j++) {
+      const col = document.createElement("th");
+      col.scope = "col";
+      col.textContent = "j = " + j;
+      header.append(col);
+    }
+    const body = table.createTBody();
+    let active = 0;
+    let macs = 0;
+    for (let i = 0; i < R; i++) {
+      const row = body.insertRow();
+      const h = document.createElement("th");
+      h.scope = "row";
+      h.textContent = "i = " + i;
+      row.append(h);
+      for (let j = 0; j < S; j++) {
+        const cell = row.insertCell();
+        let action = t("空拍", "Bubble");
+        let sum = 0;
+        for (let k = 0; k < K; k++) {
+          const arrive = 1 + i + j + k + Number(gap && k >= cut);
+          if (arrive > beat) break;
+          sum += A[i][k] * B[k][j];
+          macs++;
+          if (arrive === beat) {
+            active++;
+            cell.className = "active";
+            action = 'k='+k+' · '+A[i][k]+' × '+B[k][j];
+          }
+        }
+        const detail = document.createElement("div");
+        detail.className = "detail";
+        detail.textContent = action;
+        const value = document.createElement("strong");
+        value.textContent = 'Σ '+sum;
+        cell.append(detail, value);
+      }
+    }
+    result.append(table);
+    get("metrics").textContent = t("拍 ","Beat ")+beat+" / "+end+" · "+t("本拍有效格 ","Active cells ")+active+" / "+R*S;
+    get("foot").textContent = t("已完成乘加 ","Completed MACs ")+macs+" / "+R*S*K+" · "+t("单块总占用率 ","Tile utilization ")+R*S*K+" / "+R*S*end+
+      (gap ? t(" · 从 k="," · Delay from k=")+cut+t(" 起两边一起延迟。"," on both inputs.") : "");
+  } catch (err) {
+    get("error").textContent = err.message;
+    get("prev").disabled = get("next").disabled = true;
+  }
+}
+
+for (const id of ["a","b","beat","gap"]) get(id).addEventListener("input", draw);
+get("prev").addEventListener("click", () => { get("beat").stepDown(); draw(); });
+get("next").addEventListener("click", () => { get("beat").stepUp(); draw(); });
+draw();
