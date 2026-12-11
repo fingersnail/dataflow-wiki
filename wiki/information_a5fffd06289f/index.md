@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:36:17Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:36:17Z'
+  updated_at: '2026-12-11T12:31:04Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -45,6 +45,18 @@ I4  ADD R10, R1, R5   ← P9
 | 短结果唤醒 I4 | I4 | I4 | — |
 | 长结果唤醒 I2 | I2 | I2 | I1 |
 | 提交其余结果 | — | — | I1 → I2 → I3 → I4 |
+
+## 名称依赖、值依赖与物理目的地
+
+顺序重命名时，每条指令先读取当时的源寄存器映射，再为目的分配新物理名。I2 绑定 I1 的 P8，即使 I3 后来改写 R1 的映射，I2 也不会拿到 I3 的 P9。这样消除了同一建筑寄存器名称造成的假依赖；I2 对 P8 和 I4 对 P9 的真依赖仍须等生产者。物理名和窗口项数量有限，资源不足时前端需暂停分配。[BOOM 重命名级](https://docs.boom-core.org/en/latest/sections/rename-stage.html)
+
+## 可调度窗口与精确的提交边界
+
+本实验每拍至多选一项，乘法有可调延迟，其他加法用一拍。拍初选择，拍末写回，依赖者最早下一拍选择。I1 算 2×3，I3 算 4+5，I2、I4 各把自己绑定的结果加 1。重排序缓冲按程序次序记录未提交指令；写回可以唤醒后继，另按提交键才尝试使队首的结果成为体系结构状态。这种边界也让机器在异常时能保留较老指令的效果并丢弃较年轻工作。实验只展示正常完成。[BOOM 发射](https://docs.boom-core.org/en/latest/sections/issue-units.html)；[重排序缓冲](https://docs.boom-core.org/en/latest/sections/reorder-buffer.html)
+
+![实验：选择发射项，按序提交](@asset/issue-wakeup-commit/lab.zh.html?instance=issue-wakeup-commit-lab)
+
+乘法延迟 3，初始 R1=0。先选最年轻项 I3，拍末 P9=9，I4 已可发射；提交被队首 I1 阻挡。再选最年轻项 I4 得 P11=10。随后发射 I1，三拍后 P8=6，I2 再得 P10=7。依次提交 I1、I2、I3、I4，R1 的可见变化为 0→6→9。若一开始选 I1，可更早启动长乘法，两种次序提交相同数值。
 
 ## 就绪、发射、提交分别由谁决定？
 

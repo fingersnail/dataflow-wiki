@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:36:17Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:36:17Z'
+  updated_at: '2026-12-11T12:31:04Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -45,6 +45,18 @@ Rename processes the instructions in order. I1 changes the R1 mapping to P8. I2 
 | Wake I4 with the short result | I4 | I4 | — |
 | Wake I2 with the long result | I2 | I2 | I1 |
 | Retire the remaining results | — | — | I1 → I2 → I3 → I4 |
+
+## Name dependences, value dependences and physical destinations
+
+In program order, rename reads the current source mappings and allocates a fresh physical destination. I2 binds to I1’s P8. I3 subsequently changes the mapping of R1, but I2 cannot see the new P9. This removes false dependences caused by architectural names while preserving the true I2→P8 and I4→P9 operand requirements. Physical names and window entries are finite; allocation can stall when they run out. [BOOM rename stage](https://docs.boom-core.org/en/latest/sections/rename-stage.html)
+
+## The issue window and the precise retirement boundary
+
+The experiment selects at most one instruction per cycle. A multiply has adjustable latency; adds take one cycle. Selection occurs at the start, writeback at the end, so newly awakened consumers first compete next cycle. I1 computes 2×3, I3 computes 4+5, and I2 and I4 add one to their respective bindings. The reorder buffer tracks unretired instructions in program order. Writeback wakes consumers, while the separate retire action attempts to make the head’s result architectural. This boundary also allows a machine handling an exception to retain older effects and discard younger work. The model shows normal completion. [BOOM issue](https://docs.boom-core.org/en/latest/sections/issue-units.html) and [reorder buffer](https://docs.boom-core.org/en/latest/sections/reorder-buffer.html)
+
+![Experiment: choose an issue candidate and retire in order](@asset/issue-wakeup-commit/lab.en.html?instance=issue-wakeup-commit-lab)
+
+With multiply latency 3 and R1 initially 0, choose the youngest candidate I3. It writes P9=9, waking I4, but head I1 blocks retirement. Choosing I4 writes P11=10. Issue I1; three cycles later it writes P8=6, then I2 produces P10=7. Retire I1, I2, I3, I4 in order: visible R1 changes from 0 to 6 to 9. Selecting I1 first starts the long multiply earlier; both schedules retire the same values.
 
 ## Who decides readiness, issue and retirement?
 
