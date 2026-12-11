@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the inputs and compare three inter-core representations</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>Change the inputs and compare three inter-core representations</h1><p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+<label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Edge encoding<select id="edge"><option value="signed">Signed</option><option value="relu">ReLU</option><option value="sat">Saturate [−2,1]</option></select></label>
+<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><h2>Change the inputs and compare three inter-core representations</h2><p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → transmitted</th><th scope="col">Reference → output</th></tr></thead><tbody><tr><td>3,2</td><td>Signed</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>Saturate</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>Saturate</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const b=Number(value("b")), c=Number(value("c"));
+  const partial=2-b, encoding=value("edge");
+  const sent=encoding==="relu" ? Math.max(0,partial) : encoding==="sat" ? Math.max(-2,Math.min(1,partial)) : partial;
+  const reference=Math.max(0,partial+c), mapped=Math.max(0,sent+c);
+  output.textContent=[
+    "P: 2 × 1 − "+b+" = "+partial,
+    "P → Q: "+sent,
+    "Q: ReLU("+sent+" + "+c+") = "+mapped,
+    tr("原节点","Original node")+": ReLU("+partial+" + "+c+") = "+reference,
+    tr("末端误差","Output error")+" = "+(mapped-reference)
+  ].join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
