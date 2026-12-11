@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TitanOS 的 AI 服务图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>TitanOS 的 AI 服务图</h1><nav aria-label="选择状态"><a href="#decode">1 · 解码</a>
+<a href="#detect">2 · 推理</a>
+<a href="#post">3 · 后处理</a>
+<a href="#recover">4 · 训练断点</a></nav>
+<section id="decode" tabindex="-1"><h2>1 · 解码</h2><div class="route"><div><small>输入边</small><b>r</b></div>
+<div><small>算子</small><b>视频解码</b></div>
+<div><small>输出边</small><b>像素(r)</b></div></div><p>r 标记同一视频帧。</p><a href="#detect">下一步 →</a></section>
+<section id="detect" tabindex="-1"><h2>2 · 推理</h2><div class="route"><div><small>输入边</small><b>像素(r)</b></div>
+<div><small>算子</small><b>人体检测</b></div>
+<div><small>输出边</small><b>框(r)</b></div></div><p>检测与姿态节点可从相同输入分支。</p><a href="#post">下一步 →</a></section>
+<section id="post" tabindex="-1"><h2>3 · 后处理</h2><div class="route"><div><small>输入边</small><b>框及结果(r)</b></div>
+<div><small>算子</small><b>规则判断</b></div>
+<div><small>输出边</small><b>记录(r)</b></div></div><p>关联同一请求的检测与穿戴结果。</p><a href="#recover">下一步 →</a></section>
+<section id="recover" tabindex="-1"><h2>4 · 训练断点</h2><div class="route"><div><small>输入边</small><b>d₃, p₂</b></div>
+<div><small>算子</small><b>训练</b></div>
+<div><small>输出边</small><b>新模型版本</b></div></div><p>另一个场景，选版本后重提中断的训练节点。</p><a href="#decode">回到起点</a></section></main></html>

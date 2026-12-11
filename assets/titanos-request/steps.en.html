@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI service graphs in TitanOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>AI service graphs in TitanOS</h1><nav aria-label="Select state"><a href="#decode">1 · Decode</a>
+<a href="#detect">2 · Infer</a>
+<a href="#post">3 · Postprocess</a>
+<a href="#recover">4 · Training breakpoint</a></nav>
+<section id="decode" tabindex="-1"><h2>1 · Decode</h2><div class="route"><div><small>Input edge</small><b>r</b></div>
+<div><small>Operator</small><b>Video decode</b></div>
+<div><small>Output edge</small><b>Pixels(r)</b></div></div><p>r identifies the same frame through the graph.</p><a href="#detect">Next step →</a></section>
+<section id="detect" tabindex="-1"><h2>2 · Infer</h2><div class="route"><div><small>Input edge</small><b>Pixels(r)</b></div>
+<div><small>Operator</small><b>Person detector</b></div>
+<div><small>Output edge</small><b>Boxes(r)</b></div></div><p>Detection and pose can branch from the same input.</p><a href="#post">Next step →</a></section>
+<section id="post" tabindex="-1"><h2>3 · Postprocess</h2><div class="route"><div><small>Input edge</small><b>Boxes and results(r)</b></div>
+<div><small>Operator</small><b>Rule check</b></div>
+<div><small>Output edge</small><b>Record(r)</b></div></div><p>Join detection and equipment results for the same request.</p><a href="#recover">Next step →</a></section>
+<section id="recover" tabindex="-1"><h2>4 · Training breakpoint</h2><div class="route"><div><small>Input edge</small><b>d₃, p₂</b></div>
+<div><small>Operator</small><b>Train</b></div>
+<div><small>Output edge</small><b>New model version</b></div></div><p>Separate scenario. Select matching versions and resubmit training.</p><a href="#decode">Start again</a></section></main></html>
