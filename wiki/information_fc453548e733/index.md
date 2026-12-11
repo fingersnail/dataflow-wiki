@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:23:32Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T11:56:12Z'
+  updated_at: '2026-12-11T12:25:07Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -56,3 +56,23 @@ links:
 视觉 CNN 从 70×70 灰度图估计人体与障碍物的置信度和坐标。跟踪支路用人体初始坐标裁剪图像，CANN 输出跟踪坐标，据此得到用于方向控制的跟踪角。 麦克风输入转换为 510 个语音特征。语音 SNN 有七个输出类别，包括噪声。图 4b 区分送往 NSM 的语音识别信号与送往语音命令执行模块的命令。
 
 NSM 接收检测、语音识别和混合模式功能核的反馈。它依据状态向视觉模块发使能信号，向下游混合模式功能核发动作信号，例如要求避障。 平衡控制 MLP 根据目标角、调整角、角速度和车速等量计算 φ₃。电机控制器接收这个角度并驱动电机。 [图 4b](https://aiichironakano.github.io/cs653/Pei-ArtificialGeneralIntelligenceChip-Nature19.pdf#page=5) · [扩展数据表 3](https://aiichironakano.github.io/cs653/Pei-ArtificialGeneralIntelligenceChip-Nature19.pdf#page=19)
+
+## 核的输入解释与输出编码
+
+功能核的轴突接收路由送达的数据，树突完成加权汇合，胞体执行选定的神经元更新。轴突与胞体分别配置模式，使一个核能够读取常规人工神经网络的数值输入而输出脉冲。接收端要知道每条边携带数值还是事件，以及事件归属哪个时间步。应用图上的使能信号可以改变模块是否工作，并不要求每次收到使能都重新配置芯片。[Pei 等，Methods 与扩展数据图 1](https://aiichironakano.github.io/cs653/Pei-ArtificialGeneralIntelligenceChip-Nature19.pdf)
+
+### 相同加权输入的两种读出
+
+用一个离散教学模型隔离输出编码。两步各到一个非负数 x，权重为 1。数值读出直接输出每步加权和；积分发放读出把本步输入加到上步电位，达到阈值 3 时发送一个事件并清零。x=2 时第一步已产生非零加权和，沿事件边仍没有脉冲。该模型说明模式边界，阈值与复位规则是教学选择。
+
+### 切换胞体读出，追踪接收边
+
+两步输入均为 x，初始电位 0。分别读出每步路由负载与步末状态。数值读出使用无状态恒等激活。
+
+![切换胞体读出，追踪接收边](@asset/tianjic-hybrid/lab.zh.html?instance=experiment)
+
+| x | 胞体读出 | 加权和 | 发送值或事件位 | 保存的电位 |
+| --- | --- | --- | --- | --- |
+| 2 | 积分发放 | 2,2 | 0,1 | 2,0 |
+| 2 | 数值 | 2,2 | 2,2 | — |
+| 1 | 积分发放 | 1,1 | 0,0 | 1,2 |

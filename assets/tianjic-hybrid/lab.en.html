@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch the soma readout and trace the receiving edge</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>Switch the soma readout and trace the receiving edge</h1><p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p><form><label>x<select id="x"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option></select></label>
+<label>Soma readout<select id="mode"><option value="event">Integrate and fire</option><option value="value">Numeric</option></select></label>
+<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><h2>Switch the soma readout and trace the receiving edge</h2><p>Both steps receive x. Start at potential zero. Inspect the routed payloads and state after each step. The numeric readout uses a stateless identity activation.</p><table><thead><tr><th scope="col">x</th><th scope="col">Soma readout</th><th scope="col">Weighted sums</th><th scope="col">Values or event bits</th><th scope="col">Saved potentials</th></tr></thead><tbody><tr><td>2</td><td>Integrate and fire</td><td>2,2</td><td>0,1</td><td>2,0</td></tr><tr><td>2</td><td>Numeric</td><td>2,2</td><td>2,2</td><td>—</td></tr><tr><td>1</td><td>Integrate and fire</td><td>1,1</td><td>0,0</td><td>1,2</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const x=Number(value("x")), event=value("mode")==="event";
+  let potential=0; const wire=[], saved=[];
+  for(let step=0;step<2;step++){
+    if(event){potential+=x; const spike=Number(potential>=3);wire.push(spike);if(spike)potential=0;saved.push(potential);}
+    else wire.push(x);
+  }
+  const readings=[[x,x].join(","),wire.join(","),event?saved.join(","):"—"];
+  const names = ["加权和~Weighted sums", "发送值或事件位~Values or event bits", "保存的电位~Saved potentials"] ;
+  output.textContent = readings.map((v,i) => {
+    const parts = names[i].split("~");
+    const label = zh ? parts[0] : (parts[1] || parts[0]);
+    return label + " = " + v;
+  }).join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
