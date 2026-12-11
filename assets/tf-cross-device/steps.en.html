@@ -1,27 +1,127 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TensorFlow execution graphs</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
-
-</style><main><h1>TensorFlow execution graphs</h1>
-<section id="send" tabindex="-1"><h2>Send x</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>TensorFlow execution graphs</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>TensorFlow execution graphs</h1>
+<span class="anchor" id="send" data-scene="scene-0" data-time="0.45"></span>
+<span class="anchor" id="tensor" data-scene="scene-0" data-time="3.45"></span>
+<span class="anchor" id="control" data-scene="scene-1" data-time="3.45"></span>
+<span class="anchor" id="ready" data-scene="scene-0" data-time="5.9"></span>
+<span class="anchor" id="add" data-scene="scene-0" data-time="7.65"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">Tensor first</a>
+<a href="#mode-1">Control first</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="8.6">
+<svg viewBox="0 0 494 233" role="img" aria-label="The add waits for both x and the control edge from mark. The control edge carries permission, not a tensor.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-cpu-rec" class="wire" d="M 93.0 52.0 L 149.0 52.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-rec-a" class="wire" d="M 257.0 65.5 L 366.0 92.75" marker-end="url(#s0-arrow)"/>
+<path id="s0-ctrl-a" class="wire" d="M 107.5 155.67 L 366.0 115.79" marker-end="url(#s0-arrow)"/>
+<path id="s0-y-a" class="wire" d="M 286.5 171.86 L 368.28 133.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:17.9px;--value-mobile:23.0px" transform="translate(51 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">CPU · x</text>
+<text class="value" y="15" data-readings="[[0,&quot;[2,3]&quot;]]">[2,3]</text>
+</g>
+<g class="node normal" style="--label-mobile:16.5px;--value-mobile:23.0px" transform="translate(203 52)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">GPU · Recv</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[2.0,&quot;[2,3]&quot;]]">[2,3]</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(60 163)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">mark</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.8,&quot;done&quot;]]">done</text>
+</g>
+<g class="node normal" style="--label-mobile:19.0px;--value-mobile:23.0px" transform="translate(242 193)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">GPU · y</text>
+<text class="value" y="15" data-readings="[[0,&quot;[4,5]&quot;]]">[4,5]</text>
+</g>
+<g class="node normal" style="--label-mobile:19.4px;--value-mobile:23.0px" transform="translate(423 107)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="7"/>
+<text class="label" y="-4">GPU · add</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[7.6,&quot;[6,8]&quot;]]">[6,8]</text>
+</g>
+<g class="packet" data-wire="s0-cpu-rec" data-start="0.1" data-end="2"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">[2,3]</text></g>
+<g class="packet" data-wire="s0-rec-a" data-start="2.05" data-end="3.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">x</text></g>
+<g class="packet" data-wire="s0-ctrl-a" data-start="4.85" data-end="5.8"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">✓</text></g>
+<g class="packet" data-wire="s0-y-a" data-start="0.1" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">y</text></g>
+</svg>
+<dl class="instruments">
+<div><dt>add</dt><dd data-readings="[[0,&quot;waiting&quot;],[5.8,&quot;ready&quot;],[7.6,&quot;complete&quot;]]">complete</dd></div>
+</dl>
+<figcaption>The add waits for both x and the control edge from mark. The control edge carries permission, not a tensor.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="8.6" hidden>
+<svg viewBox="0 0 494 233" role="img" aria-label="The add waits for both x and the control edge from mark. The control edge carries permission, not a tensor.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-cpu-rec" class="wire" d="M 93.0 52.0 L 149.0 52.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-rec-a" class="wire" d="M 257.0 65.5 L 366.0 92.75" marker-end="url(#s1-arrow)"/>
+<path id="s1-ctrl-a" class="wire" d="M 107.5 155.67 L 366.0 115.79" marker-end="url(#s1-arrow)"/>
+<path id="s1-y-a" class="wire" d="M 286.5 171.86 L 368.28 133.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:17.9px;--value-mobile:23.0px" transform="translate(51 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">CPU · x</text>
+<text class="value" y="15" data-readings="[[0,&quot;[2,3]&quot;]]">[2,3]</text>
+</g>
+<g class="node normal" style="--label-mobile:16.5px;--value-mobile:23.0px" transform="translate(203 52)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">GPU · Recv</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.8,&quot;[2,3]&quot;]]">[2,3]</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(60 163)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">mark</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[2.0,&quot;done&quot;]]">done</text>
+</g>
+<g class="node normal" style="--label-mobile:19.0px;--value-mobile:23.0px" transform="translate(242 193)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">GPU · y</text>
+<text class="value" y="15" data-readings="[[0,&quot;[4,5]&quot;]]">[4,5]</text>
+</g>
+<g class="node normal" style="--label-mobile:19.4px;--value-mobile:23.0px" transform="translate(423 107)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="7"/>
+<text class="label" y="-4">GPU · add</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[7.6,&quot;[6,8]&quot;]]">[6,8]</text>
+</g>
+<g class="packet" data-wire="s1-cpu-rec" data-start="0.1" data-end="4.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">[2,3]</text></g>
+<g class="packet" data-wire="s1-rec-a" data-start="4.85" data-end="5.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">x</text></g>
+<g class="packet" data-wire="s1-ctrl-a" data-start="2.05" data-end="3.4"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">✓</text></g>
+<g class="packet" data-wire="s1-y-a" data-start="0.1" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">y</text></g>
+</svg>
+<dl class="instruments">
+<div><dt>add</dt><dd data-readings="[[0,&quot;waiting&quot;],[5.8,&quot;ready&quot;],[7.6,&quot;complete&quot;]]">complete</dd></div>
+</dl>
+<figcaption>The add waits for both x and the control edge from mark. The control edge carries permission, not a tensor.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#send">Send x</a></dt>
+<dd class="record"><div><div><small>x on GPU</small><b>In flight</b></div>
 <div><small>y on GPU</small><b>[4,5]</b></div>
 <div><small>mark</small><b>Pending</b></div>
-<div><small>Output z</small><b>—</b></div></div><p>CPU → Send → Recv → GPU. The GPU already has y. Choose which event happens first.</p><a href="#tensor">Receive x first on the GPU</a>
-<a href="#control">Finish mark first</a></section>
-<section id="tensor" tabindex="-1"><h2>Alternative A · x arrives first</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>CPU → Send → Recv → GPU. The GPU already has y. Choose which event happens first.</p></dd>
+<dt><a href="#tensor">Alternative A · x arrives first</a></dt>
+<dd class="record"><div><div><small>x on GPU</small><b>[2,3]</b></div>
 <div><small>y on GPU</small><b>[4,5]</b></div>
 <div><small>mark</small><b>Pending</b></div>
-<div><small>Output z</small><b>—</b></div></div><p>Recv has delivered x. Both tensors are available. Only mark still blocks add.</p><a href="#ready">Finish the pending mark</a></section>
-<section id="control" tabindex="-1"><h2>Alternative B · mark finishes first</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>Recv has delivered x. Both tensors are available. Only mark still blocks add.</p></dd>
+<dt><a href="#control">Alternative B · mark finishes first</a></dt>
+<dd class="record"><div><div><small>x on GPU</small><b>In flight</b></div>
 <div><small>y on GPU</small><b>[4,5]</b></div>
 <div><small>mark</small><b>Done</b></div>
-<div><small>Output z</small><b>—</b></div></div><p>mark has finished. Only delivery of x by Recv still blocks add.</p><a href="#ready">Receive the pending x</a></section>
-<section id="ready" tabindex="-1"><h2>Paths join · add ready</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>mark has finished. Only delivery of x by Recv still blocks add.</p></dd>
+<dt><a href="#ready">Paths join · add ready</a></dt>
+<dd class="record"><div><div><small>x on GPU</small><b>[2,3]</b></div>
 <div><small>y on GPU</small><b>[4,5]</b></div>
 <div><small>mark</small><b>Done</b></div>
-<div><small>Output z</small><b>—</b></div></div><p>The two paths meet here. All dependencies of add are satisfied. Its output is still empty.</p><a href="#add">Execute add</a></section>
-<section id="add" tabindex="-1"><h2>Execute add · produce z</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>The two paths meet here. All dependencies of add are satisfied. Its output is still empty.</p></dd>
+<dt><a href="#add">Execute add · produce z</a></dt>
+<dd class="record"><div><div><small>x on GPU</small><b>[2,3]</b></div>
 <div><small>y on GPU</small><b>[4,5]</b></div>
 <div><small>mark</small><b>Done</b></div>
-<div><small>Output z</small><b>[6,8]</b></div></div><p>The GPU adds corresponding elements: 2+4=6 and 3+5=8.</p><a href="#send">Reset and choose a path</a></section></main></html>
+<div><small>Output z</small><b>[6,8]</b></div></div><p>The GPU adds corresponding elements: 2+4=6 and 3+5=8.</p></dd>
+</dl></details></main></body></html>

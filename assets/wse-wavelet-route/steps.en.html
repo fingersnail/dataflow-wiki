@@ -1,37 +1,140 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wavelets and tasks on the Cerebras WSE</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Wavelets and tasks on the Cerebras WSE</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Wavelets and tasks on the Cerebras WSE</h1>
+<span class="anchor" id="bind" data-scene="scene-0" data-time="0"></span>
+<span class="anchor" id="ramp-config" data-scene="scene-0" data-time="0.3"></span>
+<span class="anchor" id="send" data-scene="scene-0" data-time="1.8"></span>
+<span class="anchor" id="receive" data-scene="scene-0" data-time="3"></span>
+<span class="anchor" id="dispatch" data-scene="scene-0" data-time="4.95"></span>
+<span class="anchor" id="store" data-scene="scene-0" data-time="6.9"></span>
+<span class="anchor" id="east-config" data-scene="scene-1" data-time="0.3"></span>
+<span class="anchor" id="east-send" data-scene="scene-1" data-time="1.8"></span>
+<span class="anchor" id="east-receive" data-scene="scene-1" data-time="3"></span>
+<span class="anchor" id="east" data-scene="scene-1" data-time="5"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">WEST → RAMP</a>
+<a href="#mode-1">WEST → EAST</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="8.2">
+<svg viewBox="0 0 502 210" role="img" aria-label="WEST sends payload 42 to RAMP. Once it is delivered, the bound task can run and write global.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-x-r" class="wire" d="M 89.0 125.0 L 155.0 125.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-r-l" class="wire" d="M 245.0 102.5 L 304.0 73.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-r-e" class="wire" d="M 245.0 140.41 L 304.0 160.62" marker-end="url(#s0-arrow)"/>
+<path id="s0-l-g" class="wire" d="M 388.0 52.0 L 415.0 52.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(52 125)" text-anchor="middle">
+<rect x="-35" y="-24" width="70" height="48" rx="7"/>
+<text class="label" y="-4">PE₀</text>
+<text class="value" y="15" data-readings="[[0,&quot;42&quot;]]">42</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(200 125)" text-anchor="middle">
+<rect x="-43" y="-24" width="86" height="48" rx="7"/>
+<text class="label" y="-4">Router</text>
+<text class="value" y="15" data-readings="[[0,&quot;WEST&quot;],[3,&quot;42&quot;],[4.9,&quot;WEST&quot;]]">WEST</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(346 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">RAMP</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.9,&quot;42&quot;]]">42</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(346 175)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">EAST</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:19.7px;--value-mobile:23.0px" transform="translate(455 52)" text-anchor="middle">
+<rect x="-38" y="-24" width="76" height="48" rx="7"/>
+<text class="label" y="-4">global</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[6.8,&quot;42&quot;]]">42</text>
+</g>
+<g class="packet" data-wire="s0-x-r" data-start="1.0" data-end="3"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">42</text></g>
+<g class="packet" data-wire="s0-r-l" data-start="3.2" data-end="4.9"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">42</text></g>
+<g class="packet" data-wire="s0-l-g" data-start="5.4" data-end="6.8"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">42</text></g>
+</svg>
 
-</style><main><h1>Wavelets and tasks on the Cerebras WSE</h1><p>This is a hand trace for WSE-2. Each run starts with global=0. The left router routes color 0 from RAMP to EAST. The right PE binds main_task with @bind_data_task. The data task starts unblocked. After the right route is selected, the left PE injects one payload, 42.</p>
-<section id="bind" tabindex="-1"><h2>Choose the right route before injection</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<figcaption>WEST sends payload 42 to RAMP. Once it is delivered, the bound task can run and write global.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="8.2" hidden>
+<svg viewBox="0 0 502 210" role="img" aria-label="WEST forwards the same payload through EAST. The local task receives nothing.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-x-r" class="wire" d="M 89.0 125.0 L 155.0 125.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-r-l" class="wire" d="M 245.0 102.5 L 304.0 73.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-r-e" class="wire" d="M 245.0 140.41 L 304.0 160.62" marker-end="url(#s1-arrow)"/>
+<path id="s1-l-g" class="wire" d="M 388.0 52.0 L 415.0 52.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(52 125)" text-anchor="middle">
+<rect x="-35" y="-24" width="70" height="48" rx="7"/>
+<text class="label" y="-4">PE₀</text>
+<text class="value" y="15" data-readings="[[0,&quot;42&quot;]]">42</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(200 125)" text-anchor="middle">
+<rect x="-43" y="-24" width="86" height="48" rx="7"/>
+<text class="label" y="-4">Router</text>
+<text class="value" y="15" data-readings="[[0,&quot;WEST&quot;],[3,&quot;42&quot;],[4.9,&quot;WEST&quot;]]">WEST</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(346 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">RAMP</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(346 175)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">EAST</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.9,&quot;42&quot;]]">42</text>
+</g>
+<g class="node normal" style="--label-mobile:19.7px;--value-mobile:23.0px" transform="translate(455 52)" text-anchor="middle">
+<rect x="-38" y="-24" width="76" height="48" rx="7"/>
+<text class="label" y="-4">global</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;]]">0</text>
+</g>
+<g class="packet" data-wire="s1-x-r" data-start="1.0" data-end="3"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">42</text></g>
+<g class="packet" data-wire="s1-r-e" data-start="3.2" data-end="4.9"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">42</text></g>
+</svg>
+
+<figcaption>WEST forwards the same payload through EAST. The local task receives nothing.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#bind">Choose the right route before injection</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>Not injected</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#ramp-config">WEST → RAMP</a>
-<a href="#east-config">WEST → EAST</a></section>
-<section id="ramp-config" tabindex="-1"><h2>WEST → RAMP · Route configured</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#ramp-config">WEST → RAMP · Route configured</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>Not injected</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#send">Inject 42 from the left PE</a></section>
-<section id="send" tabindex="-1"><h2>WEST → RAMP · Send</h2><div class="route"><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#send">WEST → RAMP · Send</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#receive">Let 42 reach right WEST</a></section>
-<section id="receive" tabindex="-1"><h2>WEST → RAMP · Arrive at right router</h2><div class="route"><div><small>Payload location</small><b>42 at WEST, destined for RAMP</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#receive">WEST → RAMP · Arrive at right router</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 at WEST, destined for RAMP</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#dispatch">Deliver to RAMP and activate the data task</a></section>
-<section id="dispatch" tabindex="-1"><h2>WEST → RAMP · Activate</h2><div class="route"><div><small>Payload location</small><b>42 delivered to right PE via RAMP</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#dispatch">WEST → RAMP · Activate</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 delivered to right PE via RAMP</b></div>
 <div><small>Bound data task on right PE</small><b>Activated, runnable</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#store">Schedule main_task and execute the assignment</a></section>
-<section id="store" tabindex="-1"><h2>WEST → RAMP · Execute assignment</h2><div class="route"><div><small>Payload location</small><b>main_task argument is 42</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#store">WEST → RAMP · Execute assignment</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>main_task argument is 42</b></div>
 <div><small>Bound data task on right PE</small><b>Executed global = wavelet_data</b></div>
-<div><small>global</small><b>42</b></div></div><a href="#bind">Reset and choose a route</a></section>
-<section id="east-config" tabindex="-1"><h2>WEST → EAST · Route configured</h2><div class="route"><div><small>Payload location</small><b>Not injected</b></div>
+<div><small>global</small><b>42</b></div></div></dd>
+<dt><a href="#east-config">WEST → EAST · Route configured</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>Not injected</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#east-send">Inject 42 from the left PE</a></section>
-<section id="east-send" tabindex="-1"><h2>WEST → EAST · Send</h2><div class="route"><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#east-send">WEST → EAST · Send</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 in flight from left EAST to right WEST</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#east-receive">Let 42 reach right WEST</a></section>
-<section id="east-receive" tabindex="-1"><h2>WEST → EAST · Arrive at right router</h2><div class="route"><div><small>Payload location</small><b>42 at WEST, destined for EAST</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#east-receive">WEST → EAST · Arrive at right router</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 at WEST, destined for EAST</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#east">Forward 42 through EAST</a></section>
-<section id="east" tabindex="-1"><h2>WEST → EAST · Forward east</h2><div class="route"><div><small>Payload location</small><b>42 forwarded through EAST, no RAMP delivery</b></div>
+<div><small>global</small><b>0</b></div></div></dd>
+<dt><a href="#east">WEST → EAST · Forward east</a></dt>
+<dd class="record"><div><div><small>Payload location</small><b>42 forwarded through EAST, no RAMP delivery</b></div>
 <div><small>Bound data task on right PE</small><b>Inactive</b></div>
-<div><small>global</small><b>0</b></div></div><a href="#bind">Reset and choose a route</a></section></main></html>
+<div><small>global</small><b>0</b></div></div></dd>
+</dl></details></main></body></html>

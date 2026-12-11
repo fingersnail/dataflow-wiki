@@ -1,27 +1,110 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Percolation 执行模型</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
-</style><main><h1>Percolation 执行模型</h1><nav aria-label="选择状态"><a href="#p0">1 · 时段 1</a>
-<a href="#p1">2 · 时段 2</a>
-<a href="#p2">3 · 时段 3</a>
-<a href="#p3">4 · 时段 4</a>
-<a href="#p4">5 · 时段 5</a></nav>
-<section id="p0" tabindex="-1"><h2>1 · 时段 1</h2><div class="route"><div><small>读 DMA</small><b>A</b></div>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Percolation 执行模型</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Percolation 执行模型</h1>
+<span class="anchor" id="p0" data-scene="scene-0" data-time="0.15"></span>
+<span class="anchor" id="p1" data-scene="scene-0" data-time="1.65"></span>
+<span class="anchor" id="p2" data-scene="scene-0" data-time="3.15"></span>
+<span class="anchor" id="p3" data-scene="scene-0" data-time="4.65"></span>
+<span class="anchor" id="p4" data-scene="scene-0" data-time="6.15"></span>
+<span class="anchor" id="late3" data-scene="scene-1" data-time="3.15"></span>
+<span class="anchor" id="late4" data-scene="scene-1" data-time="4.65"></span>
+<span class="anchor" id="late5" data-scene="scene-1" data-time="6.15"></span>
+<span class="anchor" id="late6" data-scene="scene-1" data-time="7.65"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="选择条件">
+<a href="#mode-0">正常读入</a>
+<a href="#mode-1">B 延迟</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="9.5">
+<svg viewBox="0 0 489 175" role="img" aria-label="不同数据块同时占用读、计算与写出单元。A 用完输入槽后，C 才能复用它。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
+<text class="label" y="-4">读 DMA</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[3.0,&quot;C&quot;],[4.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
+<text class="label" y="-4">计算</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
+<text class="label" y="-4">写 DMA</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="packet" data-wire="s0-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+</svg>
+
+<figcaption>不同数据块同时占用读、计算与写出单元。A 用完输入槽后，C 才能复用它。</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="11.0" hidden>
+<svg viewBox="0 0 489 175" role="img" aria-label="B 多占用读单元一个时段。计算级等待 B 的同时，写单元仍可排出 A。">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
+<text class="label" y="-4">读 DMA</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
+<text class="label" y="-4">计算</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;—&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
+<rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
+<text class="label" y="-4">写 DMA</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;—&quot;],[6.0,&quot;B&quot;],[7.5,&quot;C&quot;],[9.0,&quot;—&quot;]]">—</text>
+</g>
+<g class="packet" data-wire="s1-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
+<g class="packet" data-wire="s1-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
+<g class="packet" data-wire="s1-r-c" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g class="packet" data-wire="s1-c-w" data-start="6.824999999999999" data-end="7.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+</svg>
+
+<figcaption>B 多占用读单元一个时段。计算级等待 B 的同时，写单元仍可排出 A。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#p0">时段 1</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>A</b></div>
 <div><small>本地计算</small><b>—</b></div>
-<div><small>写 DMA</small><b>—</b></div></div><p>A 入槽 0。</p><a href="#p1">下一步 →</a></section>
-<section id="p1" tabindex="-1"><h2>2 · 时段 2</h2><div class="route"><div><small>读 DMA</small><b>B</b></div>
+<div><small>写 DMA</small><b>—</b></div></div><p>A 入槽 0。</p></dd>
+<dt><a href="#p1">时段 2</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>B</b></div>
 <div><small>本地计算</small><b>A</b></div>
-<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p><a href="#p2">B 已读完</a> <a href="#late3">让 B 多读一个时段</a></section>
-<section id="p2" tabindex="-1"><h2>3 · 时段 3</h2><div class="route"><div><small>读 DMA</small><b>C</b></div>
+<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p></dd>
+<dt><a href="#p2">时段 3</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>C</b></div>
 <div><small>本地计算</small><b>B</b></div>
-<div><small>写 DMA</small><b>A</b></div></div><p>C 复用输入槽 0，B 用槽 1，A 的输出离开。</p><a href="#p3">下一步 →</a></section>
-<section id="p3" tabindex="-1"><h2>4 · 时段 4</h2><div class="route"><div><small>读 DMA</small><b>—</b></div>
+<div><small>写 DMA</small><b>A</b></div></div><p>C 复用输入槽 0，B 用槽 1，A 的输出离开。</p></dd>
+<dt><a href="#p3">时段 4</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div>
 <div><small>本地计算</small><b>C</b></div>
-<div><small>写 DMA</small><b>B</b></div></div><p>C 计算，B 的结果离开。</p><a href="#p4">下一步 →</a></section>
-<section id="p4" tabindex="-1"><h2>5 · 时段 5</h2><div class="route"><div><small>读 DMA</small><b>—</b></div>
+<div><small>写 DMA</small><b>B</b></div></div><p>C 计算，B 的结果离开。</p></dd>
+<dt><a href="#p4">时段 5</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div>
 <div><small>本地计算</small><b>—</b></div>
-<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p><a href="#p0">回到起点</a></section><section id="late3" tabindex="-1"><h2>B 延迟 · 时段 3</h2><div class="route"><div><small>读 DMA</small><b>B（续读）</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>A</b></div></div><p>输入槽 1 仍在填充。读端仍搬 B，C 必须等；三个块中没有可算的块，独立写端写 A。</p><a href="#late4">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
-<section id="late4" tabindex="-1"><h2>B 延迟 · 时段 4</h2><div class="route"><div><small>读 DMA</small><b>C</b></div><div><small>计算</small><b>B</b></div><div><small>写 DMA</small><b>—</b></div></div><p>B 已在时段 3 末读完。计算端取槽 1 的 B，读端用槽 0 搬 C。</p><a href="#late5">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
-<section id="late5" tabindex="-1"><h2>B 延迟 · 时段 5</h2><div class="route"><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>C</b></div><div><small>写 DMA</small><b>B</b></div></div><p>B 算完后交给写端。C 现已就绪，可与写 B 同时计算。</p><a href="#late6">下一步 →</a> <a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section>
-<section id="late6" tabindex="-1"><h2>B 延迟 · 时段 6</h2><div class="route"><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>C</b></div></div><p>写端写 C，最后一块离开流水。</p><a href="#p0">回到起点</a> <a href="#p1">重新选择 B 的时长</a></section></main></html>
+<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p></dd>
+<dt><a href="#late3">B 延迟 · 时段 3</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>B（续读）</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>A</b></div></div><p>输入槽 1 仍在填充。读端仍搬 B，C 必须等；三个块中没有可算的块，独立写端写 A。</p></dd>
+<dt><a href="#late4">B 延迟 · 时段 4</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>C</b></div><div><small>计算</small><b>B</b></div><div><small>写 DMA</small><b>—</b></div></div><p>B 已在时段 3 末读完。计算端取槽 1 的 B，读端用槽 0 搬 C。</p></dd>
+<dt><a href="#late5">B 延迟 · 时段 5</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>C</b></div><div><small>写 DMA</small><b>B</b></div></div><p>B 算完后交给写端。C 现已就绪，可与写 B 同时计算。</p></dd>
+<dt><a href="#late6">B 延迟 · 时段 6</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>C</b></div></div><p>写端写 C，最后一块离开流水。</p></dd>
+</dl></details></main></body></html>

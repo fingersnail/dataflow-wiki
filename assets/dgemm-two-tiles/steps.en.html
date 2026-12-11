@@ -1,33 +1,157 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data movement in blocked DGEMM</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
-</style><main><h1>Data movement in blocked DGEMM</h1><nav aria-label="Select state"><a href="#load">1 · Load first panel</a>
-<a href="#overlap">2 · Compute and load</a>
-<a href="#swap">3 · Swap</a>
-<a href="#store">4 · Store both tiles</a></nav>
-<section id="load" tabindex="-1"><h2>1 · Load · Joint</h2><a href="#separate-load">Compare this step · Separate</a>
-<svg viewBox="0 0 340 120" role="img" aria-label="One A read serves both tiles" style="width:100%;max-width:440px;display:block"><g font-family="system-ui" text-anchor="middle" font-size="16"><rect x="8" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="44" y="24">B₀L</text><rect x="134" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="170" y="24">A₀</text><rect x="260" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="296" y="24">B₀R</text><path d="M44 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-0)"/><path d="M170 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-0)"/><path d="M170 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-0)"/><path d="M296 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-0)"/><defs><marker id="tip-0-0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#366b66"/></marker></defs><rect x="48" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="86" y="102">C (L)</text><rect x="216" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="254" y="102">C (R)</text></g></svg><p>Global reads this round · 3 × 32 = 96 bytes</p>
-<div class="route"><div><small>Slot 0</small><b>First panels ready</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>96 / 0</b></div></div><p>Each source box represents one 32-byte global read. Arrows point to the output tiles that will use it.</p><a href="#overlap">Next step →</a></section>
-<section id="overlap" tabindex="-1"><h2>2 · Overlap · Joint</h2><a href="#separate-overlap">Compare this step · Separate</a>
-<svg viewBox="0 0 340 120" role="img" aria-label="One A read serves both tiles" style="width:100%;max-width:440px;display:block"><g font-family="system-ui" text-anchor="middle" font-size="16"><rect x="8" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="44" y="24">B₁L</text><rect x="134" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="170" y="24">A₁</text><rect x="260" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="296" y="24">B₁R</text><path d="M44 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-1)"/><path d="M170 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-1)"/><path d="M170 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-1)"/><path d="M296 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-0-1)"/><defs><marker id="tip-0-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#366b66"/></marker></defs><rect x="48" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="86" y="102">C (L)</text><rect x="216" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="254" y="102">C (R)</text></g></svg><p>Global reads this round · 3 × 32 = 96 bytes</p>
-<div class="route"><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 0</b></div></div><p>Both consumers L and R have finished with the old slot, and all panels are ready in the new slot.</p><a href="#swap">Next step →</a></section>
-<section id="swap" tabindex="-1"><h2>3 · Swap · Joint</h2><a href="#separate-swap">Compare this step · Separate</a>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Data movement in blocked DGEMM</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Data movement in blocked DGEMM</h1>
+<span class="anchor" id="load" data-scene="scene-0" data-time="1.65"></span>
+<span class="anchor" id="overlap" data-scene="scene-0" data-time="4.85"></span>
+<span class="anchor" id="swap" data-scene="scene-0" data-time="5.1"></span>
+<span class="anchor" id="store" data-scene="scene-0" data-time="8.35"></span>
+<span class="anchor" id="separate-load" data-scene="scene-1" data-time="1.65"></span>
+<span class="anchor" id="separate-overlap" data-scene="scene-1" data-time="4.85"></span>
+<span class="anchor" id="separate-swap" data-scene="scene-1" data-time="5.1"></span>
+<span class="anchor" id="separate-store" data-scene="scene-1" data-time="8.35"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">Shared A panel</a>
+<a href="#mode-1">Separate A reads</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="9.4">
+<svg viewBox="0 0 500 223" role="img" aria-label="One A read feeds both tiles per round. Two rounds read 192 bytes in total; both tiles together write 64.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-mem-s0" class="wire" d="M 106.5 90.02 L 164.0 66.8" marker-end="url(#s0-arrow)"/>
+<path id="s0-s0-p0" class="wire" d="M 272.0 47.61 L 321.0 49.97" marker-end="url(#s0-arrow)"/>
+<path id="s0-s0-p1" class="wire" d="M 248.4 71.0 L 332.6 143.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-mem-s1" class="wire" d="M 106.5 131.21 L 164.0 155.86" marker-end="url(#s0-arrow)"/>
+<path id="s0-s1-p0" class="wire" d="M 247.69 153.0 L 333.32 78.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-s1-p1" class="wire" d="M 272.0 175.28 L 321.0 171.9" marker-end="url(#s0-arrow)"/>
+<path id="s0-p0-out" class="wire" d="M 402.9 78.0 L 412.11 84.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-p1-out" class="wire" d="M 402.22 143.0 L 412.78 136.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:15.0px;--value-mobile:23.0px" transform="translate(57 110)" text-anchor="middle">
+<rect x="-47.5" y="-24" width="95" height="48" rx="7"/>
+<text class="label" y="-4">Read bytes</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[1.4,&quot;96&quot;],[4.6,&quot;192&quot;]]">192</text>
+</g>
+<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 45)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">Panel slot 0</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.4,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">C L</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
+</g>
+<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 179)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">Panel slot 1</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.6,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 169)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">C R</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
+</g>
+<g class="node normal" style="--label-mobile:18.3px;--value-mobile:23.0px" transform="translate(452 110)" text-anchor="middle">
+<rect x="-41" y="-24" width="82" height="48" rx="7"/>
+<text class="label" y="-4">Written</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[8.3,&quot;64 B&quot;]]">64 B</text>
+</g>
+<g class="packet" data-wire="s0-mem-s0" data-start="0.1" data-end="0.74"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s0-mem-s0" data-start="0.32" data-end="0.96"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
+<g class="packet" data-wire="s0-mem-s0" data-start="0.54" data-end="1.18"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
+<g class="packet" data-wire="s0-s0-p0" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
+<g class="packet" data-wire="s0-s0-p1" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
+<g class="packet" data-wire="s0-mem-s1" data-start="3.3000000000000003" data-end="3.9400000000000004"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s0-mem-s1" data-start="3.5200000000000005" data-end="4.16"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
+<g class="packet" data-wire="s0-mem-s1" data-start="3.74" data-end="4.380000000000001"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
+<g class="packet" data-wire="s0-s1-p0" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
+<g class="packet" data-wire="s0-s1-p1" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
+<g class="packet" data-wire="s0-p0-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
+<g class="packet" data-wire="s0-p1-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
+</svg>
 
-<div class="route"><div><small>Slot 0</small><b>Reusable</b></div><div><small>Slot 1</small><b>Feeds L and R</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 0</b></div></div><p>Both conditions hold. Swapping slot roles adds no global reads or writes.</p><a href="#store">Next step →</a></section>
-<section id="store" tabindex="-1"><h2>4 · Store · Joint</h2><a href="#separate-store">Compare this step · Separate</a>
+<figcaption>One A read feeds both tiles per round. Two rounds read 192 bytes in total; both tiles together write 64.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="9.4" hidden>
+<svg viewBox="0 0 500 223" role="img" aria-label="Reading A separately for each tile adds one 32-byte read per round. The two output writes are identical.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-mem-s0" class="wire" d="M 106.5 90.02 L 164.0 66.8" marker-end="url(#s1-arrow)"/>
+<path id="s1-s0-p0" class="wire" d="M 272.0 47.61 L 321.0 49.97" marker-end="url(#s1-arrow)"/>
+<path id="s1-s0-p1" class="wire" d="M 248.4 71.0 L 332.6 143.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-mem-s1" class="wire" d="M 106.5 131.21 L 164.0 155.86" marker-end="url(#s1-arrow)"/>
+<path id="s1-s1-p0" class="wire" d="M 247.69 153.0 L 333.32 78.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-s1-p1" class="wire" d="M 272.0 175.28 L 321.0 171.9" marker-end="url(#s1-arrow)"/>
+<path id="s1-p0-out" class="wire" d="M 402.9 78.0 L 412.11 84.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-p1-out" class="wire" d="M 402.22 143.0 L 412.78 136.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:15.0px;--value-mobile:23.0px" transform="translate(57 110)" text-anchor="middle">
+<rect x="-47.5" y="-24" width="95" height="48" rx="7"/>
+<text class="label" y="-4">Read bytes</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[1.4,&quot;128&quot;],[4.6,&quot;256&quot;]]">256</text>
+</g>
+<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 45)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">Panel slot 0</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.4,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 52)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">C L</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
+</g>
+<g class="node normal" style="--label-mobile:13.8px;--value-mobile:18.3px" transform="translate(218 179)" text-anchor="middle">
+<rect x="-52" y="-24" width="104" height="48" rx="7"/>
+<text class="label" y="-4">Panel slot 1</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4.6,&quot;A, Bₗ, Bᵣ&quot;]]">A, Bₗ, Bᵣ</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 169)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">C R</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[3.1,&quot;k₀&quot;],[6.5,&quot;k₀+k₁&quot;]]">k₀+k₁</text>
+</g>
+<g class="node normal" style="--label-mobile:18.3px;--value-mobile:23.0px" transform="translate(452 110)" text-anchor="middle">
+<rect x="-41" y="-24" width="82" height="48" rx="7"/>
+<text class="label" y="-4">Written</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[8.3,&quot;64 B&quot;]]">64 B</text>
+</g>
+<g class="packet" data-wire="s1-mem-s0" data-start="0.1" data-end="0.74"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-mem-s0" data-start="0.32" data-end="0.96"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
+<g class="packet" data-wire="s1-mem-s0" data-start="0.54" data-end="1.18"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
+<g class="packet" data-wire="s1-mem-s0" data-start="0.76" data-end="1.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-s0-p0" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
+<g class="packet" data-wire="s1-s0-p1" data-start="1.6" data-end="3.0500000000000003"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
+<g class="packet" data-wire="s1-mem-s1" data-start="3.3000000000000003" data-end="3.9400000000000004"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-mem-s1" data-start="3.5200000000000005" data-end="4.16"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">Bₗ</text></g>
+<g class="packet" data-wire="s1-mem-s1" data-start="3.74" data-end="4.380000000000001"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Bᵣ</text></g>
+<g class="packet" data-wire="s1-mem-s1" data-start="3.9600000000000004" data-end="4.6000000000000005"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
+<g class="packet" data-wire="s1-s1-p0" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A,Bₗ</text></g>
+<g class="packet" data-wire="s1-s1-p1" data-start="4.800000000000001" data-end="6.25"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">A,Bᵣ</text></g>
+<g class="packet" data-wire="s1-p0-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
+<g class="packet" data-wire="s1-p1-out" data-start="6.8" data-end="8.3"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">32 B</text></g>
+</svg>
 
-<div class="route"><div><small>Slot 0</small><b>—</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 64</b></div></div><p>Each 2×2 output writes 32 bytes, totaling 64.</p><a href="#load">Start again</a></section>
-<section id="separate-load" tabindex="-1"><h2>1 · Load · Separate</h2><a href="#load">Compare this step · Joint</a>
-<svg viewBox="0 0 340 120" role="img" aria-label="Each group reads its own A" style="width:100%;max-width:440px;display:block"><g font-family="system-ui" text-anchor="middle" font-size="16"><rect x="8" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="44" y="24">B₀L</text><rect x="92" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="128" y="24">A₀</text><rect x="176" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="212" y="24">A₀</text><rect x="260" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="296" y="24">B₀R</text><path d="M44 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-0)"/><path d="M128 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-0)"/><path d="M212 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-0)"/><path d="M296 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-0)"/><defs><marker id="tip-1-0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#366b66"/></marker></defs><rect x="48" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="86" y="102">C (L)</text><rect x="216" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="254" y="102">C (R)</text></g></svg><p>Global reads this round · 4 × 32 = 128 bytes</p>
-<div class="route"><div><small>Slot 0</small><b>First panels ready</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>128 / 0</b></div></div><p>Each source box represents one 32-byte global read. Arrows point to the output tiles that will use it.</p><a href="#separate-overlap">Next step →</a></section>
-<section id="separate-overlap" tabindex="-1"><h2>2 · Overlap · Separate</h2><a href="#overlap">Compare this step · Joint</a>
-<svg viewBox="0 0 340 120" role="img" aria-label="Each group reads its own A" style="width:100%;max-width:440px;display:block"><g font-family="system-ui" text-anchor="middle" font-size="16"><rect x="8" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="44" y="24">B₁L</text><rect x="92" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="128" y="24">A₁</text><rect x="176" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="212" y="24">A₁</text><rect x="260" y="3" width="72" height="30" rx="4" fill="#d8eee9"/><text x="296" y="24">B₁R</text><path d="M44 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-1)"/><path d="M128 34 L86 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-1)"/><path d="M212 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-1)"/><path d="M296 34 L254 78" stroke="#366b66" stroke-width="2" fill="none" marker-end="url(#tip-1-1)"/><defs><marker id="tip-1-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#366b66"/></marker></defs><rect x="48" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="86" y="102">C (L)</text><rect x="216" y="80" width="76" height="32" rx="4" fill="#e6eafb"/><text x="254" y="102">C (R)</text></g></svg><p>Global reads this round · 4 × 32 = 128 bytes</p>
-<div class="route"><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both consumers L and R have finished with the old slot, and all panels are ready in the new slot.</p><a href="#separate-swap">Next step →</a></section>
-<section id="separate-swap" tabindex="-1"><h2>3 · Swap · Separate</h2><a href="#swap">Compare this step · Joint</a>
-
-<div class="route"><div><small>Slot 0</small><b>Reusable</b></div><div><small>Slot 1</small><b>Feeds L and R</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both conditions hold. Swapping slot roles adds no global reads or writes.</p><a href="#separate-store">Next step →</a></section>
-<section id="separate-store" tabindex="-1"><h2>4 · Store · Separate</h2><a href="#store">Compare this step · Joint</a>
-
-<div class="route"><div><small>Slot 0</small><b>—</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 64</b></div></div><p>Each 2×2 output writes 32 bytes, totaling 64.</p><a href="#load">Start again</a></section>
-</main></html>
+<figcaption>Reading A separately for each tile adds one 32-byte read per round. The two output writes are identical.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#load">Load · Joint</a></dt>
+<dd class="record"><p>Global reads this round · 3 × 32 = 96 bytes</p>
+<div><div><small>Slot 0</small><b>First panels ready</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>96 / 0</b></div></div><p>Each source box represents one 32-byte global read. Arrows point to the output tiles that will use it.</p></dd>
+<dt><a href="#overlap">Overlap · Joint</a></dt>
+<dd class="record"><p>Global reads this round · 3 × 32 = 96 bytes</p>
+<div><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 0</b></div></div><p>Both consumers L and R have finished with the old slot, and all panels are ready in the new slot.</p></dd>
+<dt><a href="#swap">Swap · Joint</a></dt>
+<dd class="record"><div><div><small>Slot 0</small><b>Reusable</b></div><div><small>Slot 1</small><b>Feeds L and R</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 0</b></div></div><p>Both conditions hold. Swapping slot roles adds no global reads or writes.</p></dd>
+<dt><a href="#store">Store · Joint</a></dt>
+<dd class="record"><div><div><small>Slot 0</small><b>—</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>192 / 64</b></div></div><p>Each 2×2 output writes 32 bytes, totaling 64.</p></dd>
+<dt><a href="#separate-load">Load · Separate</a></dt>
+<dd class="record"><p>Global reads this round · 4 × 32 = 128 bytes</p>
+<div><div><small>Slot 0</small><b>First panels ready</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>128 / 0</b></div></div><p>Each source box represents one 32-byte global read. Arrows point to the output tiles that will use it.</p></dd>
+<dt><a href="#separate-overlap">Overlap · Separate</a></dt>
+<dd class="record"><p>Global reads this round · 4 × 32 = 128 bytes</p>
+<div><div><small>Slot 0</small><b>L and R finished</b></div><div><small>Slot 1</small><b>Next panels ready</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both consumers L and R have finished with the old slot, and all panels are ready in the new slot.</p></dd>
+<dt><a href="#separate-swap">Swap · Separate</a></dt>
+<dd class="record"><div><div><small>Slot 0</small><b>Reusable</b></div><div><small>Slot 1</small><b>Feeds L and R</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 0</b></div></div><p>Both conditions hold. Swapping slot roles adds no global reads or writes.</p></dd>
+<dt><a href="#separate-store">Store · Separate</a></dt>
+<dd class="record"><div><div><small>Slot 0</small><b>—</b></div><div><small>Slot 1</small><b>—</b></div><div><small>Cumulative global read / write (bytes)</small><b>256 / 64</b></div></div><p>Each 2×2 output writes 32 bytes, totaling 64.</p></dd>
+</dl></details></main></body></html>

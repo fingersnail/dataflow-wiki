@@ -1,24 +1,172 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天机芯（Tianjic）</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.path{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;padding:.5em;border-bottom:1px solid #b7cecb}.path b{display:inline;color:#154f46}.signal{padding:0 .3em;background:#e9f4f1}.arrow{color:#366b64}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>天机芯（Tianjic）</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>天机芯（Tianjic）</h1>
+<span class="anchor" id="vision" data-scene="scene-0" data-time="4.15"></span>
+<span class="anchor" id="speech" data-scene="scene-1" data-time="4.15"></span>
+<span class="anchor" id="decision" data-scene="scene-2" data-time="4.15"></span>
+<span class="anchor" id="motor" data-scene="scene-3" data-time="4.15"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<span class="anchor" id="mode-2" data-scene="scene-2"></span>
+<span class="anchor" id="mode-3" data-scene="scene-3"></span>
+<nav aria-label="选择条件">
+<a href="#mode-0">视觉</a>
+<a href="#mode-1">语音</a>
+<a href="#mode-2">决策</a>
+<a href="#mode-3">电机</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="7">
+<svg viewBox="0 0 510 210" role="img" aria-label="视觉 CNN 给出裁剪坐标。CANN 利用裁剪图像跟踪位置。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-a-b" class="wire" d="M 97.0 105.0 L 141.0 105.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-b-c" class="wire" d="M 233.0 105.0 L 277.0 105.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-c-e" class="wire" d="M 369.0 105.0 L 413.0 105.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(51 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">相机</text>
+<text class="value" y="15" data-readings="[[0,&quot;70×70&quot;]]">70×70</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(187 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">CNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;检测&quot;]]">检测</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(323 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">裁剪</text>
+<text class="value" y="15" data-readings="[[0,&quot;图像&quot;]]">图像</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(459 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">CANN</text>
+<text class="value" y="15" data-readings="[[0,&quot;跟踪&quot;]]">跟踪</text>
+</g>
+<g class="packet" data-wire="s0-a-b" data-start="0.1" data-end="1.65"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">像素</text></g>
+<g class="packet" data-wire="s0-b-c" data-start="1.8" data-end="3.3499999999999996"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">坐标</text></g>
+<g class="packet" data-wire="s0-c-e" data-start="3.5" data-end="5.05"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">裁剪图</text></g>
+</svg>
 
-</style><main><h1>天机芯（Tianjic）</h1><p>选择一条消息通路，沿箭头找到接收方。谁得到模块使能信号，谁得到最终目标转角？</p><p>卷积神经网络（CNN）负责检测，连续吸引子神经网络（CANN）负责跟踪。语音脉冲神经网络（SNN）分类，神经状态机（NSM）选择使能与动作。多层感知器（MLP）用于平衡控制，φ₃ 表示发往电机控制器的目标转角。</p><nav aria-label="选择通路"><a href="#vision">视觉与跟踪</a> <a href="#speech">语音分类</a> <a href="#decision">决策与控制</a> <a href="#motor">平衡与电机</a></nav>
-<section id="vision" tabindex="-1"><h2>视觉与跟踪</h2><div class="path"><b>相机</b><span class="arrow">→</span><span class="signal">70×70 灰度图</span><span class="arrow">→</span><b>卷积神经网络（CNN）</b></div>
-<div class="path"><b>视觉 CNN</b><span class="arrow">→</span><span class="signal">人体初始坐标</span><span class="arrow">→</span><b>跟踪图像裁剪</b></div>
-<div class="path"><b>图像裁剪</b><span class="arrow">→</span><span class="signal">人体局部图像</span><span class="arrow">→</span><b>连续吸引子神经网络（CANN）</b></div>
-<div class="path"><b>CANN</b><span class="arrow">→</span><span class="signal">跟踪坐标</span><span class="arrow">→</span><b>跟踪角计算</b></div>
-<p>视觉 CNN 从 70×70 灰度图估计人体与障碍物的置信度和坐标。跟踪支路用人体初始坐标裁剪图像，CANN 输出跟踪坐标，据此得到用于方向控制的跟踪角。</p></section>
-<section id="speech" tabindex="-1"><h2>语音分类</h2><div class="path"><b>麦克风特征提取</b><span class="arrow">→</span><span class="signal">510 个语音特征</span><span class="arrow">→</span><b>脉冲神经网络（SNN）</b></div>
-<div class="path"><b>语音 SNN</b><span class="arrow">→</span><span class="signal">分类产生的语音识别信号 is_voice</span><span class="arrow">→</span><b>神经状态机（NSM）</b></div>
-<div class="path"><b>语音 SNN</b><span class="arrow">→</span><span class="signal">识别到的命令</span><span class="arrow">→</span><b>语音命令执行模块</b></div>
-<p>麦克风输入转换为 510 个语音特征。语音 SNN 有七个输出类别，包括噪声。图 4b 区分送往 NSM 的语音识别信号与送往语音命令执行模块的命令。</p></section>
-<section id="decision" tabindex="-1"><h2>决策与控制</h2><div class="path"><b>视觉 CNN、语音 SNN、混合模式核</b><span class="arrow">→</span><span class="signal">检测、语音识别、就绪反馈</span><span class="arrow">→</span><b>神经状态机（NSM）</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">检测使能 C_en</span><span class="arrow">→</span><b>卷积神经网络（CNN）</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">跟踪使能 A_en</span><span class="arrow">→</span><b>连续吸引子神经网络（CANN）</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">动作信号（如避障）</span><span class="arrow">→</span><b>混合模式功能核</b></div>
-<p>NSM 接收检测、语音识别和混合模式功能核的反馈。它依据状态向视觉模块发使能信号，向下游混合模式功能核发动作信号，例如要求避障。</p></section>
-<section id="motor" tabindex="-1"><h2>平衡与电机</h2><div class="path"><b>方向控制与传感输入</b><span class="arrow">→</span><span class="signal">角度、角速度、车速等</span><span class="arrow">→</span><b>多层感知器（MLP）</b></div>
-<div class="path"><b>MLP</b><span class="arrow">→</span><span class="signal">目标转角 φ₃</span><span class="arrow">→</span><b>电机控制器</b></div>
-<p>平衡控制 MLP 根据目标角、调整角、角速度和车速等量计算 φ₃。电机控制器接收这个角度并驱动电机。</p></section>
-</main></html>
+<figcaption>视觉 CNN 给出裁剪坐标。CANN 利用裁剪图像跟踪位置。</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="语音识别结果去往两个接收者：NSM 接收识别信号，语音命令模块接收命令。">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-a-b" class="wire" d="M 124.0 106.0 L 205.0 106.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-b-c" class="wire" d="M 315.0 88.15 L 393.0 62.84" marker-end="url(#s1-arrow)"/>
+<path id="s1-b-d" class="wire" d="M 315.0 122.68 L 393.0 146.33" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 106)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">语音特征</text>
+<text class="value" y="15" data-readings="[[0,&quot;510&quot;]]">510</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(260 106)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">SNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;分类&quot;]]">分类</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(448 45)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">NSM</text>
+<text class="value" y="15" data-readings="[[0,&quot;状态&quot;]]">状态</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(448 163)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">命令模块</text>
+<text class="value" y="15" data-readings="[[0,&quot;执行&quot;]]">执行</text>
+</g>
+<g class="packet" data-wire="s1-a-b" data-start="0.2" data-end="2"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">特征</text></g>
+<g class="packet" data-wire="s1-b-c" data-start="2.3" data-end="4.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">识别信号</text></g>
+<g class="packet" data-wire="s1-b-d" data-start="2.3" data-end="4.4"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">命令</text></g>
+</svg>
+
+<figcaption>语音识别结果去往两个接收者：NSM 接收识别信号，语音命令模块接收命令。</figcaption></figure>
+<figure class="scene" id="scene-2" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="NSM 汇合检测、识别和反馈信号。根据内部状态，它可以使能不同模块。">
+<defs><marker id="s2-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s2-a-d" class="wire" d="M 97.5 47.51 L 200.0 83.23" marker-end="url(#s2-arrow)"/>
+<path id="s2-b-d" class="wire" d="M 97.5 101.0 L 200.0 101.0" marker-end="url(#s2-arrow)"/>
+<path id="s2-c-d" class="wire" d="M 97.5 154.49 L 200.0 118.77" marker-end="url(#s2-arrow)"/>
+<path id="s2-d-e" class="wire" d="M 302.0 101.0 L 382.5 101.0" marker-end="url(#s2-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 32)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">CNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;输出&quot;]]">输出</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 101)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">SNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;输出&quot;]]">输出</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 170)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">混合核</text>
+<text class="value" y="15" data-readings="[[0,&quot;输出&quot;]]">输出</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(251 101)" text-anchor="middle">
+<rect x="-49" y="-24" width="98" height="48" rx="7"/>
+<text class="label" y="-4">NSM</text>
+<text class="value" y="15" data-readings="[[0,&quot;状态&quot;]]">状态</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(445 101)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">选中的模块</text>
+<text class="value" y="15" data-readings="[[0,&quot;使能&quot;]]">使能</text>
+</g>
+<g class="packet" data-wire="s2-a-d" data-start="0.2" data-end="2.6"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">信号</text></g>
+<g class="packet" data-wire="s2-b-d" data-start="0.5" data-end="2.9"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">信号</text></g>
+<g class="packet" data-wire="s2-c-d" data-start="0.8" data-end="3.2"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">信号</text></g>
+<g class="packet" data-wire="s2-d-e" data-start="3.7" data-end="5.7"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">使能</text></g>
+</svg>
+
+<figcaption>NSM 汇合检测、识别和反馈信号。根据内部状态，它可以使能不同模块。</figcaption></figure>
+<figure class="scene" id="scene-3" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="传感器读数和方向控制进入平衡 MLP。输出的目标转角送给电机控制器。">
+<defs><marker id="s3-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s3-a-b" class="wire" d="M 123.5 103.0 L 192.5 103.0" marker-end="url(#s3-arrow)"/>
+<path id="s3-b-c" class="wire" d="M 309.5 103.0 L 378.5 103.0" marker-end="url(#s3-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:21.6px" transform="translate(65 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">输入</text>
+<text class="value" y="15" data-readings="[[0,&quot;状态、角度&quot;]]">状态、角度</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(251 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">平衡 MLP</text>
+<text class="value" y="15" data-readings="[[0,&quot;φ₃&quot;]]">φ₃</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(437 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">电机控制器</text>
+<text class="value" y="15" data-readings="[[0,&quot;电机&quot;]]">电机</text>
+</g>
+<g class="packet" data-wire="s3-a-b" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">传感器</text></g>
+<g class="packet" data-wire="s3-b-c" data-start="3.1" data-end="5.4"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">φ₃</text></g>
+</svg>
+
+<figcaption>传感器读数和方向控制进入平衡 MLP。输出的目标转角送给电机控制器。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#vision">视觉与跟踪</a></dt>
+<dd class="record"><div><b>相机</b><span>→</span><span>70×70 灰度图</span><span>→</span><b>卷积神经网络（CNN）</b></div>
+<div><b>视觉 CNN</b><span>→</span><span>人体初始坐标</span><span>→</span><b>跟踪图像裁剪</b></div>
+<div><b>图像裁剪</b><span>→</span><span>人体局部图像</span><span>→</span><b>连续吸引子神经网络（CANN）</b></div>
+<div><b>CANN</b><span>→</span><span>跟踪坐标</span><span>→</span><b>跟踪角计算</b></div>
+<p>视觉 CNN 从 70×70 灰度图估计人体与障碍物的置信度和坐标。跟踪支路用人体初始坐标裁剪图像，CANN 输出跟踪坐标，据此得到用于方向控制的跟踪角。</p></dd>
+<dt><a href="#speech">语音分类</a></dt>
+<dd class="record"><div><b>麦克风特征提取</b><span>→</span><span>510 个语音特征</span><span>→</span><b>脉冲神经网络（SNN）</b></div>
+<div><b>语音 SNN</b><span>→</span><span>分类产生的语音识别信号 is_voice</span><span>→</span><b>神经状态机（NSM）</b></div>
+<div><b>语音 SNN</b><span>→</span><span>识别到的命令</span><span>→</span><b>语音命令执行模块</b></div>
+<p>麦克风输入转换为 510 个语音特征。语音 SNN 有七个输出类别，包括噪声。图 4b 区分送往 NSM 的语音识别信号与送往语音命令执行模块的命令。</p></dd>
+<dt><a href="#decision">决策与控制</a></dt>
+<dd class="record"><div><b>视觉 CNN、语音 SNN、混合模式核</b><span>→</span><span>检测、语音识别、就绪反馈</span><span>→</span><b>神经状态机（NSM）</b></div>
+<div><b>NSM</b><span>→</span><span>检测使能 C_en</span><span>→</span><b>卷积神经网络（CNN）</b></div>
+<div><b>NSM</b><span>→</span><span>跟踪使能 A_en</span><span>→</span><b>连续吸引子神经网络（CANN）</b></div>
+<div><b>NSM</b><span>→</span><span>动作信号（如避障）</span><span>→</span><b>混合模式功能核</b></div>
+<p>NSM 接收检测、语音识别和混合模式功能核的反馈。它依据状态向视觉模块发使能信号，向下游混合模式功能核发动作信号，例如要求避障。</p></dd>
+<dt><a href="#motor">平衡与电机</a></dt>
+<dd class="record"><div><b>方向控制与传感输入</b><span>→</span><span>角度、角速度、车速等</span><span>→</span><b>多层感知器（MLP）</b></div>
+<div><b>MLP</b><span>→</span><span>目标转角 φ₃</span><span>→</span><b>电机控制器</b></div>
+<p>平衡控制 MLP 根据目标角、调整角、角速度和车速等量计算 φ₃。电机控制器接收这个角度并驱动电机。</p></dd>
+</dl></details></main></body></html>

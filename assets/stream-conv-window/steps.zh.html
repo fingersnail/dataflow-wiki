@@ -1,73 +1,239 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流式神经网络的软件映射</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>流式神经网络的软件映射</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>流式神经网络的软件映射</h1>
+<span class="anchor" id="fill" data-scene="scene-0" data-time="3.2"></span>
+<span class="anchor" id="slide" data-scene="scene-0" data-time="5.2"></span>
+<span class="anchor" id="drain" data-scene="scene-0" data-time="7.55"></span>
+<span class="anchor" id="done" data-scene="scene-0" data-time="9.65"></span>
+<span class="anchor" id="early" data-scene="scene-1" data-time="4.55"></span>
+<span class="anchor" id="neg-fill" data-scene="scene-2" data-time="3.2"></span>
+<span class="anchor" id="neg-slide" data-scene="scene-2" data-time="5.2"></span>
+<span class="anchor" id="neg-drain" data-scene="scene-2" data-time="7.55"></span>
+<span class="anchor" id="neg-done" data-scene="scene-2" data-time="9.65"></span>
+<span class="anchor" id="neg-early" data-scene="scene-3" data-time="4.55"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<span class="anchor" id="mode-2" data-scene="scene-2"></span>
+<span class="anchor" id="mode-3" data-scene="scene-3"></span>
+<nav aria-label="选择条件">
+<a href="#mode-0">x=[1,2,4] · 晚取</a>
+<a href="#mode-1">x=[1,2,4] · 早取</a>
+<a href="#mode-2">x=[1,−2,4] · 晚取</a>
+<a href="#mode-3">x=[1,−2,4] · 早取</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="10">
+<svg viewBox="0 0 514 200" role="img" aria-label="第二个结果就绪时，单槽 FIFO 仍满。ReLU 暂存该结果，等消费者取走第一项再写入。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-x-r" class="wire" d="M 108.5 75.0 L 161.5 75.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-r-f" class="wire" d="M 274.5 75.0 L 322.0 75.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-f-c" class="wire" d="M 393.28 101.0 L 424.72 128.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(61 75)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">窗口</text>
+<text class="value" y="15" data-readings="[[0,&quot;[1,2]&quot;],[3.9,&quot;[2,4]&quot;]]">[2,4]</text>
+</g>
+<g class="node normal" style="--label-mobile:17.3px;--value-mobile:23.0px" transform="translate(218 75)" text-anchor="middle">
+<rect x="-54.5" y="-24" width="109" height="48" rx="7"/>
+<text class="label" y="-4">MAC → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.8,&quot;8&quot;],[4.8,&quot;16&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 75)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">FIFO</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.15,&quot;8&quot;],[6.15,&quot;—&quot;],[7.5,&quot;16&quot;],[8.8,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(455 154)" text-anchor="middle">
+<rect x="-44.5" y="-24" width="89" height="48" rx="7"/>
+<text class="label" y="-4">已消费</text>
+<text class="value" y="15" data-readings="[[0,&quot;[]&quot;],[7,&quot;[8]&quot;],[9.55,&quot;[8,16]&quot;]]">[8,16]</text>
+</g>
+<g class="packet" data-wire="s0-x-r" data-start="0.2" data-end="1.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s0-r-f" data-start="1.85" data-end="3.15"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s0-x-r" data-start="4" data-end="4.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">16</text></g>
+<g class="packet" data-wire="s0-f-c" data-start="6.15" data-end="7"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s0-r-f" data-start="6.3" data-end="7.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">16</text></g>
+<g class="packet" data-wire="s0-f-c" data-start="8.8" data-end="9.55"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">16</text></g>
+</svg>
 
-</style><main><h1>流式神经网络的软件映射</h1>
-<p>窗口算子 → 一个双样本窗口 → 乘加算子 → 一个标量 z → ReLU → 一个激活标量 → 单槽 FIFO → 下一层</p><p>ReLU(z)=max(0,z)。FIFO 是先进先出队列，这里只有一个标量槽。— 表示空；0 是占槽的有效值。</p><p>核 [2,3] 按窗口顺序配对。</p>
-<section id="fill" tabindex="-1"><h2>[1,2,4] · 首窗写入</h2><div class="route"><div><small>发出的窗口</small><b>[1,2]</b></div>
+<figcaption>第二个结果就绪时，单槽 FIFO 仍满。ReLU 暂存该结果，等消费者取走第一项再写入。</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="10" hidden>
+<svg viewBox="0 0 514 200" role="img" aria-label="消费者提前取走第一项；第二个激活值可以直接进入空槽。">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-x-r" class="wire" d="M 108.5 75.0 L 161.5 75.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-r-f" class="wire" d="M 274.5 75.0 L 322.0 75.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-f-c" class="wire" d="M 393.28 101.0 L 424.72 128.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(61 75)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">窗口</text>
+<text class="value" y="15" data-readings="[[0,&quot;[1,2]&quot;],[3.9,&quot;[2,4]&quot;]]">[2,4]</text>
+</g>
+<g class="node normal" style="--label-mobile:17.3px;--value-mobile:23.0px" transform="translate(218 75)" text-anchor="middle">
+<rect x="-54.5" y="-24" width="109" height="48" rx="7"/>
+<text class="label" y="-4">MAC → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.8,&quot;8&quot;],[4.8,&quot;16&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 75)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">FIFO</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.15,&quot;8&quot;],[3.55,&quot;—&quot;],[6,&quot;16&quot;],[8.8,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(455 154)" text-anchor="middle">
+<rect x="-44.5" y="-24" width="89" height="48" rx="7"/>
+<text class="label" y="-4">已消费</text>
+<text class="value" y="15" data-readings="[[0,&quot;[]&quot;],[4.5,&quot;[8]&quot;],[9.55,&quot;[8,16]&quot;]]">[8,16]</text>
+</g>
+<g class="packet" data-wire="s1-x-r" data-start="0.2" data-end="1.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s1-r-f" data-start="1.85" data-end="3.15"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s1-x-r" data-start="4" data-end="4.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">16</text></g>
+<g class="packet" data-wire="s1-f-c" data-start="3.55" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s1-r-f" data-start="4.85" data-end="6"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">16</text></g>
+<g class="packet" data-wire="s1-f-c" data-start="8.8" data-end="9.55"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">16</text></g>
+</svg>
+
+<figcaption>消费者提前取走第一项；第二个激活值可以直接进入空槽。</figcaption></figure>
+<figure class="scene" id="scene-2" data-duration="10" hidden>
+<svg viewBox="0 0 514 200" role="img" aria-label="第二个结果就绪时，单槽 FIFO 仍满。ReLU 暂存该结果，等消费者取走第一项再写入。">
+<defs><marker id="s2-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s2-x-r" class="wire" d="M 108.5 75.0 L 161.5 75.0" marker-end="url(#s2-arrow)"/>
+<path id="s2-r-f" class="wire" d="M 274.5 75.0 L 322.0 75.0" marker-end="url(#s2-arrow)"/>
+<path id="s2-f-c" class="wire" d="M 393.28 101.0 L 424.72 128.0" marker-end="url(#s2-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(61 75)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">窗口</text>
+<text class="value" y="15" data-readings="[[0,&quot;[1,-2]&quot;],[3.9,&quot;[-2,4]&quot;]]">[-2,4]</text>
+</g>
+<g class="node normal" style="--label-mobile:17.3px;--value-mobile:23.0px" transform="translate(218 75)" text-anchor="middle">
+<rect x="-54.5" y="-24" width="109" height="48" rx="7"/>
+<text class="label" y="-4">MAC → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.8,&quot;0&quot;],[4.8,&quot;8&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 75)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">FIFO</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.15,&quot;0&quot;],[6.15,&quot;—&quot;],[7.5,&quot;8&quot;],[8.8,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(455 154)" text-anchor="middle">
+<rect x="-44.5" y="-24" width="89" height="48" rx="7"/>
+<text class="label" y="-4">已消费</text>
+<text class="value" y="15" data-readings="[[0,&quot;[]&quot;],[7,&quot;[0]&quot;],[9.55,&quot;[0,8]&quot;]]">[0,8]</text>
+</g>
+<g class="packet" data-wire="s2-x-r" data-start="0.2" data-end="1.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">−4</text></g>
+<g class="packet" data-wire="s2-r-f" data-start="1.85" data-end="3.15"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">0</text></g>
+<g class="packet" data-wire="s2-x-r" data-start="4" data-end="4.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s2-f-c" data-start="6.15" data-end="7"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">0</text></g>
+<g class="packet" data-wire="s2-r-f" data-start="6.3" data-end="7.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s2-f-c" data-start="8.8" data-end="9.55"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">8</text></g>
+</svg>
+
+<figcaption>第二个结果就绪时，单槽 FIFO 仍满。ReLU 暂存该结果，等消费者取走第一项再写入。</figcaption></figure>
+<figure class="scene" id="scene-3" data-duration="10" hidden>
+<svg viewBox="0 0 514 200" role="img" aria-label="消费者提前取走第一项；第二个激活值可以直接进入空槽。">
+<defs><marker id="s3-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s3-x-r" class="wire" d="M 108.5 75.0 L 161.5 75.0" marker-end="url(#s3-arrow)"/>
+<path id="s3-r-f" class="wire" d="M 274.5 75.0 L 322.0 75.0" marker-end="url(#s3-arrow)"/>
+<path id="s3-f-c" class="wire" d="M 393.28 101.0 L 424.72 128.0" marker-end="url(#s3-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(61 75)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">窗口</text>
+<text class="value" y="15" data-readings="[[0,&quot;[1,-2]&quot;],[3.9,&quot;[-2,4]&quot;]]">[-2,4]</text>
+</g>
+<g class="node normal" style="--label-mobile:17.3px;--value-mobile:23.0px" transform="translate(218 75)" text-anchor="middle">
+<rect x="-54.5" y="-24" width="109" height="48" rx="7"/>
+<text class="label" y="-4">MAC → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.8,&quot;0&quot;],[4.8,&quot;8&quot;],[7.5,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(363 75)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">FIFO</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.15,&quot;0&quot;],[3.55,&quot;—&quot;],[6,&quot;8&quot;],[8.8,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(455 154)" text-anchor="middle">
+<rect x="-44.5" y="-24" width="89" height="48" rx="7"/>
+<text class="label" y="-4">已消费</text>
+<text class="value" y="15" data-readings="[[0,&quot;[]&quot;],[4.5,&quot;[0]&quot;],[9.55,&quot;[0,8]&quot;]]">[0,8]</text>
+</g>
+<g class="packet" data-wire="s3-x-r" data-start="0.2" data-end="1.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">−4</text></g>
+<g class="packet" data-wire="s3-r-f" data-start="1.85" data-end="3.15"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">0</text></g>
+<g class="packet" data-wire="s3-x-r" data-start="4" data-end="4.8"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s3-f-c" data-start="3.55" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">0</text></g>
+<g class="packet" data-wire="s3-r-f" data-start="4.85" data-end="6"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">8</text></g>
+<g class="packet" data-wire="s3-f-c" data-start="8.8" data-end="9.55"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">8</text></g>
+</svg>
+
+<figcaption>消费者提前取走第一项；第二个激活值可以直接进入空槽。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#fill">[1,2,4] · 首窗写入</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[1,2]</b></div>
 <div><small>乘加输出 z</small><b>8</b></div>
 <div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>8</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p><a href="#early">提前取首项</a>
-<a href="#slide">保留首项，计算第二窗</a>
-<a href="#neg-fill">切换输入并复位 · [1,-2,4]</a></section>
-<section id="early" tabindex="-1"><h2>[1,2,4] · 提前路径 · 首项已取</h2><div class="route"><div><small>发出的窗口</small><b>[1,2]</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p></dd>
+<dt><a href="#early">[1,2,4] · 提前路径 · 首项已取</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[1,2]</b></div>
 <div><small>乘加输出 z</small><b>8</b></div>
 <div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>—</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[8]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p><a href="#drain">计算第二窗，直接写入</a></section>
-<section id="slide" tabindex="-1"><h2>[1,2,4] · 延迟路径 · 第二项待写</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>下游已取</small><b>[8]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p></dd>
+<dt><a href="#slide">[1,2,4] · 延迟路径 · 第二项待写</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[2,4]</b></div>
 <div><small>乘加输出 z</small><b>16</b></div>
 <div><small>ReLU(z)</small><b>16</b></div>
 <div><small>层间 FIFO</small><b>8</b></div>
 <div><small>ReLU 待写</small><b>16</b></div>
-<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 16。</p><a href="#drain">取首项，让 ReLU 写入待写值</a></section>
-<section id="drain" tabindex="-1"><h2>[1,2,4] · 两路汇合 · 第二项在槽</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 16。</p></dd>
+<dt><a href="#drain">[1,2,4] · 两路汇合 · 第二项在槽</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[2,4]</b></div>
 <div><small>乘加输出 z</small><b>16</b></div>
 <div><small>ReLU(z)</small><b>16</b></div>
 <div><small>层间 FIFO</small><b>16</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[8]</b></div></div><p>下游已取 8，ReLU 已把 16 写入唯一的槽。</p><a href="#done">取第二项</a></section>
-<section id="done" tabindex="-1"><h2>[1,2,4] · 两项已按序交付</h2><div class="route"><div><small>发出的窗口</small><b>[2,4]</b></div>
+<div><small>下游已取</small><b>[8]</b></div></div><p>下游已取 8，ReLU 已把 16 写入唯一的槽。</p></dd>
+<dt><a href="#done">[1,2,4] · 两项已按序交付</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[2,4]</b></div>
 <div><small>乘加输出 z</small><b>16</b></div>
 <div><small>ReLU(z)</small><b>16</b></div>
 <div><small>层间 FIFO</small><b>—</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[8,16]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p><a href="#fill">复位并重选消费时机</a>
-<a href="#neg-fill">切换输入并复位 · [1,-2,4]</a></section>
-<section id="neg-fill" tabindex="-1"><h2>[1,-2,4] · 首窗写入</h2><div class="route"><div><small>发出的窗口</small><b>[1,-2]</b></div>
+<div><small>下游已取</small><b>[8,16]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p></dd>
+<dt><a href="#neg-fill">[1,-2,4] · 首窗写入</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[1,-2]</b></div>
 <div><small>乘加输出 z</small><b>-4</b></div>
 <div><small>ReLU(z)</small><b>0</b></div>
 <div><small>层间 FIFO</small><b>0</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p><a href="#neg-early">提前取首项</a>
-<a href="#neg-slide">保留首项，计算第二窗</a>
-<a href="#fill">切换输入并复位 · [1,2,4]</a></section>
-<section id="neg-early" tabindex="-1"><h2>[1,-2,4] · 提前路径 · 首项已取</h2><div class="route"><div><small>发出的窗口</small><b>[1,-2]</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>首窗读取两个样本，ReLU 已把首项交给 FIFO。</p></dd>
+<dt><a href="#neg-early">[1,-2,4] · 提前路径 · 首项已取</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[1,-2]</b></div>
 <div><small>乘加输出 z</small><b>-4</b></div>
 <div><small>ReLU(z)</small><b>0</b></div>
 <div><small>层间 FIFO</small><b>—</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[0]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p><a href="#neg-drain">计算第二窗，直接写入</a></section>
-<section id="neg-slide" tabindex="-1"><h2>[1,-2,4] · 延迟路径 · 第二项待写</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>下游已取</small><b>[0]</b></div></div><p>下游已腾空槽。第二窗可以在计算后立即写入。</p></dd>
+<dt><a href="#neg-slide">[1,-2,4] · 延迟路径 · 第二项待写</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[-2,4]</b></div>
 <div><small>乘加输出 z</small><b>8</b></div>
 <div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>0</b></div>
 <div><small>ReLU 待写</small><b>8</b></div>
-<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 -2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 8。</p><a href="#neg-drain">取首项，让 ReLU 写入待写值</a></section>
-<section id="neg-drain" tabindex="-1"><h2>[1,-2,4] · 两路汇合 · 第二项在槽</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>下游已取</small><b>[]</b></div></div><p>窗口保留 -2，新读 4。首项仍占槽，ReLU 的输出寄存器持有 8。</p></dd>
+<dt><a href="#neg-drain">[1,-2,4] · 两路汇合 · 第二项在槽</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[-2,4]</b></div>
 <div><small>乘加输出 z</small><b>8</b></div>
 <div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>8</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[0]</b></div></div><p>下游已取 0，ReLU 已把 8 写入唯一的槽。</p><a href="#neg-done">取第二项</a></section>
-<section id="neg-done" tabindex="-1"><h2>[1,-2,4] · 两项已按序交付</h2><div class="route"><div><small>发出的窗口</small><b>[-2,4]</b></div>
+<div><small>下游已取</small><b>[0]</b></div></div><p>下游已取 0，ReLU 已把 8 写入唯一的槽。</p></dd>
+<dt><a href="#neg-done">[1,-2,4] · 两项已按序交付</a></dt>
+<dd class="record"><div><div><small>发出的窗口</small><b>[-2,4]</b></div>
 <div><small>乘加输出 z</small><b>8</b></div>
 <div><small>ReLU(z)</small><b>8</b></div>
 <div><small>层间 FIFO</small><b>—</b></div>
 <div><small>ReLU 待写</small><b>—</b></div>
-<div><small>下游已取</small><b>[0,8]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p><a href="#neg-fill">复位并重选消费时机</a>
-<a href="#fill">切换输入并复位 · [1,2,4]</a></section></main></html>
+<div><small>下游已取</small><b>[0,8]</b></div></div><p>FIFO 与 ReLU 待写寄存器都已腾空。</p></dd>
+</dl></details></main></body></html>

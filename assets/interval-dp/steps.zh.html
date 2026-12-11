@@ -1,14 +1,74 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非串行多元动态规划</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.92rem}th,td{padding:.3rem;text-align:center;overflow-wrap:anywhere}th:first-child{width:2.5em}td.cell{border:1px solid #8caaa5;background:#edf5f4}td.target{background:#fff1d6;border:2px solid #925e1a}td.chosen{border:2px solid #297569}td b,td small{display:block}.pairs{padding-left:1.4rem}.pairs li{margin:.25rem 0}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>非串行多元动态规划</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>非串行多元动态规划</h1>
+<span class="anchor" id="base" data-scene="scene-0" data-time="0"></span>
+<span class="anchor" id="wait" data-scene="scene-0" data-time="2.3"></span>
+<span class="anchor" id="k1" data-scene="scene-0" data-time="4.45"></span>
+<span class="anchor" id="k0" data-scene="scene-0" data-time="7.65"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<figure class="scene" id="scene-0" data-duration="9">
+<svg viewBox="0 0 500 220" role="img" aria-label="上方的候选可以后到。即使当前最小值已是 8，也必须等两个拆分都比较完才能写回。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-l-p" class="wire" d="M 86.5 44.05 L 173.5 52.96" marker-end="url(#s0-arrow)"/>
+<path id="s0-m-p" class="wire" d="M 86.5 100.44 L 173.5 70.56" marker-end="url(#s0-arrow)"/>
+<path id="s0-m-q" class="wire" d="M 86.5 126.61 L 173.5 154.39" marker-end="url(#s0-arrow)"/>
+<path id="s0-r-q" class="wire" d="M 86.5 183.0 L 173.5 172.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-p-v" class="wire" d="M 252.5 67.11 L 369.0 96.94" marker-end="url(#s0-arrow)"/>
+<path id="s0-r-v" class="wire" d="M 86.5 189.21 L 308 196 L 386.14 136.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-q-v" class="wire" d="M 252.5 156.12 L 369.0 124.04" marker-end="url(#s0-arrow)"/>
+<path id="s0-l-v" class="wire" d="M 86.5 37.28 L 308 22 L 386.91 84.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(47 40)" text-anchor="middle">
+<rect x="-37.5" y="-24" width="75" height="48" rx="7"/>
+<text class="label" y="-4">[0,0]</text>
+<text class="value" y="15" data-readings="[[0,&quot;2&quot;]]">2</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(47 114)" text-anchor="middle">
+<rect x="-37.5" y="-24" width="75" height="48" rx="7"/>
+<text class="label" y="-4">[1,1]</text>
+<text class="value" y="15" data-readings="[[0,&quot;5&quot;]]">5</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(47 188)" text-anchor="middle">
+<rect x="-37.5" y="-24" width="75" height="48" rx="7"/>
+<text class="label" y="-4">[2,2]</text>
+<text class="value" y="15" data-readings="[[0,&quot;1&quot;]]">1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(213 57)" text-anchor="middle">
+<rect x="-37.5" y="-24" width="75" height="48" rx="7"/>
+<text class="label" y="-4">[0,1]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[2.2,&quot;7&quot;]]">7</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(213 167)" text-anchor="middle">
+<rect x="-37.5" y="-24" width="75" height="48" rx="7"/>
+<text class="label" y="-4">[1,2]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[5.9,&quot;6&quot;]]">6</text>
+</g>
+<g class="node normal" style="--label-mobile:17.2px;--value-mobile:22.1px" transform="translate(420 110)" text-anchor="middle">
+<rect x="-49" y="-24" width="98" height="48" rx="7"/>
+<text class="label" y="-4">min [0,2]</text>
+<text class="value" y="15" data-readings="[[0,&quot;∞&quot;],[4.4,&quot;8 · 1/2&quot;],[7.6,&quot;8 · 2/2&quot;]]">8 · 2/2</text>
+</g>
+<g class="packet" data-wire="s0-l-p" data-start="0.25" data-end="2.15"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s0-m-p" data-start="0.25" data-end="2.15"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">5</text></g>
+<g class="packet" data-wire="s0-m-q" data-start="4.0" data-end="5.9"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">5</text></g>
+<g class="packet" data-wire="s0-r-q" data-start="4.0" data-end="5.9"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-p-v" data-start="2.55" data-end="4.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">7</text></g>
+<g class="packet" data-wire="s0-r-v" data-start="2.55" data-end="4.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-q-v" data-start="6.0" data-end="7.6"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">6</text></g>
+<g class="packet" data-wire="s0-l-v" data-start="6.0" data-end="7.6"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
+</svg>
 
-</style><main><h1>非串行多元动态规划</h1><nav aria-label="选择状态"><a href="#base">1 · 预计算短区间</a>
-<a href="#wait">2 · 等本地输入</a>
-<a href="#k1">3 · 计算 k=1</a>
-<a href="#k0">4 · 计算 k=0，比较完毕</a></nav>
-<section id="base" tabindex="-1"><h2>1 · 预计算短区间</h2><p>[0,1] 与 [1,2] 都用到对角项 5，但互不依赖，可以并行预计算。此时尚未选择目标格的切分。</p><table><thead><tr><th>i / j</th><th scope="col">0<br>远端</th><th scope="col">1<br>远端</th><th scope="col">2<br>本地</th></tr></thead><tbody><tr><th scope="row">0</th><td class="cell"><small></small><b>2</b></td><td class="cell"><small></small><b>待算</b></td><td class="cell target"><small>目标</small><b>∞ · 0/2</b></td></tr><tr><th scope="row">1</th><td></td><td class="cell"><small></small><b>5</b></td><td class="cell"><small></small><b>待算</b></td></tr><tr><th scope="row">2</th><td></td><td></td><td class="cell"><small></small><b>1</b></td></tr></tbody></table><a href="#wait">下一步 →</a></section>
-<section id="wait" tabindex="-1"><h2>2 · 等本地输入</h2><p>2 和 7 已送到本地，[2,2]=1 已就绪。k=0 的右子项还不可读，k=1 的左右子项均可读。</p><table><thead><tr><th>i / j</th><th scope="col">0<br>远端</th><th scope="col">1<br>远端</th><th scope="col">2<br>本地</th></tr></thead><tbody><tr><th scope="row">0</th><td class="cell"><small>k=0 · 左</small><b>2</b></td><td class="cell"><small>k=1 · 左</small><b>7</b></td><td class="cell target"><small>目标</small><b>∞ · 0/2</b></td></tr><tr><th scope="row">1</th><td></td><td class="cell"><small></small><b>5</b></td><td class="cell"><small>k=0 · 右</small><b>待算</b></td></tr><tr><th scope="row">2</th><td></td><td></td><td class="cell"><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul class="pairs"><li>k=0 · [0,0] + [1,2] → 2 + ?，等 [1,2]</li><li>k=1 · [0,1] + [2,2] → 7 + 1，可算</li></ul><a href="#k1">下一步 →</a></section>
-<section id="k1" tabindex="-1"><h2>3 · 计算 k=1</h2><p>先比较就绪的 k=1。当前最小值为 8，未完成的 k=0 仍需参与比较。</p><table><thead><tr><th>i / j</th><th scope="col">0<br>远端</th><th scope="col">1<br>远端</th><th scope="col">2<br>本地</th></tr></thead><tbody><tr><th scope="row">0</th><td class="cell"><small>k=0 · 左</small><b>2</b></td><td class="cell chosen"><small>k=1 · 左</small><b>7</b></td><td class="cell target"><small>目标</small><b>暂取 8 · 1/2</b></td></tr><tr><th scope="row">1</th><td></td><td class="cell"><small></small><b>5</b></td><td class="cell"><small>k=0 · 右</small><b>待算</b></td></tr><tr><th scope="row">2</th><td></td><td></td><td class="cell chosen"><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul class="pairs"><li>k=0 · [0,0] + [1,2] → 2 + ?，等 [1,2]</li><li>k=1 · [0,1] + [2,2] → 7 + 1 = 8</li></ul><a href="#k0">下一步 →</a></section>
-<section id="k0" tabindex="-1"><h2>4 · 计算 k=0，比较完毕</h2><p>[1,2]=6 就绪后，k=0 也得到 8。两个候选相等，全部比较完毕后把 8 写入目标格。</p><table><thead><tr><th>i / j</th><th scope="col">0<br>远端</th><th scope="col">1<br>远端</th><th scope="col">2<br>本地</th></tr></thead><tbody><tr><th scope="row">0</th><td class="cell chosen"><small>k=0 · 左</small><b>2</b></td><td class="cell"><small>k=1 · 左</small><b>7</b></td><td class="cell target"><small>目标</small><b>平局，最终值 8 · 2/2</b></td></tr><tr><th scope="row">1</th><td></td><td class="cell"><small></small><b>5</b></td><td class="cell chosen"><small>k=0 · 右</small><b>6</b></td></tr><tr><th scope="row">2</th><td></td><td></td><td class="cell"><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul class="pairs"><li>k=0 · [0,0] + [1,2] → 2 + 6 = 8</li><li>k=1 · [0,1] + [2,2] → 7 + 1 = 8</li></ul><a href="#base">回到起点</a></section>
-</main></html>
+<figcaption>上方的候选可以后到。即使当前最小值已是 8，也必须等两个拆分都比较完才能写回。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#base">预计算短区间</a></dt>
+<dd class="record"><p>[0,1] 与 [1,2] 都用到对角项 5，但互不依赖，可以并行预计算。此时尚未选择目标格的切分。</p><table><thead><tr><th>i / j</th><th>0<br>远端</th><th>1<br>远端</th><th>2<br>本地</th></tr></thead><tbody><tr><th>0</th><td><small></small><b>2</b></td><td><small></small><b>待算</b></td><td><small>目标</small><b>∞ · 0/2</b></td></tr><tr><th>1</th><td></td><td><small></small><b>5</b></td><td><small></small><b>待算</b></td></tr><tr><th>2</th><td></td><td></td><td><small></small><b>1</b></td></tr></tbody></table></dd>
+<dt><a href="#wait">等本地输入</a></dt>
+<dd class="record"><p>2 和 7 已送到本地，[2,2]=1 已就绪。k=0 的右子项还不可读，k=1 的左右子项均可读。</p><table><thead><tr><th>i / j</th><th>0<br>远端</th><th>1<br>远端</th><th>2<br>本地</th></tr></thead><tbody><tr><th>0</th><td><small>k=0 · 左</small><b>2</b></td><td><small>k=1 · 左</small><b>7</b></td><td><small>目标</small><b>∞ · 0/2</b></td></tr><tr><th>1</th><td></td><td><small></small><b>5</b></td><td><small>k=0 · 右</small><b>待算</b></td></tr><tr><th>2</th><td></td><td></td><td><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul><li>k=0 · [0,0] + [1,2] → 2 + ?，等 [1,2]</li><li>k=1 · [0,1] + [2,2] → 7 + 1，可算</li></ul></dd>
+<dt><a href="#k1">计算 k=1</a></dt>
+<dd class="record"><p>先比较就绪的 k=1。当前最小值为 8，未完成的 k=0 仍需参与比较。</p><table><thead><tr><th>i / j</th><th>0<br>远端</th><th>1<br>远端</th><th>2<br>本地</th></tr></thead><tbody><tr><th>0</th><td><small>k=0 · 左</small><b>2</b></td><td><small>k=1 · 左</small><b>7</b></td><td><small>目标</small><b>暂取 8 · 1/2</b></td></tr><tr><th>1</th><td></td><td><small></small><b>5</b></td><td><small>k=0 · 右</small><b>待算</b></td></tr><tr><th>2</th><td></td><td></td><td><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul><li>k=0 · [0,0] + [1,2] → 2 + ?，等 [1,2]</li><li>k=1 · [0,1] + [2,2] → 7 + 1 = 8</li></ul></dd>
+<dt><a href="#k0">计算 k=0，比较完毕</a></dt>
+<dd class="record"><p>[1,2]=6 就绪后，k=0 也得到 8。两个候选相等，全部比较完毕后把 8 写入目标格。</p><table><thead><tr><th>i / j</th><th>0<br>远端</th><th>1<br>远端</th><th>2<br>本地</th></tr></thead><tbody><tr><th>0</th><td><small>k=0 · 左</small><b>2</b></td><td><small>k=1 · 左</small><b>7</b></td><td><small>目标</small><b>平局，最终值 8 · 2/2</b></td></tr><tr><th>1</th><td></td><td><small></small><b>5</b></td><td><small>k=0 · 右</small><b>6</b></td></tr><tr><th>2</th><td></td><td></td><td><small>k=1 · 右</small><b>1</b></td></tr></tbody></table><ul><li>k=0 · [0,0] + [1,2] → 2 + 6 = 8</li><li>k=1 · [0,1] + [2,2] → 7 + 1 = 8</li></ul></dd>
+</dl></details></main></body></html>

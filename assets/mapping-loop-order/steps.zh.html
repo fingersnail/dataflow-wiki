@@ -1,27 +1,147 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 加速器的数据流映射与评价</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>AI 加速器的数据流映射与评价</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>AI 加速器的数据流映射与评价</h1>
+<span class="anchor" id="sample" data-scene="scene-0" data-time="8.4"></span>
+<span class="anchor" id="weight" data-scene="scene-1" data-time="8.4"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="选择条件">
+<a href="#mode-0">先遍历样本</a>
+<a href="#mode-1">先复用权重</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="10">
+<svg viewBox="0 0 495 205" role="img" aria-label="每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-w-p0" class="wire" d="M 114.5 46.74 L 213.0 50.07" marker-end="url(#s0-arrow)"/>
+<path id="s0-x-p0" class="wire" d="M 112.83 134.0 L 220.17 78.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-p0-y0" class="wire" d="M 327.0 52.0 L 387.5 52.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-w-p1" class="wire" d="M 114.5 70.38 L 217.23 121.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-x-p1" class="wire" d="M 114.5 156.77 L 213.0 150.58" marker-end="url(#s0-arrow)"/>
+<path id="s0-p1-y1" class="wire" d="M 327.0 147.0 L 387.5 147.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(63 45)" text-anchor="middle">
+<rect x="-49.5" y="-24" width="99" height="48" rx="7"/>
+<text class="label" y="-4">W 读取</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[0.25,&quot;2&quot;],[2.25,&quot;4&quot;],[4.25,&quot;6&quot;],[6.25,&quot;8&quot;]]">8</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(63 160)" text-anchor="middle">
+<rect x="-49.5" y="-24" width="99" height="48" rx="7"/>
+<text class="label" y="-4">广播 X</text>
+<text class="value" y="15" data-readings="[[0,&quot;X[b,k]&quot;]]">X[b,k]</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(270 52)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="1"/>
+<text class="label" y="-4">PE0</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;W00&quot;],[3.5,&quot;W10&quot;],[5.5,&quot;W00&quot;],[7.5,&quot;W10&quot;]]">W10</text>
+</g>
+<g class="node normal" style="--label-mobile:20.5px;--value-mobile:23.0px" transform="translate(435 52)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">Y[:, 0]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4,&quot;b=0&quot;],[8,&quot;b=1&quot;]]">b=1</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(270 147)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="1"/>
+<text class="label" y="-4">PE1</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;W01&quot;],[3.5,&quot;W11&quot;],[5.5,&quot;W01&quot;],[7.5,&quot;W11&quot;]]">W11</text>
+</g>
+<g class="node normal" style="--label-mobile:20.5px;--value-mobile:23.0px" transform="translate(435 147)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">Y[:, 1]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[4,&quot;b=0&quot;],[8,&quot;b=1&quot;]]">b=1</text>
+</g>
+<g class="packet" data-wire="s0-w-p0" data-start="0.25" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W00</text></g>
+<g class="packet" data-wire="s0-x-p0" data-start="0.4" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X00</text></g>
+<g class="packet" data-wire="s0-w-p0" data-start="2.25" data-end="3.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W10</text></g>
+<g class="packet" data-wire="s0-x-p0" data-start="2.4" data-end="3.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X01</text></g>
+<g class="packet" data-wire="s0-p0-y0" data-start="3.5" data-end="4.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y00</text></g>
+<g class="packet" data-wire="s0-w-p0" data-start="4.25" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W00</text></g>
+<g class="packet" data-wire="s0-x-p0" data-start="4.4" data-end="5.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X10</text></g>
+<g class="packet" data-wire="s0-w-p0" data-start="6.25" data-end="7.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W10</text></g>
+<g class="packet" data-wire="s0-x-p0" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
+<g class="packet" data-wire="s0-p0-y0" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y10</text></g>
+<g class="packet" data-wire="s0-w-p1" data-start="0.25" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W01</text></g>
+<g class="packet" data-wire="s0-x-p1" data-start="0.4" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X00</text></g>
+<g class="packet" data-wire="s0-w-p1" data-start="2.25" data-end="3.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W11</text></g>
+<g class="packet" data-wire="s0-x-p1" data-start="2.4" data-end="3.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X01</text></g>
+<g class="packet" data-wire="s0-p1-y1" data-start="3.5" data-end="4.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y01</text></g>
+<g class="packet" data-wire="s0-w-p1" data-start="4.25" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W01</text></g>
+<g class="packet" data-wire="s0-x-p1" data-start="4.4" data-end="5.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X10</text></g>
+<g class="packet" data-wire="s0-w-p1" data-start="6.25" data-end="7.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W11</text></g>
+<g class="packet" data-wire="s0-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
+<g class="packet" data-wire="s0-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
+</svg>
 
-.trace{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem}.trace th,.trace td{text-align:start;padding:.3rem;border-bottom:1px solid #bccdca;overflow-wrap:anywhere}.trace thead,.trace tbody tr:nth-child(4n+1){background:#e6f2ef}
-</style><main><h1>AI 加速器的数据流映射与评价</h1><nav aria-label="选择状态"><a href="#sample">1 · 逐样本</a>
-<a href="#weight">2 · 逐权重</a></nav>
-<p>硬件容量固定为每 PE 两个累加槽。</p>
-<section id="sample" tabindex="-1"><h2>1 · 逐样本</h2><div class="route"><div><small>(b,k) 次序</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>
+<figcaption>每次切换 k 都要重读两个权重，每个 PE 一个。两列先完成样本 0，再处理样本 1。</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="10" hidden>
+<svg viewBox="0 0 495 205" role="img" aria-label="一对权重先后用于两个样本。每个 PE 都要留住两份部分和，直到 k=1 的计算完成。">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-w-p0" class="wire" d="M 114.5 46.74 L 213.0 50.07" marker-end="url(#s1-arrow)"/>
+<path id="s1-x-p0" class="wire" d="M 112.83 134.0 L 220.17 78.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-p0-y0" class="wire" d="M 327.0 52.0 L 387.5 52.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-w-p1" class="wire" d="M 114.5 70.38 L 217.23 121.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-x-p1" class="wire" d="M 114.5 156.77 L 213.0 150.58" marker-end="url(#s1-arrow)"/>
+<path id="s1-p1-y1" class="wire" d="M 327.0 147.0 L 387.5 147.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(63 45)" text-anchor="middle">
+<rect x="-49.5" y="-24" width="99" height="48" rx="7"/>
+<text class="label" y="-4">W 读取</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[0.25,&quot;2&quot;],[2.25,&quot;2&quot;],[4.25,&quot;4&quot;],[6.25,&quot;4&quot;]]">4</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(63 160)" text-anchor="middle">
+<rect x="-49.5" y="-24" width="99" height="48" rx="7"/>
+<text class="label" y="-4">广播 X</text>
+<text class="value" y="15" data-readings="[[0,&quot;X[b,k]&quot;]]">X[b,k]</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(270 52)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="1"/>
+<text class="label" y="-4">PE0</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;W00&quot;],[3.5,&quot;W00&quot;],[5.5,&quot;W10&quot;],[7.5,&quot;W10&quot;]]">W10</text>
+</g>
+<g class="node normal" style="--label-mobile:20.5px;--value-mobile:23.0px" transform="translate(435 52)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">Y[:, 0]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[6,&quot;b=0&quot;],[8,&quot;b=1&quot;]]">b=1</text>
+</g>
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(270 147)" text-anchor="middle">
+<rect x="-55" y="-24" width="110" height="48" rx="1"/>
+<text class="label" y="-4">PE1</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;W01&quot;],[3.5,&quot;W01&quot;],[5.5,&quot;W11&quot;],[7.5,&quot;W11&quot;]]">W11</text>
+</g>
+<g class="node normal" style="--label-mobile:20.5px;--value-mobile:23.0px" transform="translate(435 147)" text-anchor="middle">
+<rect x="-45.5" y="-24" width="91" height="48" rx="7"/>
+<text class="label" y="-4">Y[:, 1]</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[6,&quot;b=0&quot;],[8,&quot;b=1&quot;]]">b=1</text>
+</g>
+<g class="packet" data-wire="s1-w-p0" data-start="0.25" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W00</text></g>
+<g class="packet" data-wire="s1-x-p0" data-start="0.4" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X00</text></g>
+<g class="packet" data-wire="s1-x-p0" data-start="2.4" data-end="3.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X10</text></g>
+<g class="packet" data-wire="s1-w-p0" data-start="4.25" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W10</text></g>
+<g class="packet" data-wire="s1-x-p0" data-start="4.4" data-end="5.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X01</text></g>
+<g class="packet" data-wire="s1-p0-y0" data-start="5.5" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y00</text></g>
+<g class="packet" data-wire="s1-x-p0" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
+<g class="packet" data-wire="s1-p0-y0" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y10</text></g>
+<g class="packet" data-wire="s1-w-p1" data-start="0.25" data-end="1.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W01</text></g>
+<g class="packet" data-wire="s1-x-p1" data-start="0.4" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X00</text></g>
+<g class="packet" data-wire="s1-x-p1" data-start="2.4" data-end="3.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X10</text></g>
+<g class="packet" data-wire="s1-w-p1" data-start="4.25" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">W11</text></g>
+<g class="packet" data-wire="s1-x-p1" data-start="4.4" data-end="5.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X01</text></g>
+<g class="packet" data-wire="s1-p1-y1" data-start="5.5" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y01</text></g>
+<g class="packet" data-wire="s1-x-p1" data-start="6.4" data-end="7.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">X11</text></g>
+<g class="packet" data-wire="s1-p1-y1" data-start="7.5" data-end="8.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">Y11</text></g>
+</svg>
+
+<figcaption>一对权重先后用于两个样本。每个 PE 都要留住两份部分和，直到 k=1 的计算完成。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#sample">逐样本</a></dt>
+<dd class="record"><div><div><small>(b,k) 次序</small><b>(0,0) (0,1) (1,0) (1,1)</b></div>
 <div><small>读 X / W</small><b>4 / 8</b></div>
 <div><small>写 Y</small><b>4</b></div>
-<div><small>每 PE 同时占用的累加槽峰值</small><b>1</b></div></div><p>两个样本分别重装权重。</p><a href="#weight">下一步 →</a></section>
-<section id="weight" tabindex="-1"><h2>2 · 逐权重</h2><div class="route"><div><small>(b,k) 次序</small><b>(0,0) (1,0) (0,1) (1,1)</b></div>
+<div><small>每 PE 同时占用的累加槽峰值</small><b>1</b></div></div><p>两个样本分别重装权重。</p></dd>
+<dt><a href="#weight">逐权重</a></dt>
+<dd class="record"><div><div><small>(b,k) 次序</small><b>(0,0) (1,0) (0,1) (1,1)</b></div>
 <div><small>读 X / W</small><b>4 / 4</b></div>
 <div><small>写 Y</small><b>4</b></div>
-<div><small>每 PE 同时占用的累加槽峰值</small><b>2</b></div></div><p>每次换权重前，更新两个样本的部分和。</p><a href="#sample">回到起点</a></section><h3>前两次迭代结束时</h3><p>两种排程各自从空槽开始。表中 W 读和 Y 写是两个 PE 的累计次数。权重和累加槽取自负责第 0 列的 PE。槽 A、B 显示尚未写回的部分和属于哪个样本。</p><table class="trace"><thead><tr><th scope="col">迭代末状态</th><th scope="col">逐样本</th><th scope="col">逐权重</th></tr></thead><tbody>
-<tr><th scope="row">第 1 对 (b,k)</th><td>(0,0)</td><td>(0,0)</td></tr>
-<tr><th scope="row">权重槽</th><td>W[0,0]</td><td>W[0,0]</td></tr>
-<tr><th scope="row">槽 A / B</th><td>样本 0 / 空</td><td>样本 0 / 空</td></tr>
-<tr><th scope="row">累计读 W / 写 Y</th><td>2 / 0</td><td>2 / 0</td></tr>
-<tr><th scope="row">第 2 对 (b,k)</th><td>(0,1)</td><td>(1,0)</td></tr>
-<tr><th scope="row">权重槽</th><td>W[1,0]</td><td>W[0,0]</td></tr>
-<tr><th scope="row">槽 A / B</th><td>空 / 空</td><td>样本 0 / 样本 1</td></tr>
-<tr><th scope="row">累计读 W / 写 Y</th><td>4 / 2</td><td>2 / 0</td></tr>
-</tbody></table><p>逐样本时，两个 PE 写完样本 0 的两列，槽 A 可供样本 1 使用。逐权重时，第二次迭代沿用 k=0 的权重，两个样本都还缺 k=1 的贡献，所以每个 PE 的两个槽都被占用。</p>
-</main></html>
+<div><small>每 PE 同时占用的累加槽峰值</small><b>2</b></div></div><p>每次换权重前，更新两个样本的部分和。</p></dd>
+</dl></details></main></body></html>

@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>改变输入，比较三种跨核表示</title><style>
-*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<title>改变输入，比较三种跨核表示</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <h1>改变输入，比较三种跨核表示</h1><p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
 <label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
 <label>跨核表示<select id="edge"><option value="signed">有符号</option><option value="relu">ReLU</option><option value="sat">饱和 [−2,1]</option></select></label>

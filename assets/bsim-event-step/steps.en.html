@@ -1,24 +1,96 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSim and spiking-network simulation on GPUs</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>BSim and spiking-network simulation on GPUs</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>BSim and spiking-network simulation on GPUs</h1>
+<span class="anchor" id="emit" data-scene="scene-0" data-time="1.65"></span>
+<span class="anchor" id="due" data-scene="scene-0" data-time="4.1"></span>
+<span class="anchor" id="fire" data-scene="scene-0" data-time="6.55"></span>
+<span class="anchor" id="silent" data-scene="scene-1" data-time="6.55"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">Input spike</a>
+<a href="#mode-1">Silent source</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="7.5">
+<svg viewBox="0 0 490 174" role="img" aria-label="The spike crosses one delay slot. At delivery the potential reaches 1.1, crosses threshold 1, and resets to zero.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-s-d" class="wire" d="M 94.0 86.0 L 132.0 86.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-d-q" class="wire" d="M 224.0 86.0 L 264.0 86.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-q-o" class="wire" d="M 356.0 86.0 L 398.0 86.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(48 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Source</text>
+<text class="value" y="15" data-readings="[[0,&quot;s&quot;]]">s</text>
+</g>
+<g class="node normal" style="--label-mobile:12.6px;--value-mobile:23.0px" transform="translate(178 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Delay queue</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.6,&quot;t+1&quot;],[4,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:12.6px;--value-mobile:23.0px" transform="translate(310 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Potential q</text>
+<text class="value" y="15" data-readings="[[0,&quot;0.6&quot;],[4,&quot;1.1&quot;],[5.1,&quot;0&quot;]]">0</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(444 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Spikes</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[6.5,&quot;1&quot;]]">1</text>
+</g>
+<g class="packet" data-wire="s0-s-d" data-start="0.1" data-end="1.6"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">s</text></g>
+<g class="packet" data-wire="s0-d-q" data-start="2.3" data-end="4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">+0.5</text></g>
+<g class="packet" data-wire="s0-q-o" data-start="5.1" data-end="6.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+</svg>
 
-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94rem}th,td{text-align:start;padding:.3rem;border-bottom:1px solid #99b2b1;overflow-wrap:anywhere}</style><main><h1>BSim and spiking-network simulation on GPUs</h1><nav aria-label="Select state"><a href="#emit">1 · Source fires</a>
-<a href="#due">2 · Deliver and integrate</a>
-<a href="#fire">3 · Threshold and reset</a>
-<a href="#silent">4 · Silent alternative</a></nav><p>Teaching parameters for t+1: q starts at 0.6, with no leak this step, threshold 1 and reset to 0.</p>
-<section id="emit" tabindex="-1"><h2>1 · Source fires</h2><div class="route"><div><small>Pending</small><b>s→q @ t+1</b></div>
+<figcaption>The spike crosses one delay slot. At delivery the potential reaches 1.1, crosses threshold 1, and resets to zero.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="7.5" hidden>
+<svg viewBox="0 0 490 174" role="img" aria-label="Without the scheduled spike the target remains at 0.6 and emits no event.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-s-d" class="wire" d="M 94.0 86.0 L 132.0 86.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-d-q" class="wire" d="M 224.0 86.0 L 264.0 86.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-q-o" class="wire" d="M 356.0 86.0 L 398.0 86.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(48 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Source</text>
+<text class="value" y="15" data-readings="[[0,&quot;s&quot;]]">s</text>
+</g>
+<g class="node normal" style="--label-mobile:12.6px;--value-mobile:23.0px" transform="translate(178 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Delay queue</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:12.6px;--value-mobile:23.0px" transform="translate(310 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Potential q</text>
+<text class="value" y="15" data-readings="[[0,&quot;0.6&quot;]]">0.6</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(444 86)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Spikes</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;]]">0</text>
+</g>
+</svg>
+
+<figcaption>Without the scheduled spike the target remains at 0.6 and emits no event.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#emit">Source fires</a></dt>
+<dd class="record"><div><div><small>Pending</small><b>s→q @ t+1</b></div>
 <div><small>Integrated potential</small><b>0.6</b></div>
-<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Record s in the fired list. Delivery is due at t+1.</p><a href="#due">Next step →</a></section>
-<section id="due" tabindex="-1"><h2>2 · Deliver and integrate</h2><div class="route"><div><small>Pending</small><b>—</b></div>
+<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Record s in the fired list. Delivery is due at t+1.</p></dd>
+<dt><a href="#due">Deliver and integrate</a></dt>
+<dd class="record"><div><div><small>Pending</small><b>—</b></div>
 <div><small>Integrated potential</small><b>1.1</b></div>
-<div><small>q spike / final potential</small><b>Pending test</b></div></div><p>Add the active synapse’s contribution to q.</p><a href="#fire">Next step →</a></section>
-<section id="fire" tabindex="-1"><h2>3 · Threshold and reset</h2><div class="route"><div><small>Pending</small><b>—</b></div>
+<div><small>q spike / final potential</small><b>Pending test</b></div></div><p>Add the active synapse’s contribution to q.</p></dd>
+<dt><a href="#fire">Threshold and reset</a></dt>
+<dd class="record"><div><div><small>Pending</small><b>—</b></div>
 <div><small>Integrated potential</small><b>1.1</b></div>
-<div><small>q spike / final potential</small><b>1 / 0</b></div></div><p>The new q event can schedule its outgoing synapses.</p><a href="#silent">Recompute t+1 from 0.6 (no due input)</a></section>
-<section id="silent" tabindex="-1"><h2>4 · Silent alternative</h2><div class="route"><div><small>Pending</small><b>—</b></div>
+<div><small>q spike / final potential</small><b>1 / 0</b></div></div><p>The new q event can schedule its outgoing synapses.</p></dd>
+<dt><a href="#silent">Silent alternative</a></dt>
+<dd class="record"><div><div><small>Pending</small><b>—</b></div>
 <div><small>Integrated potential</small><b>0.6</b></div>
-<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Repeat t+1 from the same starting state without the input.</p><a href="#emit">Start again</a></section><h3>GPU work at t+1</h3><p>A={s,p} and B={r,q}. Connections between populations form projections: A→B contains s→q, and B→A contains r→p. Both delays are one step. All four neurons share a model with no refractory period in this example.</p><table><thead><tr><th scope="col">Work</th><th scope="col">s fires, r silent</th><th scope="col">Both silent</th></tr></thead><tbody>
-<tr><td>Same-model neuron updates</td><td>s, p, r, q (4)</td><td>s, p, r, q (4)</td></tr>
-<tr><td>Firing list at t (delay 1)</td><td>{s}</td><td>∅</td></tr>
-<tr><td>Synaptic contributions</td><td>s→q adds 0.5, r→p idle (1 total)</td><td>Both edges idle (0 total)</td></tr></tbody></table></main></html>
+<div><small>q spike / final potential</small><b>0 / 0.6</b></div></div><p>Repeat t+1 from the same starting state without the input.</p></dd>
+</dl></details></main></body></html>

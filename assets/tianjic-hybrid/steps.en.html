@@ -1,24 +1,172 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tianjic</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.path{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;padding:.5em;border-bottom:1px solid #b7cecb}.path b{display:inline;color:#154f46}.signal{padding:0 .3em;background:#e9f4f1}.arrow{color:#366b64}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Tianjic</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Tianjic</h1>
+<span class="anchor" id="vision" data-scene="scene-0" data-time="4.15"></span>
+<span class="anchor" id="speech" data-scene="scene-1" data-time="4.15"></span>
+<span class="anchor" id="decision" data-scene="scene-2" data-time="4.15"></span>
+<span class="anchor" id="motor" data-scene="scene-3" data-time="4.15"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<span class="anchor" id="mode-2" data-scene="scene-2"></span>
+<span class="anchor" id="mode-3" data-scene="scene-3"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">Vision</a>
+<a href="#mode-1">Speech</a>
+<a href="#mode-2">Decision</a>
+<a href="#mode-3">Motor</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="7">
+<svg viewBox="0 0 510 210" role="img" aria-label="The vision CNN supplies coordinates for the crop. The CANN uses that crop to track position.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-a-b" class="wire" d="M 97.0 105.0 L 141.0 105.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-b-c" class="wire" d="M 233.0 105.0 L 277.0 105.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-c-e" class="wire" d="M 369.0 105.0 L 413.0 105.0" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(51 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Camera</text>
+<text class="value" y="15" data-readings="[[0,&quot;70×70&quot;]]">70×70</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(187 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">CNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;detect&quot;]]">detect</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(323 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">Crop</text>
+<text class="value" y="15" data-readings="[[0,&quot;image&quot;]]">image</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(459 105)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">CANN</text>
+<text class="value" y="15" data-readings="[[0,&quot;track&quot;]]">track</text>
+</g>
+<g class="packet" data-wire="s0-a-b" data-start="0.1" data-end="1.65"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">pixels</text></g>
+<g class="packet" data-wire="s0-b-c" data-start="1.8" data-end="3.3499999999999996"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">position</text></g>
+<g class="packet" data-wire="s0-c-e" data-start="3.5" data-end="5.05"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">crop</text></g>
+</svg>
 
-</style><main><h1>Tianjic</h1><p>Choose a message path and follow it to its receiver. Which modules receive an enable signal, and who receives the final target angle?</p><p>A convolutional neural network (CNN) detects objects and a continuous attractor neural network (CANN) tracks the person. A spiking neural network (SNN) classifies voice input. A neural state machine (NSM) selects enables and actions. A multilayer perceptron (MLP) controls balance. The symbol φ₃ denotes the target rotation angle sent to the motor controller.</p><nav aria-label="Select path"><a href="#vision">Vision and tracking</a> <a href="#speech">Speech classification</a> <a href="#decision">Decision and control</a> <a href="#motor">Balance and motor</a></nav>
-<section id="vision" tabindex="-1"><h2>Vision and tracking</h2><div class="path"><b>Camera</b><span class="arrow">→</span><span class="signal">70×70 grayscale image</span><span class="arrow">→</span><b>convolutional neural network (CNN)</b></div>
-<div class="path"><b>Vision CNN</b><span class="arrow">→</span><span class="signal">Initial human coordinates</span><span class="arrow">→</span><b>Tracking-image crop</b></div>
-<div class="path"><b>Image crop</b><span class="arrow">→</span><span class="signal">Cropped human image</span><span class="arrow">→</span><b>continuous attractor neural network (CANN)</b></div>
-<div class="path"><b>CANN</b><span class="arrow">→</span><span class="signal">Tracked coordinates</span><span class="arrow">→</span><b>Tracking-angle calculation</b></div>
-<p>The vision CNN estimates confidence scores and coordinates for people and obstacles from a 70×70 grayscale image. The tracking path uses the initial human coordinates to crop the image. The CANN produces tracked coordinates from which the tracking angle for direction control is derived.</p></section>
-<section id="speech" tabindex="-1"><h2>Speech classification</h2><div class="path"><b>Microphone feature extraction</b><span class="arrow">→</span><span class="signal">510 voice features</span><span class="arrow">→</span><b>spiking neural network (SNN)</b></div>
-<div class="path"><b>Speech SNN</b><span class="arrow">→</span><span class="signal">Voice-recognition signal is_voice from classification</span><span class="arrow">→</span><b>neural state machine (NSM)</b></div>
-<div class="path"><b>Speech SNN</b><span class="arrow">→</span><span class="signal">Recognized command</span><span class="arrow">→</span><b>Voice-command execution module</b></div>
-<p>Microphone input is converted into 510 voice features. The speech SNN has seven output classes, including noise. Figure 4b distinguishes the voice-recognition signal sent to the NSM from the command sent to the voice-command execution module.</p></section>
-<section id="decision" tabindex="-1"><h2>Decision and control</h2><div class="path"><b>Vision CNN, speech SNN, hybrid core</b><span class="arrow">→</span><span class="signal">Detection, voice recognition, readiness feedback</span><span class="arrow">→</span><b>neural state machine (NSM)</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Detection enable C_en</span><span class="arrow">→</span><b>convolutional neural network (CNN)</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Tracking enable A_en</span><span class="arrow">→</span><b>continuous attractor neural network (CANN)</b></div>
-<div class="path"><b>NSM</b><span class="arrow">→</span><span class="signal">Action signal (e.g., avoid obstacle)</span><span class="arrow">→</span><b>Hybrid functional core</b></div>
-<p>The NSM receives detection and voice-recognition signals and feedback from hybrid functional cores. Depending on its state, it enables visual modules and signals actions such as obstacle avoidance to downstream hybrid cores.</p></section>
-<section id="motor" tabindex="-1"><h2>Balance and motor</h2><div class="path"><b>Direction-control and sensor inputs</b><span class="arrow">→</span><span class="signal">Angles, angular velocity, speed, …</span><span class="arrow">→</span><b>multilayer perceptron (MLP)</b></div>
-<div class="path"><b>MLP</b><span class="arrow">→</span><span class="signal">target rotation angle φ₃</span><span class="arrow">→</span><b>Motor controller</b></div>
-<p>The balance MLP uses target and adjusted angles, angular velocity, bicycle speed and other inputs to compute φ₃. The motor controller receives this angle and drives the motor.</p></section>
-</main></html>
+<figcaption>The vision CNN supplies coordinates for the crop. The CANN uses that crop to track position.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="Speech recognition feeds two receivers: the NSM gets recognition information, and the voice module gets the command.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-a-b" class="wire" d="M 124.0 106.0 L 205.0 106.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-b-c" class="wire" d="M 315.0 88.15 L 393.0 62.84" marker-end="url(#s1-arrow)"/>
+<path id="s1-b-d" class="wire" d="M 315.0 122.68 L 393.0 146.33" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 106)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">Features</text>
+<text class="value" y="15" data-readings="[[0,&quot;510&quot;]]">510</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:21.0px" transform="translate(260 106)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">SNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;classify&quot;]]">classify</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(448 45)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">NSM</text>
+<text class="value" y="15" data-readings="[[0,&quot;state&quot;]]">state</text>
+</g>
+<g class="node normal" style="--label-mobile:14.0px;--value-mobile:23.0px" transform="translate(448 163)" text-anchor="middle">
+<rect x="-53" y="-24" width="106" height="48" rx="7"/>
+<text class="label" y="-4">Voice module</text>
+<text class="value" y="15" data-readings="[[0,&quot;execute&quot;]]">execute</text>
+</g>
+<g class="packet" data-wire="s1-a-b" data-start="0.2" data-end="2"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">features</text></g>
+<g class="packet" data-wire="s1-b-c" data-start="2.3" data-end="4.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">signal</text></g>
+<g class="packet" data-wire="s1-b-d" data-start="2.3" data-end="4.4"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">command</text></g>
+</svg>
+
+<figcaption>Speech recognition feeds two receivers: the NSM gets recognition information, and the voice module gets the command.</figcaption></figure>
+<figure class="scene" id="scene-2" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="The NSM combines detection, recognition and feedback. Outputs shown are possible enables selected by its state.">
+<defs><marker id="s2-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s2-a-d" class="wire" d="M 97.5 47.51 L 200.0 83.23" marker-end="url(#s2-arrow)"/>
+<path id="s2-b-d" class="wire" d="M 97.5 101.0 L 200.0 101.0" marker-end="url(#s2-arrow)"/>
+<path id="s2-c-d" class="wire" d="M 97.5 154.49 L 200.0 118.77" marker-end="url(#s2-arrow)"/>
+<path id="s2-d-e" class="wire" d="M 302.0 101.0 L 382.5 101.0" marker-end="url(#s2-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 32)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">CNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;out&quot;]]">out</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 101)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">SNN</text>
+<text class="value" y="15" data-readings="[[0,&quot;out&quot;]]">out</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(53 170)" text-anchor="middle">
+<rect x="-42.5" y="-24" width="85" height="48" rx="7"/>
+<text class="label" y="-4">Hybrid</text>
+<text class="value" y="15" data-readings="[[0,&quot;out&quot;]]">out</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(251 101)" text-anchor="middle">
+<rect x="-49" y="-24" width="98" height="48" rx="7"/>
+<text class="label" y="-4">NSM</text>
+<text class="value" y="15" data-readings="[[0,&quot;state&quot;]]">state</text>
+</g>
+<g class="node normal" style="--label-mobile:12.9px;--value-mobile:23.0px" transform="translate(445 101)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">Selected module</text>
+<text class="value" y="15" data-readings="[[0,&quot;enable&quot;]]">enable</text>
+</g>
+<g class="packet" data-wire="s2-a-d" data-start="0.2" data-end="2.6"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">signal</text></g>
+<g class="packet" data-wire="s2-b-d" data-start="0.5" data-end="2.9"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">signal</text></g>
+<g class="packet" data-wire="s2-c-d" data-start="0.8" data-end="3.2"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">signal</text></g>
+<g class="packet" data-wire="s2-d-e" data-start="3.7" data-end="5.7"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">enable</text></g>
+</svg>
+
+<figcaption>The NSM combines detection, recognition and feedback. Outputs shown are possible enables selected by its state.</figcaption></figure>
+<figure class="scene" id="scene-3" data-duration="7" hidden>
+<svg viewBox="0 0 510 210" role="img" aria-label="Sensor readings and direction control enter the balance MLP. The target rotation angle goes to the motor controller.">
+<defs><marker id="s3-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s3-a-b" class="wire" d="M 123.5 103.0 L 192.5 103.0" marker-end="url(#s3-arrow)"/>
+<path id="s3-b-c" class="wire" d="M 309.5 103.0 L 378.5 103.0" marker-end="url(#s3-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:15.0px" transform="translate(65 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">Inputs</text>
+<text class="value" y="15" data-readings="[[0,&quot;state, angle&quot;]]">state, angle</text>
+</g>
+<g class="node normal" style="--label-mobile:16.4px;--value-mobile:23.0px" transform="translate(251 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">Balance MLP</text>
+<text class="value" y="15" data-readings="[[0,&quot;φ₃&quot;]]">φ₃</text>
+</g>
+<g class="node normal" style="--label-mobile:18.0px;--value-mobile:23.0px" transform="translate(437 103)" text-anchor="middle">
+<rect x="-56.5" y="-24" width="113" height="48" rx="7"/>
+<text class="label" y="-4">Controller</text>
+<text class="value" y="15" data-readings="[[0,&quot;motor&quot;]]">motor</text>
+</g>
+<g class="packet" data-wire="s3-a-b" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">sensors</text></g>
+<g class="packet" data-wire="s3-b-c" data-start="3.1" data-end="5.4"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">φ₃</text></g>
+</svg>
+
+<figcaption>Sensor readings and direction control enter the balance MLP. The target rotation angle goes to the motor controller.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#vision">Vision and tracking</a></dt>
+<dd class="record"><div><b>Camera</b><span>→</span><span>70×70 grayscale image</span><span>→</span><b>convolutional neural network (CNN)</b></div>
+<div><b>Vision CNN</b><span>→</span><span>Initial human coordinates</span><span>→</span><b>Tracking-image crop</b></div>
+<div><b>Image crop</b><span>→</span><span>Cropped human image</span><span>→</span><b>continuous attractor neural network (CANN)</b></div>
+<div><b>CANN</b><span>→</span><span>Tracked coordinates</span><span>→</span><b>Tracking-angle calculation</b></div>
+<p>The vision CNN estimates confidence scores and coordinates for people and obstacles from a 70×70 grayscale image. The tracking path uses the initial human coordinates to crop the image. The CANN produces tracked coordinates from which the tracking angle for direction control is derived.</p></dd>
+<dt><a href="#speech">Speech classification</a></dt>
+<dd class="record"><div><b>Microphone feature extraction</b><span>→</span><span>510 voice features</span><span>→</span><b>spiking neural network (SNN)</b></div>
+<div><b>Speech SNN</b><span>→</span><span>Voice-recognition signal is_voice from classification</span><span>→</span><b>neural state machine (NSM)</b></div>
+<div><b>Speech SNN</b><span>→</span><span>Recognized command</span><span>→</span><b>Voice-command execution module</b></div>
+<p>Microphone input is converted into 510 voice features. The speech SNN has seven output classes, including noise. Figure 4b distinguishes the voice-recognition signal sent to the NSM from the command sent to the voice-command execution module.</p></dd>
+<dt><a href="#decision">Decision and control</a></dt>
+<dd class="record"><div><b>Vision CNN, speech SNN, hybrid core</b><span>→</span><span>Detection, voice recognition, readiness feedback</span><span>→</span><b>neural state machine (NSM)</b></div>
+<div><b>NSM</b><span>→</span><span>Detection enable C_en</span><span>→</span><b>convolutional neural network (CNN)</b></div>
+<div><b>NSM</b><span>→</span><span>Tracking enable A_en</span><span>→</span><b>continuous attractor neural network (CANN)</b></div>
+<div><b>NSM</b><span>→</span><span>Action signal (e.g., avoid obstacle)</span><span>→</span><b>Hybrid functional core</b></div>
+<p>The NSM receives detection and voice-recognition signals and feedback from hybrid functional cores. Depending on its state, it enables visual modules and signals actions such as obstacle avoidance to downstream hybrid cores.</p></dd>
+<dt><a href="#motor">Balance and motor</a></dt>
+<dd class="record"><div><b>Direction-control and sensor inputs</b><span>→</span><span>Angles, angular velocity, speed, …</span><span>→</span><b>multilayer perceptron (MLP)</b></div>
+<div><b>MLP</b><span>→</span><span>target rotation angle φ₃</span><span>→</span><b>Motor controller</b></div>
+<p>The balance MLP uses target and adjusted angles, angular velocity, bicycle speed and other inputs to compute φ₃. The motor controller receives this angle and drives the motor.</p></dd>
+</dl></details></main></body></html>

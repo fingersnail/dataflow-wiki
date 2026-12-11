@@ -1,31 +1,159 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graph representation and compilation for neuromorphic computing</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Graph representation and compilation for neuromorphic computing</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Graph representation and compilation for neuromorphic computing</h1>
+<span class="anchor" id="graph" data-scene="scene-0" data-time="5.6"></span>
+<span class="anchor" id="place" data-scene="scene-1" data-time="0.05"></span>
+<span class="anchor" id="route" data-scene="scene-1" data-time="5.6"></span>
+<span class="anchor" id="early" data-scene="scene-2" data-time="5.6"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<span class="anchor" id="mode-2" data-scene="scene-2"></span>
+<nav aria-label="Configuration">
+<a href="#mode-0">Original node</a>
+<a href="#mode-1">Signed route</a>
+<a href="#mode-2">Early ReLU</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="7.5">
+<svg viewBox="0 0 482 220" role="img" aria-label="All three weighted edges terminate at one rectifier. The signed sum is 2−3+2=1.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-a-q" class="wire" d="M 96.5 49.06 L 296.5 110.49" marker-end="url(#s0-arrow)"/>
+<path id="s0-b-q" class="wire" d="M 96.5 112.78 L 296.5 125.85" marker-end="url(#s0-arrow)"/>
+<path id="s0-c-q" class="wire" d="M 96.5 176.5 L 296.5 141.21" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 36)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">a</text>
+<text class="value" y="15" data-readings="[[0,&quot;1 × 2&quot;]]">1 × 2</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:21.1px" transform="translate(54 110)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">b</text>
+<text class="value" y="15" data-readings="[[0,&quot;3 × −1&quot;]]">3 × −1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 184)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">c</text>
+<text class="value" y="15" data-readings="[[0,&quot;2 × 1&quot;]]">2 × 1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(360 130)" text-anchor="middle">
+<rect x="-61.5" y="-24" width="123" height="48" rx="7"/>
+<text class="label" y="-4">Σ → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[5.5,&quot;1&quot;]]">1</text>
+</g>
+<g class="packet" data-wire="s0-a-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s0-b-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−3</text></g>
+<g class="packet" data-wire="s0-c-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
+</svg>
 
-pre{display:block;max-width:100%;margin:.4rem 0;padding:.5rem;background:#edf5f4;font:600 clamp(.68rem,3vw,.95rem)/1.25 monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style><main><h1>Graph representation and compilation for neuromorphic computing</h1><p>The rectified linear unit ReLU(x)=max(0,x) maps a negative input to zero. a=1, b=3, c=2.</p><nav aria-label="Select step"><a href="#graph">1 · Original three-input node</a> <a href="#place">2 · Place on two cores</a> <a href="#route">3 · Route the signed sum</a> <a href="#early">4 · Counterexample: clamp on P</a></nav>
-<section id="graph" tabindex="-1"><h2>Original three-input node</h2><pre>a ─(+2)─┐
+<figcaption>All three weighted edges terminate at one rectifier. The signed sum is 2−3+2=1.</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="7.5" hidden>
+<svg viewBox="0 0 482 220" role="img" aria-label="P forwards −1 before Q adds c=2. Keeping the partial sum signed preserves the result.">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-a-p" class="wire" d="M 96.5 44.95 L 184.0 63.37" marker-end="url(#s1-arrow)"/>
+<path id="s1-b-p" class="wire" d="M 96.5 100.56 L 184.0 81.11" marker-end="url(#s1-arrow)"/>
+<path id="s1-c-q" class="wire" d="M 96.5 176.5 L 296.5 141.21" marker-end="url(#s1-arrow)"/>
+<path id="s1-p-q" class="wire" d="M 266.0 89.61 L 299.49 104.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 36)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">a</text>
+<text class="value" y="15" data-readings="[[0,&quot;1 × 2&quot;]]">1 × 2</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:21.1px" transform="translate(54 110)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">b</text>
+<text class="value" y="15" data-readings="[[0,&quot;3 × −1&quot;]]">3 × −1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 184)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">c</text>
+<text class="value" y="15" data-readings="[[0,&quot;2 × 1&quot;]]">2 × 1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(225 72)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">P</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[2.4,&quot;−1&quot;],[3.4,&quot;−1&quot;]]">−1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(360 130)" text-anchor="middle">
+<rect x="-61.5" y="-24" width="123" height="48" rx="7"/>
+<text class="label" y="-4">Σ → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[5.5,&quot;1&quot;]]">1</text>
+</g>
+<g class="packet" data-wire="s1-a-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s1-b-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−3</text></g>
+<g class="packet" data-wire="s1-c-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s1-p-q" data-start="3.5" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−1</text></g>
+</svg>
+
+<figcaption>P forwards −1 before Q adds c=2. Keeping the partial sum signed preserves the result.</figcaption></figure>
+<figure class="scene" id="scene-2" data-duration="7.5" hidden>
+<svg viewBox="0 0 482 220" role="img" aria-label="Rectifying −1 at P sends 0 to Q. The extra rectifier changes the final result from 1 to 2.">
+<defs><marker id="s2-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s2-a-p" class="wire" d="M 96.5 44.95 L 184.0 63.37" marker-end="url(#s2-arrow)"/>
+<path id="s2-b-p" class="wire" d="M 96.5 100.56 L 184.0 81.11" marker-end="url(#s2-arrow)"/>
+<path id="s2-c-q" class="wire" d="M 96.5 176.5 L 296.5 141.21" marker-end="url(#s2-arrow)"/>
+<path id="s2-p-q" class="wire" d="M 266.0 89.61 L 299.49 104.0" marker-end="url(#s2-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 36)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">a</text>
+<text class="value" y="15" data-readings="[[0,&quot;1 × 2&quot;]]">1 × 2</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:21.1px" transform="translate(54 110)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">b</text>
+<text class="value" y="15" data-readings="[[0,&quot;3 × −1&quot;]]">3 × −1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(54 184)" text-anchor="middle">
+<rect x="-40.5" y="-24" width="81" height="48" rx="7"/>
+<text class="label" y="-4">c</text>
+<text class="value" y="15" data-readings="[[0,&quot;2 × 1&quot;]]">2 × 1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(225 72)" text-anchor="middle">
+<rect x="-39" y="-24" width="78" height="48" rx="7"/>
+<text class="label" y="-4">P</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[2.4,&quot;−1&quot;],[3.4,&quot;0&quot;]]">0</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(360 130)" text-anchor="middle">
+<rect x="-61.5" y="-24" width="123" height="48" rx="7"/>
+<text class="label" y="-4">Σ → ReLU</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[5.5,&quot;2&quot;]]">2</text>
+</g>
+<g class="packet" data-wire="s2-a-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s2-b-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−3</text></g>
+<g class="packet" data-wire="s2-c-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
+<g class="packet" data-wire="s2-p-q" data-start="3.5" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">0</text></g>
+</svg>
+
+<figcaption>Rectifying −1 at P sends 0 to Q. The extra rectifier changes the final result from 1 to 2.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#graph">Original three-input node</a></dt>
+<dd class="record"><pre>a ─(+2)─┐
 b ─(−1)─┼→ Σ → ReLU → y
-c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>a×2, b×(−1), c×1 → one node</b></div><div><small>Inter-core edge</small><b>Unmapped</b></div><div><small>Output</small><b>ReLU(2−3+2)=1</b></div></div><a href="#place">Split into two nodes</a></section>
-<section id="place" tabindex="-1"><h2>Place on two cores</h2><pre>a ─(+2)─┐
+c ─(+1)─┘</pre><div><div><small>Inputs and computation</small><b>a×2, b×(−1), c×1 → one node</b></div><div><small>Inter-core edge</small><b>Unmapped</b></div><div><small>Output</small><b>ReLU(2−3+2)=1</b></div></div></dd>
+<dt><a href="#place">Place on two cores</a></dt>
+<dd class="record"><pre>a ─(+2)─┐
         ├→ P: Σ → u
 b ─(−1)─┘
 
 P.u ─(+1)─┐
           ├→ Q: Σ → ReLU → y
-  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>(a,b) → P: u=2a−b</b></div><div><small>Inter-core edge</small><b>P.u → Q</b></div><div><small>Output</small><b>(u,c) → Q: ReLU(u+c)</b></div></div><a href="#route">Check output</a></section>
-<section id="route" tabindex="-1"><h2>Route the signed sum</h2><pre>a ─(+2)─┐
+  c ─(+1)─┘</pre><div><div><small>Inputs and computation</small><b>(a,b) → P: u=2a−b</b></div><div><small>Inter-core edge</small><b>P.u → Q</b></div><div><small>Output</small><b>(u,c) → Q: ReLU(u+c)</b></div></div></dd>
+<dt><a href="#route">Route the signed sum</a></dt>
+<dd class="record"><pre>a ─(+2)─┐
         ├→ P: Σ → u
 b ─(−1)─┘
 
 P.u ─(+1)─┐
           ├→ Q: Σ → ReLU → y
-  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>P: 2×1−3=−1</b></div><div><small>Inter-core edge</small><b>P.u → Q: −1</b></div><div><small>Output</small><b>ReLU(−1+2)=1</b></div></div><a href="#early">Same inputs: clamp on P</a></section>
-<section id="early" tabindex="-1"><h2>Counterexample: clamp on P</h2><pre>a ─(+2)─┐
+  c ─(+1)─┘</pre><div><div><small>Inputs and computation</small><b>P: 2×1−3=−1</b></div><div><small>Inter-core edge</small><b>P.u → Q: −1</b></div><div><small>Output</small><b>ReLU(−1+2)=1</b></div></div></dd>
+<dt><a href="#early">Counterexample: clamp on P</a></dt>
+<dd class="record"><pre>a ─(+2)─┐
         ├→ P: Σ → ReLU → u
 b ─(−1)─┘
 
 P.u ─(+1)─┐
           ├→ Q: Σ → ReLU → y
-  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>P: ReLU(−1)=0</b></div><div><small>Inter-core edge</small><b>P.u → Q: 0</b></div><div><small>Output</small><b>ReLU(0+2)=2</b></div></div><a href="#graph">Back to original graph</a></section>
-</main></html>
+  c ─(+1)─┘</pre><div><div><small>Inputs and computation</small><b>P: ReLU(−1)=0</b></div><div><small>Inter-core edge</small><b>P.u → Q: 0</b></div><div><small>Output</small><b>ReLU(0+2)=2</b></div></div></dd>
+</dl></details></main></body></html>

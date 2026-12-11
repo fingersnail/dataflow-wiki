@@ -1,11 +1,121 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>可重构神经形态加速器 FPSA</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>可重构神经形态加速器 FPSA</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>可重构神经形态加速器 FPSA</h1>
+<span class="anchor" id="map" data-scene="scene-0" data-time="0"></span>
+<span class="anchor" id="vmm" data-scene="scene-0" data-time="0.8"></span>
+<span class="anchor" id="open" data-scene="scene-1" data-time="8"></span>
+<span class="anchor" id="connect" data-scene="scene-0" data-time="8"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<span class="anchor" id="mode-1" data-scene="scene-1"></span>
+<nav aria-label="选择条件">
+<a href="#mode-0">接通 P 和 Q</a>
+<a href="#mode-1">只接通 P</a>
+</nav>
+<figure class="scene" id="scene-0" data-duration="9">
+<svg viewBox="0 0 475 202" role="img" aria-label="每到一个脉冲，R 就加一。一个窗口内，P 送到四个脉冲，Q 送到三个。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-P-Ps" class="wire" d="M 131.5 50.0 L 195.0 50.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-Ps-r" class="wire" d="M 287.0 63.72 L 370.0 88.47" marker-end="url(#s0-arrow)"/>
+<path id="s0-Q-Qs" class="wire" d="M 131.5 148.0 L 195.0 148.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-Qs-r" class="wire" d="M 287.0 135.36 L 370.0 112.54" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 50)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">P</text>
+<text class="value" y="15" data-readings="[[0,&quot;10101010&quot;]]">10101010</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(241 50)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">SP</text>
+<text class="value" y="15" data-readings="[[0,&quot;接通&quot;]]">接通</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 148)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">Q</text>
+<text class="value" y="15" data-readings="[[0,&quot;01010100&quot;]]">01010100</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(241 148)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">SQ</text>
+<text class="value" y="15" data-readings="[[0,&quot;接通&quot;]]">接通</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(412 101)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">R · Σ</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[1.7,&quot;1&quot;],[2.64,&quot;2&quot;],[3.58,&quot;3&quot;],[4.52,&quot;4&quot;],[5.46,&quot;5&quot;],[6.4,&quot;6&quot;],[7.34,&quot;7&quot;]]">7</text>
+</g>
+<g class="packet" data-wire="s0-P-Ps" data-start="0.15" data-end="0.87"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Ps-r" data-start="0.88" data-end="1.7"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Q-Qs" data-start="1.0899999999999999" data-end="1.8099999999999998"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Qs-r" data-start="1.8199999999999998" data-end="2.6399999999999997"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-P-Ps" data-start="2.03" data-end="2.75"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Ps-r" data-start="2.76" data-end="3.58"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Q-Qs" data-start="2.9699999999999998" data-end="3.6899999999999995"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Qs-r" data-start="3.6999999999999997" data-end="4.52"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-P-Ps" data-start="3.9099999999999997" data-end="4.63"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Ps-r" data-start="4.64" data-end="5.46"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Q-Qs" data-start="4.85" data-end="5.569999999999999"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Qs-r" data-start="5.58" data-end="6.3999999999999995"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-P-Ps" data-start="5.79" data-end="6.51"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-Ps-r" data-start="6.52" data-end="7.34"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+</svg>
 
-.path{background:#edf5f4;padding:.5rem .7rem;margin:.4rem 0}.path code{font-size:1.06em;letter-spacing:.06em}.result{font-weight:bold}
-</style><main><h1>可重构神经形态加速器 FPSA</h1><nav aria-label="选择配置"><a href="#map">配对输入和权重</a> <a href="#vmm">读出两路脉冲</a> <a href="#open">只接通 P</a> <a href="#connect">同时接通 P、Q</a></nav>
-<section id="map" tabindex="-1"><h2>配对输入和权重</h2><p>每一对按（行输入，交点权重）读取。目标只有一项输出 y₀。</p><div class="path">P ← (x₀,w₀)=(1,2), (x₁,w₁)=(2,1)</div><div class="path">Q ← (x₂,w₂)=(1,3)</div><a href="#vmm">查看脉冲序列</a></section>
-<section id="vmm" tabindex="-1"><h2>读出两路脉冲</h2><p>向量–矩阵乘法（VMM）的两份局部结果在输出线上表现为脉冲序列。下面每行覆盖同一采样窗。</p><div class="path">P.out · <code>10101010</code> · 1×2 + 2×1 = 4</div><div class="path">Q.out · <code>01010100</code> · 1×3 = 3</div><a href="#open">只接通 P</a></section>
-<section id="open" tabindex="-1"><h2>只接通 P</h2><p>只接 P 时，R 可以逐脉冲累加到 4。Q 仍产生三个脉冲，但 R.B 在整窗内没有收到它们。</p><div class="path"><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div class="path"><b>Q.out → Sᵩ（断）× R.B</b>发出 <code>01010100</code> · 收到 0</div><p class="result">R · A=4，B=0；缺 Q 的 3 个脉冲，点积未完成</p><a href="#connect">同一窗口重算，接通两路</a></section>
-<section id="connect" tabindex="-1"><h2>同时接通 P、Q</h2><p>用同样的 P、Q 序列从零重算。R 同时监听两个输入，脉冲每到一个就累加一次，到窗末得到完整点积。</p><div class="path"><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div class="path"><b>Q.out → Sᵩ（通）→ R.B</b>发出 <code>01010100</code> · 收到 3</div><p class="result">R · A=4，B=3；窗末 y₀=4+3=7</p><a href="#map">回到输入</a></section><p>R 是同一输出 y₀ 的教学求和节点，两端口直接接收脉冲。 Sₚ、Sᵩ 表示两个可配置连接点。每串的 1 表示一次脉冲，0 表示该时隙无脉冲。时序只用于手算。两种布线各从空计数重新运行同一窗口。</p></main></html>
+<figcaption>每到一个脉冲，R 就加一。一个窗口内，P 送到四个脉冲，Q 送到三个。</figcaption></figure>
+<figure class="scene" id="scene-1" data-duration="9" hidden>
+<svg viewBox="0 0 475 202" role="img" aria-label="Q 仍发出三个脉冲，但开关断开，这三个脉冲都到不了 R。">
+<defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s1-P-Ps" class="wire" d="M 131.5 50.0 L 195.0 50.0" marker-end="url(#s1-arrow)"/>
+<path id="s1-Ps-r" class="wire" d="M 287.0 63.72 L 370.0 88.47" marker-end="url(#s1-arrow)"/>
+<path id="s1-Q-Qs" class="wire" d="M 131.5 148.0 L 195.0 148.0" marker-end="url(#s1-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 50)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">P</text>
+<text class="value" y="15" data-readings="[[0,&quot;10101010&quot;]]">10101010</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(241 50)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">SP</text>
+<text class="value" y="15" data-readings="[[0,&quot;接通&quot;]]">接通</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(69 148)" text-anchor="middle">
+<rect x="-60.5" y="-24" width="121" height="48" rx="7"/>
+<text class="label" y="-4">Q</text>
+<text class="value" y="15" data-readings="[[0,&quot;01010100&quot;]]">01010100</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(241 148)" text-anchor="middle">
+<rect x="-44" y="-24" width="88" height="48" rx="7"/>
+<text class="label" y="-4">SQ</text>
+<text class="value" y="15" data-readings="[[0,&quot;断开&quot;]]">断开</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(412 101)" text-anchor="middle">
+<rect x="-40" y="-24" width="80" height="48" rx="7"/>
+<text class="label" y="-4">R · Σ</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[1.7,&quot;1&quot;],[3.58,&quot;2&quot;],[5.46,&quot;3&quot;],[7.34,&quot;4&quot;]]">4</text>
+</g>
+<g class="packet" data-wire="s1-P-Ps" data-start="0.15" data-end="0.87"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Ps-r" data-start="0.88" data-end="1.7"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Q-Qs" data-start="1.0899999999999999" data-end="1.8099999999999998"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-P-Ps" data-start="2.03" data-end="2.75"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Ps-r" data-start="2.76" data-end="3.58"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Q-Qs" data-start="2.9699999999999998" data-end="3.6899999999999995"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-P-Ps" data-start="3.9099999999999997" data-end="4.63"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Ps-r" data-start="4.64" data-end="5.46"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Q-Qs" data-start="4.85" data-end="5.569999999999999"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-P-Ps" data-start="5.79" data-end="6.51"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s1-Ps-r" data-start="6.52" data-end="7.34"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+</svg>
+
+<figcaption>Q 仍发出三个脉冲，但开关断开，这三个脉冲都到不了 R。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#map">配对输入和权重</a></dt>
+<dd class="record"><p>每一对按（行输入，交点权重）读取。目标只有一项输出 y₀。</p><div>P ← (x₀,w₀)=(1,2), (x₁,w₁)=(2,1)</div><div>Q ← (x₂,w₂)=(1,3)</div></dd>
+<dt><a href="#vmm">读出两路脉冲</a></dt>
+<dd class="record"><p>向量–矩阵乘法（VMM）的两份局部结果在输出线上表现为脉冲序列。下面每行覆盖同一采样窗。</p><div>P.out · <code>10101010</code> · 1×2 + 2×1 = 4</div><div>Q.out · <code>01010100</code> · 1×3 = 3</div></dd>
+<dt><a href="#open">只接通 P</a></dt>
+<dd class="record"><p>只接 P 时，R 可以逐脉冲累加到 4。Q 仍产生三个脉冲，但 R.B 在整窗内没有收到它们。</p><div><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div><b>Q.out → Sᵩ（断）× R.B</b>发出 <code>01010100</code> · 收到 0</div><p>R · A=4，B=0；缺 Q 的 3 个脉冲，点积未完成</p></dd>
+<dt><a href="#connect">同时接通 P、Q</a></dt>
+<dd class="record"><p>用同样的 P、Q 序列从零重算。R 同时监听两个输入，脉冲每到一个就累加一次，到窗末得到完整点积。</p><div><b>P.out → Sₚ（通）→ R.A</b>发出 <code>10101010</code> · 收到 4</div><div><b>Q.out → Sᵩ（通）→ R.B</b>发出 <code>01010100</code> · 收到 3</div><p>R · A=4，B=3；窗末 y₀=4+3=7</p></dd>
+</dl></details></main></body></html>

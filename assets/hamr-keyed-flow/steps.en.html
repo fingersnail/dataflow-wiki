@@ -1,11 +1,54 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAMR and the Flowlet model</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>HAMR and the Flowlet model</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>HAMR and the Flowlet model</h1>
+<span class="anchor" id="red1" data-scene="scene-0" data-time="2.1"></span>
+<span class="anchor" id="blue" data-scene="scene-0" data-time="4.3"></span>
+<span class="anchor" id="flight" data-scene="scene-0" data-time="6.1"></span>
+<span class="anchor" id="red2" data-scene="scene-0" data-time="7.8"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<figure class="scene" id="scene-0" data-duration="8.9">
+<svg viewBox="0 0 480 205" role="img" aria-label="Two sources send red to the same counter K0. The last record stays in flight after the inputs have ended.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-i0-a" class="wire" d="M 142.5 52.0 L 322.0 52.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-i0-b" class="wire" d="M 142.5 72.89 L 322.0 131.92" marker-end="url(#s0-arrow)"/>
+<path id="s0-i1-a" class="wire" d="M 142.5 130.11 L 322.0 71.08" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:17.9px;--value-mobile:21.9px" transform="translate(79 52)" text-anchor="middle">
+<rect x="-61.5" y="-24" width="123" height="48" rx="7"/>
+<text class="label" y="-4">Partition 0</text>
+<text class="value" y="15" data-readings="[[0,&quot;red, blue&quot;]]">red, blue</text>
+</g>
+<g class="node normal" style="--label-mobile:17.9px;--value-mobile:23.0px" transform="translate(79 151)" text-anchor="middle">
+<rect x="-61.5" y="-24" width="123" height="48" rx="7"/>
+<text class="label" y="-4">Partition 1</text>
+<text class="value" y="15" data-readings="[[0,&quot;red&quot;]]">red</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(380 52)" text-anchor="middle">
+<rect x="-56" y="-24" width="112" height="48" rx="7"/>
+<text class="label" y="-4">K0 · red</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[2.0,&quot;1&quot;],[7.7,&quot;2&quot;]]">2</text>
+</g>
+<g class="node normal" style="--label-mobile:19.8px;--value-mobile:23.0px" transform="translate(380 151)" text-anchor="middle">
+<rect x="-56" y="-24" width="112" height="48" rx="7"/>
+<text class="label" y="-4">K1 · blue</text>
+<text class="value" y="15" data-readings="[[0,&quot;0&quot;],[4.2,&quot;1&quot;]]">1</text>
+</g>
+<g class="packet" data-wire="s0-i0-a" data-start="0.2" data-end="2"><circle r="5.5" fill="#eca99f"/><text y="-9" text-anchor="middle">red</text></g>
+<g class="packet" data-wire="s0-i0-b" data-start="2.15" data-end="4.2"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">blue</text></g>
+<g class="packet" data-wire="s0-i1-a" data-start="4.5" data-end="7.7"><circle r="5.5" fill="#eca99f"/><text y="-9" text-anchor="middle">red</text></g>
+</svg>
 
-</style><main><h1>HAMR and the Flowlet model</h1><p>K0 and K1 are two destination partitions of one counting Flowlet. Each stores its local counts. The shuffle partitions records by their word key: red goes to K0 and blue to K1.</p><nav aria-label="Select state"><a href="#red1">First red counted</a> <a href="#blue">Blue counted</a> <a href="#flight">Last red in flight</a> <a href="#red2">Last red counted</a></nav>
-<section id="red1" tabindex="-1"><h2>First red counted</h2><div class="route"><div><small>Record path</small><b>Input 0 → (red,1) → K0</b></div><div><small>Batch progress</small><b>1 counted</b></div><div><small>Red / blue</small><b>1 / 0</b></div></div><p>K0 processes red from input partition 0 and increments its local red count.</p><a href="#blue">Deliver blue</a></section>
-<section id="blue" tabindex="-1"><h2>Blue counted</h2><div class="route"><div><small>Record path</small><b>Input 0 → (blue,1) → K1</b></div><div><small>Batch progress</small><b>2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Blue also comes from input partition 0. Its word key routes it to K1.</p><a href="#flight">Send the last red</a></section>
-<section id="flight" tabindex="-1"><h2>Last red in flight</h2><div class="route"><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Both texts have been read. The last red is on its way to K0. K0 still holds one red.</p><a href="#red2">Deliver to K0 and count</a></section>
-<section id="red2" tabindex="-1"><h2>Last red counted</h2><div class="route"><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 3 counted (final)</b></div><div><small>Red / blue</small><b>2 / 1</b></div></div><p>K0 receives and counts red from input partition 1. Red from both input partitions has converged at K0, and all three records have been counted.</p><a href="#red1">Return to first red</a></section>
-</main></html>
+<figcaption>Two sources send red to the same counter K0. The last record stays in flight after the inputs have ended.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#red1">First red counted</a></dt>
+<dd class="record"><div><div><small>Record path</small><b>Input 0 → (red,1) → K0</b></div><div><small>Batch progress</small><b>1 counted</b></div><div><small>Red / blue</small><b>1 / 0</b></div></div><p>K0 processes red from input partition 0 and increments its local red count.</p></dd>
+<dt><a href="#blue">Blue counted</a></dt>
+<dd class="record"><div><div><small>Record path</small><b>Input 0 → (blue,1) → K1</b></div><div><small>Batch progress</small><b>2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Blue also comes from input partition 0. Its word key routes it to K1.</p></dd>
+<dt><a href="#flight">Last red in flight</a></dt>
+<dd class="record"><div><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 2 counted</b></div><div><small>Red / blue</small><b>1 / 1</b></div></div><p>Both texts have been read. The last red is on its way to K0. K0 still holds one red.</p></dd>
+<dt><a href="#red2">Last red counted</a></dt>
+<dd class="record"><div><div><small>Record path</small><b>Input 1 → (red,1) → K0</b></div><div><small>Batch progress</small><b>Input ended. 3 emitted, 3 counted (final)</b></div><div><small>Red / blue</small><b>2 / 1</b></div></div><p>K0 receives and counts red from input partition 1. Red from both input partitions has converged at K0, and all three records have been counted.</p></dd>
+</dl></details></main></body></html>

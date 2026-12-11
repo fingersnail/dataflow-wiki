@@ -1,11 +1,55 @@
 <!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naiad 与及时数据流</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Naiad 与及时数据流</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Naiad 与及时数据流</h1>
+<span class="anchor" id="input" data-scene="scene-0" data-time="1.6"></span>
+<span class="anchor" id="feedback" data-scene="scene-0" data-time="3.5"></span>
+<span class="anchor" id="callback" data-scene="scene-0" data-time="5.7"></span>
+<span class="anchor" id="exit" data-scene="scene-0" data-time="8.5"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<figure class="scene" id="scene-0" data-duration="9.4">
+<svg viewBox="0 0 504 230" role="img" aria-label="反馈的时间是 (0,1)，较早的回调可以先执行。最后一次接收返回时，(0,1) 通知具备交付条件。图在此结束。">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-i-v" class="wire" d="M 87.0 134.55 L 157.5 133.71" marker-end="url(#s0-arrow)"/>
+<path id="s0-loop" class="wire" d="M 216.47 107.0 L 215 34 L 300 34 L 300 133 L 276.5 133.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-v-n0" class="wire" d="M 276.5 112.13 L 366.5 80.57" marker-end="url(#s0-arrow)"/>
+<path id="s0-v-n1" class="wire" d="M 276.5 143.43 L 366.5 159.21" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(49 135)" text-anchor="middle">
+<rect x="-36" y="-24" width="72" height="48" rx="7"/>
+<text class="label" y="-4">输入</text>
+<text class="value" y="15" data-readings="[[0,&quot;1&quot;]]">1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:20.4px" transform="translate(217 133)" text-anchor="middle">
+<rect x="-57.5" y="-24" width="115" height="48" rx="7"/>
+<text class="label" y="-4">v</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;1 · (0,0)&quot;],[3.1,&quot;—&quot;],[7.2,&quot;2 · (0,1)&quot;],[8.3,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:20.4px;--value-mobile:23.0px" transform="translate(428 59)" text-anchor="middle">
+<rect x="-59.5" y="-24" width="119" height="48" rx="7"/>
+<text class="label" y="-4">通知 (0,0)</text>
+<text class="value" y="15" data-readings="[[0,&quot;等待&quot;],[3.15,&quot;可交付&quot;],[5.6,&quot;已交付&quot;]]">已交付</text>
+</g>
+<g class="node normal" style="--label-mobile:20.4px;--value-mobile:23.0px" transform="translate(428 170)" text-anchor="middle">
+<rect x="-59.5" y="-24" width="119" height="48" rx="7"/>
+<text class="label" y="-4">通知 (0,1)</text>
+<text class="value" y="15" data-readings="[[0,&quot;等待&quot;],[8.4,&quot;可交付&quot;]]">可交付</text>
+</g>
+<g class="packet" data-wire="s0-i-v" data-start="0.1" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-loop" data-start="3.1" data-end="7.2"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
+<g class="packet" data-wire="s0-v-n0" data-start="3.6" data-end="5.6"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">(0,0)</text></g>
+</svg>
 
-</style><main><h1>Naiad 与及时数据流</h1><p>把逻辑时间写成（输入批，迭代号）。批 0 的入口已关闭。顶点 v 正在 (0,0) 处理记录 1，已经请求 (0,0) 和 (0,1) 两个通知。除图中记录、回调和这两个请求外，没有其他会影响 v 的前序工作。v 将数值 2 送上反馈边，迭代号随之增至 1。</p><nav aria-label="选择状态"><a href="#input">处理首条记录</a> <a href="#feedback">反馈在途</a> <a href="#callback">旧回调已返回</a> <a href="#exit">退出循环</a></nav>
-<section id="input" tabindex="-1"><h2>处理首条记录</h2><div class="route"><div><small>记录位置</small><b>1 在 v</b></div><div><small>当前记录的逻辑时间</small><b>(0,0)</b></div><div><small>v 的 (0,0) 通知</small><b>等待</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>v 的接收回调尚未返回。</p><a href="#feedback">发出反馈并结束接收回调</a></section>
-<section id="feedback" tabindex="-1"><h2>反馈在途</h2><div class="route"><div><small>记录位置</small><b>2 在 v → v</b></div><div><small>当前记录的逻辑时间</small><b>(0,1)</b></div><div><small>v 的 (0,0) 通知</small><b>可交付</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>首条记录的处理已结束。反馈不能倒退到 (0,0)，所以旧通知可交付。记录 2 仍可能在 (0,1) 被接收。</p><a href="#callback">交付 (0,0) 通知，回调无发送地返回</a></section>
-<section id="callback" tabindex="-1"><h2>旧回调已返回</h2><div class="route"><div><small>记录位置</small><b>2 仍在 v → v</b></div><div><small>当前记录的逻辑时间</small><b>(0,1)</b></div><div><small>v 的 (0,0) 通知</small><b>已交付</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>调度器先交付 (0,0) 通知。这个教学回调没有发送消息就返回了。记录 2 仍在途，所以 (0,1) 继续等待。</p><a href="#exit">处理 2，不再反馈</a></section>
-<section id="exit" tabindex="-1"><h2>退出循环</h2><div class="route"><div><small>记录位置</small><b>v 已处理完 2</b></div><div><small>当前记录的逻辑时间</small><b>—</b></div><div><small>v 的 (0,0) 通知</small><b>已交付</b></div><div><small>v 的 (0,1) 通知</small><b>现可交付</b></div></div><p>v 收到 2，处理完毕并返回，没有再发反馈。此时旧回调已返回，最后一条记录也处理完毕；(0,1) 通知现可交付，图停在实际交付之前。</p><a href="#input">回到首条记录</a></section>
-</main></html>
+<figcaption>反馈的时间是 (0,1)，较早的回调可以先执行。最后一次接收返回时，(0,1) 通知具备交付条件。图在此结束。</figcaption></figure>
+<details open><summary>查看数值与推算</summary><dl class="records">
+<dt><a href="#input">处理首条记录</a></dt>
+<dd class="record"><div><div><small>记录位置</small><b>1 在 v</b></div><div><small>当前记录的逻辑时间</small><b>(0,0)</b></div><div><small>v 的 (0,0) 通知</small><b>等待</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>v 的接收回调尚未返回。</p></dd>
+<dt><a href="#feedback">反馈在途</a></dt>
+<dd class="record"><div><div><small>记录位置</small><b>2 在 v → v</b></div><div><small>当前记录的逻辑时间</small><b>(0,1)</b></div><div><small>v 的 (0,0) 通知</small><b>可交付</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>首条记录的处理已结束。反馈不能倒退到 (0,0)，所以旧通知可交付。记录 2 仍可能在 (0,1) 被接收。</p></dd>
+<dt><a href="#callback">旧回调已返回</a></dt>
+<dd class="record"><div><div><small>记录位置</small><b>2 仍在 v → v</b></div><div><small>当前记录的逻辑时间</small><b>(0,1)</b></div><div><small>v 的 (0,0) 通知</small><b>已交付</b></div><div><small>v 的 (0,1) 通知</small><b>等待</b></div></div><p>调度器先交付 (0,0) 通知。这个教学回调没有发送消息就返回了。记录 2 仍在途，所以 (0,1) 继续等待。</p></dd>
+<dt><a href="#exit">退出循环</a></dt>
+<dd class="record"><div><div><small>记录位置</small><b>v 已处理完 2</b></div><div><small>当前记录的逻辑时间</small><b>—</b></div><div><small>v 的 (0,0) 通知</small><b>已交付</b></div><div><small>v 的 (0,1) 通知</small><b>现可交付</b></div></div><p>v 收到 2，处理完毕并返回，没有再发反馈。此时旧回调已返回，最后一条记录也处理完毕；(0,1) 通知现可交付，图停在实际交付之前。</p></dd>
+</dl></details></main></body></html>

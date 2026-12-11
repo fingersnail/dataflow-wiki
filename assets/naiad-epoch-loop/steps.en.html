@@ -1,11 +1,55 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naiad and timely dataflow</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dataflow-figure-height" content="420"><title>Naiad and timely dataflow</title>
+<link rel="stylesheet" href="../accelerator-motion/diagram.css">
+<noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
+<script defer src="../accelerator-motion/diagram.js"></script></head><body><main>
+<h1>Naiad and timely dataflow</h1>
+<span class="anchor" id="input" data-scene="scene-0" data-time="1.6"></span>
+<span class="anchor" id="feedback" data-scene="scene-0" data-time="3.5"></span>
+<span class="anchor" id="callback" data-scene="scene-0" data-time="5.7"></span>
+<span class="anchor" id="exit" data-scene="scene-0" data-time="8.5"></span>
+<span class="anchor" id="mode-0" data-scene="scene-0"></span>
+<figure class="scene" id="scene-0" data-duration="9.4">
+<svg viewBox="0 0 504 230" role="img" aria-label="Feedback at (0,1) lets the earlier callback run first. After the last receive returns, the (0,1) notification is eligible for delivery. The trace ends there.">
+<defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
+<path id="s0-i-v" class="wire" d="M 87.0 134.55 L 157.5 133.71" marker-end="url(#s0-arrow)"/>
+<path id="s0-loop" class="wire" d="M 216.47 107.0 L 215 34 L 300 34 L 300 133 L 276.5 133.0" marker-end="url(#s0-arrow)"/>
+<path id="s0-v-n0" class="wire" d="M 276.5 112.13 L 366.5 80.57" marker-end="url(#s0-arrow)"/>
+<path id="s0-v-n1" class="wire" d="M 276.5 143.43 L 366.5 159.21" marker-end="url(#s0-arrow)"/>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(49 135)" text-anchor="middle">
+<rect x="-36" y="-24" width="72" height="48" rx="7"/>
+<text class="label" y="-4">Input</text>
+<text class="value" y="15" data-readings="[[0,&quot;1&quot;]]">1</text>
+</g>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:20.4px" transform="translate(217 133)" text-anchor="middle">
+<rect x="-57.5" y="-24" width="115" height="48" rx="7"/>
+<text class="label" y="-4">v</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;1 · (0,0)&quot;],[3.1,&quot;—&quot;],[7.2,&quot;2 · (0,1)&quot;],[8.3,&quot;—&quot;]]">—</text>
+</g>
+<g class="node normal" style="--label-mobile:15.8px;--value-mobile:21.1px" transform="translate(428 59)" text-anchor="middle">
+<rect x="-59.5" y="-24" width="119" height="48" rx="7"/>
+<text class="label" y="-4">Notify (0,0)</text>
+<text class="value" y="15" data-readings="[[0,&quot;waiting&quot;],[3.15,&quot;eligible&quot;],[5.6,&quot;delivered&quot;]]">delivered</text>
+</g>
+<g class="node normal" style="--label-mobile:15.8px;--value-mobile:23.0px" transform="translate(428 170)" text-anchor="middle">
+<rect x="-59.5" y="-24" width="119" height="48" rx="7"/>
+<text class="label" y="-4">Notify (0,1)</text>
+<text class="value" y="15" data-readings="[[0,&quot;waiting&quot;],[8.4,&quot;eligible&quot;]]">eligible</text>
+</g>
+<g class="packet" data-wire="s0-i-v" data-start="0.1" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
+<g class="packet" data-wire="s0-loop" data-start="3.1" data-end="7.2"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">2 · (0,1)</text></g>
+<g class="packet" data-wire="s0-v-n0" data-start="3.6" data-end="5.6"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">(0,0)</text></g>
+</svg>
 
-</style><main><h1>Naiad and timely dataflow</h1><p>Write logical time as (input epoch, loop iteration). The input for epoch 0 is closed. Vertex v is processing record 1 at (0,0) and has requested notifications for (0,0) and (0,1). Only the records, callbacks and two requests shown can affect progress at v. The vertex sends the value 2 along the feedback edge, which advances the iteration to 1.</p><nav aria-label="Select state"><a href="#input">Process first record</a> <a href="#feedback">Feedback in flight</a> <a href="#callback">Earlier callback returned</a> <a href="#exit">Exit loop</a></nav>
-<section id="input" tabindex="-1"><h2>Process first record</h2><div class="route"><div><small>Record location</small><b>1 at v</b></div><div><small>Current record’s logical time</small><b>(0,0)</b></div><div><small>Notification at v for (0,0)</small><b>Waiting</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The receive callback at v has not yet returned.</p><a href="#feedback">Send feedback and finish the receive</a></section>
-<section id="feedback" tabindex="-1"><h2>Feedback in flight</h2><div class="route"><div><small>Record location</small><b>2 on v → v</b></div><div><small>Current record’s logical time</small><b>(0,1)</b></div><div><small>Notification at v for (0,0)</small><b>Deliverable</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The first receive has finished. Feedback cannot go back to (0,0), so the earlier notification is deliverable. Record 2 can still arrive at (0,1).</p><a href="#callback">Deliver (0,0) and return without sending</a></section>
-<section id="callback" tabindex="-1"><h2>Earlier callback returned</h2><div class="route"><div><small>Record location</small><b>2 still on v → v</b></div><div><small>Current record’s logical time</small><b>(0,1)</b></div><div><small>Notification at v for (0,0)</small><b>Delivered</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The scheduler delivers the (0,0) notification first. In this example its callback returns without sending a message. Record 2 is still in flight, so (0,1) continues to wait.</p><a href="#exit">Process 2 without feedback</a></section>
-<section id="exit" tabindex="-1"><h2>Exit loop</h2><div class="route"><div><small>Record location</small><b>v finished processing 2</b></div><div><small>Current record’s logical time</small><b>—</b></div><div><small>Notification at v for (0,0)</small><b>Delivered</b></div><div><small>Notification at v for (0,1)</small><b>Now deliverable</b></div></div><p>Vertex v receives 2 and its handler returns without sending more feedback. Both the earlier callback and the last receive have finished. The (0,1) notification is now deliverable. The trace stops before its delivery.</p><a href="#input">Back to first record</a></section>
-</main></html>
+<figcaption>Feedback at (0,1) lets the earlier callback run first. After the last receive returns, the (0,1) notification is eligible for delivery. The trace ends there.</figcaption></figure>
+<details open><summary>Read the values and reasoning</summary><dl class="records">
+<dt><a href="#input">Process first record</a></dt>
+<dd class="record"><div><div><small>Record location</small><b>1 at v</b></div><div><small>Current record’s logical time</small><b>(0,0)</b></div><div><small>Notification at v for (0,0)</small><b>Waiting</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The receive callback at v has not yet returned.</p></dd>
+<dt><a href="#feedback">Feedback in flight</a></dt>
+<dd class="record"><div><div><small>Record location</small><b>2 on v → v</b></div><div><small>Current record’s logical time</small><b>(0,1)</b></div><div><small>Notification at v for (0,0)</small><b>Deliverable</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The first receive has finished. Feedback cannot go back to (0,0), so the earlier notification is deliverable. Record 2 can still arrive at (0,1).</p></dd>
+<dt><a href="#callback">Earlier callback returned</a></dt>
+<dd class="record"><div><div><small>Record location</small><b>2 still on v → v</b></div><div><small>Current record’s logical time</small><b>(0,1)</b></div><div><small>Notification at v for (0,0)</small><b>Delivered</b></div><div><small>Notification at v for (0,1)</small><b>Waiting</b></div></div><p>The scheduler delivers the (0,0) notification first. In this example its callback returns without sending a message. Record 2 is still in flight, so (0,1) continues to wait.</p></dd>
+<dt><a href="#exit">Exit loop</a></dt>
+<dd class="record"><div><div><small>Record location</small><b>v finished processing 2</b></div><div><small>Current record’s logical time</small><b>—</b></div><div><small>Notification at v for (0,0)</small><b>Delivered</b></div><div><small>Notification at v for (0,1)</small><b>Now deliverable</b></div></div><p>Vertex v receives 2 and its handler returns without sending more feedback. Both the earlier callback and the last receive have finished. The (0,1) notification is now deliverable. The trace stops before its delivery.</p></dd>
+</dl></details></main></body></html>
