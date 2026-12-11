@@ -4,19 +4,22 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数据流小站 · Dataflow Wiki</title>
   <link rel="icon" href="./assets/site-brand/mark.png">
+  <link rel="stylesheet" href="./src/components/portal/portal_design_system.css">
   <link rel="stylesheet" href="./src/components/portal/navigation.css">
+  <link rel="stylesheet" href="./src/components/portal/board.css">
   <link rel="stylesheet" href="./src/site.css">
+  <link rel="stylesheet" href="./src/components/portal/liquid-glass.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body class="portalBoardShell">
   <header class="portalSiteHeader" data-portal-site-header>
     <div class="portalNavShell"><div class="portalNavTop"><div class="portalNavMain">
-      <a class="portalBrand" href="./" aria-label="数据流小站 · Dataflow Wiki"><img width="32" height="32" alt="" src="./assets/site-brand/mark.png"></a>
+      <a class="portalBrand" href="./" aria-label="数据流小站 · Dataflow Wiki"><img width="32" height="32" alt="" src="./assets/site-brand/mark.png"><span class="brandName">数据流小站</span></a>
       <nav class="portalModuleNav" aria-label="主要栏目">
-        <a href="?page=wiki" class="portalModuleLink"><span class="portalModuleLinkLabel">Wiki</span></a>
-        <a href="?page=resources" class="portalModuleLink"><span class="portalModuleLinkLabel">资源</span></a>
-        <a href="?page=agent-dock" class="portalModuleLink"><span class="portalModuleLinkLabel">Agent 停泊处</span></a>
-      </nav></div><div class="portalUser"><button type="button" id="language" hidden></button></div>
+        <a href="?page=wiki" class="portalModuleLink" data-module-link><span class="portalModuleLinkLabel">Wiki</span></a>
+        <a href="?page=resources" class="portalModuleLink" data-module-link><span class="portalModuleLinkLabel">资源</span></a>
+        <a href="?page=agent-dock" class="portalModuleLink" data-module-link><span class="portalModuleLinkLabel">Agent 停泊处</span></a>
+      </nav></div><div class="portalUser"><button type="button" id="language" class="portalButton is-compact" hidden></button></div>
     </div></div>
   </header>
   <main id="main"><noscript>

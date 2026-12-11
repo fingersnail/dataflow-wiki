@@ -82,6 +82,15 @@ async function check() {
     assert.equal(await page.getByText("GitHub").getAttribute("href"),"https://github.com/llvm/circt");
     await page.getByRole("link",{name:"Wiki",exact:true}).click();
     await page.getByRole("heading",{name:"Mechanisms"}).waitFor();
+    const contents = page.getByRole("button",{name:"Wiki contents",exact:true});
+    await contents.focus();
+    await page.keyboard.press("Enter");
+    const tree = page.getByRole("navigation",{name:"Wiki contents"});
+    await tree.getByRole("searchbox").fill("DFG");
+    await tree.getByRole("link").first().waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(await contents.getAttribute("aria-expanded"),"false");
+    assert.equal(await contents.evaluate(node => node === document.activeElement),true);
     await page.getByRole("button",{name:"Preview",exact:true}).click();
     await page.locator("dialog[open] math").waitFor();
     await page.keyboard.press("Escape");

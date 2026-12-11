@@ -1,24 +1,28 @@
 * {box-sizing:border-box}
-:root {--ink:#172c2a;--ink-soft:#546a65;--green:#12705a;--line:#d6e1dc;--sand:#926031;--portal-font:Inter,system-ui,sans-serif;--portal-shell-font:var(--portal-font)}
-body {margin:0;background:white;color:var(--ink);font:16px/1.65 var(--portal-font)}
+:root {--ink:var(--text);--ink-soft:var(--muted);--green:var(--accent);--line:var(--border)}
+body {margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--portal-font)}
 [hidden] {display:none !important}
 a {color:var(--green);text-underline-offset:.22em}
 button,input,select,textarea {font:inherit;color:inherit}
 button,select,input,textarea {border:1px solid var(--line);background:white;border-radius:.55rem}
 button,select {cursor:pointer}
 button {padding:.38rem .78rem;line-height:1.45}
-button:hover,button:focus-visible {background:#f0f6f2}
-:focus-visible {outline:2px solid #277963;outline-offset:3px}
+button:hover,button:focus-visible {background:var(--panel-2)}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 input,select,textarea {padding:.5rem .65rem;min-width:0}
 button:disabled {cursor:wait;opacity:.65}
 label {display:grid;gap:.25rem;font-size:.88rem}
 header.portalSiteHeader {isolation:isolate}
 .portalBrand img {display:block;object-fit:contain}
 .portalIcon {width:1.1rem;height:1.1rem;vertical-align:middle}
-.portalUser button {height:30px;min-width:34px;padding:0 .55rem;border-radius:100px;color:var(--text);background:#f6f7f8}
-main {max-width:1040px;margin:clamp(2.3rem,6vw,6rem) auto;padding:0 clamp(1rem,4vw,3rem) 5rem}
+body.portalBoardShell .portalBrand {display:inline-flex;align-items:center;gap:5px}
+.brandName {font-weight:700;color:#390d3b;font-size:14px}
+#language {font-size:12px}
+dialog:not([open]) {display:none}
+
+main {max-width:1040px;margin:24px auto;padding:0 clamp(1rem,4vw,3rem) 5rem}
 h1,h2,h3 {line-height:1.32;text-wrap:balance}
-h1 {margin:0 0 1.2rem;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:650;letter-spacing:-.035em}
+h1 {margin:0 0 1rem;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:650;letter-spacing:-.035em}
 h2 {margin:2em 0 .7em;font-size:1.45rem}
 p {margin:.7em 0}
 .muted,.meta,.legend,.sourceFile,.position {color:var(--ink-soft)}
@@ -51,7 +55,7 @@ p {margin:.7em 0}
 .control[data-phase="3"] .pcwire,.data[data-phase="2"] .wires {stroke:var(--tone);stroke-dasharray:5 2;animation:flow .9s linear infinite}
 @keyframes flow {to {stroke-dashoffset:-21}}
 .phaseText {margin:.55rem clamp(.65rem,2.3vw,1.8rem) 1.35rem;min-height:2em;font-size:clamp(.78rem,1.6vw,1rem);color:var(--tone)}
-.transport {border-top:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:#fafcfa}
+.transport {border-top:1px solid var(--line);display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--panel)}
 .transport>button {border-radius:100px;background:white;font-size:.85rem}
 .transport>button:first-child {min-width:4.5em;background:var(--ink);color:white}
 .tracks {display:flex;gap:4px;flex:1;max-width:21rem}
@@ -59,11 +63,8 @@ p {margin:.7em 0}
 .tracks button:after {content:"";position:absolute;inset:13px 0;border-radius:4px;background:#d7e2db}
 .tracks button.on:after {background:#36816c}
 .position {margin-left:auto;text-decoration:none;font-size:.78rem}
-.sectionHead,.toolbar,.toolLine {display:flex;align-items:end;gap:1rem;flex-wrap:wrap}
-.sectionHead {align-items:center;justify-content:space-between;margin-bottom:1rem}
-.sectionHead h1 {margin:0}
-.toolbar,.toolLine {background:#f4f8f5;padding:1rem;border-radius:12px}
-.toolbar label:first-child {flex:1;min-width:min(14rem,100%)}
+.toolLine {display:flex;align-items:end;gap:1rem;flex-wrap:wrap}
+.toolLine {background:var(--panel);padding:1rem;border-radius:12px}
 .resourceRow {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;border-top:1px solid var(--line)}
 .resourceRow p {margin:.2rem 0 0;font-size:.94rem;color:var(--ink-soft)}
 .resourceRow a {font-weight:620}
@@ -74,11 +75,11 @@ p {margin:.7em 0}
 .prose {overflow-wrap:anywhere}
 .prose h2,.prose h3,.prose [id],figure {scroll-margin-top:4.5rem}
 .prose pre,.prose table {overflow:auto;max-width:100%;display:block}
-.prose pre,code {background:#f2f5f3;border-radius:5px}
+.prose pre,code {background:var(--panel-2);border-radius:5px}
 code {padding:.1rem .22rem}
 pre {padding:.9rem}
 td,th {padding:.35rem .6rem;border-bottom:1px solid var(--line)}
-blockquote {margin:.7rem 0;border-left:3px solid #7ca99a;padding:.35rem .9rem;background:#f6f9f7}
+blockquote {margin:.7rem 0;border-left:3px solid var(--border-strong);padding:.35rem .9rem;background:var(--panel)}
 .media {margin:1.25rem 0;padding:1rem;border:1px solid var(--line);border-radius:12px}
 .media figcaption {margin-bottom:.5rem;font-weight:600}
 .media img,.media video,.media canvas,.media iframe {max-width:100%;height:auto;display:block}
@@ -86,7 +87,7 @@ blockquote {margin:.7rem 0;border-left:3px solid #7ca99a;padding:.35rem .9rem;ba
 .sourceFile {font-size:.8rem}
 .stepLinks {display:flex;gap:.6rem;flex-wrap:wrap}
 .stepLinks a[aria-current=true] {font-weight:bold}
-.flowCanvas>svg {width:100%;height:auto;background:#f4f8f5;border-radius:10px}
+.flowCanvas>svg {width:100%;height:auto;background:var(--panel);border-radius:10px}
 .flowCanvas svg text {font:16px var(--portal-font);fill:var(--ink);text-anchor:middle}
 .flowCanvas .wire,.edgeHit {fill:none;stroke:#496b61;stroke-width:2}
 .flowCanvas .edgeHit {stroke:transparent;stroke-width:16}
@@ -108,7 +109,7 @@ blockquote {margin:.7rem 0;border-left:3px solid #7ca99a;padding:.35rem .9rem;ba
 .comment blockquote a {display:block}
 .selectionTools {position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;max-width:95vw;width:max-content;background:white;box-shadow:var(--shadow);padding:.6rem;border-radius:12px}
 dialog {width:min(42rem,94vw);max-height:85dvh;overflow:auto;padding:1rem;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:white;box-shadow:var(--shadow)}
-dialog::backdrop {background:rgba(19,34,31,.3)}
+dialog::backdrop {background:var(--modal-overlay)}
 .portalCommandOverlay {padding:0}
 .portalCommandBox {padding:1rem}
 [data-portal-search-field],.portalDetailHeader,.portalCommandRow {display:flex;gap:.5rem;align-items:center}
@@ -127,4 +128,56 @@ dialog::backdrop {background:rgba(19,34,31,.3)}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Portal boards occupy the viewport. Article text retains a reading measure. */
+.directory {max-width:none;margin:0;padding:0 0 2rem}
+header.resourceSectionPageHeader {position:sticky;top:var(--site-nav-height,55px);z-index:4}
+.siteBoardToolbar {display:flex;align-items:center;gap:12px;min-height:50px}
+.siteBoardToolbar h1 {flex:none;margin:0 4px 0 0;font:700 14px/1.25 var(--portal-font);letter-spacing:normal;position:relative}
+.siteBoardToolbar h1::after {content:"";position:absolute;bottom:-8px;left:0;width:100%;height:2px;border-radius:2px;background:var(--accent)}
+.siteBoardToolbar .portalSearchField {flex:1;max-width:62rem;min-width:0}
+.siteBoardToolbar select {max-width:min(23vw,16rem);font-size:12px}
+.boardCanvas {margin-left:auto;text-decoration:none;white-space:nowrap}
+.boardGroups {padding:6px 12px;display:grid;gap:12px}
+body:has(.wikiRail) .boardGroups {padding-inline-start:74px}
+body:has(.wikiRail) .reader {padding-inline-start:max(70px,4vw)}
+.projectHeader {padding-top:7px}
+.projectHeader h2 {font:700 16px/1.3 var(--portal-font)}
+.card {display:flex;flex-direction:column}
+.card .cardMeta {margin-top:auto;padding-top:7px}
+.cardTitle a {text-decoration:none;color:var(--text)}
+.cardTitle a::after {content:"";position:absolute;inset:0}
+.card:focus-within {outline:2px solid var(--accent);outline-offset:1px}
+.cardPreview {position:relative;z-index:1;display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border:0;background:transparent;border-radius:50%;color:var(--muted)}
+.cardPreview svg {width:15px;height:15px}
+.card .preview {margin:2px 0;min-height:3.1em}
+.wikiRail.portalActivityRail {position:fixed;top:var(--wiki-tree-top);bottom:10px;left:12px;width:48px;padding:6px 3px;z-index:5}
+.wikiTree {position:fixed;z-index:8;inset:var(--wiki-tree-top) auto 10px 70px;width:min(305px,calc(100vw - 84px));padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;border:1px solid var(--lg-frame-border);border-radius:var(--radius);background:var(--lg-surface-panel-glass),var(--header-bg);box-shadow:var(--liquid-glass-edge),var(--shadow);backdrop-filter:var(--lg-blur-panel-glass)}
+.treeHeading {display:flex;align-items:center;justify-content:space-between}
+.treeHeading h2 {margin:0;font:700 14px/1.3 var(--portal-font)}
+.wikiTree .portalSearchField {flex-shrink:0}
+.treeScroll {min-height:0;overflow:auto;overscroll-behavior:contain}
+.treeScroll details {border-radius:12px;background:var(--panel-2);margin-bottom:5px;padding:4px}
+.treeScroll summary {display:flex;align-items:center;gap:7px;padding:7px;cursor:pointer;font-size:13px}
+.treeScroll summary::-webkit-details-marker {display:none}
+.treeScroll summary svg {width:15px;height:15px;color:var(--muted);flex:none}
+.treeScroll details:not([open]) summary svg:first-child {transform:rotate(-90deg)}
+.treeScroll summary .count {margin-left:auto}
+.treeScroll details a {text-decoration:none;overflow-wrap:anywhere}
+.treeScroll details a:hover,.treeScroll a[aria-current] {background:var(--nav-selected)}
+@media(max-width:680px) {
+  .brandName {display:none}
+  header.resourceSectionPageHeader>.resourceSectionFrame {padding-inline:12px}
+  .siteBoardToolbar {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:6px 0}
+  .siteBoardToolbar .portalSearchField {grid-row:2;grid-column:1/3;width:100%}
+  .siteBoardToolbar select {grid-row:2;grid-column:3;max-width:28vw}
+  .siteBoardToolbar h1::after {bottom:-3px}
+  .boardCanvas {grid-column:2/4;grid-row:1}
+  .wikiRail.portalActivityRail {left:5px;width:34px;padding-inline:0}
+  .wikiRail .portalActivityRailView {width:30px;height:32px;flex-basis:32px}
+  .wikiTree {inset:var(--wiki-tree-top) 6px 8px 44px;width:auto}
+  body:has(.wikiRail) .boardGroups {padding-left:45px;padding-right:6px}
+  body:has(.wikiRail) .reader {padding-left:47px;padding-right:12px}
+  .project {padding-inline:10px}
 }
