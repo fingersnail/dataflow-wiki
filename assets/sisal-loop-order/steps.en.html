@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SISAL and single-assignment languages</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="ready" aria-labelledby="title-ready" tabindex="-1">
+    <h2 id="title-ready">Expand the range</h2>
+<dl><div><dt>i = 1</dt><dd>—</dd></div><div><dt>i = 2</dt><dd>—</dd></div><div><dt>i = 3</dt><dd>—</dd></div></dl>
+    <p>All three multiplications can begin. A dash means the element has yet to be collected.</p>
+    <nav><a href="#third">Next step</a></nav>
+  </section>
+  <section class="state" id="third" aria-labelledby="title-third" tabindex="-1">
+    <h2 id="title-third">Finish the third item</h2>
+<dl><div><dt>i = 1</dt><dd>—</dd></div><div><dt>i = 2</dt><dd>—</dd></div><div><dt>i = 3</dt><dd>9</dd></div></dl>
+    <p>The collector places 3² at index 3 while index 1 is empty.</p>
+    <nav><a href="#first">Next step</a>
+<a href="#ready">Reset</a></nav>
+  </section>
+  <section class="state" id="first" aria-labelledby="title-first" tabindex="-1">
+    <h2 id="title-first">Finish the first item</h2>
+<dl><div><dt>i = 1</dt><dd>1</dd></div><div><dt>i = 2</dt><dd>—</dd></div><div><dt>i = 3</dt><dd>9</dd></div></dl>
+    <p>Position 1 receives 1. The 9 stays at position 3.</p>
+    <nav><a href="#done">Next step</a>
+<a href="#ready">Reset</a></nav>
+  </section>
+  <section class="state" id="done" aria-labelledby="title-done" tabindex="-1">
+    <h2 id="title-done">Collect the array</h2>
+<dl><div><dt>i = 1</dt><dd>1</dd></div><div><dt>i = 2</dt><dd>4</dd></div><div><dt>i = 3</dt><dd>9</dd></div></dl>
+    <p>When position 2 arrives, the indexed array is complete.</p>
+    <nav>
+<a href="#ready">Reset</a></nav>
+  </section>
+</body>
+</html>
