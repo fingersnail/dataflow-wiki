@@ -1,44 +1,70 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The ICT DPU processor family</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>The ICT DPU processor family</h1>
-<p>The High-throughput Computer Research Center of the Institute of Computing Technology lists three DPU chips. DPU-m targets media processing, DPU-s signal processing, and DPU-g graph processing. These workloads expose different opportunities to run several operations at once. <a href="https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html">Research center overview</a></p>
-<h2>Which operation is waiting?</h2>
-<p>Imagine a signal-processing task computing <code>3 × 4 + 2</code>. Giving the task its multiplication and addition operations determines what to compute. Until the input samples arrive, the task has no product to pass to the adder. With both factors ready it produces 12, and the adder can produce 14. This dependency holds whether the two operations share a processing element or occupy separate ones. The diagram illustrates a task on a hypothetical processing element.</p>
-<p><iframe src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock" title="Compare a task waiting for its inputs with one ready to run."></iframe></p>
-<table>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dataflow and execution control in the ICT Dataflow Processing Unit</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:32rem;border:0}pre{overflow-x:auto}.trace-table{overflow-x:auto}td,th{text-align:start}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Dataflow and execution control in the ICT Dataflow Processing Unit</h1>
+<p>The Dataflow Processing Unit (DPU) at the Institute of Computing Technology groups instructions into coarse-grained nodes. Edges between nodes express data dependencies. Instructions inside a node tell its processing element (PE) how to perform the computation. Fan and colleagues describe the baseline DPU before introducing their low-precision design. The host sends start and mapping information to a microcontroller (MCU), which configures direct memory access (DMA) transfers and starts a two-dimensional PE array. On-chip scratchpad memory (SPM) holds instructions and data. Each PE loads data and executes its mapped node. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.202111275.pdf#page=5">Fan et al., §2.3, Fig. 2, pp. 46–47</a></p>
+<h2>When can a block instance be dispatched?</h2>
+<p>Map one multiply followed by one add to the same PE. For this instance the predecessors write 3 and 4 to SPM input locations A and B, while location K supplies the addend 2. Output location out starts empty. The teaching scheduler makes the block eligible when all three inputs are valid. A late B keeps the instance waiting even if the PE is idle. Once B arrives, 3, 4 and 2 are available in local SPM and the instance can be selected. There is no product yet.</p>
+<h3>From SPM inputs to a result the successor can read</h3>
+<p>Once the instance is dispatched, the PE control unit follows the block’s instruction sequence, issuing the multiply before the dependent add. LOAD, CAL and STORE label the data movements and arithmetic in this example.</p>
+<ol>
+<li><strong>LOAD</strong> reads 3, 4 and 2 from SPM locations A, B and K into the assigned PE’s local registers.</li>
+<li><strong>CAL</strong> multiplies 3 by 4 to get 12, then adds 2 to get 14. Both operations occupy the same PE, so 12 stays local and no cross-PE transfer (FLOW) is needed. At this point 14 is also local and out is still empty.</li>
+<li><strong>STORE</strong> writes the local 14 into SPM location out. A successor block that consumes out can now read 14 there.</li>
+</ol>
+<p><iframe src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock" title="Choose when 4 arrives. Compare eligibility, a local 14 on the PE, and a 14 visible in SPM."></iframe></p>
+<p>Early arrival takes the configured → ready route. Late arrival takes configured → waiting → ready. Both paths continue from the ready row. An empty output has not been written by this instance.</p>
+<div class="trace-table"><table>
 <thead>
 <tr>
 <th>Event</th>
-<th>Available values</th>
-<th>Output</th>
+<th>Block state</th>
+<th>SPM inputs (A, B, K)</th>
+<th>Local to PE</th>
+<th>SPM output out</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Allocate the task</td>
-<td>Addition constant 2</td>
-<td>Pending</td>
+<td>Configure the block on one PE</td>
+<td>Configured</td>
+<td>Choose arrival order</td>
+<td>—</td>
+<td>Empty</td>
 </tr>
 <tr>
-<td>Receive 3 and 4</td>
-<td>Both multiplication inputs</td>
-<td>Pending</td>
+<td>Late · B is pending</td>
+<td>Waiting</td>
+<td>3, ?, 2</td>
+<td>—</td>
+<td>Empty</td>
 </tr>
 <tr>
-<td>Multiply</td>
-<td>12 and 2</td>
-<td>Pending</td>
+<td>Ready directly if early, after B arrives if late</td>
+<td>Eligible</td>
+<td>3, 4, 2</td>
+<td>—</td>
+<td>Empty</td>
 </tr>
 <tr>
-<td>Add and write</td>
+<td>Dispatch, LOAD, then CAL</td>
+<td>Computed</td>
+<td>3, 4, 2</td>
+<td>3 × 4 = 12 → 12 + 2 = 14</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>STORE writes out</td>
+<td>Stored</td>
+<td>3, 4, 2</td>
 <td>14</td>
 <td>14</td>
 </tr>
 </tbody>
-</table>
-<p>The <a href="../../?lang=en&amp;page=wiki&amp;id=information_30f0016dda22">SPU article</a> follows the same calculation across two processing elements in a teaching example. Splitting the operators adds a transfer of the intermediate product.</p>
+</table></div>
+<p>The <a href="../information_30f0016dda22/index.en.html">two-PE SPU example</a> sends the product to a different PE. With the single-PE placement here, delaying an input postpones dispatch while preserving the arithmetic result.</p>
 <h2>The DPU family and one documented implementation</h2>
 <h3>From a host command to ready selection inside a PE</h3>
-<p>ICT’s research center lists DPU-m, DPU-s and DPU-g by application. A family listing establishes research scope; it does not establish identical buffer capacities or instruction sets across generations. Wu and colleagues document one coarse-grained dataflow accelerator. A microcontroller accepts the host start command and initializes a PE array connected by a two-dimensional mesh. Inside a PE, instruction and operand buffers are separate. A controller consults codelet state to select an eligible block and feeds its instructions to a pipelined execution unit. The Copy instruction in Figure 3 explicitly communicates across PEs. These details apply to the instance described by the authors. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.2021.20200112.pdf#page=4">Wu et al., §2.1 and Figs. 1–3</a></p>
+<p>ICT’s research center lists DPU-m for media, DPU-s for signal processing and DPU-g for graph computing. <a href="https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html">Research center overview</a></p>
+<p>Wu and colleagues document one coarse-grained dataflow accelerator. A microcontroller accepts the host start command and initializes a PE array connected by a two-dimensional mesh. Inside a PE, instruction and operand buffers are separate. A controller consults codelet state to select an eligible block and feeds its instructions to a pipelined execution unit. The Copy instruction in Figure 3 explicitly communicates across PEs. These details apply to the instance described by the authors. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.2021.20200112.pdf#page=4">Wu et al., §2.1 and Figs. 1–3</a></p>
 <h3>A zero value does not automatically eliminate work</h3>
 <p>The fine-grained scientific SPU example examines when a single multiply can issue. On this coarse-grained DPU one can ask how many useful instructions occupy a codelet. A zero convolution weight can still consume a multiply-add issue unless the mapping exploits known sparsity to remove it. Eliminating equally many operations may leave the remaining work concentrated on one PE.</p>
 <p>The experiment partitions a four-term integer dot product across two PEs and combines their partial sums. Compare coefficient layouts and partitions on the same inputs. Zero coefficients are assumed known during mapping. The count covers arithmetic; zero detection, indexes and combining partial sums have their own costs. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.2021.20200112.pdf#page=4">Same paper, §3, sparse convolution instruction analysis</a></p>
