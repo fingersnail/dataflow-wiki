@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Designing Spatial Dataflow Processors</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>Designing Spatial Dataflow Processors</h1>
+<p>A spatial dataflow processor places graph operations on processing elements (PEs) and carries intermediate values over configured on-chip paths. Evaluating a mapping requires counting operations per PE, words per link and traffic per memory interface. Two mappings can produce identical results while consuming very different resources. <a href="https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf">Prabhakar et al., Plasticine compute, memory and interconnect design</a></p>
+<h2>Where should the two producers of a multiply go?</h2>
+<p>Each result consumes four independent input words, delivered directly to the PE that needs them. Output has a separate channel. Assume P0 and P1 can each issue one add or multiply per tick. Their one-way link carries one word per tick. Local intermediates can stay on a PE. Initially memory supplies four input words per tick. Mapping A places [u,v] on P0 and [w] on P1. Mapping B puts [u] on P0 and [v,w] on P1. In B only u crosses the link.</p>
+<p>For each resource divide demand per result by capacity per tick to obtain a lower bound on initiation interval. The figures omit startup and buffer conflicts.</p>
+<p><iframe title="Change the placement of the same graph and tighten memory bandwidth. Which bound dominates?" src="../../assets/pe-placement-budget/trace.en.html?instance=pe-placement-budget"></iframe></p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Busiest PE demand</th>
+<th>Shared link demand</th>
+<th>Lower bound, cycles/result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix graph and traffic</td>
+<td>2 ADD + 1 MUL</td>
+<td>Placement dependent</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Put both adds on P0</td>
+<td>2 ADD / result</td>
+<td>2 words / result</td>
+<td>max(2,2,1)=2</td>
+</tr>
+<tr>
+<td>Compute v and w together on P1</td>
+<td>1 ADD + 1 MUL / result</td>
+<td>1 word / result</td>
+<td>max(2,1,1)=2</td>
+</tr>
+<tr>
+<td>Limit input to one word per tick</td>
+<td>2 ops / result</td>
+<td>1 or 2 words / result</td>
+<td>max(2,≤2,4)=4</td>
+</tr>
+</tbody>
+</table>
+<h2>What can the bound explain?</h2>
+<p>P0 and the link both constrain mapping A to at most one result every two ticks. B halves link occupancy but P1 still needs two issues per result. If the link carries a word only every two ticks, A’s link bound becomes four ticks and B’s two. At one input word per tick, both mappings require at least four ticks. A bound does not establish a conflict-free schedule. A real design must also provide storage when u and v arrive at different times. Gao and Dennis, <em>Dataflow Model of Computation</em>, §4.2, pp. 214–219, discusses the compute, interconnect and memory design choices.</p>
+</main></body></html>
