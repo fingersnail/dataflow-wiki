@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:21:25Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:21:25Z'
+  updated_at: '2026-12-11T11:52:33Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -36,19 +36,22 @@ endall
 
 The dependency graph has three paths: `J=1 → 1×1 → slot 1`, `J=2 → 2×2 → slot 2` and `J=3 → 3×3 → slot 3`. No multiplication takes another multiplication’s result as input. A blank slot in the diagram means the element is still outstanding. Run the third path before the first and locate 9 in the final array.
 
-![Change the order of the three squares and check where index 3 receives 9.](@asset/val-array-indices/steps.en.html?instance=val-array-indices)
+![Choose which square finishes first. Compare the indexed collector with a consumer that takes values in index order.](@asset/val-array-indices/steps.en.html?instance=val-array-indices)
 
-| Action | [1] | [2] | [3] |
+| Completion (J, value) | Array slots [1,2,3] | Held for reordering | Values delivered in order |
 | --- | --- | --- | --- |
-| Domain 1…3 | — | — | — |
-| Evaluate J=3 first | — | — | 9 |
-| Evaluate J=1 next | 1 | — | 9 |
-| Array complete | 1 | 4 | 9 |
-| Evaluate J=1 first | 1 | — | — |
-| Evaluate J=2 next | 1 | 4 | — |
+| Both paths start empty | [—,—,—] | ∅ | ∅ |
+| 3→1→2: (3,9) | [—,—,9] | (3,9) | ∅ |
+| then (1,1) | [1,—,9] | (3,9) | 1 |
+| then (2,4) | [1,4,9] | ∅ | 1,4,9 |
+| 1→2→3: (1,1) | [1,—,—] | ∅ | 1 |
+| then (2,4) | [1,4,—] | ∅ | 1,4 |
+| then (3,9) | [1,4,9] | ∅ | 1,4,9 |
 
 ## How could a compiler map this construction?
 
-In a direct mapping an index generator supplies J, a multiply actor produces its square, and an array constructor collects the result by index. If the downstream block needs only an ordered traversal of the elements, a compiler can arrange ordered production and carry 1, 4 and 9 successively on one arc. Out-of-order completion instead requires preserving indices or restoring order before delivery to a consumer that assumes an ordered stream. [Gao’s code mapping for dataflow software pipelining](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+In this teaching example the multiplier sends one pair (index, value) at a time on a single channel. An indexed array constructor can place the first pair (3,9) in slot 3 even while slots 1 and 2 are empty. A consumer that treats its first input value as element 1 needs a different interface. Giving it 9 first would assign 9 to the wrong position.
 
-The independence in this example is at element granularity. One multiplier can execute the three products in turn. Simultaneous multiplication requires enough units. An expression that consumes a previous element introduces a cross-index dependency and must wait for that value. VAL defines the result array, while the mapping and execution resources determine the degree of overlap.
+The reorder buffer in the figure tracks the next index due, initially 1. It holds (3,9), forwards 1 when (1,1) arrives, then forwards 4 followed by the saved 9 when (2,4) arrives. The consumer receives only the values 1, 4, 9. A producer constrained to emit in index order can feed that same consumer directly. These are two ways of implementing the indexed result in this example. [Further reading on code mapping for dataflow software pipelining](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+
+VAL requires the evaluations within one `forall` to be independent. Rounds may read `A[J−1]` from an existing input array A whenever the index is in bounds: another round of this construction does not produce that element. If `R[J]` instead needs `R[J−1]` from the result array R currently being built, that is a recurrence. It must be expressed separately, for example by iteration that carries the preceding result. For independent squares, one multiplier can evaluate all three in sequence. Overlap depends on available execution units. [VAL manual, §7.5, printed pp. 55–58](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-218.pdf#page=58)
