@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Percolation 执行模型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>Percolation 执行模型</h1><nav aria-label="选择状态"><a href="#p0">1 · 时段 1</a>
+<a href="#p1">2 · 时段 2</a>
+<a href="#p2">3 · 时段 3</a>
+<a href="#p3">4 · 时段 4</a>
+<a href="#p4">5 · 时段 5</a></nav>
+<section id="p0" tabindex="-1"><h2>1 · 时段 1</h2><div class="route"><div><small>读 DMA</small><b>A</b></div>
+<div><small>本地计算</small><b>—</b></div>
+<div><small>写 DMA</small><b>—</b></div></div><p>A 入槽 0。</p><a href="#p1">下一步 →</a></section>
+<section id="p1" tabindex="-1"><h2>2 · 时段 2</h2><div class="route"><div><small>读 DMA</small><b>B</b></div>
+<div><small>本地计算</small><b>A</b></div>
+<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p><a href="#p2">下一步 →</a></section>
+<section id="p2" tabindex="-1"><h2>3 · 时段 3</h2><div class="route"><div><small>读 DMA</small><b>C</b></div>
+<div><small>本地计算</small><b>B</b></div>
+<div><small>写 DMA</small><b>A</b></div></div><p>C 复用输入槽 0，B 用槽 1，A 的输出离开。</p><a href="#p3">下一步 →</a></section>
+<section id="p3" tabindex="-1"><h2>4 · 时段 4</h2><div class="route"><div><small>读 DMA</small><b>—</b></div>
+<div><small>本地计算</small><b>C</b></div>
+<div><small>写 DMA</small><b>B</b></div></div><p>C 计算，B 的结果离开。</p><a href="#p4">下一步 →</a></section>
+<section id="p4" tabindex="-1"><h2>5 · 时段 5</h2><div class="route"><div><small>读 DMA</small><b>—</b></div>
+<div><small>本地计算</small><b>—</b></div>
+<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p><a href="#p0">回到起点</a></section></main></html>
