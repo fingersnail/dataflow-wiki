@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:15:37Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:52:34Z'
+  updated_at: '2026-12-11T12:21:55Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # 数据流软件流水
 
 同一段程序反复处理输入时，一组数据可以在图的后段运算，下一组同时从前段开始。数据流软件流水利用程序图不同部分之间的这种重叠。每组输入仍须走完自己的依赖路径；重叠改变的是相邻结果出现的间隔。[Gao，*A Code Mapping Scheme for Dataflow Software Pipelining*](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+
+## 依赖路径、迭代和稳态
+
+一次迭代处理一个输入。串联的 F、M、H 决定单组的路径延迟；同时在途的多个输入可以处在不同级上。软件流水映射要把图中不同迭代的操作分配到有限时隙和执行资源。设每组延迟 L，启动间隔恒定为 I，第一组在 0 启动，则 n 组的排空时刻是 L+(n−1)I。有限批的 n/[L+(n−1)I] 和长流的 1/I 有不同分母。[Gao，代码映射与软件流水](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+
+## 空槽检查影响启动间隔
+
+下列模型对比两种接口，每级都耗一拍，F、M、H 各有独立单元。在允许重用时，只要下游确定会在本拍取走旧值，上游就能同时准备新值；边界仍只保存一个值。采用拍初空槽规则时，上游须等到下一拍看到空位。改变接口使同一组的三次运算依赖保持不变，却改变下一组何时能开始。
+
+![逐拍调度：切换槽位重用规则](@asset/pipeline-iterations/lab.zh.html?instance=pipeline-iterations-lab)
+
+输入依次为 1、2、3。两种接口均输出 3、5、7。拍初检查在 3、5、7 拍末交付；同时腾空重用在 3、4、5 拍末交付。若只有一个输入，两者均用三拍。
 
 ## 为什么下一组要隔一拍才能进入？
 

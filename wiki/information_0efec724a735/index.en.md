@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:15:37Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:52:34Z'
+  updated_at: '2026-12-11T12:21:55Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # Dataflow Software Pipelining
 
 When a program processes successive inputs, one input can be in a later part of the graph while its successor starts in an earlier part. Dataflow software pipelining exploits this overlap between operations from different iterations. Each input must still traverse its dependency path. Overlap changes how often completed results emerge. [Gao, *A Code Mapping Scheme for Dataflow Software Pipelining*](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+
+## Dependence paths, iterations and steady state
+
+An iteration consumes one input group. The F–M–H chain sets its path latency; multiple iterations can occupy different stages. A software pipeline maps operations from distinct iterations to time slots and finite execution resources. For latency L, constant initiation interval I and a first start at zero, n groups drain at L+(n−1)I. Batch rate n/[L+(n−1)I] and sustained rate 1/I count time differently. [Gao, code mapping and software pipelining](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+
+## Slot reuse changes the initiation interval
+
+The experiment gives each one-cycle stage its own unit. With reuse, an upstream stage can prepare a new value if the downstream stage will remove the old one this cycle. Only one value remains at the boundary. With a start-of-cycle empty-slot test, the upstream stage must wait until the following cycle to observe the space. The three dependent operations of one group stay ordered while the next group's start changes.
+
+![Clock the pipeline and vary slot reuse](@asset/pipeline-iterations/lab.en.html?instance=pipeline-iterations-lab)
+
+Inputs 1,2,3 yield 3,5,7 under either interface. Start-of-cycle checking delivers at times 3,5,7. Reuse delivers at 3,4,5. A single input still takes three cycles in either case.
 
 ## Why does a new input have to skip a cycle?
 
