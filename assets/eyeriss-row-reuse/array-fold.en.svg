@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="510" viewBox="0 0 420 510" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Trace I₁ to both PEs. Follow 6 and 4 up to the cells that produce [14,20] for the next pass.</title><desc id="desc">The global buffer (GB) sends input row I₁ to the register files (RFs) of two processing elements (PEs). The lower PEs send 6 and 4 upward. The upper PEs compute 8 + 6 = 14 and 16 + 4 = 20. The GB saves [14,20]. The next channel reads both sums back and adds [1,2], giving [15,22].</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<rect x="10" y="8" width="100" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="60.0" y="28" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">DRAM</text>
+<rect x="179" y="8" width="222" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="290.0" y="28" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">On-chip global buffer (GB)</text>
+<path d="M110 23H177" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M110 23H177" keyPoints="0;0;1;1" keyTimes="0;0.02;0.12;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="5" y="62" width="409" height="215" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="15" y="81" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">Processing element (PE) array</text>
+<rect x="50" y="103" width="129" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="114.5" y="123" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">PE (0,0)</text>
+<text x="114.5" y="141" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">8 + 6 = 14</text>
+<rect x="50" y="202" width="129" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="114.5" y="222" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">PE (1,0)</text>
+<text x="114.5" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W₁ · I₁ = 6</text>
+<rect x="233" y="103" width="129" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="297.5" y="123" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">PE (0,1)</text>
+<text x="297.5" y="141" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">16 + 4 = 20</text>
+<rect x="233" y="202" width="129" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="297.5" y="222" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">PE (1,1)</text>
+<text x="297.5" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">W₁ · I₂ = 4</text>
+<path d="M304 39V101" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.13;0.24;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M304 39V101" keyPoints="0;0;1;1" keyTimes="0;0.13;0.24;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="206" y="97" text-anchor="middle" font-size="12" font-weight="400" fill="#192f42">filter row</text>
+<path d="M179 120H231" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.25;0.37;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M179 120H231" keyPoints="0;0;1;1" keyTimes="0;0.25;0.37;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M235 147L178 201" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.27;0.43;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M235 147L178 201" keyPoints="0;0;1;1" keyTimes="0;0.27;0.43;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="210" y="175" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">I₁</text>
+<path d="M114 201V152" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.43;0.54;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M114 201V152" keyPoints="0;0;1;1" keyTimes="0;0.43;0.54;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M297 201V152" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.43;0.54;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M297 201V152" keyPoints="0;0;1;1" keyTimes="0;0.43;0.54;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="99" y="180" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">6</text>
+<text x="313" y="180" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">4</text>
+<text x="206" y="270" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">column sums → [14,20]</text>
+<rect x="22" y="310" width="170" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="107.0" y="330" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Pass 1 · store in GB</text>
+<text x="107.0" y="348" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">[14,20]</text>
+<rect x="233" y="310" width="163" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="314.5" y="330" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Pass 2 · add [1,2]</text>
+<text x="314.5" y="348" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">[15,22]</text>
+<path d="M114 277V308" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.57;0.72;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M114 277V308" keyPoints="0;0;1;1" keyTimes="0;0.57;0.72;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="213" y="321" text-anchor="middle" font-size="12" fill="#344f63">read</text><path d="M192 333H231" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.74;0.89;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M192 333H231" keyPoints="0;0;1;1" keyTimes="0;0.74;0.89;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<g transform="translate(9 390)"><text x="0" y="-2" font-size="14" font-weight="650">Register file (RF) inside each PE</text><rect x="3" y="7" width="100" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="53.0" y="22" font-size="12" text-anchor="middle">Global buffer</text><text x="53.0" y="41" font-size="14" text-anchor="middle">I₁</text><rect x="151" y="7" width="98" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="22" font-size="12" text-anchor="middle">RF (0,1)</text><text x="200.0" y="41" font-size="14" text-anchor="middle">I₁</text><rect x="151" y="62" width="98" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="77" font-size="12" text-anchor="middle">RF (1,0)</text><text x="200.0" y="96" font-size="14" text-anchor="middle">I₁</text><rect x="281" y="34" width="114" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="338.0" y="49" font-size="12" text-anchor="middle">Reduce column</text><text x="338.0" y="68" font-size="14" text-anchor="middle">[14,20]</text><path d="M103 28H149" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M122 28V84H149" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M249 28H265V45H279" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M249 84H265V66H279" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/></g></svg>

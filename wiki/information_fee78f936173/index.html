@@ -1,1 +1,87 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移动卷积窗口，跟踪像素交付</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><h2>移动卷积窗口，跟踪像素交付</h2><p>输入 [1,2,4,8,16]，权重 [2,3]，只取完整窗口。行驻留用一个 PE 保留重叠像素；输出驻留为每个窗口分配一个独立 PE，各自接收两个权重。</p><table><thead><tr><th scope="col">步幅</th><th scope="col">安排</th><th scope="col">输出</th><th scope="col">权重交付</th><th scope="col">像素交付</th></tr></thead><tbody><tr><td>1</td><td>行驻留</td><td>8,16,32,64</td><td>2</td><td>5</td></tr><tr><td>1</td><td>输出驻留</td><td>8,16,32,64</td><td>8</td><td>8</td></tr><tr><td>2</td><td>行驻留</td><td>8,32</td><td>2</td><td>4</td></tr><tr><td>2</td><td>输出驻留</td><td>8,32</td><td>4</td><td>4</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>移动卷积窗口，跟踪像素交付</title><style>body{font:1rem/1.55 system-ui;margin:auto;max-width:60rem;padding:1rem}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #aaa;padding:.3rem;text-align:start;overflow-wrap:anywhere}@media(max-width:600px){table{font-size:.82rem}}</style><main><h1>Eyeriss 与行驻留数据流</h1>
+<p>卷积中的相邻输出会看到重叠的输入区域，也使用同一组权重。Eyeriss 的行驻留映射先把工作表示为一维卷积原语：一个滤波器行沿一个输入行滑动，在一个处理单元（PE）内形成多个输出位置的部分和。逻辑 PE 集再横向共享权重行、斜向共享输入行、在本例中沿每列向上合并部分和。最后才把逻辑集折叠到 168 个物理 PE 上；层形状与本地容量决定一趟能装下多少。 <a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf#page=6">Chen et al., §V</a></p>
+<h2>两个窗口，有几次交接？</h2>
+<p>取输入像素 [1,2,4] 和一行滤波器权重 [2,3]，步幅为 1，无填充和偏置。第一窗 [1,2] 算得 1×2+2×3=8，窗口右移一格，[2,4] 算得 2×2+4×3=16。同一滤波器在两个位置检测同一种局部特征，因此沿用同一对权重。两个窗口又恰好重叠，像素 2 第一窗乘 3，第二窗乘 2。行驻留时，这个 2 留在同一个 PE 的寄存器文件（RF）内，供下一窗使用。第一窗接收 1、2，第二窗只需接收 4，两窗共接收三个输入标量。</p>
+<h2>一行在阵列中复用，跨趟部分和存在哪里</h2>
+<p>把这两个点积放到二维阵列的上排，左、右 PE 各有本地贡献 8、16。右上和左下 PE 各需一份输入行 I₁=[2,4]。图中的斜线标出共享这行输入的两个单元，片上全局缓冲区（GB）经网络给两者供数。左下 PE 用另一行权重 [1,1] 乘输入行 I₁=[2,4]，把 2×1+4×1=6 向上传给左上 PE，左上算得 8+6=14。右下 PE 向上传 1×1+3×1=4，右上算得 16+4=20。若一趟只能处理一个通道，GB 保存 [14,20]，下一趟读回这两个数，加上下一通道的 [1,2]，得到 [15,22]。 <a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf#page=7">Chen 等，§V-B 与图 6</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/eyeriss-row-reuse/array-fold.zh.svg" alt="沿 I₁ 找到两个接收单元，再沿向上的 6 和 4 找到为下一趟产生 [14,20] 的两个单元。"><figcaption>沿 I₁ 找到两个接收单元，再沿向上的 6 和 4 找到为下一趟产生 [14,20] 的两个单元。</figcaption></figure>
+<p>从 GB 读一个标量并组播给两个 PE，可记一次全局缓冲读、两次 PE 接收。若该标量已在 GB，这次分发新增的片外读为零。前面的双窗例计了三次 PE 输入接收。还需各级访问次数与单位能耗，才能估计能量。</p>
+<h2>三种驻留安排各把像素 2 送到哪里？</h2>
+<p>一个像素或权重从共享缓冲送达一个 PE，计一次投递。广播给两个 PE 计两次。表格末列只计跨 PE 传递的部分和。三种安排各写出两个最终结果，写出另计。</p>
+<p><a href="../../assets/eyeriss-row-reuse/steps.zh.html?instance=eyeriss-row-reuse">选择驻留对象，比较相同四次乘加送达 PE 的标量数。</a></p>
+<table>
+<thead>
+<tr>
+<th>驻留安排</th>
+<th style="text-align:right">权重投递（次）</th>
+<th style="text-align:right">输入像素投递（次）</th>
+<th style="text-align:right">跨 PE 的部分和（次）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行驻留</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>权重驻留</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>输出驻留</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>行驻留。</strong> 一个 PE 留住两个权重。第一窗读入像素 1、2，第二窗沿用 2、补入 4，在本地算完两个输出。</p>
+<p><strong>权重驻留。</strong> 左 PE 留住权重 2，右 PE 留住权重 3。输入像素 2 先送到右 PE 参与第一窗，再送到左 PE 参与第二窗，因此这个像素在输入栏计两次。权重 2 只装入左 PE 一次，计入权重栏。左 PE 把第一项乘积 1×2=2 和下一窗的第一项乘积 2×2=4 分别送到右 PE，右 PE 补上各窗的第二项。这两个数才计入跨 PE 的部分和栏。</p>
+<p><strong>输出驻留。</strong> 每个 PE 负责一个窗口并保留该输出的累加器。两个 PE 各接收两个权重和两个像素，各自完成求和。</p>
+<h2>行驻留怎样扩展到二维</h2>
+<p>把例子扩成二维。输入的三行为 I₀=[1,2]、I₁=[2,4]、I₂=[1,3]，滤波器的两行为 W₀=[2,3]、W₁=[1,1]。仍取步长 1，无填充和偏置，输出是一列两个数。每个逻辑 PE 用一个滤波器行与一个输入行做点积。PE(r,j) 中的 r 表示滤波器行，j 表示输出行，所需输入行为 Iᵣ₊ⱼ。<a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf#page=7">原论文 §V-B，图 6(a–c)</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/eyeriss-row-reuse/array.zh.svg" alt="二维行驻留映射。沿横向找共用权重的两个 PE，沿斜线找共用输入行 I₁ 的两个 PE，再沿列向上追踪两个输出。"><figcaption>二维行驻留映射。沿横向找共用权重的两个 PE，沿斜线找共用输入行 I₁ 的两个 PE，再沿列向上追踪两个输出。</figcaption></figure>
+<p>上排两个 PE 共享 W₀，下排两个 PE 共享 W₁。右上 PE(0,1) 和左下 PE(1,0) 都需要 I₁=[2,4]，却各自使用不同的滤波器行。沿左列，PE(1,0) 将 2×1+4×1=6 交给 PE(0,0)，与其本地的 1×2+2×3=8 合成输出 14。沿右列，下方的 4 与上方的 16 合成输出 20。横线和斜线标示复用同一行数据的接收者，向上箭头表示部分和的传递方向。</p>
+<h3>两个输入通道怎样分两趟用同一阵列？</h3>
+<p>保留图中的两个输出位置，给同一个滤波器增加第二个输入通道。每个通道各需一个 2×2 逻辑 PE 集。设四个物理 PE 每趟只能容纳一个集，PE 的本地寄存器放得下该集的行卷积数据，片上全局缓冲区除下一趟所需数据外，还能保存两个未完成的输出标量。映射器把两个逻辑集折叠到同一组物理 PE 上，分两趟执行。<a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf#page=6">Chen 等，§V-B Physical Mapping 与 §V-C，PDF 第 6 页</a></p>
+<table>
+<thead>
+<tr>
+<th>执行趟次</th>
+<th>同一组四个物理 PE 的工作</th>
+<th>趟次交界处的部分和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一趟 · 输入通道 0</td>
+<td>执行图中的逻辑集。左列合并 8+6=14，右列合并 16+4=20。</td>
+<td>把 14、20 写入片上全局缓冲区，每个输出位置各存一个标量。</td>
+</tr>
+<tr>
+<td>第二趟 · 输入通道 1</td>
+<td>取滤波器行 [1,0]、[0,1]，输入行 [1,0]、[1,0]、[0,1]。左列贡献 1+0=1，右列贡献 1+1=2。</td>
+<td>读回暂存的部分和，按输出位置相加。两个完整输出为 14+1=15、20+2=22。</td>
+</tr>
+</tbody>
+</table>
+<p>若本地寄存器容量允许，另一种折叠可以让多个逻辑集的行卷积在同一个物理 PE 上交错执行。映射不同图像时可以复用权重，映射不同滤波器时可以复用输入。本例选择跨趟折叠，所以通道 0 的部分和要保留到下一趟。</p>
+<p>图中向上的箭头表示一趟内两个 PE 之间传递行贡献。两趟之间暂存部分和，在全局缓冲区边界增加两次标量写、两次标量读，最终输出写出另计。这次暂存和图中输入行的共享都发生在片上。要统计片外读取，还需知道哪些像素和权重已经在全局缓冲区里。</p>
+<h2>一个行卷积怎样组成完整的卷积层？</h2>
+<p>对空间步幅为 1、无填充的二维卷积，输出 Y[m,y,x] 是所有 W[m,c,r,s] × X[c,y+r,x+s] 的和。m 选择输出通道，c 选择输入通道，r 和 s 选择核内的行与列。前面例子中的一个 PE 固定了一行 r，沿 s 累加，得到<strong>一行贡献</strong>。不同 r 的贡献沿同一个输出的归约路径相加；若还有多个输入通道，每个 c 也会给这个输出贡献一项。只有这些贡献都相加，才得到完整的输出，再交给偏置或激活函数。例如两个通道的贡献为 −4 和 3，分别做 ReLU 再加会得到 3；对完整和做 ReLU 才得到 0。</p>
+<p>这也解释了“行驻留”和“输出驻留”的差别。输出驻留的例子把一个完整输出的累加器交给一个 PE，一直等到最后一个乘积加完。行驻留则把一行权重、相邻窗口重用的输入以及<strong>局部</strong>部分和留在一个 PE，随后把一行贡献与其他行贡献合并。因此同一张表可以同时出现 PE 内累加和 PE 之间的部分和传递。把加入局部和的每次乘法都计作一次跨 PE 传输，会高估代价。<a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf">Chen 等，§IV–V</a></p>
+<h2>窗口边界会改变哪些交付？</h2>
+<p>对长度 W 的输入、一行 S 个权重、步幅 d，在两侧各补 P 个零且膨胀率为 1 时，完整窗口数为 max(0, ⌊(W+2P−S)/d⌋+1)。宽二、步幅一的相邻窗口共享一个输入；步幅二时它们互不重叠。1×1 层在同一行相邻输出之间没有窗口重叠，但仍然可以跨位置重用同一权重。边界处补出的零可以由硬件产生。数有多少次有效像素从缓冲区送入阵列时，不应把这个零算作一次外存读取。</p>
+<p>在实验中改变输入、权重、步幅和填充。每个输出窗口都显示输入下标。计数假设权重均完整交付、补零在 PE 内产生、行驻留 PE 可留住相邻窗口共有的像素；输出驻留则为每个窗口分配逻辑 PE。先比较两个映射生成的输出，再看它们用了多少次接收。固定 [1,2,4,8,16] 和 [2,3]，步幅从 1 变为 2 时，输出从 [8,16,32,64] 变成 [8,32]。行驻留所需的真实像素接收由 5 次变为 4 次，此时输出驻留也恰好接收 4 次。</p>
+<p>将窗口移到第二项时，先在前一窗口的 PE 输入存储中找 x[1]=2。步幅 1 让它从第二个权重 3 移到第一个权重 2；步幅 2 使两窗分离。越界位置由本地 0 参与对应乘法。</p>
+<p><a href="../../assets/eyeriss-row-reuse/lab.zh.html?instance=experiment">改变卷积行和步幅，并查看每个窗口的运算、补零与交付计数</a></p>
+<h2>从教学计数到芯片证据</h2>
+<p>一份像素从全局缓冲区读出后可以通过组播网络送给多个接收 PE。两次接收可以对应一次缓冲区读和两条分支上的转发。要估算一层的能耗，应分开统计片外 DRAM、全局缓冲区、片上网络、本地寄存器文件和运算单元的动作，再乘以每类动作的能量。做定量比较时还要固定层形状、精度、可用面积和并行度。<a href="https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf">能耗模型与比较条件，§VI–VII</a></p>
+<p>第一代 Eyeriss 测试芯片实现了 168 个 PE 和可重配置的组播网络。实物说明这种布置能在片上组织权重、像素和部分和的传递。ISCA 论文还在指定面积与并行度等约束下，对 AlexNet 层的映射做能耗分析；它的比较结果有具体模型和工作负载。上例的接收次数是由窗口推导出的教学计数。要预测特定芯片上每张图像消耗的焦耳数，还需要实际层配置、分块、网络路由和存储访问能耗。<a href="https://eyeriss.mit.edu/">MIT Eyeriss 项目与芯片论文</a> · <a href="../information_81ae033038de/index.html">脉动阵列中的输出驻留</a></p>
+<p>层的形状也解释了 Eyeriss v2 的一项变化。跨通道重用很少的窄层可能需要同时向不同 PE 交付许多不同的数；另一层则可能恰好有很多 PE 要用同一个数。v2 引入分层网格网络，以适应不同的分发方式，并支持在压缩表示上处理稀疏权重和激活。上面的滑窗例按稠密数据计算交付次数。稀疏实现还要考虑索引的搬运，以及非零元素在不同 PE 之间是否分布均匀。<a href="https://arxiv.org/abs/1807.07928">Chen 等，Eyeriss v2</a></p>
+
+</main></html>
