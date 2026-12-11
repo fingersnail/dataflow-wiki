@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两次调用怎样配对并共享输出槽</title><link rel="stylesheet" href="lab.css">
+<body><h2>两次调用怎样配对并共享输出槽</h2><p>先送入 A.a 和 B.b，观察能否相加。再补齐两对输入，选择谁先写入唯一的输出槽。</p><section id="model" hidden>
+<div class="actions" id="tokens"></div><div class="pipeline"><div class="contexts"></div><span aria-hidden="true" class="arrow">→</span><div class="slot"></div></div>
+<div id="operations" class="actions"></div><p class="results"></p><p class="note" role="status"></p>
+<details><summary>操作记录</summary><ol class="trace"></ol></details></section>
+<details><summary>手算过程</summary><ol><li>送入 A.a = 2、B.b = 11。两对槽分别为 (2, —)、(—, 11)。</li><li>送入 A.b = 3、B.a = 7。A (2, 3) 和 B (7, 11) 都已配齐。</li><li>先触发 A，输出为 5。B 必须等下游取走 5。</li><li>取走 A，触发 B，再取走 B，得到 A = 5、B = 18。若先触发 B，下游先收到 18。</li></ol></details>
+<script defer src="lab.js"></script></body></html>

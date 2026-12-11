@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pairing activations and sharing an output slot</title><link rel="stylesheet" href="lab.css">
+<body><h2>Pairing activations and sharing an output slot</h2><p>Send A.a and B.b first. Which addition can fire? Then fill both pairs and drain the single output slot in either order.</p><section id="model" hidden>
+<div class="actions" id="tokens"></div><div class="pipeline"><div class="contexts"></div><span aria-hidden="true" class="arrow">→</span><div class="slot"></div></div>
+<div id="operations" class="actions"></div><p class="results"></p><p class="note" role="status"></p>
+<details><summary>Firing trace</summary><ol class="trace"></ol></details></section>
+<details><summary>Worked trace</summary><ol><li>A.a = 2, B.b = 11 → A (2, —), B (—, 11).</li><li>A.b = 3, B.a = 7 → A (2, 3), B (7, 11).</li><li>A → 5. B waits until the consumer takes 5.</li><li>Drain A, fire B, drain B → A = 5, B = 18. If B fires first, 18 arrives first.</li></ol></details>
+<script defer src="lab.js"></script></body></html>
