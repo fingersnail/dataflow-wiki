@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:13:23Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:38:09Z'
+  updated_at: '2026-12-11T12:17:42Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # 带标记令牌的数据流
 
 同一个函数被调用两次，两次计算可以共用图上的一个减法节点。**标记**让节点认出每枚令牌属于哪一次计算。如果调用 A 的左输入与调用 B 的右输入先到，它们虽然恰好占据左右两个端口，也要分别等自己的另一半。[Kenneth R. Traub，MIT/LCS/TR-370，§5.1，第 56–57 页](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=56)
+
+## 动态实例与匹配键
+
+一条连线可以把多个调用的值送往同一条代码。机器先按目的指令找到要执行的操作，再用上下文与迭代信息区分这条操作的动态实例。二元减法还要区分端口位置；即便标签相等，两枚左操作数也不能开始减法。目的、实例和位置共同决定一个值可以和谁配对。[Traub，§5.1](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=56)
+
+## 等待空间的分配与回收
+
+当某实例只有左值时，等待表必须同时保存值、归属和缺少的端口。配对成功才可释放表项。若连续八个调用都先送左值，就需要保存八个孤立操作数；每完成一对，至多收回一个实例的位置。标签解决归属，容量不足仍需要限制并发或回压。实验固定目的指令与迭代号，只改变调用号；同一实例的同一端口已有值时保留原值。
+
+![匹配存储：把操作数送给不同调用](@asset/call-token-pairing/lab.zh.html?instance=call-token-pairing-lab)
+
+给调用 1 左端送 10，再给调用 2 右端送 7。按端口会立即算 3，按标签则有两项在等。给调用 1 右端送 1，它产生 9 并释放自己的表项；调用 2 的右值仍在。
 
 ## 哪两枚令牌可以配对？
 

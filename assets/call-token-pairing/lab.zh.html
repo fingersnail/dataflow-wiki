@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>匹配存储：把操作数送给不同调用</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>匹配存储：把操作数送给不同调用</h2><div id="controls" hidden>
+<label>调用编号<input type="number" id="call" min="1" max="8" value="1" step="1"></label>
+<label>操作数<input type="number" id="operand" min="-99" max="99" value="10" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="left">送到左端</button>
+<button type="button" data-action="right">送到右端</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>仍在等待的调用与端口</dt><dd id="v-wait"></dd></div>
+<div><dt>按调用配对的差</dt><dd id="v-results"></dd></div>
+<div><dt>仅按端口所得的差</dt><dd id="v-naive"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>给调用 1 左端送 10，再给调用 2 右端送 7。按端口会立即算 3，按标签则有两项在等。给调用 1 右端送 1，它产生 9 并释放自己的表项；调用 2 的右值仍在。</p></noscript></body></html>
