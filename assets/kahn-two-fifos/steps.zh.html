@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kahn 过程网络</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">起点</h2>
+<dl><div><dt>X（P→Q）</dt><dd>∅</dd></div><div><dt>Y（Q→P）</dt><dd>∅</dd></div><div><dt>观察</dt><dd>—</dd></div></dl>
+    <p>P 和 Q 都要先写两个值，再从对方的通道读两次。</p>
+    <nav><a href="#x">使用无界 FIFO</a>
+<a href="#full">每条容量为 1</a></nav>
+  </section>
+  <section class="state" id="x" aria-labelledby="title-x" tabindex="-1">
+    <h2 id="title-x">P 写 X 两次</h2>
+<dl><div><dt>X（P→Q）</dt><dd>1, 2</dd></div><div><dt>Y（Q→P）</dt><dd>∅</dd></div><div><dt>观察</dt><dd>—</dd></div></dl>
+    <p>无界 FIFO 接纳 1、2。队首在左。</p>
+    <nav><a href="#wait">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
+    <h2 id="title-wait">P 读空 Y</h2>
+<dl><div><dt>X（P→Q）</dt><dd>1, 2</dd></div><div><dt>Y（Q→P）</dt><dd>∅</dd></div><div><dt>观察</dt><dd>P 等 Y</dd></div></dl>
+    <p>P 停在 read(Y)。X 虽有值，P 也不能改从 X 取。</p>
+    <nav><a href="#ys">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="ys" aria-labelledby="title-ys" tabindex="-1">
+    <h2 id="title-ys">Q 写 Y 两次</h2>
+<dl><div><dt>X（P→Q）</dt><dd>1, 2</dd></div><div><dt>Y（Q→P）</dt><dd>10, 20</dd></div><div><dt>观察</dt><dd>—</dd></div></dl>
+    <p>Q 依次送 10、20。P 现在可以继续，两次读分别取队首。</p>
+    <nav><a href="#done">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="done" aria-labelledby="title-done" tabindex="-1">
+    <h2 id="title-done">双方都完成两次读</h2>
+<dl><div><dt>X（P→Q）</dt><dd>∅</dd></div><div><dt>Y（Q→P）</dt><dd>∅</dd></div><div><dt>观察</dt><dd>P: 10, 20 · Q: 1, 2</dd></div></dl>
+    <p>P 读到 10、20，Q 读到 1、2。</p>
+    <nav>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="full" aria-labelledby="title-full" tabindex="-1">
+    <h2 id="title-full">容量 1，各写一次</h2>
+<dl><div><dt>X（P→Q）</dt><dd>1</dd></div><div><dt>Y（Q→P）</dt><dd>10</dd></div><div><dt>观察</dt><dd>—</dd></div></dl>
+    <p>固定容量的实现中，P 写 1、Q 写 10，两条通道都满。</p>
+    <nav><a href="#stuck">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="stuck" aria-labelledby="title-stuck" tabindex="-1">
+    <h2 id="title-stuck">两次写都被挡住</h2>
+<dl><div><dt>X（P→Q）</dt><dd>1</dd></div><div><dt>Y（Q→P）</dt><dd>10</dd></div><div><dt>观察</dt><dd>两者等空位</dd></div></dl>
+    <p>P 写不进 2，Q 写不进 20。任一进程都还没有执行到读。</p>
+    <nav>
+<a href="#empty">复位</a></nav>
+  </section>
+</body>
+</html>

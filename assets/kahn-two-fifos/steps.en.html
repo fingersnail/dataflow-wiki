@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kahn Process Networks</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">Start</h2>
+<dl><div><dt>X (P→Q)</dt><dd>∅</dd></div><div><dt>Y (Q→P)</dt><dd>∅</dd></div><div><dt>Observation</dt><dd>—</dd></div></dl>
+    <p>P and Q each write twice before reading twice from the other channel.</p>
+    <nav><a href="#x">Use unbounded FIFOs</a>
+<a href="#full">Set capacity to one</a></nav>
+  </section>
+  <section class="state" id="x" aria-labelledby="title-x" tabindex="-1">
+    <h2 id="title-x">P writes X twice</h2>
+<dl><div><dt>X (P→Q)</dt><dd>1, 2</dd></div><div><dt>Y (Q→P)</dt><dd>∅</dd></div><div><dt>Observation</dt><dd>—</dd></div></dl>
+    <p>The unbounded FIFO accepts 1 then 2. The head is on the left.</p>
+    <nav><a href="#wait">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
+    <h2 id="title-wait">P reads empty Y</h2>
+<dl><div><dt>X (P→Q)</dt><dd>1, 2</dd></div><div><dt>Y (Q→P)</dt><dd>∅</dd></div><div><dt>Observation</dt><dd>P waits for Y</dd></div></dl>
+    <p>P blocks at read(Y). The presence of values on X cannot redirect that read.</p>
+    <nav><a href="#ys">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="ys" aria-labelledby="title-ys" tabindex="-1">
+    <h2 id="title-ys">Q writes Y twice</h2>
+<dl><div><dt>X (P→Q)</dt><dd>1, 2</dd></div><div><dt>Y (Q→P)</dt><dd>10, 20</dd></div><div><dt>Observation</dt><dd>—</dd></div></dl>
+    <p>Q sends 10 then 20. P can resume and take the head on each read.</p>
+    <nav><a href="#done">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="done" aria-labelledby="title-done" tabindex="-1">
+    <h2 id="title-done">Both complete both reads</h2>
+<dl><div><dt>X (P→Q)</dt><dd>∅</dd></div><div><dt>Y (Q→P)</dt><dd>∅</dd></div><div><dt>Observation</dt><dd>P: 10, 20 · Q: 1, 2</dd></div></dl>
+    <p>P reads 10,20 and Q reads 1,2.</p>
+    <nav>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="full" aria-labelledby="title-full" tabindex="-1">
+    <h2 id="title-full">Capacity 1, one write each</h2>
+<dl><div><dt>X (P→Q)</dt><dd>1</dd></div><div><dt>Y (Q→P)</dt><dd>10</dd></div><div><dt>Observation</dt><dd>—</dd></div></dl>
+    <p>With fixed capacity, P writes 1 and Q writes 10, filling both channels.</p>
+    <nav><a href="#stuck">Next step</a>
+<a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="stuck" aria-labelledby="title-stuck" tabindex="-1">
+    <h2 id="title-stuck">Both second writes stall</h2>
+<dl><div><dt>X (P→Q)</dt><dd>1</dd></div><div><dt>Y (Q→P)</dt><dd>10</dd></div><div><dt>Observation</dt><dd>Both wait for space</dd></div></dl>
+    <p>P cannot write 2 and Q cannot write 20. Neither has reached its first read.</p>
+    <nav>
+<a href="#empty">Reset</a></nav>
+  </section>
+</body>
+</html>
