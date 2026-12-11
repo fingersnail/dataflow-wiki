@@ -19,7 +19,7 @@ def test_articles_can_share_one_asset(tmp_path, article_pair, filename):
     asset = tmp_path / "assets" / "example" / filename
     asset.parent.mkdir(parents=True)
     asset.touch()
-    ref = f"../../assets/example/{filename}"
+    ref = f"@asset/example/{filename}"
     for article in article_pair:
         article.write_text(f"[演示]({ref})\n", encoding="utf-8")
     assert check_wiki_assets(tmp_path) == []
@@ -36,7 +36,7 @@ def test_local_image_is_shared_even_if_only_one_article_uses_it(tmp_path, articl
     article.write_text("![令牌](token.svg)", encoding="utf-8")
     article.with_name("token.svg").touch()
     article_pair[1].write_text("# 令牌", encoding="utf-8")
-    assert "assets/" in check_wiki_assets(tmp_path)[0]
+    assert "@asset/" in check_wiki_assets(tmp_path)[0]
 
 
 def test_external_media_and_code_examples_are_not_local_assets(tmp_path, article_pair):
@@ -59,7 +59,7 @@ def test_english_page_checks_localized_media_pair(tmp_path, article_pair):
     for article in article_pair:
         article.write_text("# 示例", encoding="utf-8")
     english = article_pair[0].with_name("index.en.md")
-    english.write_text("![State](../../assets/net/state.en.svg)", encoding="utf-8")
+    english.write_text("![State](@asset/net/state.en.svg)", encoding="utf-8")
     asset = tmp_path / "assets/net/state.en.svg"
     asset.parent.mkdir(parents=True)
     asset.touch()
@@ -68,3 +68,9 @@ def test_english_page_checks_localized_media_pair(tmp_path, article_pair):
     assert "index.en.md" in errors[0] and "state.zh.svg" in errors[0]
     asset.with_name("state.zh.svg").touch()
     assert check_wiki_assets(tmp_path) == []
+
+@pytest.mark.parametrize("ref", ["/assets/net/state.svg", "@asset/../outside.svg", "//example.org/image.svg"])
+def test_reject_absolute_or_escaping_asset(tmp_path, article_pair, ref):
+    for article in article_pair:
+        article.write_text(f"![图]({ref})", encoding="utf-8")
+    assert len(check_wiki_assets(tmp_path)) == 2

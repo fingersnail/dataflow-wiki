@@ -33,15 +33,21 @@ def check_wiki_assets(root: Path) -> list[str]:
                     continue
                 ref = token.attrs["src" if token.type == "image" else "href"]
                 url = urlsplit(ref)
-                if url.scheme or url.netloc or not url.path:
+                if url.scheme in {"http", "https"} and url.netloc:
+                    continue
+                if url.netloc or url.path.startswith("/") or url.scheme == "file":
+                    errors.append(f"{article.relative_to(root)}: {ref}: 站内地址必须是相对地址")
+                    continue
+                if url.scheme or not url.path:
                     continue
                 path = Path(unquote(url.path))
-                if (token.type == "link_open" and "assets" not in path.parts
+                asset_ref = path.parts[:1] == ("@asset",)
+                if (token.type == "link_open" and not asset_ref and "assets" not in path.parts
                         and path.suffix.lower() not in MEDIA_SUFFIXES):
                     continue
-                target = (article.parent / path).resolve()
-                if path.is_absolute() or not target.is_relative_to(assets):
-                    issue = "本地素材须使用指向仓库 assets/ 的相对路径"
+                target = assets.joinpath(*path.parts[1:]).resolve()
+                if not asset_ref or not target.is_relative_to(assets) or ".." in path.parts:
+                    issue = "本地素材须使用 @asset/ 加素材目录内的相对路径"
                 elif not target.is_file():
                     issue = "共享素材文件不存在"
                 elif target.stem.endswith((".zh", ".en")):
