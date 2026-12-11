@@ -5,16 +5,17 @@ const word = (zh, en) => english ? en : zh;
 const input = id => document.getElementById(id).valueAsNumber;
 const value = (id, text) => { document.getElementById("v-" + id).textContent = text; };
 const empty = "—";
-let frames,nextId,peak,output;
+let frames,nextId,peak,output,lastReturn;
 function spawn(n,parent,side){const id=nextId++;frames.set(id,{id,n,parent,side,split:false,slots:[null,null]});peak=Math.max(peak,frames.size);}
-function reset(){frames=new Map();nextId=1;peak=0;output=null;spawn(input("n"),0,0);}
+function reset(){frames=new Map();nextId=1;peak=0;output=null;lastReturn=null;spawn(input("n"),0,0);}
 function runnable(f){return !f.split||f.slots.every(x=>x!==null);}
 function advance(a){
     const choices=[...frames.values()].filter(runnable);
     const f=a==="step"?frames.get(input("id")):a==="oldest"?choices[0]:choices.at(-1);
     if(!f||!runnable(f))return word("该调用尚不能执行或已经返回。","Call is waiting or has already returned.");
     if(f.n>1&&!f.split){f.split=true;spawn(f.n-1,f.id,0);spawn(f.n-2,f.id,1);return;}
-    const answer=f.n<=1?f.n:f.slots[0]+f.slots[1];frames.delete(f.id);
+    const answer=f.n<=1?f.n:f.slots[0]+f.slots[1];lastReturn = "#"+f.id+" · "+answer+" → "+(f.parent?"#"+f.parent+[".L",".R"][f.side]:"OUT");
+    frames.delete(f.id);
     if(f.parent)frames.get(f.parent).slots[f.side]=answer;else output=answer;
 }
 function render(){
@@ -39,7 +40,7 @@ modelScript.src = "../process-diagrams/model-view.js";
 modelScript.onload = () => {
     modelView = window.mountModelView(({scene, node, cell, line, strip, label, rect, local}) => {
         const active=[...frames.values()];
-        scene(69+Math.max(1,active.length)*34,local("每个活跃调用都有唯一的帧号。沿一行从左向右读，可以看到 F(n) 的两个结果槽，以及它返回到父帧的哪个槽。绿色帧可运行。","Each live call has a unique frame. Read a row from left to right to see its two result slots and its return address in the parent. Green frames are runnable."));
+        scene(98+Math.max(1,active.length)*34,local("每个活跃调用都有唯一的帧号。沿一行从左向右读，可以看到 F(n) 的两个结果槽，以及它返回到父帧的哪个槽。绿色帧可运行。","Each live call has a unique frame. Read a row from left to right to see its two result slots and its return address in the parent. Green frames are runnable."));
         label(12,21,local("调用帧","Frame"));label(148,21,"L");label(202,21,"R");label(295,21,local("返回地址","Return to"));
         active.forEach((f,i)=>{
             const y=30+i*34;
@@ -49,6 +50,7 @@ modelScript.onload = () => {
             cell(282,y,111,f.parent?"#"+f.parent+[".L",".R"][f.side]:"OUT",f.parent?"value":"done");
         });
         label(12,58+Math.max(active.length,1)*34,"OUT = "+(output??"∅"));
+        label(12,86+Math.max(active.length,1)*34,local("最近返回","Last return")+"   "+(lastReturn??"∅"));
     });
     modelView();
 };

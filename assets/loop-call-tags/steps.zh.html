@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数据流图中的循环与递归</title>
   <link rel="stylesheet" href="steps.css">
-<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><link rel="stylesheet" href="../process-diagrams/diagram.css">
+  <script defer src="../process-diagrams/diagram.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="../figure-size.js"></script>
+</head>
 <body>
+  <nav class="state-picker" aria-label="检查关键状态"><a href="#loop">沿循环回边</a> <a href="#right">检查右槽</a> <a href="#join">检查父返回</a></nav>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">选择一条轨迹</h2>
     <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
@@ -42,13 +47,13 @@
   </section>
   <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
     <h2 id="title-exit">第二次回边并退出</h2>
-    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
+    <svg viewBox="0 0 408 109" role="img" aria-label="测试收到 (L/2, 值 2)，条件为假。D-inverse 把轮号置零，外部在轮号 0 收到 (L/0, 值 2)。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L/2</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">假</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT · L/0</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
 
-    <p>i=2 时条件为假，结果送出循环。</p>
+    <p>测试收到 (L/2, 值 2)，条件为假。D-inverse 把轮号置零，外部在轮号 0 收到 (L/0, 值 2)。</p>
     <nav>
 <a href="#seed">复位</a></nav>
     <details><summary>查看这一步的数值</summary>
-<dl><div><dt>活跃实例</dt><dd>L/2</dd></div><div><dt>回边或返回目的</dt><dd>循环出口</dd></div><div><dt>已到达的值</dt><dd>i=2</dd></div></dl>
+<dl><div><dt>活跃实例</dt><dd>L/2</dd></div><div><dt>回边或返回目的</dt><dd>循环出口</dd></div><div><dt>已到达的值</dt><dd>(L/2, 值 2) → (L/0, 值 2)</dd></div></dl>
     </details>
   </section>
   <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">

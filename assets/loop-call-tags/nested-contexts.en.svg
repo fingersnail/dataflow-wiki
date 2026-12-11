@@ -1,0 +1,73 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 496" role="img">
+  <title id="title">Two operand pairs at one ADD instruction</title>
+  <desc id="desc">Both contexts are at inner iteration 0. A 10 waits at N₀.L and a 7 at N₁.R. A 1 arrives at N₀.R. Only N₀ fires, sending 11 to outer iteration 0. The 7 stays at N₁.R.</desc>
+  <style>text{font-family:system-ui,sans-serif;fill:#193743}.heading{font-weight:650}.value{font-weight:700}</style>
+  <text font-size="16" text-anchor="start" class="heading" x="8" y="22">Two operand pairs at one ADD instruction</text>
+  <text font-size="14" text-anchor="start" class="" x="8" y="44">N₀ and N₁ are contexts. /0 is the inner iteration.</text>
+  <rect x="3" y="59" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="81">10 and 7 arrive. Each waits for its partner.</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="106">Instance</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="106">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="106">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="106">Outer return port</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="134">N₀/0</text>
+  <rect x="90" y="114" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="109" y="134">10</text>
+  <rect x="140" y="114" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="159" y="134">∅</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 128h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="114" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="133">Outer 0.in</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="173">N₁/0</text>
+  <rect x="90" y="153" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="173">∅</text>
+  <rect x="140" y="153" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="173">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 167h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="153" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="172">Outer 1.in</text>
+  <rect x="3" y="204" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="226">1 reaches N₀/0.R. The first pair is ready.</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="251">Instance</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="251">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="251">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="251">Outer return port</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="279">N₀/0</text>
+  <rect x="90" y="259" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="109" y="279">10</text>
+  <rect x="140" y="259" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="279">1</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 273h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="259" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="278">Outer 0.in</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="318">N₁/0</text>
+  <rect x="90" y="298" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="318">∅</text>
+  <rect x="140" y="298" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="318">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 312h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="298" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="317">Outer 1.in</text>
+  <rect x="3" y="349" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="371">The first pair fires and returns 11.</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="396">Instance</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="396">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="396">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="396">Outer return port</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="424">N₀/0</text>
+  <rect x="90" y="404" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="424">∅</text>
+  <rect x="140" y="404" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="159" y="424">∅</text>
+  <path stroke-width="1.6" stroke-dasharray="none" d="M183 418h27m-5 -4 5 4 -5 4" fill="none" stroke="#236650" />
+  <rect x="216" y="404" width="129" height="28" rx="5" fill="#d9f0e4" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="value" x="280" y="423">Outer 0.in ← 11</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="463">N₁/0</text>
+  <rect x="90" y="443" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="463">∅</text>
+  <rect x="140" y="443" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="463">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 457h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="443" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="462">Outer 1.in</text>
+</svg>

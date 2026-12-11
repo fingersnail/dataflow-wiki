@@ -1,0 +1,73 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 496" role="img">
+  <title id="title">同一条 ADD 的两组操作数</title>
+  <desc id="desc">N₀ 和 N₁ 都在内轮 0。10 等在 N₀.L，7 等在 N₁.R。1 到 N₀.R 后，只有 N₀ 发射，11 送回外轮 0，N₁.R 仍为 7。</desc>
+  <style>text{font-family:system-ui,sans-serif;fill:#193743}.heading{font-weight:650}.value{font-weight:700}</style>
+  <text font-size="16" text-anchor="start" class="heading" x="8" y="22">同一条 ADD 的两组操作数</text>
+  <text font-size="14" text-anchor="start" class="" x="8" y="44">N₀、N₁ 是上下文；/0 是内轮号。</text>
+  <rect x="3" y="59" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="81">10 和 7 到达，各等另一口</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="106">实例</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="106">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="106">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="106">外轮返回目的</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="134">N₀/0</text>
+  <rect x="90" y="114" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="109" y="134">10</text>
+  <rect x="140" y="114" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="159" y="134">∅</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 128h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="114" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="133">外轮 0.in</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="173">N₁/0</text>
+  <rect x="90" y="153" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="173">∅</text>
+  <rect x="140" y="153" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="173">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 167h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="153" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="172">外轮 1.in</text>
+  <rect x="3" y="204" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="226">1 到 N₀/0.R，第一行齐备</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="251">实例</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="251">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="251">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="251">外轮返回目的</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="279">N₀/0</text>
+  <rect x="90" y="259" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="109" y="279">10</text>
+  <rect x="140" y="259" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="279">1</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 273h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="259" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="278">外轮 0.in</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="318">N₁/0</text>
+  <rect x="90" y="298" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="318">∅</text>
+  <rect x="140" y="298" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="318">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 312h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="298" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="317">外轮 1.in</text>
+  <rect x="3" y="349" width="354" height="136" rx="5" fill="#fbfcfc" stroke="#b7cbd3" />
+  <text font-size="15" text-anchor="start" class="heading" x="13" y="371">第一行发射，返回 11</text>
+  <text font-size="13" text-anchor="start" class="" x="13" y="396">实例</text>
+  <text font-size="13" text-anchor="start" class="" x="103" y="396">L</text>
+  <text font-size="13" text-anchor="start" class="" x="153" y="396">R</text>
+  <text font-size="13" text-anchor="start" class="" x="217" y="396">外轮返回目的</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="424">N₀/0</text>
+  <rect x="90" y="404" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="424">∅</text>
+  <rect x="140" y="404" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="159" y="424">∅</text>
+  <path stroke-width="1.6" stroke-dasharray="none" d="M183 418h27m-5 -4 5 4 -5 4" fill="none" stroke="#236650" />
+  <rect x="216" y="404" width="129" height="28" rx="5" fill="#d9f0e4" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="value" x="280" y="423">外轮 0.in ← 11</text>
+  <text font-size="15" text-anchor="start" class="" x="13" y="463">N₁/0</text>
+  <rect x="90" y="443" width="38" height="28" rx="5" fill="#fff" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="" x="109" y="463">∅</text>
+  <rect x="140" y="443" width="38" height="28" rx="5" fill="#e5f3ed" stroke="#87a8a3" />
+  <text font-size="16" text-anchor="middle" class="value" x="159" y="463">7</text>
+  <path stroke-width="1.6" stroke-dasharray="3 2" d="M183 457h27m-5 -4 5 4 -5 4" fill="none" stroke="#87999f" />
+  <rect x="216" y="443" width="129" height="28" rx="5" fill="#f2f5f6" stroke="#88a29e" />
+  <text font-size="14" text-anchor="middle" class="" x="280" y="462">外轮 1.in</text>
+</svg>
