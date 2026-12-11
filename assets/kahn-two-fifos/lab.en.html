@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Execute the next read or write</title><link rel="stylesheet" href="steps.css"><style>button,input,select{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}select{max-width:100%}label{max-width:100%;flex-wrap:wrap}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
-<body><h2>Execute the next read or write</h2><div id="controls" hidden>
+<body><div id="controls" hidden>
 <label>Program and initial state<select id="program"><option value="exchange">Write twice, then read twice</option><option value="unseeded">Read and send value + 1 · empty queues</option><option value="seeded">Read and send value + 1 · X starts with 1</option></select></label>
 
 <label>Channel capacity, 0 means unbounded<input type="number" id="cap" required min="0" max="8" value="1" step="1"></label>

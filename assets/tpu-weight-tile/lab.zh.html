@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>跨过 256 的分块边界</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<h1>跨过 256 的分块边界</h1><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><form><label>输入维 K<select id="k"><option value="256">256</option><option value="255">255</option><option value="257">257</option><option value="512">512</option></select></label>
+<p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><form><label>输入维 K<select id="k"><option value="256">256</option><option value="255">255</option><option value="257">257</option><option value="512">512</option></select></label>
 <label>激活行 M<select id="m"><option value="1">1</option><option value="4">4</option><option value="8">8</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>跨过 256 的分块边界</h2><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><table><thead><tr><th scope="col">输入维 K</th><th scope="col">激活行 M</th><th scope="col">权重块</th><th scope="col">占用位置 / 可用位置</th><th scope="col">有效 MAC</th><th scope="col">部分点积 / 输出</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>固定 N=256，假定每个权重块只装一次，逐批行复用。比较形状占用、有效 MAC 和每个输出需要的部分点积个数。</p><table><thead><tr><th scope="col">输入维 K</th><th scope="col">激活行 M</th><th scope="col">权重块</th><th scope="col">占用位置 / 可用位置</th><th scope="col">有效 MAC</th><th scope="col">部分点积 / 输出</th></tr></thead><tbody><tr><td>256</td><td>1</td><td>1</td><td>65536/65536</td><td>65536</td><td>1</td></tr><tr><td>257</td><td>1</td><td>2</td><td>65792/131072</td><td>65792</td><td>2</td></tr><tr><td>257</td><td>4</td><td>2</td><td>65792/131072</td><td>263168</td><td>2</td></tr></tbody></table></noscript>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");

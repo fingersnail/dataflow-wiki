@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>改变热词频率并合并局部计数</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<h1>改变热词频率并合并局部计数</h1><p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><form><label>输入 0 的红数<select id="n"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></label>
+<p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><form><label>输入 0 的红数<select id="n"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></label>
 <label>发送策略<select id="combine"><option value="raw">逐条</option><option value="local">局部和</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>改变热词频率并合并局部计数</h2><p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><table><thead><tr><th scope="col">输入 0 的红数</th><th scope="col">发送策略</th><th scope="col">K0 队列长度</th><th scope="col">全部消息数</th><th scope="col">最终红,蓝</th></tr></thead><tbody><tr><td>4</td><td>逐条</td><td>6</td><td>7</td><td>6,1</td></tr><tr><td>4</td><td>局部和</td><td>2</td><td>3</td><td>6,1</td></tr><tr><td>8</td><td>局部和</td><td>2</td><td>3</td><td>10,1</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>输入 0 有 n 个红、一个蓝；输入 1 有两个红。先发完整批再消费，K0 收红、K1 收蓝。比较逐条发送和按输入分区合并。</p><table><thead><tr><th scope="col">输入 0 的红数</th><th scope="col">发送策略</th><th scope="col">K0 队列长度</th><th scope="col">全部消息数</th><th scope="col">最终红,蓝</th></tr></thead><tbody><tr><td>4</td><td>逐条</td><td>6</td><td>7</td><td>6,1</td></tr><tr><td>4</td><td>局部和</td><td>2</td><td>3</td><td>6,1</td></tr><tr><td>8</td><td>局部和</td><td>2</td><td>3</td><td>10,1</td></tr></tbody></table></noscript>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");

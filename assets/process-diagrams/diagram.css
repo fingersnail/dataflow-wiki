@@ -2,7 +2,6 @@
 body { margin:auto; padding:10px 14px; background:white; }
 body.process-playing > .state { display:none !important; }
 .process-scene { margin:0 auto; max-width:36rem; font:14px/1.45 system-ui,sans-serif; color:#29282b; }
-.process-scene h2 { margin:2px 0 0; font:600 16px/1.4 system-ui,sans-serif; }
 .process-scene figcaption { margin:3px 0 0; color:#53545b; }
 .process-scene svg { width:100%; height:auto; display:block; max-height:185px; }
 .process-scene svg text { font:16px system-ui,sans-serif; fill:#37373d; }

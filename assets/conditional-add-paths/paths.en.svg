@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="524" viewBox="0 0 420 524" role="img" aria-labelledby="title desc">
   <title id="title">Conditional addition</title>
   <desc id="desc">Both control paths reach the instruction after ADD. In the dataflow diagram the gates forward 2 and 3 on true or consume both on false, leaving the add inputs empty.</desc>
-  <defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3z" fill="#345768"/></marker></defs>
+  <defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3z" fill="#575e68"/></marker></defs>
   <style>
-    text { font: 17px sans-serif; fill: #183c4a; text-anchor: middle }
+    text { font: 17px sans-serif; fill: #32353c; text-anchor: middle }
     .hd { font-size: 21px; font-weight: bold }
     .small { font-size: 15px }
-    .node { fill: #fff; stroke: #7c9b9c; stroke-width: 1.5 }
-    .edge { fill: none; stroke: #345768; stroke-width: 2; marker-end: url(#head) }
+    .node { fill: #fff; stroke: #808792; stroke-width: 1.5 }
+    .edge { fill: none; stroke: #575e68; stroke-width: 2; marker-end: url(#head) }
   </style>
-  <rect x="0" y="0" width="420" height="230" rx="8" fill="#eef3f7"/>
+  <rect x="0" y="0" width="420" height="230" rx="8" fill="white"/>
   <text x="210" y="29" class="hd">Control flow · select the successor</text>
   <rect x="120" y="48" width="180" height="33" rx="8" class="node"/>
   <text x="210" y="71">Conditional branch</text>
@@ -22,7 +22,8 @@
   <text x="313" y="134" class="small">False · skip</text>
   <rect x="124" y="186" width="172" height="32" rx="8" class="node"/>
   <text x="210" y="208" class="small">Instruction after ADD</text>
-  <rect x="0" y="241" width="420" height="282" rx="8" fill="#eef6f2"/>
+  <path d="M8 237H412" fill="none" stroke="#d7dae1"/>
+  <rect x="0" y="241" width="420" height="282" rx="8" fill="white"/>
   <text x="210" y="272">Dataflow · send the condition to both gates</text>
   <text x="210" y="296" class="small">Each T-gate gets one operand and the condition.</text>
   <rect x="8" y="307" width="196" height="204" rx="8" fill="#ffffff"/>

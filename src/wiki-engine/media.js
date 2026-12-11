@@ -54,7 +54,12 @@ async function htmlFigure(frame, url, id, alt) {
   iframe.setAttribute("sandbox",scripted ? "allow-scripts" : "allow-same-origin");
   iframe.title = alt;
   const height = doc.querySelector('meta[name="dataflow-figure-height"]')?.content.trim();
-  if (height && /^\d{1,4}$/.test(height)) iframe.style.height = Math.min(1000, Math.max(240, Number(height))) + "px";
+  const narrowHeight = doc.querySelector('meta[name="dataflow-figure-height-narrow"]')?.content.trim();
+  if (height && /^\d{1,4}$/.test(height)) frame.style.setProperty("--figure-height", Math.min(1000, Math.max(240, Number(height))) + "px");
+  if (narrowHeight && /^\d{1,4}$/.test(narrowHeight)) {
+    frame.classList.add("responsiveFigure");
+    frame.style.setProperty("--narrow-figure-height", Math.min(1000, Math.max(240, Number(narrowHeight))) + "px");
+  }
   const ids = new Set([...doc.querySelectorAll("[id]")].map(el => el.id));
   const status = el("p");
   function restore() {
@@ -119,6 +124,16 @@ async function mediaFrame(ref, alt, base, id) {
           toggle.textContent = playing ? t("播放 GIF","Play GIF") : t("暂停","Pause");
         });
         frame.append(canvas,toggle);
+      } else if (local && ext === "svg" && !url.hash) {
+        // SVG image documents do not always inherit the reader's motion preference.
+        const still = new URL(url);
+        still.searchParams.set("motion","still");
+        still.hash = "still";
+        const picture = el("picture"), source = el("source");
+        source.media = "(prefers-reduced-motion: reduce)";
+        source.srcset = still.href;
+        picture.append(source,img);
+        frame.append(picture);
       } else frame.append(img);
     }
   } catch (err) { frame.append(issue(t("素材无法显示","Media unavailable"), err)); }

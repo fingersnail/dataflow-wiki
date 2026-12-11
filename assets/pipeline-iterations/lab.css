@@ -1,0 +1,29 @@
+:root { color-scheme: light; font: 15px/1.45 system-ui,sans-serif; color: #272a31; background: white }
+* { box-sizing: border-box }
+body { margin: 0; padding: 6px 4px }
+[hidden] { display: none !important }
+form, .actions, .mode { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem }
+form { justify-content: space-between }
+label { display: inline-flex; align-items: center; gap: .35rem }
+fieldset { margin: 0; padding: 0; border: 0 }
+legend { color: #494d55; font-size: .85rem; margin-bottom: .2rem }
+input, button { font: inherit; color: inherit; accent-color: #304e80 }
+input[type=number], button { background: #fff; border: 1px solid #b4b7bf; padding: .35rem .6rem; border-radius: .4rem }
+input[type=number] { width: 4rem }
+button { cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button#tick { background: #2d394b; border-color: #2d394b; color: #fff }
+:focus-visible { outline: 2px solid #395c9a; outline-offset: 2px }
+.timeline { overflow-x: auto; margin: .55rem 0; scrollbar-width: thin }
+svg { width: 100%; display: block; max-height: 215px; font-family: system-ui,sans-serif }
+svg text { fill: #242832; font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums }
+svg .stage { text-anchor: start; font-weight: 650 }
+svg .ruler { fill: #454955; font-size: 11px }
+svg .operation { font-size: 11px; fill: #303847 }
+svg .group { font-weight: 650 }
+svg .baseline { stroke: #d1d4da; stroke-width: 1 }
+svg .cursor { fill: #f3f4f7; stroke: #697283; stroke-width: 1 }
+.actions output { margin-inline-start: auto; font-variant-numeric: tabular-nums }
+.slots, .result { margin: .4rem 0 0; font-variant-numeric: tabular-nums }
+.slots { color: #4d515a; font-size: .92rem }
+@media(max-width:450px) { :root { font-size: 14px } form { align-items: end } .mode { gap: .35rem .6rem } }

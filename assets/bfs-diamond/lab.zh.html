@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>修改边后重建最短路径图</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<h1>修改边后重建最短路径图</h1><p>保留 s→a、s→b 与 a→t。选择是否接通 b→t 或增加捷径 s→t，再选源点。逐行检查发现顺序、前驱和逆序回传。</p><form><label>图的边<select id="route"><option value="diamond">菱形</option><option value="shortcut">增加 s→t</option><option value="single">断开 b→t</option></select></label>
+<p>保留 s→a、s→b 与 a→t。选择是否接通 b→t 或增加捷径 s→t，再选源点。逐行检查发现顺序、前驱和逆序回传。</p><form><label>图的边<select id="route"><option value="diamond">菱形</option><option value="shortcut">增加 s→t</option><option value="single">断开 b→t</option></select></label>
 <label>源点<select id="source"><option value="s">s</option><option value="a">a</option><option value="b">b</option><option value="t">t</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>修改边后重建最短路径图</h2><p>保留 s→a、s→b 与 a→t。选择是否接通 b→t 或增加捷径 s→t，再选源点。逐行检查发现顺序、前驱和逆序回传。</p><table><thead><tr><th scope="col">源</th><th scope="col">边</th><th scope="col">d[t]</th><th scope="col">σ[t]</th><th scope="col">δ[a], δ[b]</th></tr></thead><tbody><tr><td>s</td><td>菱形</td><td>2</td><td>2</td><td>0.5, 0.5</td></tr><tr><td>s</td><td>增加 s→t</td><td>1</td><td>1</td><td>0, 0</td></tr><tr><td>s</td><td>断开 b→t</td><td>2</td><td>1</td><td>1, 0</td></tr><tr><td>b</td><td>断开 b→t</td><td>∞</td><td>0</td><td>0, 0</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>保留 s→a、s→b 与 a→t。选择是否接通 b→t 或增加捷径 s→t，再选源点。逐行检查发现顺序、前驱和逆序回传。</p><table><thead><tr><th scope="col">源</th><th scope="col">边</th><th scope="col">d[t]</th><th scope="col">σ[t]</th><th scope="col">δ[a], δ[b]</th></tr></thead><tbody><tr><td>s</td><td>菱形</td><td>2</td><td>2</td><td>0.5, 0.5</td></tr><tr><td>s</td><td>增加 s→t</td><td>1</td><td>1</td><td>0, 0</td></tr><tr><td>s</td><td>断开 b→t</td><td>2</td><td>1</td><td>1, 0</td></tr><tr><td>b</td><td>断开 b→t</td><td>∞</td><td>0</td><td>0, 0</td></tr></tbody></table></noscript>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");

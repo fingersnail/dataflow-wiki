@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 import sys
+from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
@@ -12,10 +13,39 @@ MEDIA_SUFFIXES = {".avif", ".gif", ".jpeg", ".jpg", ".mp4", ".png", ".svg",
                  ".vtt", ".webm", ".webp"}
 
 
+class FigureHeadings(HTMLParser):
+    """Collect figure headings, including labels with inline emphasis."""
+    def __init__(self):
+        super().__init__()
+        self.title = ""
+        self.headings = set()
+        self.tag = ""
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"h1", "h2", "h3"} or (tag == "title" and not self.title):
+            self.tag = tag
+            self.parts = []
+
+    def handle_data(self, data):
+        if self.tag:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.tag and tag == self.tag:
+            label = " ".join("".join(self.parts).split()).casefold()
+            if tag == "title":
+                self.title = label
+            elif label:
+                self.headings.add(label)
+            self.tag = ""
+
+
 def check_wiki_assets(root: Path) -> list[str]:
     parser = MarkdownIt("commonmark")
     assets = (root / "assets").resolve()
     errors = []
+    figures = {}
     article_dirs = sorted(path for path in (root / "wiki").iterdir() if path.is_dir())
     articles = [directory / name for directory in article_dirs
                 for name in ("index.md", "index.en.md")]
@@ -50,15 +80,24 @@ def check_wiki_assets(root: Path) -> list[str]:
                     issue = "本地素材须使用 @asset/ 加素材目录内的相对路径"
                 elif not target.is_file():
                     issue = "共享素材文件不存在"
-                elif target.stem.endswith((".zh", ".en")):
+                else:
+                    if asset_ref and target.suffix.lower() == ".html":
+                        if target not in figures:
+                            labels = FigureHeadings()
+                            labels.feed(target.read_text(encoding="utf-8"))
+                            figures[target] = labels
+                        labels = figures[target]
+                        caption = " ".join(token.content.split()).casefold()
+                        if labels.headings.intersection({labels.title, caption}):
+                            errors.append(f"{article.relative_to(root)}: {ref}: 图内重复显示图题")
+                    if not target.stem.endswith((".zh", ".en")):
+                        continue
                     stem, lang = target.stem.rsplit(".", 1)
                     other = "zh" if lang == "en" else "en"
                     companion = target.with_name(f"{stem}.{other}{target.suffix}")
                     if companion.is_file():
                         continue
                     issue = f"缺少对应语言素材 {companion.name}"
-                else:
-                    continue
                 errors.append(f"{article.relative_to(root)}: {ref}: {issue}")
     return errors
 

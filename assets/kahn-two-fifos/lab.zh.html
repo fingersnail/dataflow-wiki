@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>执行进程的下一条读写</title><link rel="stylesheet" href="steps.css"><style>button,input,select{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}select{max-width:100%}label{max-width:100%;flex-wrap:wrap}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
-<body><h2>执行进程的下一条读写</h2><div id="controls" hidden>
+<body><div id="controls" hidden>
 <label>程序与初始状态<select id="program"><option value="exchange">先写两次，再读两次</option><option value="unseeded">读后加 1 送回 · 空队列</option><option value="seeded">读后加 1 送回 · X 初始为 1</option></select></label>
 
 <label>每条通道容量，0 表示无界<input type="number" id="cap" required min="0" max="8" value="1" step="1"></label>

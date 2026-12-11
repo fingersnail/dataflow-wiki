@@ -1,33 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440" role="img" aria-labelledby="title desc">
-  <title id="title">从加法指令单元到下游左输入</title>
-  <desc id="desc">仲裁网络把操作包送往加法单元，分配网络按地址把结果 5 送入 D 的左输入；D 仍等右输入。</desc>
-  <defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="m0 0 6 3-6 3z" fill="#345768"/></marker></defs>
-  <style>
-    text { font: 17px sans-serif; fill: #183c4a; text-anchor: middle }
-    .hd { font-size: 21px; font-weight: bold }
-    .small { font-size: 15px }
-    .node { fill: #fff; stroke: #7c9b9c; stroke-width: 1.5 }
-    .edge { fill: none; stroke: #345768; stroke-width: 2; marker-end: url(#head) }
-  </style>
-  <rect x="0" y="0" width="420" height="440" rx="8" fill="#f2f6f5"/>
-  <text x="210" y="31" class="hd">跟踪一个结果的目的地址</text>
-  <rect x="40" y="51" width="340" height="57" rx="8" class="node"/>
-  <text x="210" y="75">上游指令单元</text>
-  <text x="210" y="98" class="small">操作包  ⟨加法, 2, 3, D.左输入⟩</text>
-  <path class="edge" d="M210 109v23"/>
-  <rect x="40" y="135" width="340" height="49" rx="8" class="node"/>
-  <text x="210" y="157">仲裁网络</text>
-  <text x="210" y="177" class="small">从请求中选择并转发操作包</text>
-  <path class="edge" d="M210 185v23"/>
-  <rect x="40" y="211" width="340" height="51" rx="8" class="node"/>
-  <text x="210" y="233">加法运算单元</text>
-  <text x="210" y="254">2 + 3 = 5</text>
-  <path class="edge" d="M210 263v23"/>
-  <rect x="40" y="289" width="340" height="48" rx="8" class="node"/>
-  <text x="210" y="309">分配网络</text>
-  <text x="210" y="329" class="small">按数据包 ⟨5, D.左输入⟩ 的地址投递</text>
-  <path class="edge" d="M210 338v23"/>
-  <rect x="40" y="364" width="340" height="61" rx="8" class="node"/>
-  <text x="210" y="389">下游指令单元 D</text>
-  <text x="210" y="414">左输入 = 5       右输入 = 空</text>
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" role="img" aria-labelledby="name description">
+<title id="name">操作包与结果的目的地址</title>
+<desc id="description">源单元把 ADD、2、3 和目的地址送入仲裁网络。加法器算得 5，分配网络按地址送到 D 的左输入，右输入仍空。</desc>
+<style>
+text { font:14px system-ui,sans-serif; fill:#35383f }
+.label { fill:#525861; font-size:13px } .value { font-weight:650;text-anchor:middle }
+.line { fill:none;stroke:#686f79;stroke-width:1.4;marker-end:url(#head) }
+.cell { fill:white;stroke:#6c7480 } .address { fill:#e6eaf8;stroke:#929ab5 }
+.cargo { fill:#f9e2b9;stroke:#bda172 }
+.send,.return { opacity:0 } .land { opacity:1 } .empty { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+ .send { animation:send 7s linear infinite } .return { animation:route 7s linear infinite }
+ .land { animation:write 7s step-end infinite } .empty { animation:waiting 7s step-end infinite }
+ @keyframes send { 0% { opacity:0 } 6% { opacity:1; transform:translateY(0) } 36% { opacity:1; transform:translateY(50px) } 41%,100% { opacity:0;transform:translateY(51px) } }
+ @keyframes route { 0%,42% { opacity:0;transform:translateY(0) } 48% { opacity:1;transform:translateY(0) } 77% { opacity:1;transform:translateY(63px) } 80%,100% { opacity:0;transform:translateY(63px) } }
+ @keyframes write { 0%,100% { opacity:0 } 78% { opacity:1 } }
+ @keyframes waiting { 0%,100% { opacity:1 } 78% { opacity:0 } }
+}
+:root:target .send,:root:target .return,:root:target .land,:root:target .empty { animation:none }
+</style><defs><marker id="head" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#686f79"/></marker></defs>
+<text x="10" y="24">源指令单元</text>
+<g transform="translate(148,8)">
+ <rect class="cell" width="48" height="26" rx="3"/><text class="value" x="24" y="18">ADD</text>
+ <rect class="cell" x="49" width="32" height="26" rx="3"/><text class="value" x="65" y="18">2</text>
+ <rect class="cell" x="82" width="32" height="26" rx="3"/><text class="value" x="98" y="18">3</text>
+ <rect class="address" x="115" width="65" height="26" rx="3"/><text class="value" x="147" y="18">D.左</text>
+</g>
+<path class="line" d="M236 35V116"/><text class="label" x="10" y="83">仲裁网络</text>
+<g class="send"><rect x="164" y="44" width="144" height="23" rx="4" class="address"/><text class="value" x="236" y="60">ADD · 2 · 3 · D.左</text></g>
+<text x="10" y="139">加法单元</text>
+<rect class="cell" x="181" y="120" width="110" height="28" rx="4"/><text class="value" x="236" y="139">2 + 3 = 5</text>
+<path class="line" d="M236 149V242"/><text class="label" x="10" y="198">分配网络</text>
+<g class="return"><rect x="194" y="158" width="84" height="23" rx="4" class="cargo"/><text class="value" x="236" y="174">5 · D.左</text></g>
+<text x="10" y="264">目的单元 D</text>
+<rect class="cell" x="189" y="244" width="94" height="43" rx="4"/><rect class="cell" x="290" y="244" width="94" height="43" rx="4"/>
+<text class="label" x="198" y="261">左输入</text><text class="label" x="299" y="261">右输入</text>
+<text class="value land" x="236" y="281">5</text><text class="value empty" x="236" y="281">—</text><text class="value" x="337" y="281">—</text>
 </svg>

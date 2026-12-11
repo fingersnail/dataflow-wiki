@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>暂停 writer，观察三块结果</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
-<h1>暂停 writer，观察三块结果</h1><p>教学调度先尽量发布三块，writer 再处理首块，compute 随即重试。调节容量和 writer 进度，观察队列中的块号。</p><form><label>CB16 槽数<select id="depth"><option value="2">2</option><option value="1">1</option><option value="3">3</option></select></label>
+<p>教学调度先尽量发布三块，writer 再处理首块，compute 随即重试。调节容量和 writer 进度，观察队列中的块号。</p><form><label>CB16 槽数<select id="depth"><option value="2">2</option><option value="1">1</option><option value="3">3</option></select></label>
 <label>writer 进度<select id="writer"><option value="idle">暂停</option><option value="flight">已发请求</option><option value="pop">屏障返回并弹出</option></select></label>
-<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>暂停 writer，观察三块结果</h2><p>教学调度先尽量发布三块，writer 再处理首块，compute 随即重试。调节容量和 writer 进度，观察队列中的块号。</p><table><thead><tr><th scope="col">CB16 槽数</th><th scope="col">writer 进度</th><th scope="col">已发布总块数</th><th scope="col">当前队列</th><th scope="col">待打包块数</th></tr></thead><tbody><tr><td>2</td><td>已发请求</td><td>2</td><td>[1,2]</td><td>1</td></tr><tr><td>2</td><td>屏障返回并弹出</td><td>3</td><td>[2,3]</td><td>0</td></tr><tr><td>1</td><td>屏障返回并弹出</td><td>2</td><td>[2]</td><td>1</td></tr></tbody></table></noscript>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><p>教学调度先尽量发布三块，writer 再处理首块，compute 随即重试。调节容量和 writer 进度，观察队列中的块号。</p><table><thead><tr><th scope="col">CB16 槽数</th><th scope="col">writer 进度</th><th scope="col">已发布总块数</th><th scope="col">当前队列</th><th scope="col">待打包块数</th></tr></thead><tbody><tr><td>2</td><td>已发请求</td><td>2</td><td>[1,2]</td><td>1</td></tr><tr><td>2</td><td>屏障返回并弹出</td><td>3</td><td>[2,3]</td><td>0</td></tr><tr><td>1</td><td>屏障返回并弹出</td><td>2</td><td>[2]</td><td>1</td></tr></tbody></table></noscript>
 <script>
 const form = document.querySelector("form");
 const output = document.querySelector("output");

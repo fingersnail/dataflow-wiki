@@ -1,0 +1,17 @@
+:root { color-scheme: light; font: 15px/1.45 system-ui,sans-serif; color: #222329; background: white }
+* { box-sizing: border-box }
+body { margin: 0; padding: .5rem .6rem 1rem }
+[hidden] { display: none !important }
+label { display: inline-flex; gap: .4rem; align-items: center; margin: .15rem .6rem .3rem 0 }
+input, select, button { font: inherit; color: inherit; background: white; border: 1px solid #a9abb3; border-radius: .4rem; padding: .3rem .55rem; min-height: 2.35rem; max-width: 100% }
+input[type=number] { width: 4.4rem }
+nav { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 }
+button { cursor: pointer }
+button:hover { background: #f1f2f5 }
+:focus-visible { outline: 2px solid #364c91; outline-offset: 2px }
+fieldset { border: 1px solid #d8d9dd; min-width: 0 }
+dl { display: flex; flex-wrap: wrap; column-gap: 1.4rem; row-gap: .5rem; border-block: 1px solid #dddfe4; margin: .75rem 0; padding: .6rem 0 }
+dl div { flex: 1 1 8rem; min-width: 0 }
+dt { font-size: .87rem; color: #545760 }
+dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+p { margin: .4rem 0 }

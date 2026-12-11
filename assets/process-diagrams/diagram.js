@@ -12,11 +12,9 @@ function processDiagram({title, caption, duration, still, draw}) {
   svg.setAttribute("aria-label", title);
   const surface = document.createElement("figure");
   surface.className = "process-scene";
-  const heading = document.createElement("h2");
-  heading.textContent = title;
   const description = document.createElement("figcaption");
   description.textContent = caption;
-  surface.append(heading, svg, description);
+  surface.append(svg, description);
   const ticks = [];
   const t = (zh, en) => document.documentElement.lang.startsWith("zh") ? zh : en;
   function label(x, y, text, anchor = "middle", cls = "") {
