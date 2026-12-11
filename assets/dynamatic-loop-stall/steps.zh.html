@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动态调度高层次综合（Dynamatic）</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">初始和</h2>
+<dl><div><dt>乘积</dt><dd>—</dd></div><div><dt>谓词</dt><dd>—</dd></div><div><dt>和／待交付</dt><dd>0</dd></div></dl>
+    <p>sum=0 是回边的首个值。每轮先读数组再做乘法和比较。</p>
+    <nav><a href="#skip">下一步</a></nav>
+  </section>
+  <section class="state" id="skip" aria-labelledby="title-skip" tabindex="-1">
+    <h2 id="title-skip">i=0，走旁路</h2>
+<dl><div><dt>乘积</dt><dd>10</dd></div><div><dt>谓词</dt><dd>F</dd></div><div><dt>和／待交付</dt><dd>0</dd></div></dl>
+    <p>2×5=10，没有超过 10，沿旁路将旧和 0 送往下一轮。</p>
+    <nav><a href="#hold">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="hold" aria-labelledby="title-hold" tabindex="-1">
+    <h2 id="title-hold">i=1，加法输出被挡住</h2>
+<dl><div><dt>乘积</dt><dd>15</dd></div><div><dt>谓词</dt><dd>T</dd></div><div><dt>和／待交付</dt><dd>0 → (15)</dd></div></dl>
+    <p>3×5=15，0+15 已算出。设通向汇合的接收端拉低 ready，此次传递未完成。</p>
+    <nav><a href="#take">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="take" aria-labelledby="title-take" tabindex="-1">
+    <h2 id="title-take">接收 15</h2>
+<dl><div><dt>乘积</dt><dd>15</dd></div><div><dt>谓词</dt><dd>T</dd></div><div><dt>和／待交付</dt><dd>15</dd></div></dl>
+    <p>接收端允许传输，valid 和 ready 同时成立。回边现在能交付和 15。</p>
+    <nav><a href="#end">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="end" aria-labelledby="title-end" tabindex="-1">
+    <h2 id="title-end">i=2，完成循环</h2>
+<dl><div><dt>乘积</dt><dd>20</dd></div><div><dt>谓词</dt><dd>T</dd></div><div><dt>和／待交付</dt><dd>35</dd></div></dl>
+    <p>4×5=20，最后一次加法交付 35。</p>
+    <nav>
+<a href="#start">复位</a></nav>
+  </section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamatic and Dynamically Scheduled High-Level Synthesis</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">Initial sum</h2>
+<dl><div><dt>Product</dt><dd>—</dd></div><div><dt>Predicate</dt><dd>—</dd></div><div><dt>Sum / pending</dt><dd>0</dd></div></dl>
+    <p>The initial feedback value is zero. Each iteration loads an element, multiplies and compares.</p>
+    <nav><a href="#skip">Next step</a></nav>
+  </section>
+  <section class="state" id="skip" aria-labelledby="title-skip" tabindex="-1">
+    <h2 id="title-skip">i=0, bypass</h2>
+<dl><div><dt>Product</dt><dd>10</dd></div><div><dt>Predicate</dt><dd>F</dd></div><div><dt>Sum / pending</dt><dd>0</dd></div></dl>
+    <p>2×5=10 does not exceed 10. The bypass returns the previous sum, 0.</p>
+    <nav><a href="#hold">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="hold" aria-labelledby="title-hold" tabindex="-1">
+    <h2 id="title-hold">i=1, adder output held</h2>
+<dl><div><dt>Product</dt><dd>15</dd></div><div><dt>Predicate</dt><dd>T</dd></div><div><dt>Sum / pending</dt><dd>0 → (15)</dd></div></dl>
+    <p>3×5=15 and 0+15 is available. With ready low at the receiving merge input, the transfer is pending.</p>
+    <nav><a href="#take">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="take" aria-labelledby="title-take" tabindex="-1">
+    <h2 id="title-take">Accept 15</h2>
+<dl><div><dt>Product</dt><dd>15</dd></div><div><dt>Predicate</dt><dd>T</dd></div><div><dt>Sum / pending</dt><dd>15</dd></div></dl>
+    <p>With valid and ready asserted together the receiver accepts the transfer. The feedback can now deliver 15.</p>
+    <nav><a href="#end">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="end" aria-labelledby="title-end" tabindex="-1">
+    <h2 id="title-end">i=2, finish</h2>
+<dl><div><dt>Product</dt><dd>20</dd></div><div><dt>Predicate</dt><dd>T</dd></div><div><dt>Sum / pending</dt><dd>35</dd></div></dl>
+    <p>4×5=20. The last addition delivers 35.</p>
+    <nav>
+<a href="#start">Reset</a></nav>
+  </section>
+</body>
+</html>
