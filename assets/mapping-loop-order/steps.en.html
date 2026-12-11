@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapping and evaluating dataflow on AI accelerators</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>Mapping and evaluating dataflow on AI accelerators</h1><nav aria-label="Select state"><a href="#sample">1 · Sample first</a>
+<a href="#weight">2 · Weight first</a></nav>
+<section id="sample" tabindex="-1"><h2>1 · Sample first</h2><div class="route"><div><small>(b,k) order</small><b>00 01 10 11</b></div>
+<div><small>Read X / W</small><b>4 / 8</b></div>
+<div><small>Write Y</small><b>4</b></div>
+<div><small>Accumulators / PE</small><b>1</b></div></div><p>Both samples load the weights separately.</p><a href="#weight">Next step →</a></section>
+<section id="weight" tabindex="-1"><h2>2 · Weight first</h2><div class="route"><div><small>(b,k) order</small><b>00 10 01 11</b></div>
+<div><small>Read X / W</small><b>4 / 4</b></div>
+<div><small>Write Y</small><b>4</b></div>
+<div><small>Accumulators / PE</small><b>2</b></div></div><p>Update both samples before replacing each weight.</p><a href="#sample">Start again</a></section></main></html>
