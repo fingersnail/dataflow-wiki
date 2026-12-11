@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synchronous Dataflow (SDF)</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">Start</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 0"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 0/4</text></svg>
+    <p>The channel is empty. Find an actor that can fire.</p>
+    <nav><a href="#p1">Next step</a></nav>
+  </section>
+  <section class="state" id="p1" aria-labelledby="title-p1" tabindex="-1">
+    <h2 id="title-p1">First P</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 2"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 2/4</text></svg>
+    <p>Only two tokens are available. C needs three.</p>
+    <nav><a href="#p2">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="p2" aria-labelledby="title-p2" tabindex="-1">
+    <h2 id="title-p2">Second P</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 4"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">3</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">4</text><text x="170" y="89">Head on the left · 4/4</text></svg>
+    <p>Tokens 3 and 4 have arrived. C can now consume the first three.</p>
+    <nav><a href="#c1">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="c1" aria-labelledby="title-c1" tabindex="-1">
+    <h2 id="title-c1">First C</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 1"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">4</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 1/4</text></svg>
+    <p>C takes 1, 2 and 3. Token 4 remains at the head.</p>
+    <nav><a href="#p3">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="p3" aria-labelledby="title-p3" tabindex="-1">
+    <h2 id="title-p3">Third P</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 3"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">4</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">5</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">6</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 3/4</text></svg>
+    <p>P appends 5 and 6, completing the second group of three.</p>
+    <nav><a href="#c2">Next step</a>
+<a href="#start">Reset</a></nav>
+  </section>
+  <section class="state" id="c2" aria-labelledby="title-c2" tabindex="-1">
+    <h2 id="title-c2">Second C</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="FIFO occupancy 0"><text x="170" y="20">P writes 2 → FIFO → C reads 3</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">Head on the left · 0/4</text></svg>
+    <p>C takes 4, 5 and 6. The queue has its initial occupancy and the schedule can repeat.</p>
+    <nav>
+<a href="#start">Reset</a></nav>
+  </section>
+</body>
+</html>

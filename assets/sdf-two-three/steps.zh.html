@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同步数据流（SDF）</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
+    <h2 id="title-start">初始</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 0"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 0/4</text></svg>
+    <p>通道为空，先选择一个能够触发的节点。</p>
+    <nav><a href="#p1">下一步</a></nav>
+  </section>
+  <section class="state" id="p1" aria-labelledby="title-p1" tabindex="-1">
+    <h2 id="title-p1">P 第一次</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 2"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 2/4</text></svg>
+    <p>队首有 2 枚，C 需要 3 枚。</p>
+    <nav><a href="#p2">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="p2" aria-labelledby="title-p2" tabindex="-1">
+    <h2 id="title-p2">P 第二次</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 4"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">1</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">2</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">3</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">4</text><text x="170" y="89">左侧为队首 · 4/4</text></svg>
+    <p>第 3、4 枚已入队。C 现在可以消费队首三枚。</p>
+    <nav><a href="#c1">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="c1" aria-labelledby="title-c1" tabindex="-1">
+    <h2 id="title-c1">C 第一次</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 1"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">4</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 1/4</text></svg>
+    <p>C 取走 1、2、3。4 留在队首。</p>
+    <nav><a href="#p3">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="p3" aria-labelledby="title-p3" tabindex="-1">
+    <h2 id="title-p3">P 第三次</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 3"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">4</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">5</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">6</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 3/4</text></svg>
+    <p>P 补入 5、6，正好凑足第二组三枚。</p>
+    <nav><a href="#c2">下一步</a>
+<a href="#start">复位</a></nav>
+  </section>
+  <section class="state" id="c2" aria-labelledby="title-c2" tabindex="-1">
+    <h2 id="title-c2">C 第二次</h2>
+<svg viewBox="0 0 340 96" role="img" aria-label="先入先出队列占用 0"><text x="170" y="20">P 写入 2 枚 → FIFO → C 读出 3 枚</text><rect x="36" y="31" width="61" height="36" rx="4"/><text x="66" y="55">—</text><rect x="104" y="31" width="61" height="36" rx="4"/><text x="134" y="55">—</text><rect x="172" y="31" width="61" height="36" rx="4"/><text x="202" y="55">—</text><rect x="240" y="31" width="61" height="36" rx="4"/><text x="270" y="55">—</text><text x="170" y="89">左侧为队首 · 0/4</text></svg>
+    <p>C 取走 4、5、6。队列回到初始占用，可重复此调度。</p>
+    <nav>
+<a href="#start">复位</a></nav>
+  </section>
+</body>
+</html>
