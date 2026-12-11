@@ -2,15 +2,56 @@
 const form = document.querySelector("form");
 const zh = document.documentElement.lang === "zh";
 const t = (cn, en) => zh ? cn : en;
-function simulate({groups,order,limit}){
- const fast=new Map(),slow=new Map(),out=[],rows=[];let writes=0;
- const record=e=>rows.push([e,[...fast.keys()].join(', ')||'—',[...slow.keys()].join(', ')||'—',writes,out.join(', ')||'—']);
- record(t('空存储','Empty store'));const tokens=[];
- for(let i=0;i<groups;i++)tokens.push([i,0],[i,1]);if(order)tokens.sort((a,b)=>a[1]-b[1]);
- for(const [i,r] of tokens){const key=String.fromCharCode(65+i),v=r?5+i:4+i;
- if(!r){if(fast.size<limit)fast.set(key,v);else{slow.set(key,v);writes++;}}
- else{const pool=fast.has(key)?fast:slow;out.push(pool.get(key)*v);pool.delete(key);}record(key+(r?'.R':'.L')+'='+v);}
- return rows;
+function simulate({groups, order, limit}) {
+  const fast = new Map();
+  const overflow = new Map();
+  const products = [];
+  const rows = [];
+  let writes = 0;
+
+  function snapshot(event, action) {
+    function contents(store) {
+      return [...store.values()].map(token => token.label).join(", ") || "—";
+    }
+    rows.push([event, contents(fast), contents(overflow), writes, products.join(", ") || "—", action]);
+  }
+
+  const tokens = [];
+  for (let i = 0; i < groups; i++) {
+    const key = String.fromCharCode(65 + i);
+    for (const [side, value] of [["L", 4+i], ["R", 5+i]]) {
+      tokens.push({key, side, value, label: key + "." + side + "=" + value});
+    }
+  }
+  if (order !== 0) {
+    const firstSide = order === 1 ? "L" : "R";
+    tokens.sort((a, b) => Number(a.side !== firstSide) - Number(b.side !== firstSide));
+  }
+  snapshot(t("空存储", "Empty store"), "—");
+  for (const token of tokens) {
+    const {key} = token;
+    const waitingPool = fast.has(key) ? fast : overflow.has(key) ? overflow : null;
+    let action;
+    if (waitingPool) {
+      const partner = waitingPool.get(key);
+      const left = token.side === "L" ? token : partner;
+      const right = token.side === "R" ? token : partner;
+      const product = left.value * right.value;
+      products.push(product);
+      waitingPool.delete(key);
+      const location = waitingPool === fast ? t("快速区命中", "Fast hit") : t("溢出区命中", "Overflow hit");
+      action = location + " · " + left.value + " × " + right.value + " = " + product;
+    } else if (fast.size < limit) {
+      fast.set(key, token);
+      action = t("未匹配，写入快速区", "No match. Store in fast memory.");
+    } else {
+      overflow.set(key, token);
+      writes++;
+      action = t("未匹配，快速区已满，写入溢出区", "No match. Fast memory is full. Write to overflow.");
+    }
+    snapshot(token.label, action);
+  }
+  return rows;
 }
 const inputs = [...form.querySelectorAll("[name]")];
 const reference = Object.fromEntries(inputs.map(field => [field.name, Number(field.dataset.reference)]));

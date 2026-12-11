@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:16:20.239Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T12:21:53.990Z"
+  updated_at: "2026-12-11T12:35:39.125Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -16,6 +16,8 @@ links:
   source:
     - https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf
     - https://doi.org/10.1145/2465.2468
+    - https://doi.org/10.1016/0010-4655(85)90135-3
+    - https://www.chilton-computing.org.uk/acd/pdfs/dcs_82-83.pdf
   related: ["information_8ea078700523","information_685084a79cbf"]
   derived_from: []
   supersedes: []
@@ -24,6 +26,8 @@ links:
 # The Manchester Dataflow Machine
 
 The University of Manchester prototype executes program graphs on a pipelined ring. The destination node and dynamic tag of an early multiply operand identify the partner it needs. Once the operands match, the ring retrieves the node instruction and sends it to a processing unit. Interleaving the inputs of just two multiplications changes the peak number of waiting tokens. [Gurd, Kirkham and Watson, prototype paper](https://doi.org/10.1145/2465.2468)
+
+The prototype was working by October 1981. Its designers wanted to find out how much useful computation a stream of tagged operands could sustain. Adding a second arithmetic processor poses a concrete test. It can accept a second multiply while the first is running, provided the matching unit has assembled another pair and the node store can supply its instruction. [J. R. Gurd, account of the operational Manchester machine](https://doi.org/10.1016/0010-4655(85)90135-3)
 
 ## Follow one product around the ring
 
@@ -71,7 +75,9 @@ Serial arrivals give **1 → 0 → 1 → 0** occupied entries. Interleaved arriv
 
 ### Three kinds of work on one circuit
 
-The switch routes tokens to the queue. The queue lets the matcher draw from a backlog when production and service rates briefly differ. The matcher uses tag, destination and matching function to assemble an operand pair for the node store. The node store supplies instruction and destination information to form an executable packet. The processing unit emits tokens again. Enlarging the operation array only relieves execution pressure. A backlog of early operands also demands matching-store capacity and bandwidth. [Gurd and Kirkham, prototype processor, Fig. 2-5](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
+Three stores answer different questions. The token queue holds arrivals that the matcher has yet to examine. The matching store holds operands it has examined and for which it still lacks partners. The node store holds the program graph, including the multiply instruction and its successor descriptions. A thousand unmatched left operands can fill the first two stores without changing the program graph or issuing a single multiply. Adding arithmetic units helps only when the ring can deliver enough ready operand pairs and instructions. [Kirkham, ring organization and matching store](https://www.chilton-computing.org.uk/acd/pdfs/dc_1984.pdf#page=40)
+
+In a 1983 progress report, Gurd and Watson describe preliminary tests on a single ring. They saw nearly linear improvement as the number of processing elements rose to ten. This measured result suggests that the shared ring could feed several processors for their test workloads. The same ring would keep additional processors waiting on a graph with only one ready operation at a time. [Gurd and Watson, 1982–83 project report, Manchester](https://www.chilton-computing.org.uk/acd/pdfs/dcs_82-83.pdf#page=87)
 
 ### Does equal occupancy imply equal lookup cost?
 
@@ -80,3 +86,5 @@ Hardware hashing narrows a search to candidates before checking identity. The di
 ![Limit matching capacity and trace waiting operands](@asset/manchester-token-ring/experiment.en.html?instance=manchester-token-ring-lab)
 
 Without scripts: With four left inputs first and two fast entries, A and B are fast and C and D each spill once. Right arrivals produce 20, 30, 42 and 56. Pairwise delivery uses the same eight tokens without spilling.
+
+Switch to **Batch right inputs** and advance to the first left arrival. A.R=5 was waiting under A’s tag. A.L=4 now retrieves it and issues the same product, 20. The last row identifies the lookup or write performed at each arrival. In this capacity model either batch order produces two overflow writes with four executions and two fast entries. The count says how often the model exceeded the capacity of the fast store. Measuring a hardware slowdown would also require the cost of handling a spill and the rate at which the ring could accept new work.

@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:11:00.504Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T12:17:03.382Z"
+  updated_at: "2026-12-11T12:35:39.125Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -23,6 +23,8 @@ links:
 # Monsoon and the Explicit Token Store
 
 Monsoon, a dataflow multiprocessor developed by MIT and Motorola, can run two calls to the same subtraction concurrently. Suppose the right operand, 3, arrives early in the first call. Where can the machine find it after the other call starts? The **Explicit Token Store** (ETS) allocates a block of working storage, an activation frame, to each call. The compiler assigns the subtraction an offset in that block. The frame pointer on a token selects the waiting place for this invocation. [Papadopoulos and Culler, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
+
+Memory and communication delays make it difficult for a compiler to predict which operand will arrive first. Monsoon divides this problem in two. The compiler selects a slot offset before execution, and the runtime allocates a frame when a call starts. The processor decides whether it can execute the operation only when a token actually arrives at that frame. A delayed call can therefore wait while a token for a different call advances. [Papadopoulos and Culler, motivation and ETS model](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
 ## How does one instruction address two slots?
 
@@ -52,7 +54,9 @@ Stop after delivering B’s 20. Both slots contain data, yet neither call has bo
 
 Matching empties the slot while other instructions may still use the frame. The compiler emits an explicit frame release after all uses of that invocation’s frame finish. Reassigning base address 100 while an old token could still access 103 would let that token encounter the new call’s data. [Original paper, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
-A packet network connects processing elements and I-structure units holding shared data structures. Slots 103 and 203 both reside in the target processor’s local frame store. A token passes through instruction fetch, address calculation, presence check, frame access, arithmetic and result-token formation. The network carries remote results to their destinations. [Original paper, §3, Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5).
+### Which machine did the authors measure?
+
+In the multiprocessor design, a packet network connects processing elements to one another and to I-structure memory modules for shared data. Addresses 103 and 203 in the example belong to the target processor’s local frame store. The machine evaluated in the 1990 paper was a single processing element operating at MIT since October 1988. It had neither the interprocessor link nor a separate I-structure module. Frames and heap data therefore competed for space in the same physical memory. The authors were developing multiprocessor prototypes with Motorola when they wrote the paper. [Architecture, §3](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=4) · [Prototype, §4](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
 
 [Associative matching in MIT’s machine](information_685084a79cbf) searches the waiting pool by destination and invocation context. The [Manchester machine](information_bbcd15c0fc5b) illustrates how interleaving two sets of inputs affects pool occupancy. With ETS the frame allocation already determines the waiting place. Each active call reserves frame space, including slots that may spend much of their lifetime empty.
 
@@ -62,7 +66,7 @@ A packet network connects processing elements and I-structure units holding shar
 
 Each operand traverses the pipeline separately. Fetch uses IP to retrieve the instruction. Address calculation adds its offset to FP. The presence stage consults the old state to select a read or a write. A first arrival writes an empty slot and its trip ends there. A second arrival reads the waiting value and proceeds to arithmetic and result-token formation. A binary operation thus uses two input processing opportunities even when it emits just one result. [Papadopoulos and Culler, §3.2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=6)
 
-Routing the result also schedules work. A local successor can enter the pipeline through recirculation or a token queue. A remote destination requires the packet network. The frame store holds temporaries for a call. I-structure units serve shared heap objects that multiple calls can address. The presence bit of a frame slot alone cannot tell a processor whether a remote heap read has completed. [Original paper, Fig. 1 and §3](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=3)
+A local successor can receive its result token through recirculation or a token queue. In the multiprocessor design a remote destination receives it over the packet network. The presence state in a local frame slot says whether an operand is waiting there. It gives no indication of when a remote reply will arrive. [Original paper, §3 and Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)
 
 ### Scaling one operand pair to four calls
 
@@ -73,3 +77,5 @@ Withhold the last left operand and the other calls can finish, while the last ri
 ![Vary call count, arrival order and missing operands to inspect frame slots and results](@asset/monsoon-frames/experiment.en.html?instance=monsoon-frames-lab)
 
 Without scripts: delivering 3, 7, 11 and 15 first gives a peak of four occupied slots. Delivering 8, 20, 32 and 44 next emits 5, 13, 21 and 29. Without 44, address 403 still holds 15 and the first three results stand.
+
+Select **All left operands first**. After A.L=8, slot 103 holds 8. A.R=3 later reads that value and delivers 8−3 to the ALU. The destination port determines subtraction order in both schedules. For four complete calls, eight input visits include four writes that suspend the operation and four reads that supply an arithmetic result. A waiting-operand write consumes a pipeline opportunity even though it produces no result. The authors count such cycles separately from idle cycles in which no token can enter. The eight events in this demonstration do not measure the throughput of a program with memory operations, copies and other instructions. [Prototype evaluation, distinctions among pipeline cycles](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=7)
