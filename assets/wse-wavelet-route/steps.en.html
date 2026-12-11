@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wavelets and tasks on the Cerebras WSE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>Wavelets and tasks on the Cerebras WSE</h1><nav aria-label="Select state"><a href="#bind">1 · Bind</a>
+<a href="#send">2 · Send</a>
+<a href="#receive">3 · Arrive</a>
+<a href="#dispatch">4 · Activate</a>
+<a href="#store">5 · Store</a></nav>
+<section id="bind" tabindex="-1"><h2>1 · Bind</h2><div class="route"><div><small>Left PE</small><b>RAMP → EAST</b></div>
+<div><small>Right PE</small><b>WEST → RAMP</b></div>
+<div><small>Right variable</small><b>0</b></div></div><p>Routes and binding are installed before injection.</p><a href="#send">Next step →</a></section>
+<section id="send" tabindex="-1"><h2>2 · Send</h2><div class="route"><div><small>Left PE</small><b>42 → EAST</b></div>
+<div><small>Right PE</small><b>WEST</b></div>
+<div><small>Right variable</small><b>0</b></div></div><p>The left engine injects a wavelet into its router.</p><a href="#receive">Next step →</a></section>
+<section id="receive" tabindex="-1"><h2>3 · Arrive</h2><div class="route"><div><small>Left PE</small><b>→</b></div>
+<div><small>Right PE</small><b>WEST → RAMP · 42</b></div>
+<div><small>Right variable</small><b>0</b></div></div><p>Color 0 selects local delivery at the right router.</p><a href="#dispatch">Next step →</a></section>
+<section id="dispatch" tabindex="-1"><h2>4 · Activate</h2><div class="route"><div><small>Left PE</small><b>—</b></div>
+<div><small>Right PE</small><b>main_task(42)</b></div>
+<div><small>Right variable</small><b>0</b></div></div><p>The local delivery makes the bound handler eligible. The store has yet to execute.</p><a href="#store">Next step →</a></section>
+<section id="store" tabindex="-1"><h2>5 · Store</h2><div class="route"><div><small>Left PE</small><b>—</b></div>
+<div><small>Right PE</small><b>global ← 42</b></div>
+<div><small>Right variable</small><b>42</b></div></div><p>The handler executes its local store.</p><a href="#bind">Start again</a></section></main></html>
