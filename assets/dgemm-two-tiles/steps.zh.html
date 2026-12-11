@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分块 DGEMM 的数据搬运</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>分块 DGEMM 的数据搬运</h1><nav aria-label="选择状态"><a href="#load">1 · 装入首片</a>
+<a href="#overlap">2 · 算首片、读次片</a>
+<a href="#swap">3 · 切槽</a>
+<a href="#store">4 · 写出两块</a></nav>
+<section id="load" tabindex="-1"><h2>1 · 装入首片</h2><div class="route"><div><small>槽 0</small><b>A₀ B₀L B₀R</b></div>
+<div><small>槽 1</small><b>—</b></div>
+<div><small>累计读 / 写字节</small><b>96 / 0</b></div></div><p>两块共用 A[:,0:2]。</p><a href="#overlap">下一步 →</a></section>
+<section id="overlap" tabindex="-1"><h2>2 · 算首片、读次片</h2><div class="route"><div><small>槽 0</small><b>MAC L,R</b></div>
+<div><small>槽 1</small><b>A₁ B₁L B₁R</b></div>
+<div><small>累计读 / 写字节</small><b>192 / 0</b></div></div><p>左块和右块都从槽 0 取 A。槽 1 收取下一片，数字取两项操作完成时。</p><a href="#swap">下一步 →</a></section>
+<section id="swap" tabindex="-1"><h2>3 · 切槽</h2><div class="route"><div><small>槽 0</small><b>—</b></div>
+<div><small>槽 1</small><b>MAC L,R</b></div>
+<div><small>累计读 / 写字节</small><b>192 / 0</b></div></div><p>新片已齐，累加器保留前一轮的和。</p><a href="#store">下一步 →</a></section>
+<section id="store" tabindex="-1"><h2>4 · 写出两块</h2><div class="route"><div><small>槽 0</small><b>—</b></div>
+<div><small>槽 1</small><b>—</b></div>
+<div><small>累计读 / 写字节</small><b>192 / 64</b></div></div><p>八个 double 各写一次。</p><a href="#load">回到起点</a></section></main></html>
