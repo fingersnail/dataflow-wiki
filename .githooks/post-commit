@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Git invokes this hook in the committing worktree, including for path-only commits.
+set -eu
+dev=$(git config --local --get dataflow.devWorktree) || exit 0
+[[ $(git rev-parse --show-toplevel) == "$dev" ]] || exit 0
+target=$(git rev-parse HEAD)
+# Do not pass the committing worktree's index or Git directory to Release.
+for variable in $(git rev-parse --local-env-vars); do unset "$variable"; done
+if ! "$dev/scripts/publish-main" "$target"; then
+  echo "Commit $target is saved. Publication is pending; retry with scripts/publish-main." >&2
+  exit 1
+fi

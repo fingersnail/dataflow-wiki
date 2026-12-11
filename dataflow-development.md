@@ -6,7 +6,7 @@
 
 ## 修改代码与内容
 
-仓库只保留 Dev（`dev` 分支）和 Release（`main` 分支）两个工作树。团队在 Dev 中协作。动手前查看当前分支和已有改动，提交时按路径选择本次需要一起生效的文件，保留其他人的工作。
+本地有两个工作树，Git 分支只有 `main`。共享 Dev 使用分离的 HEAD，供开发者和撰写员编辑及提交。Release 检出 `main`，直接为网站提供源码。GitHub 的 `origin/main` 和 Release 指向同一提交。动手前查看已有改动，每次仅提交本次工作所需的文件。
 
 按工程目录规范放置代码。页面负责组织读者看到的内容，Wiki 页面引擎解析 Markdown 和资源引用，通用流图画板负责绘图与编辑，同一教学示例的图定义、数据和静态说明一同维护。优先复用已有组件和 Portal 已约定的协议。PostgreSQL 保存资源索引，词条正文和素材随仓库管理，公开页面直接反映 Release 中的当前源码。具体功能边界以 SPEC.md 索引到的专题设计为准。
 
@@ -30,4 +30,15 @@
 
 从实际使用入口检查本次改变的行为。例如，调整图表引用时，在 Dev 中打开包含该引用的词条，实际打开并操作图表，同时核对静态说明和缺失引用的报错。修改词条内容时按《Wiki 条目编写规范》送交独立评审。根据改动影响选择测试范围，保留需要复核的结果。
 
-在 Dev 将验证过的改动按路径提交，记下提交号，再从 Release 执行 `git merge --ff-only <提交号>`。遇到冲突或分叉，先查清相应文件和提交的归属。远端与托管服务配置后，从 Release 推送并核对公开页面。交付时分别说明本地 Release、远端和公开站点实际完成到哪一步。
+每个 Dev 提交都是一次发布。需要验证或评审的内容，在工作目录中完成相应检查后再提交。运行普通的 `git commit`，包括按路径提交，即会执行 [.githooks/post-commit](.githooks/post-commit)。钩子调用 [scripts/publish-main](scripts/publish-main)，在锁内把 Release 快进并推送 `main`。多人同时提交时依次发布。其他人的未提交改动留在 Dev。
+
+发布脚本使用普通的快进和推送。遇到网络中断或分叉，查看推送报错。Git 已经保存了提交；可以直接运行 `scripts/publish-main` 补发。当前主机的用户定时器每分钟检查待发布提交并重试。运行 `git -C ../dataflow-wiki-release rev-parse HEAD` 和 `git ls-remote origin refs/heads/main` 可以核对线上版本。
+
+在新发布机上配置这两个工作树后，从分离 HEAD 的 Dev 目录运行以下命令。路径保存在该克隆的本地 Git 配置中。
+
+```sh
+git config --local dataflow.devWorktree "$(git rev-parse --show-toplevel)"
+git config --local dataflow.releaseWorktree "$(git -C ../dataflow-wiki-release rev-parse --show-toplevel)"
+git config --local core.hooksPath "$(git rev-parse --show-toplevel)/.githooks"
+git config --local remote.origin.push refs/heads/main:refs/heads/main
+```

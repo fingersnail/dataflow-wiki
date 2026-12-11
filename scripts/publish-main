@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Fast-forward the live worktree and push its main, serializing concurrent authors.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dev=$(git config --local --get dataflow.devWorktree)
+release=$(git config --local --get dataflow.releaseWorktree)
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+exec 9>"$common/dataflow-publish.lock"
+flock 9
+
+fail() { echo "publish-main: $*" >&2; exit 1; }
+[[ $(git -C "$release" rev-parse --path-format=absolute --git-common-dir) == "$common" ]] || fail "Release belongs to another repository"
+[[ $(git -C "$release" symbolic-ref -q HEAD) == refs/heads/main ]] || fail "Release must be on main"
+if git -C "$dev" symbolic-ref -q HEAD >/dev/null; then fail "Dev must have a detached HEAD"; fi
+
+head=$(git -C "$dev" rev-parse HEAD)
+target=${1:-$head}
+git merge-base --is-ancestor "$target" "$head" || fail "Dev no longer contains $target"
+current=$(git -C "$release" rev-parse HEAD)
+if ! git merge-base --is-ancestor "$target" "$current"; then
+  git merge-base --is-ancestor "$current" "$target" || fail "Dev and Release have diverged"
+  git -C "$release" diff --quiet && git -C "$release" diff --cached --quiet || fail "Release has uncommitted tracked changes"
+  git -C "$release" merge --ff-only --no-stat "$target"
+fi
+# A concurrent hook may already have published this commit or its descendant.
+published=$(git rev-parse --verify --quiet refs/remotes/origin/main || true)
+if [[ $(git -C "$release" rev-parse HEAD) != "$published" ]]; then
+  GIT_TERMINAL_PROMPT=0 git -C "$release" push origin refs/heads/main:refs/heads/main
+fi

@@ -43,4 +43,4 @@ uv run pytest -q -rs
 | [server/](server/) 和 [db/](db/) | 资源与评论 API、PostgreSQL 表结构和公开资源目录 |
 | [deploy/](deploy/)、[scripts/](scripts/) 和 [tests/](tests/) | 部署模板、初始化与检查脚本、自动化测试 |
 
-`main` 对应 Release，`dev` 用于开发和词条撰写。[SPEC.md](SPEC.md) 索引项目在 Portal 中维护的设计决定。Agent 停泊处与 AI 对话保留了后续接入的位置。
+仓库只有 `main` 分支。本地 Dev 工作树使用分离的 HEAD；在 Dev 每做一次提交，发布钩子就将 Release 的 `main` 快进到该提交并推送到 GitHub。[SPEC.md](SPEC.md) 索引项目在 Portal 中维护的设计决定。Agent 停泊处与 AI 对话保留了后续接入的位置。
