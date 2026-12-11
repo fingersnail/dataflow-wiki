@@ -3,7 +3,7 @@
 <p>The High-throughput Computer Research Center of the Institute of Computing Technology lists three DPU chips. DPU-m targets media processing, DPU-s signal processing, and DPU-g graph processing. These workloads expose different opportunities to run several operations at once. <a href="https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html">Research center overview</a></p>
 <h2>Which operation is waiting?</h2>
 <p>Imagine a signal-processing task computing <code>3 × 4 + 2</code>. Giving the task its multiplication and addition operations determines what to compute. Until the input samples arrive, the task has no product to pass to the adder. With both factors ready it produces 12, and the adder can produce 14. This dependency holds whether the two operations share a processing element or occupy separate ones. The diagram illustrates a task on a hypothetical processing element.</p>
-<p><iframe title="Compare a task waiting for its inputs with one ready to run." src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock"></iframe></p>
+<p><iframe src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock" title="Compare a task waiting for its inputs with one ready to run."></iframe></p>
 <table>
 <thead>
 <tr>
@@ -36,4 +36,12 @@
 </tbody>
 </table>
 <p>The <a href="../../?lang=en&amp;page=wiki&amp;id=information_30f0016dda22">SPU article</a> follows the same calculation across two processing elements in a teaching example. Splitting the operators adds a transfer of the intermediate product.</p>
+<h2>The DPU family and one documented implementation</h2>
+<h3>From a host command to ready selection inside a PE</h3>
+<p>ICT’s research center lists DPU-m, DPU-s and DPU-g by application. A family listing establishes research scope; it does not establish identical buffer capacities or instruction sets across generations. Wu and colleagues document one coarse-grained dataflow accelerator. A microcontroller accepts the host start command and initializes a PE array connected by a two-dimensional mesh. Inside a PE, instruction and operand buffers are separate. A controller consults codelet state to select an eligible block and feeds its instructions to a pipelined execution unit. The Copy instruction in Figure 3 explicitly communicates across PEs. These details apply to the instance described by the authors. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.2021.20200112.pdf#page=4">Wu et al., §2.1 and Figs. 1–3</a></p>
+<h3>A zero value does not automatically eliminate work</h3>
+<p>The fine-grained scientific SPU example examines when a single multiply can issue. On this coarse-grained DPU one can ask how many useful instructions occupy a codelet. A zero convolution weight can still consume a multiply-add issue unless the mapping exploits known sparsity to remove it. Eliminating equally many operations may leave the remaining work concentrated on one PE.</p>
+<p>The experiment partitions a four-term integer dot product across two PEs and combines their partial sums. Compare coefficient layouts and partitions on the same inputs. Zero coefficients are assumed known during mapping. The count covers arithmetic; zero detection, indexes and combining partial sums have their own costs. <a href="https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.2021.20200112.pdf#page=4">Same paper, §3, sparse convolution instruction analysis</a></p>
+<p><iframe src="../../assets/ict-dpu-exeblock/experiment.en.html?instance=ict-dpu-exeblock-lab" title="Map a sparse dot product and compare zero weights and PE loads"></iframe></p>
+<p>Without scripts: Inputs 1,2,3,4 and weights 2,3,0,0 give two MACs per PE with a dense contiguous partition. Omitting zeros gives counts 2,0 and sums 8,0. An alternating partition gives counts 1,1 and sums 2,6. All produce 8.</p>
 </main></body></html>
