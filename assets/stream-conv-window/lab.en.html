@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preserve or reset window history at a packet boundary</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>Preserve or reset window history at a packet boundary</h1><p>Packets [1,2] and [4,8,16] can belong to one stream or two requests. Use weights [2,3], complete windows and the selected stride. Compare windows and outputs. Reset also restarts stride alignment at the new request.</p><form><label>Stride<select id="s"><option value="1">1</option><option value="2">2</option></select></label>
+<label>Boundary<select id="policy"><option value="keep">Same stream, retain</option><option value="reset">New request, reset</option></select></label>
+<button type="reset">Reset</button></form><output aria-live="polite"></output><noscript><h2>Preserve or reset window history at a packet boundary</h2><p>Packets [1,2] and [4,8,16] can belong to one stream or two requests. Use weights [2,3], complete windows and the selected stride. Compare windows and outputs. Reset also restarts stride alignment at the new request.</p><table><thead><tr><th scope="col">Stride</th><th scope="col">Boundary</th><th scope="col">Windows</th><th scope="col">Output sequence</th><th scope="col">MACs</th></tr></thead><tbody><tr><td>1</td><td>Same stream, retain</td><td>1·2 / 2·4 / 4·8 / 8·16</td><td>8,16,32,64</td><td>8</td></tr><tr><td>1</td><td>New request, reset</td><td>1·2 / 4·8 / 8·16</td><td>8,32,64</td><td>6</td></tr><tr><td>2</td><td>Same stream, retain</td><td>1·2 / 4·8</td><td>8,32</td><td>4</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const packets=[[1,2],[4,8,16]], stride=Number(value("s"));
+  const streams=value("policy")==="keep"?[packets.flat()]:packets;
+  const windows=[], ys=[];
+  for(const stream of streams) for(let i=0;i+1<stream.length;i+=stride){
+    windows.push(stream[i]+"·"+stream[i+1]);ys.push(2*stream[i]+3*stream[i+1]);
+  }
+  const readings=[windows.join(" / "),ys.join(","),2*ys.length];
+  const names = ["窗口~Windows", "输出序列~Output sequence", "乘加数~MACs"] ;
+  output.textContent = readings.map((v,i) => {
+    const parts = names[i].split("~");
+    const label = zh ? parts[0] : (parts[1] || parts[0]);
+    return label + " = " + v;
+  }).join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
