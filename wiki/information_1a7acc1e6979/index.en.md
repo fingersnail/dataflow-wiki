@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:13:41.531Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:20:25.446Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -58,3 +58,19 @@ T0 and T1 are explicit target fields in the same ordinary ADD. Each identifies a
 3. **Update and acknowledgment.** The responsible RT writes 7 to architectural register R7. The responsible DT stores 7 at M[p]. Both groups of tiles aggregate and return commit acknowledgments. Once the GT has both acknowledgments it can safely release the block's resources. The reading (7,7) shows the state after both writes take effect.
 
 [Commit message sequence, Fig. 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [Completion, commit and acknowledgment protocol, §4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7).
+
+## EDGE addressing and the lifetime of a block
+
+### Which edges need the architectural register file?
+
+EDGE code partitions control flow into instruction blocks. Within a block, a producer encodes consumer instruction slots and input ports. The operand network delivers its result there. The receiving slot holds early inputs and issues when data and predicate requirements are met. Scalar values surviving a boundary pass through explicit register reads and writes. Memory accesses also obey ordering constraints. Keeping a frequently used edge inside the block can avoid an inter-block transfer. Target-field limits, block capacity and branch paths constrain that choice. [Sankaralingam et al., §§2 and 4.2](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)
+
+### Completion, speculation and in-order commit
+
+Multiple blocks can occupy the processor. Register and data tiles report receipt of their expected outputs, and global control also needs the branch destination. A younger block with all outputs ready still waits for its turn to commit. Otherwise register writes or stores on a wrong path could become visible. Commit commands and acknowledgments require additional communication. Holding speculative results consumes buffers and block slots even when the longest data-dependence chain is short. [Original paper, Fig. 5(b) and §4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)
+
+The experiment represents the register tiles by R7 and collapses their completion reports into one event. A and B each write R7. A bad prediction squashes B. That run ends with A committed and does not simulate refetch on the correct path.
+
+![Complete two blocks in different orders and inspect the commit frontier](@asset/trips-block-commit/experiment.en.html?instance=trips-block-commit-lab)
+
+Without scripts: If B computes 9 first, R7 stays 0. A computes and commits 4 first. A correct prediction permits B to commit 9 next. A wrong prediction squashes B and leaves R7 at 4.
