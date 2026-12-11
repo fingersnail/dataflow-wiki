@@ -9,7 +9,7 @@ import {dock} from "./pages/agent-dock/index.js";
 
 const main = document.getElementById("main");
 const page = query.get("page") || "home";
-const name = {wiki:"Wiki",resources:t("资源","Resources"),"agent-dock":t("Agent 停泊处","Agent dock"),canvas:t("流图画板","Graph editor")};
+const name = {explore:t("探索地图","Explore map"),wiki:"Wiki",resources:t("资源","Resources"),"agent-dock":t("Agent 停泊处","Agent dock"),canvas:t("流图画板","Graph editor")};
 document.documentElement.lang = t("zh-CN","en");
 const media = matchMedia("(max-width: 680px)");
 function viewport() { document.documentElement.dataset.portalViewport = media.matches ? "mobile" : "desktop"; }
@@ -19,7 +19,7 @@ document.querySelector("nav").setAttribute("aria-label",t("主要栏目","Main n
 for (const a of document.querySelectorAll(".portalModuleLink")) {
   const dest = new URL(a.href).searchParams.get("page");
   a.href = pageUrl(dest); a.firstElementChild.textContent = name[dest];
-  if (page === dest || page === "canvas" && dest === "wiki") { a.classList.add("active"); a.setAttribute("aria-current","page"); }
+  if (page === dest || ["canvas","explore"].includes(page) && dest === "wiki") { a.classList.add("active"); a.setAttribute("aria-current","page"); }
 }
 const language = document.getElementById("language");
 language.hidden = false; language.textContent = t("EN","中文"); language.lang = t("en","zh");
@@ -48,16 +48,19 @@ async function render() {
     const graph = example ? await (await read("./assets/arithmetic-flow/graph.json")).json() : emptyGraph();
     flowCanvas(main,graph,true); return;
   }
-  if (!["resources","wiki"].includes(page)) { main.append(issue(t("未找到页面","Page not found"))); return; }
+  if (!["resources","wiki","explore"].includes(page)) { main.append(issue(t("未找到页面","Page not found"))); return; }
   const loading = el("p",t("加载中…","Loading…")); main.append(loading);
   try {
     const rows = await resources(); loading.remove();
-    if (query.has("id")) {
+    if (page === "explore") {
+      const {explore} = await import("./pages/explore/index.js");
+      explore(main, rows);
+    } else if (query.has("id")) {
       const record = rows.find(r => r.id === query.get("id"));
       if (!record) { main.append(issue(t("找不到这个公开资源。","Public resource not found."))); return; }
       setTitle(title(record)); await (await wikiPage()).detail(main,record,rows);
     } else directory(main,rows,page === "wiki");
-    if (page === "wiki") mountWikiTree(rows);
+    if (page === "wiki" || page === "explore") await mountWikiTree(rows);
   } catch (err) {
     loading.remove(); main.append(issue(t("页面加载失败","Could not load page"),err),button(t("重试","Retry"),render));
   }

@@ -1,4 +1,4 @@
-import {el, t, lang, link, title, resourceUrl, isWiki, matches, query} from "../site.js";
+import {el, t, lang, pageUrl, link, title, resourceUrl, isWiki, matches, query} from "../site.js";
 
 export function searchField(input, label) {
   const box = el("label", null, "portalSearchField");
@@ -11,7 +11,7 @@ export function searchField(input, label) {
 export const topicKey = record => record.section || "";
 export const topicTitle = record => (lang === "en" ? record.section_en || record.section : record.section) || t("其他主题", "Other topics");
 
-export function mountWikiTree(rows) {
+export async function mountWikiTree(rows) {
   if (document.querySelector("#wiki-tree")) return;
   const entries = rows.filter(isWiki);
   const name = t("Wiki 目录", "Wiki contents");
@@ -23,7 +23,15 @@ export function mountWikiTree(rows) {
   trigger.setAttribute("aria-controls", "wiki-tree");
   trigger.setAttribute("aria-expanded", "false");
   trigger.append(window.PortalUIPrimitives.createIcon("book"));
-  rail.append(trigger);
+  const mapName = t("探索地图", "Explore map");
+  const mapHref = query.has("id") ? (await import("../pages/explore/index.js")).articleMapUrl(query.get("id")) : pageUrl("explore");
+  const map = link("", mapHref);
+  map.className = "portalActivityRailView wikiMapLink";
+  map.title = mapName;
+  map.setAttribute("aria-label", mapName);
+  if (query.get("page") === "explore") map.setAttribute("aria-current", "page");
+  map.append(window.PortalUIPrimitives.createIcon("branch"), el("span", t("地图", "Map")));
+  rail.append(trigger, map);
 
   const panel = el("nav", null, "wikiTree");
   panel.id = "wiki-tree";

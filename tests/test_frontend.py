@@ -11,7 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_public_reader_in_chromium():
+@pytest.mark.parametrize("script", ["public_reader.cjs", "explore_map.cjs"])
+def test_public_reader_in_chromium(script):
     if not shutil.which("node") or subprocess.run(
         ["node", "-e", "require.resolve('playwright')"], capture_output=True,
         cwd=ROOT / "tests",
@@ -23,7 +24,7 @@ def test_public_reader_in_chromium():
         thread.start()
         try:
             subprocess.run(
-                ["node", "tests/public_reader.cjs", f"http://127.0.0.1:{server.server_port}/"],
+                ["node", f"tests/{script}", f"http://127.0.0.1:{server.server_port}/"],
                 cwd=ROOT, check=True, timeout=120,
             )
         finally:

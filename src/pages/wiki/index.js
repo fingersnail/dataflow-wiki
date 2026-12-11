@@ -2,6 +2,7 @@ import {el, t, title, summary, typeName, isWiki, link, pageUrl, resources, resou
 import {articleSource,renderArticle} from "../../wiki-engine/index.js";
 import {revealArticleFragment} from "../../wiki-engine/sections.js";
 import {relations} from "../resources/index.js";
+import {continueReading} from "../explore/index.js";
 import {discussion} from "./comments.js";
 
 export async function previewDocument(id) {
@@ -28,6 +29,7 @@ export async function detail(main, record, rows) {
       revision = source.revision;
       await renderArticle(body,source);
     } catch (err) { body.append(issue(t("正文加载失败","Could not load article"),err),link(t("查看 Markdown","View Markdown"),markdownUrl(record.id))); }
+    continueReading(main,record,rows);
     relations(main,record,rows);
     discussion(main,record,body,revision);
     if (location.hash) revealArticleFragment(body);
