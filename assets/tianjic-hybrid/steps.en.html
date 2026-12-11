@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tianjic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+
+</style><main><h1>Tianjic</h1><nav aria-label="Select state"><a href="#vision">1 · Vision</a>
+<a href="#speech">2 · Speech</a>
+<a href="#decision">3 · Decision</a>
+<a href="#motor">4 · Balance</a></nav>
+<section id="vision" tabindex="-1"><h2>1 · Vision</h2><div class="route"><div><small>Input</small><b>70×70</b></div>
+<div><small>Computation</small><b>ANN · CNN</b></div>
+<div><small>Output</small><b>Confidence, coordinates</b></div></div><p>Coordinates locate the crop for the tracking path.</p><a href="#speech">Next step →</a></section>
+<section id="speech" tabindex="-1"><h2>2 · Speech</h2><div class="route"><div><small>Input</small><b>510 features</b></div>
+<div><small>Computation</small><b>SNN</b></div>
+<div><small>Output</small><b>Command class</b></div></div><p>The spiking network classifies converted features.</p><a href="#decision">Next step →</a></section>
+<section id="decision" tabindex="-1"><h2>3 · Decision</h2><div class="route"><div><small>Input</small><b>CNN + SNN + FCore</b></div>
+<div><small>Computation</small><b>NSM</b></div>
+<div><small>Output</small><b>Enable, action</b></div></div><p>The state machine controls which modules run.</p><a href="#motor">Next step →</a></section>
+<section id="motor" tabindex="-1"><h2>4 · Balance</h2><div class="route"><div><small>Input</small><b>Angles, speed, …</b></div>
+<div><small>Computation</small><b>ANN · MLP</b></div>
+<div><small>Output</small><b>φ₃</b></div></div><p>The motor controller consumes the MLP’s target angle.</p><a href="#vision">Start again</a></section></main></html>
