@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "Wiki 阅读" if lang == "zh" else "Wiki reader" }} · Dataflow Wiki</title>
+  <link rel="stylesheet" href="../src/site.css">
+</head>
+<body>
+  <main class="reader">
+    <nav aria-label="Wiki">
+      <a href="?lang={{ lang }}">{{ "词条目录" if lang == "zh" else "Article index" }}</a> ·
+      {% if lang == "zh" %}<a lang="en" hreflang="en" href="{{ other_url|default('?lang=en') }}">English</a>
+      {% else %}<a lang="zh" hreflang="zh" href="{{ other_url|default('?lang=zh') }}">中文</a>{% endif %}
+    </nav>
+    {% if entries is defined %}
+      <h1>{{ "中文 Wiki 词条" if lang == "zh" else "English Wiki articles" }}</h1>
+      <ul>{% for title, href in entries %}
+        <li><a href="{{ href }}">{{ title }}</a></li>
+      {% endfor %}</ul>
+    {% else %}
+      <article class="prose">{{ body|safe }}</article>
+      <p><a href="{{ source }}">{{ "Markdown 原文" if lang == "zh" else "Markdown source" }}</a></p>
+    {% endif %}
+  </main>
+</body>
+</html>

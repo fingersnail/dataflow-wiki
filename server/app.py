@@ -10,8 +10,10 @@ from psycopg.rows import dict_row
 from werkzeug.exceptions import HTTPException
 
 from .catalog import refresh
+from .wiki_reader import reader
 
 app = Flask(__name__, static_folder=None)
+app.register_blueprint(reader)
 app.config["MAX_CONTENT_LENGTH"] = 16384
 
 

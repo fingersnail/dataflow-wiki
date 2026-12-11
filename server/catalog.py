@@ -14,12 +14,17 @@ _lock = threading.Lock()
 _signature = None
 
 
-def read_entry(path):
+def read_source(path):
     text = path.read_text(encoding="utf-8")
     header, body = text.removeprefix("---\n").split("\n---\n", 1)
     meta = yaml.safe_load(header)
     if meta["kb_id"] != path.parent.name or meta["type"] != path.parent.name.split("_")[0]:
         raise ValueError(f"Resource ID mismatch in {path}")
+    return meta, body
+
+
+def read_entry(path):
+    meta, body = read_source(path)
     tokens = _markdown.parse(body)
     title = next(tokens[i + 1].content for i, token in enumerate(tokens)
                  if token.type == "heading_open" and token.tag == "h1")
