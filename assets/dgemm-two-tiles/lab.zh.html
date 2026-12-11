@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调整横向块数与旧 C 的读取</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>调整横向块数与旧 C 的读取</h1><p>每种安排写回同样的 C。比较两轮的全局读写与联合方案的双槽峰值；旧 C 直接读入累加器。</p><form><label>相邻块数<select id="g"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>β<select id="beta"><option value="0">0</option><option value="1">1</option></select></label>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>调整横向块数与旧 C 的读取</h2><p>每种安排写回同样的 C。比较两轮的全局读写与联合方案的双槽峰值；旧 C 直接读入累加器。</p><table><thead><tr><th scope="col">相邻块数</th><th scope="col">β</th><th scope="col">联合读（字节）</th><th scope="col">分开读（字节）</th><th scope="col">写回（字节）</th><th scope="col">双槽及累加器（字节）</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>192</td><td>256</td><td>64</td><td>256</td></tr><tr><td>2</td><td>1</td><td>256</td><td>320</td><td>64</td><td>256</td></tr><tr><td>3</td><td>0</td><td>256</td><td>384</td><td>96</td><td>352</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const g=Number(value("g")), beta=Number(value("beta"));
+  const stores=32*g, panel=32*(1+g), oldC=beta*stores;
+  const readings=[2*panel+oldC,2*64*g+oldC,stores,2*panel+stores];
+  const names = ["联合读（字节）~Joint reads (bytes)", "分开读（字节）~Separate reads (bytes)", "写回（字节）~Stores (bytes)", "双槽及累加器（字节）~Two slots + accumulators (bytes)"] ;
+  output.textContent = readings.map((v,i) => {
+    const parts = names[i].split("~");
+    const label = zh ? parts[0] : (parts[1] || parts[0]);
+    return label + " = " + v;
+  }).join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
