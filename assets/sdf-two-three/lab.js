@@ -15,6 +15,9 @@ function render(){let a=p,b=c;while(b){[a,b]=[b,a%b];}value("vector",c/a+", "+p/
 function update(action) {
     const invalid = [...document.querySelectorAll("input")].find(el => !el.validity.valid || !Number.isSafeInteger(el.valueAsNumber));
     if (invalid && action !== "reset") { invalid.reportValidity(); return; }
+    if (action === "reset") {
+        for (const field of document.querySelectorAll("input")) field.value = field.defaultValue;
+    }
     const result = action === "reset" ? reset() : advance(action);
     render();
     document.getElementById("status").textContent = result || "";

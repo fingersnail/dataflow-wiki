@@ -4,7 +4,7 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:20:02Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
   updated_at: '2026-12-11T12:18:54Z'
@@ -22,40 +22,40 @@ links:
 
 # Kahn Process Networks
 
-A Kahn process network connects sequential processes with directed first-in, first-out channels (FIFOs). Each channel has one writer and one reader. In the classic abstract model a write to an unbounded channel can proceed. A read on a specified empty channel blocks that process at that instruction until a value arrives. Fixed inputs and deterministic processes determine the streams the network can produce. [Gilles Kahn, *The Semantics of a Simple Language for Parallel Programming*](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+A **Kahn process network** (KPN) describes a set of sequential programs working on streams of values. The programs may run at different speeds. For the same input streams, an observer of any output channel should see the same sequence of values. In 1974 Gilles Kahn specified communication rules that give this property and a way to interpret networks with feedback using stream equations. [Kahn, original paper](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf)
 
-## Process order and communication
+## Processes, channels and communication
 
-A process retains a program position and local state. Each channel connects a writer and a reader, and the program names its read channel. Reading an empty channel suspends that process; a later token lets the same instruction complete. For deterministic processes communicating this way, input histories determine output histories. A scheduler can still change the wall-clock order of writes. [Kahn, §1](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
+A process executes its own program in order and retains local state. Each directed first-in, first-out channel (FIFO) has one writer and one reader. Writing appends a value. An abstract channel has unbounded capacity, so a writer can continue even when its reader is idle. A read removes the head of the channel named by the program. A read from an empty channel suspends the process at that instruction, preserving its local variables, its program position and the contents of the other channels. [Kahn, communication primitives](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=1)
 
-## Implementation deadlock and channel capacity
+Consider a merger that repeatedly reads X, emits the value, reads Y and emits that value. Supply 1 and 2 on X and 10 and 20 on Y. Even if both values on Y arrive first, the merger waits for X and emits 1, 10, 2, 20. A program can also read a Boolean and use it to choose whether its next read will come from X or Y. In both cases its state and the values it has read determine which channel it will wait for. [Lee and Parks, processes and merge](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=4)
 
-Both programs below write twice before reading twice from their partner. One slot per channel leaves each process waiting for room on its second write. Neither can reach its reads. Two slots per channel suffice for this batch. Removing this particular write stall does not establish a fixed memory bound for arbitrary process networks. If Q runs alone up to its first read while X is empty, it waits for P. [Lee and Parks on bounded-memory scheduling](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+Change the merger to inspect both queues and take whichever input arrives first. With the same two input streams it can now emit either 1 or 10 first. A transiently empty queue reveals something about execution timing. Allowing the process to choose an input on this basis changes its semantics. A clock, random source or shared mutable variable can likewise supply an input omitted from the stream specification. [Lee and Parks, nondeterminate merge](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=9)
 
-![Execute the next read or write](@asset/kahn-two-fifos/lab.en.html?instance=kahn-two-fifos-lab)
+## Determinacy in the presence of feedback
 
-At capacity 1, run P, Q, P, Q. X holds [1] and Y holds [10]. Increase capacity to 2, finish the second writes and execute the four reads. P obtains [10,20] and Q obtains [1,2].
+A stream can be finite or infinite. The stream `[1,2]` is a **prefix** of `[1,2,3]` because its first two values are already known. As a process reads more input, it can extend the output it has emitted. Earlier values retain their positions. Kahn's model also requires continuity. Every finite prefix of the output produced on a set of input streams is determined by finite prefixes of those inputs. This lets us reason from empty streams by extending the known prefixes. [Kahn, stream semantics](https://www.cs.columbia.edu/~sedwards/papers/kahn1974semantics.pdf#page=3) · [Lee and Parks, prefix ordering and fixed points](https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf#page=5)
 
-## What can the other process do while one waits?
+Consider a process that first emits 1, then repeatedly reads the feedback channel, adds 1 and emits the result. A distributor copies each output to a feedback channel and an observation channel. The process emits 1 without reading. When 1 comes back it can emit 2, then 3, and so on. The stream equation is `S = [1] followed by map(increment, S)`. Starting with the empty prefix gives `[] → [1] → [1,2] → [1,2,3]`. The values obtained this way form the **least fixed point** in prefix order. Remove the initial write of 1 and both processes start by waiting for input. The observed stream is empty. Determinacy permits that outcome. To obtain every value a network can produce, its scheduler must also give runnable processes a chance to execute.
 
-Let X run from P to Q and Y from Q to P. P executes `write(X,1), write(X,2), read(Y), read(Y)` in order. Q executes `write(Y,10), write(Y,20), read(X), read(X)`. Both channels start empty and a read consumes one token. Run P first. It can finish both writes, then blocks on Y. Q can write to Y without waiting for P to receive anything, which releases P’s wait.
+## What changes with finite queues?
 
-![Start from empty queues and choose unbounded or one-slot channels. Locate the read or write that stalls.](@asset/kahn-two-fifos/steps.en.html?instance=kahn-two-fifos)
+Let X run from P to Q and Y from Q to P. P writes 1 and 2 to X, then reads Y twice. Q writes 10 and 20 to Y, then reads X twice. Both queues start empty. Run P alone first using unbounded queues. It completes both writes, then waits at its first read of Y. Q can still write Y. Starting with Q instead changes which process waits first, but each eventually reads the same values in the same order.
 
-| Event | X (P→Q) | Y (Q→P) | Observation |
-| --- | --- | --- | --- |
-| Start | ∅ | ∅ | — |
-| P writes X twice | 1, 2 | ∅ | — |
-| P reads empty Y | 1, 2 | ∅ | P waits for Y |
-| Q writes Y twice | 1, 2 | 10, 20 | — |
-| Both complete both reads | ∅ | ∅ | P: 10, 20 · Q: 1, 2 |
-| Capacity 1, one write each | 1 | 10 | — |
-| Both second writes stall | 1 | 10 | Both wait for space |
+![Choose unbounded or single-slot queues. Compare the first empty read with the first blocked write.](@asset/kahn-two-fifos/steps.en.html?instance=kahn-two-fifos)
 
-Running Q first changes which process waits first. P still reads 10 then 20 and Q reads 1 then 2. Each process respects its program order. A channel’s sole writer determines the order of writes and its reader takes the head. Neither process polls for emptiness or switches to whichever input happens to be ready. These constraints matter for determinacy. Determinacy alone does not guarantee progress: two processes that both read first can wait forever if neither channel has an initial token. [Lee and Parks, *Dataflow Process Networks*](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+| Configuration | Decisive step | Outcome |
+| --- | --- | --- |
+| Unbounded, P runs first | P writes twice and attempts to read empty Y | A write by Q allows that read to complete |
+| One slot per channel | Both write once, then attempt their second writes | X=[1] and Y=[10]. Neither can reach its first read |
+| Two slots per channel | Both finish their second writes and read twice | P receives 10,20 and Q receives 1,2 |
 
-## What changes if each FIFO has just one slot?
+The second row is **artificial deadlock**. Waiting for space on a finite FIFO has added a blocking condition to the abstract program. Now let each program first read its incoming channel and write the value plus one to its outgoing channel, repeating forever. With both queues empty, even unbounded capacity cannot start the cycle. Put 1 on X initially and Q can read 1 and write 2 to Y. P can then read 2 and write 3 to X. The experiment lets you select the programs and initial contents and inspect the instruction at which each process waits. [Lee and Parks, bounded execution and scheduling](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
 
-Reset both queues. Keep the process code but make writes block on full one-slot FIFOs. P writes 1 and Q writes 10. P now wants to write 2 and Q wants to write 20. Each waits for space that only a read can release, and both first reads are later than the blocked writes in program order. This is **deadlock introduced by bounded buffering**. Two slots per channel suffice for this example. Execution within a given memory budget requires separate analysis for a general network. [Lee and Parks, discussion of bounded-memory execution](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+![Schedule P and Q one instruction at a time. Compare a blocked write, a blocked read, and feedback with an initial token.](@asset/kahn-two-fifos/lab.en.html?instance=kahn-two-fifos-lab)
 
-In synchronous dataflow the compiler can also use fixed token counts per firing to derive a repetition vector. A general Kahn process follows its own program and can decide which designated channel to read next based on values already consumed. [How fixed rates lead to periodic schedules](../information_b080508f595a/index.en.md)
+## Relation to SDF and to machines
+
+The model separates the streams a program denotes from the times at which a machine executes it. A software implementation can suspend tasks and store channel contents in memory. A hardware implementation can retain program position in a state machine and in-flight values in FIFOs. The implementer must choose storage, handle backpressure, wake waiting processes and schedule runnable work. Two slots resolve the bounded write stall above. A fixed storage budget needs a separate analysis for other networks. [Lee and Parks, execution models](https://ptolemy.berkeley.edu/publications/papers/95/processNets/)
+
+When a process consists of repeated firings that read and write predetermined numbers of tokens on every port, [synchronous dataflow](../information_b080508f595a/index.en.md) can use those rates to construct schedules. A general Kahn process can read an integer n and then read n items from another port. Its output can still be determinate, although the amount consumed in that piece of work varies with the data and cannot directly be declared as one fixed-rate SDF firing.
