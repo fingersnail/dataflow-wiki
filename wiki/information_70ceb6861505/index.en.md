@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:25:27.206Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T12:09:29.465513+00:00"
+  updated_at: "2026-12-11T12:27:11.574Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -48,3 +48,17 @@ Each row compares the same tick in two separate runs. On time, the outputs 5 and
 At four bytes per number, accepting a pair and returning one result costs eight input bytes and four output bytes. If the host link supplies four aggregate input bytes per tick, it needs at least two ticks per pair on average in steady state. Extra pipeline depth cannot increase that link’s delivery rate. This budget starts with blocks in host memory and omits configuration and transfer startup. Board memory can change how much traffic crosses the host link.
 
 Circuit wiring and latency follow from the compiled configuration. [Monsoon](information_8ea078700523) instead needs to identify interleaved invocations in its waiting slots.
+
+## Configuring a circuit and repeatedly streaming data
+
+### What state belongs to host, manager and kernel?
+
+The host supplies addresses, lengths and data, launches the configured accelerator and receives results. The manager connects kernel ports to host streams or board memory. The kernel graph becomes parallel arithmetic and registers holding intermediate values. Scheduling appears in the compiled timing and in successful stream transfers. Changing the computation graph may require rebuilding its configuration. Changing input values usually needs another transfer. Compared with searching for tagged partners at run time, this arrangement exploits regular stream order for throughput under continuous supply. [MaxCompiler tutorial, §§1.1–1.3](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=5)
+
+### An input bubble versus output backpressure
+
+The earlier trace inserts an input bubble. This experiment uses a **globally stalled teaching pipeline**: when a valid final stage faces a refusing sink, every stage holds and the source retains unaccepted input. An empty final stage still permits advancement. Backpressure can thus propagate from output to input. Actual kernels may have different buffer depths, enables and stall protocols; the MaxJ addition alone does not determine them. Short batches pay fill and drain costs. For long batches the slowest of supply, computation and drain bounds the sustainable rate.
+
+![Stall the output, then vary depth and input spacing](@asset/maxeler-vector-stream/experiment.en.html?instance=maxeler-vector-stream-lab)
+
+Without scripts: With two stages, continuous supply and a stalled sink at ticks 2 and 3, the first two pairs enter at 0 and 1. Both stages hold at 2 and 3. Tick 4 delivers 5 and accepts pair three; ticks 5 and 6 deliver 11 and 10. Input traffic totals 24 B.
