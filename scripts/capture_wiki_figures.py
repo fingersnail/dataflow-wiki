@@ -7,6 +7,7 @@ import argparse
 import asyncio
 from collections import Counter
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 from urllib.parse import urljoin, urlsplit
@@ -69,6 +70,76 @@ async def capture(page, origin, output, article_id, lang, width):
     return entries
 
 
+class LinkedPages(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href", "")
+            if urlsplit(href).path.endswith(".html"):
+                self.links.append(href)
+
+
+async def capture_alternates(args):
+    """Find standalone copies and local companion pages, keeping raw states reachable without scripts."""
+    report = json.loads((args.output / "figures.json").read_text())
+    origin = args.origin.rstrip("/") + "/"
+    if report["origin"] != origin:
+        raise ValueError("Use the same site and capture directory as the main reader pass")
+    root = Path(__file__).resolve().parents[1]
+    articles = set(report["articles"])
+    copies = {p.relative_to(root).as_posix() for p in (root / "wiki").glob("*/index*.html")
+              if p.parent.name in articles}
+    primary = {urlsplit(row["asset"]).path.lstrip("/") for row in report["captures"]}
+    documents = {p for p in primary if p.endswith(".html")} | copies | {"index.html"}
+    visited, additional = set(), set(copies)
+    while documents:
+        path = documents.pop()
+        if path in visited:
+            continue
+        visited.add(path)
+        parser = LinkedPages()
+        parser.feed((root / path).read_text())
+        for ref in parser.links:
+            url = urlsplit(urljoin(origin + path, ref))
+            relative = url.path.lstrip("/")
+            if url.netloc != urlsplit(origin).netloc or not relative.startswith(("assets/", "wiki/")):
+                continue
+            if relative not in primary:
+                additional.add(relative)
+            if relative not in visited:
+                documents.add(relative)
+    records = []
+    async with async_playwright() as api:
+        browser = await api.chromium.launch(executable_path=args.chromium)
+        context = await browser.new_context(java_script_enabled=False, ignore_https_errors=args.ignore_https_errors)
+        for width in args.width:
+            page = await context.new_page()
+            await page.set_viewport_size({"width": width, "height": 860})
+            for path in sorted(additional):
+                response = await page.goto(urljoin(origin, path))
+                if not response or not response.ok:
+                    raise ValueError(f"Missing standalone version: {path}")
+                folder = Path("standalone", str(width), path)
+                (args.output / folder).mkdir(parents=True, exist_ok=True)
+                visuals = page.locator("svg, img, canvas, pre, table, iframe")
+                pictures = []
+                for i, visual in enumerate(await visuals.all()):
+                    if not await visual.is_visible():
+                        continue
+                    dest = folder / f"{i + 1}.png"
+                    await visual.screenshot(path=str(args.output / dest))
+                    pictures.append(str(dest))
+                records.append(dict(path=path, width=width, url=page.url, screenshots=pictures))
+            await page.close()
+        await browser.close()
+    (args.output / "standalone.json").write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
+    print(len(additional), "standalone pages,", len(records), "checks without scripts")
+    return False
+
+
 async def run(args):
     origin = args.origin.rstrip("/") + "/"
     if urlsplit(origin).scheme not in ("https", "http"):
@@ -116,7 +187,9 @@ if __name__ == "__main__":
     cli.add_argument("origin")
     cli.add_argument("output", type=Path)
     cli.add_argument("--article", action="append")
+    cli.add_argument("--standalone", action="store_true", help="Use the previous inventory and this checkout to capture linked alternatives without JavaScript")
     cli.add_argument("--width", type=int, nargs="+", default=[390, 1280])
     cli.add_argument("--chromium", help="Path to an installed Chromium executable")
     cli.add_argument("--ignore-https-errors", action="store_true", help="For a private preview using a local certificate")
-    raise SystemExit(asyncio.run(run(cli.parse_args())))
+    args = cli.parse_args()
+    raise SystemExit(asyncio.run(capture_alternates(args) if args.standalone else run(args)))
