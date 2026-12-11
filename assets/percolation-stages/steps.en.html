@@ -18,94 +18,102 @@
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 
 <figure class="scene" id="scene-0" data-duration="9.5">
-<svg viewBox="0 0 489 175" role="img" aria-label="Different blocks occupy the reader, compute unit and writer concurrently. C reuses the input slot after A.">
+<svg viewBox="0 0 489 175" role="img" aria-label="Different blocks occupy the reader, compute unit and writer concurrently. T2 reuses the input slot after T0.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
 <path id="s0-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s0-arrow)"/>
 <path id="s0-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s0-arrow)"/>
 <g class="node normal" style="--label-mobile:20.8px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">Read DMA</text>
-<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[3.0,&quot;C&quot;],[4.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;T0&quot;],[1.5,&quot;T1&quot;],[3.0,&quot;T2&quot;],[4.5,&quot;—&quot;]]">—</text>
 </g>
 <g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
 <text class="label" y="-4">Compute</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;T0&quot;],[3.0,&quot;T1&quot;],[4.5,&quot;T2&quot;],[6.0,&quot;—&quot;]]">—</text>
 </g>
 <g class="node normal" style="--label-mobile:18.5px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">Write DMA</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;T0&quot;],[4.5,&quot;T1&quot;],[6.0,&quot;T2&quot;],[7.5,&quot;—&quot;]]">—</text>
 </g>
-<g class="packet" data-wire="s0-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s0-r-c" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s0-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">T0</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">T0</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">T1</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">T1</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">T2</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">T2</text></g>
 </svg>
 
-<figcaption>Different blocks occupy the reader, compute unit and writer concurrently. C reuses the input slot after A.</figcaption></figure>
+<figcaption>Different blocks occupy the reader, compute unit and writer concurrently. T2 reuses the input slot after T0.</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="11.0" hidden>
-<svg viewBox="0 0 489 175" role="img" aria-label="B occupies the reader for an extra interval. A can still drain while the compute stage waits for B.">
+<svg viewBox="0 0 489 201" role="img" aria-label="Blocks handled by the three units in the same interval. Follow T2 across intervals. End of interval 4 · In SRAM slot 0. Interval 5 · Compute T2. Interval 6 · Write T2 to DRAM">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
-<path id="s1-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s1-arrow)"/>
-<path id="s1-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s1-arrow)"/>
-<g class="node normal" style="--label-mobile:20.8px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
+<text x="242" y="22" text-anchor="middle" font-size="16" font-weight="600">Blocks handled by the three units in the same interval</text>
+<g class="node normal" style="--label-mobile:20.8px;--value-mobile:23.0px" transform="translate(73 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">Read DMA</text>
-<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;T0&quot;],[1.5,&quot;T1&quot;],[4.5,&quot;T2&quot;],[6.0,&quot;—&quot;]]">—</text>
 </g>
-<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
 <text class="label" y="-4">Compute</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;—&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;T0&quot;],[3.0,&quot;—&quot;],[4.5,&quot;T1&quot;],[6.0,&quot;T2&quot;],[7.5,&quot;—&quot;]]">—</text>
 </g>
-<g class="node normal" style="--label-mobile:18.5px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
+<g class="node normal" style="--label-mobile:18.5px;--value-mobile:23.0px" transform="translate(411 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">Write DMA</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;—&quot;],[6.0,&quot;B&quot;],[7.5,&quot;C&quot;],[9.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;T0&quot;],[4.5,&quot;—&quot;],[6.0,&quot;T1&quot;],[7.5,&quot;T2&quot;],[9.0,&quot;—&quot;]]">—</text>
 </g>
-<g class="packet" data-wire="s1-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s1-r-c" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="6.824999999999999" data-end="7.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g fill="#30475b" text-anchor="middle">
+<text x="242" y="119" font-size="16" font-weight="600">Follow T2 across intervals</text>
+<rect x="6" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="73" y="152" font-size="15">End of interval 4</text>
+<text x="73" y="175" font-size="15" font-weight="600">In SRAM slot 0</text>
+<rect x="175" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="242" y="152" font-size="15">Interval 5</text>
+<text x="242" y="175" font-size="15" font-weight="600">Compute T2</text>
+<rect x="344" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="411" y="152" font-size="15">Interval 6</text>
+<text x="411" y="175" font-size="15" font-weight="600">Write T2 to DRAM</text>
+<path class="wire" d="M 142 158 H 173" marker-end="url(#s1-arrow)"/>
+<path class="wire" d="M 311 158 H 342" marker-end="url(#s1-arrow)"/>
+</g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 72" role="img" aria-label="Ports and state"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">Read DMA</text><text x="59.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;T0 → SRAM&quot;], [1.5, &quot;T1 → SRAM&quot;], [4.5, &quot;T2 → SRAM&quot;], [6, &quot;Idle&quot;]]">Idle</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Compute</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;T0&quot;], [3, &quot;await T1&quot;], [4.5, &quot;T1&quot;], [6, &quot;T2&quot;], [7.5, &quot;—&quot;]]">—</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">Write DMA</text><text x="341.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3, &quot;T0 → DRAM&quot;], [4.5, &quot;—&quot;], [6, &quot;T1 → DRAM&quot;], [7.5, &quot;T2 → DRAM&quot;], [9, &quot;—&quot;]]">—</text></svg>
 
-<figcaption>B occupies the reader for an extra interval. A can still drain while the compute stage waits for B.</figcaption></figure>
+<figcaption data-readings="[[0, &quot;Interval 1: the reader loads T0.&quot;], [1.5, &quot;Interval 2: T1 starts loading while compute uses T0.&quot;], [3, &quot;Interval 3: T1 still occupies the reader. Compute waits for T1 while the independent writer drains T0.&quot;], [4.5, &quot;Interval 4: the reader loads T2 into SRAM slot 0 while compute uses T1. T2 is ready at the end of this interval.&quot;], [6, &quot;Interval 5: T2 is already in SRAM. The reader is idle, compute uses T2, and the independent writer drains T1.&quot;], [7.5, &quot;Interval 6: only the writer is active. It drains T2.&quot;], [9, &quot;All three results have been written back.&quot;]]">Interval 5: T2 is already in SRAM. The reader is idle, compute uses T2, and the independent writer drains T1.</figcaption></figure>
 <nav aria-label="Configuration">
 <a href="#mode-0">Regular input</a>
-<a href="#mode-1">B arrives late</a>
+<a href="#mode-1">T1 arrives late</a>
 </nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#p0">Interval 1</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>A</b></div>
+<dd class="record"><div><div><small>Read DMA</small><b>T0</b></div>
 <div><small>Local compute</small><b>—</b></div>
-<div><small>Write DMA</small><b>—</b></div></div><p>A enters slot 0.</p></dd>
+<div><small>Write DMA</small><b>—</b></div></div><p>T0 enters slot 0.</p></dd>
 <dt><a href="#p1">Interval 2</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>B</b></div>
-<div><small>Local compute</small><b>A</b></div>
-<div><small>Write DMA</small><b>—</b></div></div><p>B enters slot 1 as A reads slot 0.</p></dd>
+<dd class="record"><div><div><small>Read DMA</small><b>T1</b></div>
+<div><small>Local compute</small><b>T0</b></div>
+<div><small>Write DMA</small><b>—</b></div></div><p>T1 enters slot 1 as T0 reads slot 0.</p></dd>
 <dt><a href="#p2">Interval 3</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>C</b></div>
-<div><small>Local compute</small><b>B</b></div>
-<div><small>Write DMA</small><b>A</b></div></div><p>C reuses input 0, B reads input 1, A drains.</p></dd>
+<dd class="record"><div><div><small>Read DMA</small><b>T2</b></div>
+<div><small>Local compute</small><b>T1</b></div>
+<div><small>Write DMA</small><b>T0</b></div></div><p>T2 reuses input 0, T1 reads input 1, T0 drains.</p></dd>
 <dt><a href="#p3">Interval 4</a></dt>
 <dd class="record"><div><div><small>Read DMA</small><b>—</b></div>
-<div><small>Local compute</small><b>C</b></div>
-<div><small>Write DMA</small><b>B</b></div></div><p>C computes while B drains.</p></dd>
+<div><small>Local compute</small><b>T2</b></div>
+<div><small>Write DMA</small><b>T1</b></div></div><p>T2 computes while T1 drains.</p></dd>
 <dt><a href="#p4">Interval 5</a></dt>
 <dd class="record"><div><div><small>Read DMA</small><b>—</b></div>
 <div><small>Local compute</small><b>—</b></div>
-<div><small>Write DMA</small><b>C</b></div></div><p>C drains and the pipeline empties.</p></dd>
-<dt><a href="#late3">B delayed · interval 3</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>B (finish)</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>A</b></div></div><p>Input slot 1 is still filling. B occupies the reader and C waits. No block is ready to compute. The independent writer writes A.</p></dd>
-<dt><a href="#late4">B delayed · interval 4</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>C</b></div><div><small>Compute</small><b>B</b></div><div><small>Write DMA</small><b>—</b></div></div><p>B finished loading at the end of interval 3. Compute takes B from slot 1 while the reader loads C into slot 0.</p></dd>
-<dt><a href="#late5">B delayed · interval 5</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>C</b></div><div><small>Write DMA</small><b>B</b></div></div><p>B has finished computing and can be written. C is ready and computes alongside that write.</p></dd>
-<dt><a href="#late6">B delayed · interval 6</a></dt>
-<dd class="record"><div><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>C</b></div></div><p>The writer drains C, the last block.</p></dd>
+<div><small>Write DMA</small><b>T2</b></div></div><p>T2 drains and the pipeline empties.</p></dd>
+<dt><a href="#late3">T1 delayed · interval 3</a></dt>
+<dd class="record"><div><div><small>Read DMA</small><b>T1 (finish)</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>T0</b></div></div><p>Input slot 1 is still filling. T1 occupies the reader and T2 waits. No block is ready to compute. The independent writer writes T0.</p></dd>
+<dt><a href="#late4">T1 delayed · interval 4</a></dt>
+<dd class="record"><div><div><small>Read DMA</small><b>T2</b></div><div><small>Compute</small><b>T1</b></div><div><small>Write DMA</small><b>—</b></div></div><p>Interval 4: the reader loads T2 into SRAM slot 0 while compute uses T1. T2 is ready at the end of this interval.</p></dd>
+<dt><a href="#late5">T1 delayed · interval 5</a></dt>
+<dd class="record"><div><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>T2</b></div><div><small>Write DMA</small><b>T1</b></div></div><p>Interval 5: T2 is already in SRAM. The reader is idle, compute uses T2, and the independent writer drains T1.</p></dd>
+<dt><a href="#late6">T1 delayed · interval 6</a></dt>
+<dd class="record"><div><div><small>Read DMA</small><b>—</b></div><div><small>Compute</small><b>—</b></div><div><small>Write DMA</small><b>T2</b></div></div><p>The writer drains T2, the last block.</p></dd>
 </dl></details></main></body></html>

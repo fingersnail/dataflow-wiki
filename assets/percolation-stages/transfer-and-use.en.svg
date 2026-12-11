@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="433" viewBox="0 0 420 433" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">Compare the real transfer path with teaching interval 3. Which write can finish?</title><desc id="desc">In the Cyclops-64 implementation helper threads (HT) copy matrix tiles from DRAM to on-chip SRAM. Compute threads use arrived tiles, and completed output tiles return to DRAM. The lower diagram switches to three independent work items and separate read and write engines. In interval 3 T1 occupies the reader and compute waits for T1, while the writer already has T0’s result. The intervals encode dependencies and do not measure C64 throughput. Once all predecessors of the input transfer finish, the transfer is ready. The scheduler assigns it to an available helper thread. When the copy finishes, the compute task has that input in SRAM.</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<rect x="6" y="6" width="408" height="119" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="16" y="25" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">Cyclops-64 · operands in DRAM</text>
+<rect x="18" y="52" width="90" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="63.0" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">DRAM</text>
+<text x="63.0" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">Aᵢₖ, Bₖⱼ</text>
+<rect x="172" y="52" width="87" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="215.5" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">SRAM</text>
+<text x="215.5" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">2 buffers</text>
+<rect x="311" y="52" width="91" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="356.5" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Compute</text>
+<text x="356.5" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">Cᵢⱼ</text>
+<path d="M108 72H170" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.26;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M108 72H170" keyPoints="0;0;1;1" keyTimes="0;0.05;0.26;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="138" y="49" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">HT</text>
+<path d="M260 73H309" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.29;0.47;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M260 73H309" keyPoints="0;0;1;1" keyTimes="0;0.29;0.47;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M354 99V113H62V101" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<text x="14" y="156" text-anchor="start" font-size="15" font-weight="650" fill="#192f42">Teaching schedule · T1 takes longer</text>
+<text x="136" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=2</text>
+<text x="235" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=3</text>
+<text x="334" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=4</text>
+<text x="78" y="216" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">Read</text>
+<rect x="89" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="136" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<rect x="188" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<rect x="287" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="334" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T2</text>
+<text x="78" y="253" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">Compute</text>
+<rect x="89" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="136" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T0</text>
+<rect x="188" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">Wait for T1</text>
+<rect x="287" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="334" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<text x="78" y="290" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">Write</text>
+<rect x="89" y="270" width="95" height="29" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="136" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">—</text>
+<rect x="188" y="270" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T0</text>
+<rect x="287" y="270" width="95" height="29" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="334" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">—</text>
+<g transform="translate(9 330)"><text x="0" y="-2" font-size="14" font-weight="650">Completion events at the SRAM boundary</text><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">Helper thread</text><text x="59.0" y="46" font-size="14" text-anchor="middle">DRAM → SRAM</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Input ready</text><text x="200.0" y="46" font-size="14" text-anchor="middle">SRAM → MAC</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">This block’s result</text><text x="341.0" y="46" font-size="14" text-anchor="middle">Local → DRAM</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><text x="200" y="74" font-size="13" text-anchor="middle">Predecessors finish → transfer ready → available helper thread.</text><text x="200" y="94" font-size="13" text-anchor="middle">Copy completes → the compute task has its local input.</text></g></svg>

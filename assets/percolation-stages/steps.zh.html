@@ -18,94 +18,102 @@
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 
 <figure class="scene" id="scene-0" data-duration="9.5">
-<svg viewBox="0 0 489 175" role="img" aria-label="不同数据块同时占用读、计算与写出单元。A 用完输入槽后，C 才能复用它。">
+<svg viewBox="0 0 489 175" role="img" aria-label="不同数据块同时占用读、计算与写出单元。T0 用完输入槽后，T2 才能复用它。">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
 <path id="s0-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s0-arrow)"/>
 <path id="s0-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s0-arrow)"/>
 <g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">读 DMA</text>
-<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[3.0,&quot;C&quot;],[4.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;T0&quot;],[1.5,&quot;T1&quot;],[3.0,&quot;T2&quot;],[4.5,&quot;—&quot;]]">—</text>
 </g>
 <g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
 <text class="label" y="-4">计算</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;T0&quot;],[3.0,&quot;T1&quot;],[4.5,&quot;T2&quot;],[6.0,&quot;—&quot;]]">—</text>
 </g>
 <g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">写 DMA</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;T0&quot;],[4.5,&quot;T1&quot;],[6.0,&quot;T2&quot;],[7.5,&quot;—&quot;]]">—</text>
 </g>
-<g class="packet" data-wire="s0-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s0-r-c" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s0-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
-<g class="packet" data-wire="s0-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">T0</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">T0</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">T1</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">T1</text></g>
+<g class="packet" data-wire="s0-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">T2</text></g>
+<g class="packet" data-wire="s0-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">T2</text></g>
 </svg>
 
-<figcaption>不同数据块同时占用读、计算与写出单元。A 用完输入槽后，C 才能复用它。</figcaption></figure>
+<figcaption>不同数据块同时占用读、计算与写出单元。T0 用完输入槽后，T2 才能复用它。</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="11.0" hidden>
-<svg viewBox="0 0 489 175" role="img" aria-label="B 多占用读单元一个时段。计算级等待 B 的同时，写单元仍可排出 A。">
+<svg viewBox="0 0 489 201" role="img" aria-label="同一时段三个单元各自处理的块. 沿同一个 T2 跨时段追踪. 第 4 段末 · 已在 SRAM 输入槽 0. 第 5 段 · 计算 T2. 第 6 段 · 写 T2 到 DRAM">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
-<path id="s1-r-c" class="wire" d="M 127.5 88.0 L 187.5 88.0" marker-end="url(#s1-arrow)"/>
-<path id="s1-c-w" class="wire" d="M 296.5 88.0 L 356.5 88.0" marker-end="url(#s1-arrow)"/>
-<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(73 88)" text-anchor="middle">
+<text x="242" y="22" text-anchor="middle" font-size="16" font-weight="600">同一时段三个单元各自处理的块</text>
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(73 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">读 DMA</text>
-<text class="value" y="15" data-readings="[[0.0,&quot;A&quot;],[1.5,&quot;B&quot;],[4.5,&quot;C&quot;],[6.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0.0,&quot;T0&quot;],[1.5,&quot;T1&quot;],[4.5,&quot;T2&quot;],[6.0,&quot;—&quot;]]">—</text>
 </g>
-<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 88)" text-anchor="middle">
+<g class="node cell" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(242 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="1"/>
 <text class="label" y="-4">计算</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;A&quot;],[3.0,&quot;—&quot;],[4.5,&quot;B&quot;],[6.0,&quot;C&quot;],[7.5,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[1.5,&quot;T0&quot;],[3.0,&quot;—&quot;],[4.5,&quot;T1&quot;],[6.0,&quot;T2&quot;],[7.5,&quot;—&quot;]]">—</text>
 </g>
-<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(411 88)" text-anchor="middle">
+<g class="node normal" style="--label-mobile:21.0px;--value-mobile:23.0px" transform="translate(411 64)" text-anchor="middle">
 <rect x="-52.5" y="-24" width="105" height="48" rx="7"/>
 <text class="label" y="-4">写 DMA</text>
-<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;A&quot;],[4.5,&quot;—&quot;],[6.0,&quot;B&quot;],[7.5,&quot;C&quot;],[9.0,&quot;—&quot;]]">—</text>
+<text class="value" y="15" data-readings="[[0,&quot;—&quot;],[3.0,&quot;T0&quot;],[4.5,&quot;—&quot;],[6.0,&quot;T1&quot;],[7.5,&quot;T2&quot;],[9.0,&quot;—&quot;]]">—</text>
 </g>
-<g class="packet" data-wire="s1-r-c" data-start="0.8250000000000001" data-end="1.5"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="2.325" data-end="3.0"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">A</text></g>
-<g class="packet" data-wire="s1-r-c" data-start="3.8249999999999997" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">B</text></g>
-<g class="packet" data-wire="s1-r-c" data-start="5.324999999999999" data-end="6.0"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
-<g class="packet" data-wire="s1-c-w" data-start="6.824999999999999" data-end="7.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">C</text></g>
+<g fill="#30475b" text-anchor="middle">
+<text x="242" y="119" font-size="16" font-weight="600">沿同一个 T2 跨时段追踪</text>
+<rect x="6" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="73" y="152" font-size="15">第 4 段末</text>
+<text x="73" y="175" font-size="15" font-weight="600">已在 SRAM 输入槽 0</text>
+<rect x="175" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="242" y="152" font-size="15">第 5 段</text>
+<text x="242" y="175" font-size="15" font-weight="600">计算 T2</text>
+<rect x="344" y="130" width="134" height="56" rx="5" fill="#f1eff7" stroke="#74678a"/>
+<text x="411" y="152" font-size="15">第 6 段</text>
+<text x="411" y="175" font-size="15" font-weight="600">写 T2 到 DRAM</text>
+<path class="wire" d="M 142 158 H 173" marker-end="url(#s1-arrow)"/>
+<path class="wire" d="M 311 158 H 342" marker-end="url(#s1-arrow)"/>
+</g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 72" role="img" aria-label="端口与状态"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">读 DMA</text><text x="59.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;T0 → SRAM&quot;], [1.5, &quot;T1 → SRAM&quot;], [4.5, &quot;T2 → SRAM&quot;], [6, &quot;空闲&quot;]]">空闲</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">计算线程</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [1.5, &quot;T0&quot;], [3, &quot;等 T1 就绪&quot;], [4.5, &quot;T1&quot;], [6, &quot;T2&quot;], [7.5, &quot;—&quot;]]">—</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">写 DMA</text><text x="341.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3, &quot;T0 → DRAM&quot;], [4.5, &quot;—&quot;], [6, &quot;T1 → DRAM&quot;], [7.5, &quot;T2 → DRAM&quot;], [9, &quot;—&quot;]]">—</text></svg>
 
-<figcaption>B 多占用读单元一个时段。计算级等待 B 的同时，写单元仍可排出 A。</figcaption></figure>
+<figcaption data-readings="[[0, &quot;时段 1，读端搬入 T0。&quot;], [1.5, &quot;时段 2，读端开始搬入 T1，计算端使用 T0。&quot;], [3, &quot;时段 3，读端继续搬 T1。计算端等 T1，独立写端排出 T0。&quot;], [4.5, &quot;时段 4，读端把 T2 搬入 SRAM 的输入槽 0，计算端使用 T1。本时段结束时 T2 就绪。&quot;], [6, &quot;时段 5，T2 已在 SRAM。读端空闲，计算端使用 T2，独立写端排出 T1。&quot;], [7.5, &quot;时段 6，只有写端仍在工作，排出 T2。&quot;], [9, &quot;三个块的结果均已写回。&quot;]]">时段 5，T2 已在 SRAM。读端空闲，计算端使用 T2，独立写端排出 T1。</figcaption></figure>
 <nav aria-label="选择条件">
 <a href="#mode-0">正常读入</a>
-<a href="#mode-1">B 延迟</a>
+<a href="#mode-1">T1 延迟</a>
 </nav>
 <details open><summary>查看数值与推算</summary><dl class="records">
 <dt><a href="#p0">时段 1</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>A</b></div>
+<dd class="record"><div><div><small>读 DMA</small><b>T0</b></div>
 <div><small>本地计算</small><b>—</b></div>
-<div><small>写 DMA</small><b>—</b></div></div><p>A 入槽 0。</p></dd>
+<div><small>写 DMA</small><b>—</b></div></div><p>T0 入槽 0。</p></dd>
 <dt><a href="#p1">时段 2</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>B</b></div>
-<div><small>本地计算</small><b>A</b></div>
-<div><small>写 DMA</small><b>—</b></div></div><p>B 入槽 1，A 从槽 0 取数。</p></dd>
+<dd class="record"><div><div><small>读 DMA</small><b>T1</b></div>
+<div><small>本地计算</small><b>T0</b></div>
+<div><small>写 DMA</small><b>—</b></div></div><p>T1 入槽 1，T0 从槽 0 取数。</p></dd>
 <dt><a href="#p2">时段 3</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>C</b></div>
-<div><small>本地计算</small><b>B</b></div>
-<div><small>写 DMA</small><b>A</b></div></div><p>C 复用输入槽 0，B 用槽 1，A 的输出离开。</p></dd>
+<dd class="record"><div><div><small>读 DMA</small><b>T2</b></div>
+<div><small>本地计算</small><b>T1</b></div>
+<div><small>写 DMA</small><b>T0</b></div></div><p>T2 复用输入槽 0，T1 用槽 1，T0 的输出离开。</p></dd>
 <dt><a href="#p3">时段 4</a></dt>
 <dd class="record"><div><div><small>读 DMA</small><b>—</b></div>
-<div><small>本地计算</small><b>C</b></div>
-<div><small>写 DMA</small><b>B</b></div></div><p>C 计算，B 的结果离开。</p></dd>
+<div><small>本地计算</small><b>T2</b></div>
+<div><small>写 DMA</small><b>T1</b></div></div><p>T2 计算，T1 的结果离开。</p></dd>
 <dt><a href="#p4">时段 5</a></dt>
 <dd class="record"><div><div><small>读 DMA</small><b>—</b></div>
 <div><small>本地计算</small><b>—</b></div>
-<div><small>写 DMA</small><b>C</b></div></div><p>C 的结果离开，流水排空。</p></dd>
-<dt><a href="#late3">B 延迟 · 时段 3</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>B（续读）</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>A</b></div></div><p>输入槽 1 仍在填充。读端仍搬 B，C 必须等；三个块中没有可算的块，独立写端写 A。</p></dd>
-<dt><a href="#late4">B 延迟 · 时段 4</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>C</b></div><div><small>计算</small><b>B</b></div><div><small>写 DMA</small><b>—</b></div></div><p>B 已在时段 3 末读完。计算端取槽 1 的 B，读端用槽 0 搬 C。</p></dd>
-<dt><a href="#late5">B 延迟 · 时段 5</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>C</b></div><div><small>写 DMA</small><b>B</b></div></div><p>B 算完后交给写端。C 现已就绪，可与写 B 同时计算。</p></dd>
-<dt><a href="#late6">B 延迟 · 时段 6</a></dt>
-<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>C</b></div></div><p>写端写 C，最后一块离开流水。</p></dd>
+<div><small>写 DMA</small><b>T2</b></div></div><p>T2 的结果离开，流水排空。</p></dd>
+<dt><a href="#late3">T1 延迟 · 时段 3</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>T1（续读）</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>T0</b></div></div><p>输入槽 1 仍在填充。读端仍搬 T1，T2 必须等；三个块中没有可算的块，独立写端写 T0。</p></dd>
+<dt><a href="#late4">T1 延迟 · 时段 4</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>T2</b></div><div><small>计算</small><b>T1</b></div><div><small>写 DMA</small><b>—</b></div></div><p>时段 4，读端把 T2 搬入 SRAM 的输入槽 0，计算端使用 T1。本时段结束时 T2 就绪。</p></dd>
+<dt><a href="#late5">T1 延迟 · 时段 5</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>T2</b></div><div><small>写 DMA</small><b>T1</b></div></div><p>时段 5，T2 已在 SRAM。读端空闲，计算端使用 T2，独立写端排出 T1。</p></dd>
+<dt><a href="#late6">T1 延迟 · 时段 6</a></dt>
+<dd class="record"><div><div><small>读 DMA</small><b>—</b></div><div><small>计算</small><b>—</b></div><div><small>写 DMA</small><b>T2</b></div></div><p>写端写 T2，最后一块离开流水。</p></dd>
 </dl></details></main></body></html>

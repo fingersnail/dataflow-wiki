@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="433" viewBox="0 0 420 433" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">对照真实搬运路径与教学时段 3：此时能完成哪一次写回？</title><desc id="desc">在 Cyclops-64 的矩阵乘实现中，辅助线程 HT 把输入矩阵块从 DRAM 拷入片上 SRAM，计算线程消费已到位的块，完成的输出块再写回。下半图换成三个独立工作块与独立读写单元：时段 3，T1 仍占读端，计算等 T1，写端却已拿到 T0 的结果。时间格表示依赖次序，不能换算成 C64 的实测吞吐量。 输入搬运任务的前驱都完成后，搬运任务就绪，调度器将它交给可用的辅助线程。复制完成后，计算任务才在 SRAM 中具备这份输入。</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs>
+<rect x="6" y="6" width="408" height="119" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="16" y="25" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">Cyclops-64 · 矩阵在 DRAM 的配置</text>
+<rect x="18" y="52" width="90" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="63.0" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">DRAM</text>
+<text x="63.0" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">Aᵢₖ, Bₖⱼ</text>
+<rect x="172" y="52" width="87" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="215.5" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">SRAM</text>
+<text x="215.5" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">双缓冲</text>
+<rect x="311" y="52" width="91" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="356.5" y="72" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">计算线程</text>
+<text x="356.5" y="90" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">Cᵢⱼ</text>
+<path d="M108 72H170" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.26;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M108 72H170" keyPoints="0;0;1;1" keyTimes="0;0.05;0.26;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="138" y="49" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">HT</text>
+<path d="M260 73H309" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.29;0.47;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M260 73H309" keyPoints="0;0;1;1" keyTimes="0;0.29;0.47;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M354 99V113H62V101" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<text x="14" y="156" text-anchor="start" font-size="15" font-weight="650" fill="#192f42">教学时段 · T1 的读入延长</text>
+<text x="136" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=2</text>
+<text x="235" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=3</text>
+<text x="334" y="184" text-anchor="middle" font-size="15" font-weight="400" fill="#192f42">t=4</text>
+<text x="78" y="216" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">读入</text>
+<rect x="89" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="136" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<rect x="188" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<rect x="287" y="196" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="334" y="216" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T2</text>
+<text x="78" y="253" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">计算</text>
+<rect x="89" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="136" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T0</text>
+<rect x="188" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">等待 T1</text>
+<rect x="287" y="233" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="334" y="253" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T1</text>
+<text x="78" y="290" text-anchor="end" font-size="14" font-weight="400" fill="#192f42">写回</text>
+<rect x="89" y="270" width="95" height="29" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="136" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">—</text>
+<rect x="188" y="270" width="95" height="29" rx="4" fill="#edf3f7" stroke="#72879a"/>
+<text x="235" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">T0</text>
+<rect x="287" y="270" width="95" height="29" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="334" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">—</text>
+<g transform="translate(9 330)"><text x="0" y="-2" font-size="14" font-weight="650">生产者完成的事件与槽的用途</text><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">辅助线程</text><text x="59.0" y="46" font-size="14" text-anchor="middle">DRAM → SRAM</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">输入已就绪</text><text x="200.0" y="46" font-size="14" text-anchor="middle">SRAM → MAC</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">该块的本地结果</text><text x="341.0" y="46" font-size="14" text-anchor="middle">本地槽 → 写回</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><text x="200" y="74" font-size="13" text-anchor="middle">前驱完成 → 搬运就绪 → 可用辅助线程执行复制。</text><text x="200" y="94" font-size="13" text-anchor="middle">复制完成 → 计算任务在 SRAM 中具备该输入。</text></g></svg>
