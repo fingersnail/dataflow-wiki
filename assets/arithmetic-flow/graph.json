@@ -1,0 +1,96 @@
+{
+  "kind": "dataflow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "a",
+      "x": 62,
+      "y": 44
+    },
+    {
+      "id": "b",
+      "label": "b",
+      "x": 62,
+      "y": 145
+    },
+    {
+      "id": "c",
+      "label": "c",
+      "x": 236,
+      "y": 248
+    },
+    {
+      "id": "add",
+      "label": "+",
+      "x": 236,
+      "y": 95
+    },
+    {
+      "id": "mul",
+      "label": "×",
+      "x": 463,
+      "y": 156
+    }
+  ],
+  "edges": [
+    {
+      "id": "a-add",
+      "source": "a",
+      "target": "add",
+      "port": "1"
+    },
+    {
+      "id": "b-add",
+      "source": "b",
+      "target": "add",
+      "port": "2"
+    },
+    {
+      "id": "add-mul",
+      "source": "add",
+      "target": "mul",
+      "port": "1"
+    },
+    {
+      "id": "c-mul",
+      "source": "c",
+      "target": "mul",
+      "port": "2"
+    }
+  ],
+  "steps": [
+    {
+      "id": "wait",
+      "label": {
+        "zh": "等待输入",
+        "en": "Wait for inputs"
+      },
+      "active": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "add",
+      "label": {
+        "zh": "加法先收到两个输入",
+        "en": "Addition receives both inputs"
+      },
+      "active": [
+        "add"
+      ]
+    },
+    {
+      "id": "multiply",
+      "label": {
+        "zh": "乘法收到加法结果与 c",
+        "en": "Multiplication receives the sum and c"
+      },
+      "active": [
+        "mul"
+      ]
+    }
+  ],
+  "fallback": "states.svg"
+}

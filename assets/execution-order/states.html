@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据流与控制流 · Dataflow and control flow</title>
+<style>body{max-width:52rem;margin:8vh auto;padding:1rem;font:1rem/1.65 system-ui;color:#172f32}table{border-collapse:collapse}td,th{padding:.8rem;border-bottom:1px solid #ccd8d4;text-align:left}</style>
+<h1>2 + 3</h1><table><thead><tr><th>输入 / Input</th><th>数据流 / Dataflow</th><th>控制流 / Control flow</th></tr></thead><tbody>
+<tr><td>a = 2</td><td>等待 b / Wait for b</td><td>等待 b / Wait for b</td></tr>
+<tr><td>b = 3</td><td>执行加法 / Start addition</td><td>等待指令 / Wait for ADD</td></tr>
+<tr><td>PC → ADD</td><td>结果 / Result = 5</td><td>执行加法 / Start addition</td></tr>
+<tr><td>—</td><td>5</td><td>结果 / Result = 5</td></tr></tbody></table></html>

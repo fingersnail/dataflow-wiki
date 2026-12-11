@@ -16,6 +16,10 @@
 
 运行 `uv run python scripts/check_wiki_assets.py` 检查词条目录里的 `index.md` 和 `index.en.md`。检查器核对双语文件是否存在且非空、两版的本地素材引用是否有效，以及显式使用 `.zh` 或 `.en` 标记的素材文件是否成对。作者和评审员核对翻译、素材文案和关键步骤的含义。页面引擎实现后，在浏览器中验证两种语言的实际交互。
 
+浏览器回归入口为 `uv run pytest tests/test_frontend.py`。测试在临时 HTTP 端口加载 Dev 前端，使用契约样本读写评论。Node 需能加载 `playwright`（可用 `NODE_PATH` 指向已有安装），Chromium 可用 Playwright 安装的版本或由 `CHROMIUM_PATH` 指定。设置 `TEST_WEBM` 为本地可播放视频路径可额外检查播放、暂停与定位。测试输出会标明因环境缺少依赖而跳过的项目。
+
+当前前端入口为仓库根目录的 `index.html`。资源阅读链接使用 `?page=wiki&id=…` 或 `?page=resources&id=…`，附加 `lang=en` 可直接分享英文版。选中文字后点击 AI 按钮会派发可取消的窗口事件 `dataflow:explain`。宿主可从 `event.detail` 读取 `resource_id`、`quote`、`language`、`revision` 和 `anchor`，并在接管请求时调用 `event.preventDefault()`。
+
 从实际使用入口检查本次改变的行为。例如，调整图表引用时，在 Dev 中打开包含该引用的词条，实际打开并操作图表，同时核对静态说明和缺失引用的报错。修改词条内容时按《Wiki 条目编写规范》送交独立评审。根据改动影响选择测试范围，保留需要复核的结果。
 
 在 Dev 将验证过的改动按路径提交，记下提交号，再从 Release 执行 `git merge --ff-only <提交号>`。遇到冲突或分叉，先查清相应文件和提交的归属。远端与托管服务配置后，从 Release 推送并核对公开页面。交付时分别说明本地 Release、远端和公开站点实际完成到哪一步。
