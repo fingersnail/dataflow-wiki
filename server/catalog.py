@@ -1,0 +1,69 @@
+"""Project public catalog sources into the PostgreSQL resource index."""
+import json
+import re
+import threading
+from pathlib import Path
+
+import yaml
+from psycopg.types.json import Jsonb
+
+ROOT = Path(__file__).resolve().parents[1]
+_lock = threading.Lock()
+_signature = None
+
+
+def read_entry(path):
+    text = path.read_text(encoding="utf-8")
+    header, body = text.removeprefix("---\n").split("\n---\n", 1)
+    meta = yaml.safe_load(header)
+    if meta["kb_id"] != path.parent.name or meta["type"] != path.parent.name.split("_")[0]:
+        raise ValueError(f"Resource ID mismatch in {path}")
+    lines = body.strip().splitlines()
+    title = next(line[2:].strip() for line in lines if line.startswith("# "))
+    summary = next((line.strip() for line in lines if line.strip() and line[0] not in "#![>|"), "")
+    return title, summary[:250], meta
+
+
+def records(root):
+    rows = json.loads((root / "db/catalog.json").read_text())
+    for path in sorted((root / "wiki").glob("*/index.md")):
+        rid = path.parent.name
+        zh, zh_summary, meta = read_entry(path)
+        en, en_summary, _ = read_entry(path.with_name("index.en.md"))
+        related = list(meta.get("links", {}).get("related") or [])
+        related.extend(row["id"] for row in rows if rid in row.get("related", []))
+        rows.append(dict(id=rid, type=meta["type"], title_zh=zh, title_en=en,
+                         summary_zh=zh_summary, summary_en=en_summary,
+                         section=meta.get("section", "概念与原理"), links=[],
+                         related=list(dict.fromkeys(related))))
+    output = {}
+    for row in rows:
+        rid, kind = row["id"], row["type"]
+        if rid in output or not re.fullmatch(re.escape(kind) + r"_[0-9a-f]{12}", rid):
+            raise ValueError(f"Invalid or duplicate ID: {rid}")
+        row.setdefault("section", "")
+        is_wiki = (root / "wiki" / rid / "index.md").is_file()
+        output[rid] = dict(resource_id=rid, resource_type=kind, title=row["title_zh"],
+                           summary=row["summary_zh"], facets=[kind], attributes=row,
+                           source=dict(adapter="knowledge" if is_wiki else "catalog",
+                                       path=f"wiki/{rid}/index.md" if is_wiki else "db/catalog.json"))
+    return output
+
+
+def refresh(conn, root=ROOT):
+    global _signature
+    files = [root / "db/catalog.json", *sorted((root / "wiki").glob("*/index*.md"))]
+    signature = tuple((p, p.stat().st_mtime_ns) for p in files)
+    with _lock:
+        if signature == _signature:
+            return
+        with conn.transaction():
+            conn.execute("SELECT pg_advisory_xact_lock(747520)")
+            catalog = records(root)
+            for rid, record in catalog.items():
+                conn.execute("""INSERT INTO resource_index_records VALUES (%s,%s,%s,true)
+                    ON CONFLICT(resource_id) DO UPDATE SET record_json=excluded.record_json, listed=true""",
+                             (rid, record["resource_type"], Jsonb(record)))
+            conn.execute("UPDATE resource_index_records SET listed=false WHERE listed AND NOT(resource_id=ANY(%s))",
+                         (list(catalog),))
+        _signature = signature

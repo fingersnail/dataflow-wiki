@@ -1,0 +1,22 @@
+[
+  {
+    "id": "repo_d39acaff3af2",
+    "type": "repo",
+    "title_zh": "CIRCT 电路编译器工具集",
+    "title_en": "CIRCT — Circuit IR Compilers and Tools",
+    "summary_zh": "CIRCT 的 Handshake 方言用握手通道连接算子，可用来研究数据流电路。",
+    "summary_en": "CIRCT's Handshake dialect connects operators with handshake channels to describe dataflow circuits.",
+    "links": [{"label":"GitHub","url":"https://github.com/llvm/circt"},{"label":"Handshake","url":"https://circt.llvm.org/docs/Dialects/Handshake/"}],
+    "related": ["information_8f7096e24c31"]
+  },
+  {
+    "id": "paper_d16ca2df2517",
+    "type": "paper",
+    "title_zh": "基本数据流处理器的初步架构",
+    "title_en": "A Preliminary Architecture for a Basic Data-Flow Processor",
+    "summary_zh": "Jack B. Dennis 与 David P. Misunas 描述了一个根据操作数到达情况触发指令的数据流处理器。",
+    "summary_en": "Jack B. Dennis and David P. Misunas describe a dataflow processor that enables an instruction when the required operands arrive.",
+    "links": [{"label":"DOI","url":"https://doi.org/10.1145/642089.642111"}],
+    "related": ["information_8f7096e24c31"]
+  }
+]
