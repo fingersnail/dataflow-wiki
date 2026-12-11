@@ -31,6 +31,8 @@ A dataflow architecture finds work to execute by following the dependencies betw
 
 A dataflow graph fixes where a result goes. For `(a+b)×(c−d)`, draw an add and a subtract feeding the left and right ports of a multiply. With inputs 2, 3, 9 and 5, the two upstream nodes produce 5 and 4. Either can finish first. The multiply has to wait for both, so the three operations have two permissible serial orders. The graph also permits the add and subtract to overlap. A machine with only one arithmetic unit still has to run them one at a time.
 
+![Two arrival orders for the same product, (2 + 3) × (9 − 5).](@asset/arithmetic-flow/precedence.en.html?instance=arithmetic-orders)
+
 Edges must represent every constraint that matters to the program. If one node writes an array element and another reads it, the flow of ordinary arithmetic operands alone may omit their ordering requirement. A compiler can prove that two addresses differ, introduce an ordering dependency, or choose a representation whose own synchronization rules preserve the intended value. [I-structures](../information_779ac944907a/index.en.md) illustrate the last approach: a read of a single-assignment element can wait for the write that fills it.
 
 ### What is on the output when the second operand arrives?

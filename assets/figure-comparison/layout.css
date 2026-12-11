@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  color: #252b33;
+  background: white;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+body {margin: 0 auto; max-width: 62rem; padding: .55rem .5rem .65rem}
+.comparison {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.75rem)}
+figure {margin: 0; min-width: 0}
+figcaption {border-bottom: 1px solid #d6d9de; padding-bottom: .45rem; font-weight: 620; font-size: 1rem}
+svg {display: block; width: 100%; height: auto}
+svg text {fill: #303741; font: 13px system-ui, sans-serif}
+svg .measure {font: 13px ui-monospace, monospace; font-variant-numeric: tabular-nums}
+svg .letter {font-weight: 650}
+svg .guide {stroke: #c8cbd0; stroke-width: 1; fill: none}
+svg .wire {stroke: #535d69; stroke-width: 1.45; fill: none; stroke-linejoin: round}
+svg .dot circle {fill: #f1b24f; stroke: #916122; stroke-width: 1}
+svg .cool circle {fill: #b9d0e6; stroke: #527695}
+svg .dot text {fill: #283039; text-anchor: middle; font: 600 12px system-ui, sans-serif}
+.explanation {margin: .1rem 0 .3rem; font-size: .88rem; color: #49505a; max-width: 62ch}
+a {color: #344f68; text-decoration-thickness: 1px; text-underline-offset: .2em}
+.choices {display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .5rem 0 0; font-size: .85rem}
+.choices a {display: inline-flex; align-items: center; min-height: 2rem}
+.state {display: none}
+.state:target {display: block; margin-top: .7rem}
+.state:target p {margin: 0}
+body:has(.state:target) .default-choice {display: none}
+@media (max-width: 595px) {
+  .comparison {grid-template-columns: 1fr; gap: .95rem}
+  body {max-width: 28rem}
+}

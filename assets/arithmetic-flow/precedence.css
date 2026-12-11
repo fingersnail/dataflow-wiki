@@ -1,0 +1,156 @@
+body {--offset:-4.7s}
+body.playing {--offset:0s}
+.dot, .cursor {animation-duration:12s; animation-delay:var(--offset); animation-iteration-count:infinite; animation-timing-function:linear; animation-play-state:paused}
+.operation {fill:white;stroke:#454952;stroke-width:1.3}.socket {fill:white;stroke:#87909b;stroke-width:1}.sign {font:18px system-ui,sans-serif}.trail {stroke-dasharray:2 3}
+.sum-plus0 {animation-name: sum-plus0}
+@keyframes sum-plus0 {
+  0.0000% {transform:translate(12px,40px); opacity:0}
+  0.8333% {transform:translate(12px,40px); opacity:0}
+  1.8333% {transform:translate(12px,40px); opacity:1}
+  6.6667% {transform:translate(54px,40px); opacity:1}
+  12.0833% {transform:translate(86px,51.0px); opacity:1}
+  13.1667% {transform:translate(86px,51.0px); opacity:0}
+  100.0000% {transform:translate(86px,51.0px); opacity:0}
+}
+.sum-plus1 {animation-name: sum-plus1}
+@keyframes sum-plus1 {
+  0.0000% {transform:translate(12px,70px); opacity:0}
+  0.8333% {transform:translate(12px,70px); opacity:0}
+  1.8333% {transform:translate(12px,70px); opacity:1}
+  6.6667% {transform:translate(54px,70px); opacity:1}
+  12.0833% {transform:translate(86px,59.0px); opacity:1}
+  13.1667% {transform:translate(86px,59.0px); opacity:0}
+  100.0000% {transform:translate(86px,59.0px); opacity:0}
+}
+.sum-L {animation-name: sum-L}
+@keyframes sum-L {
+  0.0000% {transform:translate(116px,55px); opacity:0}
+  13.3333% {transform:translate(116px,55px); opacity:0}
+  14.6667% {transform:translate(116px,55px); opacity:1}
+  17.5000% {transform:translate(151px,55px); opacity:1}
+  24.1667% {transform:translate(196px,89px); opacity:1}
+  27.0833% {transform:translate(218px,89px); opacity:1}
+  65.4167% {transform:translate(218px,89px); opacity:1}
+  69.1667% {transform:translate(245px,99px); opacity:1}
+  70.0000% {transform:translate(245px,99px); opacity:0}
+  100.0000% {transform:translate(245px,99px); opacity:0}
+}
+.sum-minus0 {animation-name: sum-minus0}
+@keyframes sum-minus0 {
+  0.0000% {transform:translate(12px,118px); opacity:0}
+  35.0000% {transform:translate(12px,118px); opacity:0}
+  36.0000% {transform:translate(12px,118px); opacity:1}
+  40.8333% {transform:translate(54px,118px); opacity:1}
+  46.2500% {transform:translate(86px,129.0px); opacity:1}
+  47.3333% {transform:translate(86px,129.0px); opacity:0}
+  100.0000% {transform:translate(86px,129.0px); opacity:0}
+}
+.sum-minus1 {animation-name: sum-minus1}
+@keyframes sum-minus1 {
+  0.0000% {transform:translate(12px,148px); opacity:0}
+  35.0000% {transform:translate(12px,148px); opacity:0}
+  36.0000% {transform:translate(12px,148px); opacity:1}
+  40.8333% {transform:translate(54px,148px); opacity:1}
+  46.2500% {transform:translate(86px,137.0px); opacity:1}
+  47.3333% {transform:translate(86px,137.0px); opacity:0}
+  100.0000% {transform:translate(86px,137.0px); opacity:0}
+}
+.sum-R {animation-name: sum-R}
+@keyframes sum-R {
+  0.0000% {transform:translate(116px,133px); opacity:0}
+  47.5000% {transform:translate(116px,133px); opacity:0}
+  48.8333% {transform:translate(116px,133px); opacity:1}
+  51.6667% {transform:translate(151px,133px); opacity:1}
+  58.3333% {transform:translate(196px,109px); opacity:1}
+  61.2500% {transform:translate(218px,109px); opacity:1}
+  65.4167% {transform:translate(218px,109px); opacity:1}
+  69.1667% {transform:translate(245px,99px); opacity:1}
+  70.0000% {transform:translate(245px,99px); opacity:0}
+  100.0000% {transform:translate(245px,99px); opacity:0}
+}
+.sum-out {animation-name: sum-out}
+@keyframes sum-out {
+  0.0000% {transform:translate(272px,99px); opacity:0}
+  70.5833% {transform:translate(272px,99px); opacity:0}
+  72.0833% {transform:translate(272px,99px); opacity:1}
+  81.2500% {transform:translate(324px,99px); opacity:1}
+  95.4167% {transform:translate(324px,99px); opacity:1}
+  99.5833% {transform:translate(342px,99px); opacity:0}
+  100.0000% {transform:translate(342px,99px); opacity:0}
+}
+.difference-plus0 {animation-name: difference-plus0}
+@keyframes difference-plus0 {
+  0.0000% {transform:translate(12px,40px); opacity:0}
+  35.0000% {transform:translate(12px,40px); opacity:0}
+  36.0000% {transform:translate(12px,40px); opacity:1}
+  40.8333% {transform:translate(54px,40px); opacity:1}
+  46.2500% {transform:translate(86px,51.0px); opacity:1}
+  47.3333% {transform:translate(86px,51.0px); opacity:0}
+  100.0000% {transform:translate(86px,51.0px); opacity:0}
+}
+.difference-plus1 {animation-name: difference-plus1}
+@keyframes difference-plus1 {
+  0.0000% {transform:translate(12px,70px); opacity:0}
+  35.0000% {transform:translate(12px,70px); opacity:0}
+  36.0000% {transform:translate(12px,70px); opacity:1}
+  40.8333% {transform:translate(54px,70px); opacity:1}
+  46.2500% {transform:translate(86px,59.0px); opacity:1}
+  47.3333% {transform:translate(86px,59.0px); opacity:0}
+  100.0000% {transform:translate(86px,59.0px); opacity:0}
+}
+.difference-L {animation-name: difference-L}
+@keyframes difference-L {
+  0.0000% {transform:translate(116px,55px); opacity:0}
+  47.5000% {transform:translate(116px,55px); opacity:0}
+  48.8333% {transform:translate(116px,55px); opacity:1}
+  51.6667% {transform:translate(151px,55px); opacity:1}
+  58.3333% {transform:translate(196px,89px); opacity:1}
+  61.2500% {transform:translate(218px,89px); opacity:1}
+  65.4167% {transform:translate(218px,89px); opacity:1}
+  69.1667% {transform:translate(245px,99px); opacity:1}
+  70.0000% {transform:translate(245px,99px); opacity:0}
+  100.0000% {transform:translate(245px,99px); opacity:0}
+}
+.difference-minus0 {animation-name: difference-minus0}
+@keyframes difference-minus0 {
+  0.0000% {transform:translate(12px,118px); opacity:0}
+  0.8333% {transform:translate(12px,118px); opacity:0}
+  1.8333% {transform:translate(12px,118px); opacity:1}
+  6.6667% {transform:translate(54px,118px); opacity:1}
+  12.0833% {transform:translate(86px,129.0px); opacity:1}
+  13.1667% {transform:translate(86px,129.0px); opacity:0}
+  100.0000% {transform:translate(86px,129.0px); opacity:0}
+}
+.difference-minus1 {animation-name: difference-minus1}
+@keyframes difference-minus1 {
+  0.0000% {transform:translate(12px,148px); opacity:0}
+  0.8333% {transform:translate(12px,148px); opacity:0}
+  1.8333% {transform:translate(12px,148px); opacity:1}
+  6.6667% {transform:translate(54px,148px); opacity:1}
+  12.0833% {transform:translate(86px,137.0px); opacity:1}
+  13.1667% {transform:translate(86px,137.0px); opacity:0}
+  100.0000% {transform:translate(86px,137.0px); opacity:0}
+}
+.difference-R {animation-name: difference-R}
+@keyframes difference-R {
+  0.0000% {transform:translate(116px,133px); opacity:0}
+  13.3333% {transform:translate(116px,133px); opacity:0}
+  14.6667% {transform:translate(116px,133px); opacity:1}
+  17.5000% {transform:translate(151px,133px); opacity:1}
+  24.1667% {transform:translate(196px,109px); opacity:1}
+  27.0833% {transform:translate(218px,109px); opacity:1}
+  65.4167% {transform:translate(218px,109px); opacity:1}
+  69.1667% {transform:translate(245px,99px); opacity:1}
+  70.0000% {transform:translate(245px,99px); opacity:0}
+  100.0000% {transform:translate(245px,99px); opacity:0}
+}
+.difference-out {animation-name: difference-out}
+@keyframes difference-out {
+  0.0000% {transform:translate(272px,99px); opacity:0}
+  70.5833% {transform:translate(272px,99px); opacity:0}
+  72.0833% {transform:translate(272px,99px); opacity:1}
+  81.2500% {transform:translate(324px,99px); opacity:1}
+  95.4167% {transform:translate(324px,99px); opacity:1}
+  99.5833% {transform:translate(342px,99px); opacity:0}
+  100.0000% {transform:translate(342px,99px); opacity:0}
+}
