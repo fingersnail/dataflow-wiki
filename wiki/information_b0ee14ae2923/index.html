@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dennis–Misunas 数据流处理器</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>Dennis–Misunas 数据流处理器</h1>
-<p>Dennis 与 Misunas 在 1975 年提出一种按数据依赖执行程序的处理器。程序中的运算各占一个<strong>指令单元</strong>，里面存着操作码、目的地址和等待的操作数。若同一个值 5 要供乘法和减法使用，哪些部件要知道这两处目的地址？跟随一条恒等指令可以看到，将操作包按操作码送到合适的运算单元，以及把结果按地址写回指令单元寄存器的工作分属两张网络。<a href="../../?lang=zh&amp;page=resources&amp;id=paper_d16ca2df2517">已收录的原论文</a></p>
+<p>Dennis 与 Misunas 在 1975 年提出一种按数据依赖执行程序的处理器。程序中的运算各占一个<strong>指令单元</strong>，里面存着操作码、目的地址和等待的操作数。若同一个值 5 要供乘法和减法使用，哪些部件要知道这两处目的地址？跟随一条恒等指令可以看到，将操作包按操作码送到合适的运算单元，以及把结果按地址写回指令单元寄存器的工作分属两张网络。<a href="../../?lang=zh&amp;page=resource&amp;id=paper_d16ca2df2517">已收录的原论文</a></p>
 <h2>从一个值到两个输入寄存器</h2>
 <p>M、S 分别表示存储器中的乘法、减法指令单元，L、R 是其左、右操作数位置。假设两目的寄存器均可接收，IDENT、M、S 的数据输入都不使用控制门控。用一元恒等指令 IDENT 转发 5，指令中的两个目的地址分别是 M.L 与 S.R。论文的基本处理器允许一元运算带两个目的地址；二元算术指令的操作包只带一个目的地址。这个例子特意把扇出画在转发单元上。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">原论文，图 3、5、10 及第 130 页操作包格式</a></p>
-<p><iframe title="把同一个 5 发往两个目的寄存器。选择先交付哪一份，观察另一个端口。" src="../../assets/instruction-packet-fanout/trace.zh.html?instance=instruction-packet-fanout"></iframe></p>
+<p><iframe src="../../assets/instruction-packet-fanout/trace.zh.html?instance=instruction-packet-fanout" title="把同一个 5 发往两个目的寄存器。选择先交付哪一份，观察另一个端口。"></iframe></p>
 <table>
 <thead>
 <tr>
@@ -55,4 +55,12 @@
 <p>指令单元在输入满足其使能条件时请求发包。仲裁网络从同时到达的请求中选包，并依操作码路由；包一旦获接收，该指令单元就能复位其输入状态。运算单元保留目的地址直至相应结果出现。分配网络把带数值的数据包送往各自的寄存器。若 M 的右值 4 已经存在，M 收到 5 就具备发出乘法操作包的条件。若 S 缺左值，5 留在 S.R 等待。表中两个“先交”行是替代路径。时间线在交付处观察，省略消费者后续发包。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">原论文，图 2–5</a></p>
 <h2>两个使用者各自在等什么？</h2>
 <p>假设乘法指令单元 M 的右寄存器已有 4，减法指令单元 S 的左寄存器仍空，两个单元的门控条件均已满足。若分配网络先把 5 写入 M.L，M 就可以请求发出乘法操作包，此时发往 S.R 的包还在途中。若先把 5 写入 S.R，S 会保留这个右操作数并等待左值，M 仍在等发往 M.L 的包。第二包送达后，两处各有一份 5。 <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">Dennis 与 Misunas，图 2–5，分配网络与操作数寄存器</a> · <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">印刷页 130，IDENT 与带地址的数据包</a></p>
+<h2>为什么一次算术可以引起多次写入？</h2>
+<h3>将控制流量与数值流量分开</h3>
+<p>指令存储器中有多个指令单元，每个单元可以在自己的输入齐备时提出请求。仲裁网络在竞争者中选取一个操作包，操作码决定目的运算单元。普通二元运算的输入值在这个包里随指令一起走；IDENT 是一元运算，复制其结果的工作取决于目的地址清单。结果侧的分配网络只需按数据包上的地址访问操作数寄存器。带谓词的指令还可能等控制包：布尔控制由决策单元和控制网络处理。只知道“两个数都到了”不足以推断所有指令都已使能。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">Dennis 与 Misunas，基本处理器与图 10–12</a></p>
+<h3>扇出的通信成本与静态寄存器的边界</h3>
+<p>两个目的地需要两次交付。即使加法器或恒等单元很快，第二个寄存器也可能尚未收到值。反过来，若编译图中只有一条结果边，分配网络只交付一份。图中保留 M.R=4、S.L 空，门控满足；可请求表示该指令单元有资格请求仲裁，离实际执行还有接纳和路由两步。</p>
+<p>这个模型的地址标识一个物理输入位置。若要让同一程序的多个调用同时等待，编译或运行机制必须为它们区分存储位置。Monsoon 用令牌中的帧指针选择调用实例，而这台基本处理器的包直接给出目的寄存器。这里统计按地址交付的次数，无法由次数推断交换网络的时钟延迟。</p>
+<p><iframe src="../../assets/instruction-packet-fanout/experiment.zh.html?instance=instruction-packet-fanout-lab" title="改变目的地址、值和到达顺序"></iframe></p>
+<p>无脚本读数：转发 8，先送 S.R 后状态为 (空,8)，M 还缺左值。再送 M.L 后为 (8,8)，仅 M 可请求。改用一个目的 M.L，只交付一次，终态为 (8,空)。</p>
 </main></body></html>

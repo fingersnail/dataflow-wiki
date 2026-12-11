@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:12:14.400Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:57:52.585624+00:00"
+  updated_at: "2026-12-11T12:19:02.606Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -44,3 +44,19 @@ When the enabling conditions hold, the instruction cell requests transmission. T
 ## Where does each input wait?
 
 Suppose the multiply cell M already holds 4 in its right register, the subtract cell S has an empty left register, and both cells’ gating conditions are satisfied. If the distribution network writes 5 to M.L first, M can request issue of its multiply packet while the packet for S.R is still in transit. If it writes 5 to S.R first, S holds that right operand while waiting for its left one, and M still awaits the packet for M.L. After the second delivery, each addressed register holds its own copy of 5. [Dennis and Misunas, Figs. 2–5, distribution network and operand registers](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2) · [Printed p. 130, IDENT and addressed data packets](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5)
+
+## Why can one operation cause several register writes?
+
+### Control traffic and value traffic
+
+Several instruction cells in instruction memory may request service independently. Arbitration selects an operation packet and routes it by opcode. An ordinary binary packet takes both input values to the operation unit. IDENT takes one, and its destination list determines how many copies leave. The distribution network addresses an operand register using the data packet itself. A gated instruction may also await a control packet: decision units and the control network handle Boolean controls. Two data operands alone do not establish eligibility for every instruction. [Dennis and Misunas, basic processor and Figs. 10–12](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5)
+
+### Fan-out cost and the limits of a static register address
+
+Two destinations require two deliveries. Even a fast identity or arithmetic unit can leave the second register waiting for its packet. With only one result edge the network delivers just one copy. The experiment fixes M.R at 4, leaves S.L empty and enables the gates. An eligible cell can request arbitration. Acceptance and routing still intervene before execution.
+
+Here a destination address identifies a physical input location. Concurrent invocations waiting at the same program point would need distinct storage. Monsoon selects an invocation with a frame pointer on the token; the basic processor here puts a destination register address in its packet. Counting deliveries gives traffic volume, not a network latency in cycles.
+
+![Change the destinations, value and delivery order](@asset/instruction-packet-fanout/experiment.en.html?instance=instruction-packet-fanout-lab)
+
+Without scripts: Forward 8 to S.R first and the registers are (empty,8). M still lacks its left operand. Deliver to M.L next for (8,8), with only M eligible. With M.L as the sole destination the single delivery leaves (8,empty).
