@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:10:43Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:10:44Z'
+  updated_at: '2026-12-11T12:16:28Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,21 @@ links:
 # Static Dataflow Model
 
 In the classic static dataflow model, a directed arc specifies which way a value travels between nodes. Each arc has room for one token carrying a value. If the sum from one addition still occupies an output arc, the adder must wait even when both operands for its next addition have arrived. The downstream consumer releases the slot by taking the old token. [Dennis and Misunas, elementary processor firing rules, printed p. 126](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1)
+
+## Graph state and a firing step
+
+Nodes specify operations and directed arcs carry results to fixed ports. The contents of the arcs, including which ones are empty, describe the state of execution. An empty slot and a slot holding zero have different effects on readiness. For an ordinary operator, a missing required input or an occupied output preserves the entire state on a firing attempt. A permitted firing consumes its inputs and produces its results in one abstract step, even if the hardware takes several cycles. [Dennis and Misunas, elementary firing rules](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1)
+
+### Feedback initialization and multiple outputs
+
+The experiment holds the preceding sum on v. Its initial zero is a token. Choose “Start without seed.” Even with 2 on x, P waits for v, while R waits for the first result on r. This cycle cannot start. Reset, fire P once, and try letting C or R move first. When C consumes first and its acknowledgement returns, P still needs room on r. When R returns the result first, P still needs permission for y. Try −4 as the next operand: the second sum changes from 5 to −2.
+
+![Single-slot experiment: choose the next actor](@asset/static-feedback/lab.en.html?instance=static-feedback-lab)
+
+### Fixed storage, downstream stalls and overlapping calls
+
+One slot per arc makes operand storage predictable. A slow consumer occupies the slot and delays its producer. Returning acknowledgements adds traffic and waiting time. If two calls to the same code can reach the same port concurrently, the port alone cannot identify which invocation owns a value. A tagged architecture uses instance identity for matching. A simple static graph can serialize the calls or allocate separate subgraphs. Synchronous dataflow uses fixed production and consumption rates to derive schedules, with a separate calculation for channel capacity. [Johnston et al., static and dynamic architectures](https://www.cs.tufts.edu/comp/150CMP/papers/dataflow-johnston-acm04.pdf#page=6) · [Tagged-token dataflow](../information_7dcd7d4b290e/index.en.md) · [Synchronous dataflow](../information_b080508f595a/index.en.md)
+
 
 ## How can the same node perform two successive additions?
 

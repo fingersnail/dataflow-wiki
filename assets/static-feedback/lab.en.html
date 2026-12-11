@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single-slot experiment: choose the next actor</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Single-slot experiment: choose the next actor</h2><div id="controls" hidden>
+<label>Next input<input type="number" id="operand" min="-99" max="99" value="3" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="inject">Supply x</button>
+<button type="button" data-action="fire">Try P</button>
+<button type="button" data-action="relay">Run relay R</button>
+<button type="button" data-action="take">Run consumer C</button>
+<button type="button" data-action="ack">Deliver ACK</button>
+<button type="button" data-action="unseed">Start without seed</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>(x, v, r, y)</dt><dd id="v-slots"></dd></div>
+<div><dt>Permission for y</dt><dd id="v-permit"></dd></div>
+<div><dt>Consumed by C</dt><dd id="v-history"></dd></div>
+<div><dt>What P is waiting for</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>Starting at (2,0,—,—), firing P gives (—,—,2,2). If C consumes first and the ACK returns, r is still occupied. Relay 2 and supply x=3 to produce 5. If R moves first, P must wait for C and its ACK.</p></noscript></body></html>

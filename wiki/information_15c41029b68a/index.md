@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T10:10:43Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:10:44Z'
+  updated_at: '2026-12-11T12:16:28Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,21 @@ links:
 # 静态数据流模型
 
 在经典静态数据流模型中，节点之间的有向弧规定了传值方向，每条弧只有一个位置，可放一枚携带数值的令牌。如果上一次加法的和还留在输出弧上，即使下一对操作数都到了，加法节点也要等待。谁先腾出空位，取决于下游何时消耗旧令牌。[Dennis 与 Misunas，初等处理器的触发规则，印刷页 126](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1)
+
+## 图、标识与一步触发
+
+节点规定对哪些输入做什么运算，有向弧把结果送到固定端口。某一时刻各弧是空、还是装着哪个数，合起来是图的运行状态。空槽与装着数值 0 的槽会使同一个节点作出不同的决定。对普通算子，缺少任一所需输入、或任一输出没有空位，尝试触发都保留整个状态。满足条件后的一次触发取走所需输入、产生结果；即使硬件用多个时钟完成这些动作，在这个模型里也只记一次触发。[Dennis 与 Misunas，初等图的执行规则](https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=1)
+
+### 回边的初始令牌和汇合条件
+
+以下实验把上一轮和保存在 v。初始的 0 也是一枚令牌。选“从无种子开始”，即使 x 已经是 2，P 也等不到 v；R 只能从尚未产生的 r 取值。这是环中相互等待造成的停顿。复位后让 P 运行一次，再分别让 C 或 R 先行动。C 先消费并返回确认时，还须检查另一输出 r。R 先交回结果时，仍须检查 y 的确认。输入框可以改为负数，例如把下一项改为 −4，第二个结果就从 5 变为 −2。
+
+![单槽实验：选择谁先行动](@asset/static-feedback/lab.zh.html?instance=static-feedback-lab)
+
+### 固定存储的收益和限制
+
+一条弧一个位置，机器可以预先确定操作数的存储位置；慢消费者会占住这个位置，使快生产者等待。反向确认还引入传输与等待成本。若允许同一段代码的两个调用同时到达同一端口，仅凭端口不能分辨值属于哪次调用。带标记模型把实例身份用于匹配；在简单静态图中，可以让调用先后进入或给它们各自的子图。同步数据流则按每次触发的固定读写数量推算调度，其通道容量需另算。[Johnston 等，静态与动态架构](https://www.cs.tufts.edu/comp/150CMP/papers/dataflow-johnston-acm04.pdf#page=6) · [带标记令牌的数据流](../information_7dcd7d4b290e/index.md) · [同步数据流](../information_b080508f595a/index.md)
+
 
 ## 同一个节点怎样连续做两次加法？
 

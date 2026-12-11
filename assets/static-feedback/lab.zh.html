@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单槽实验：选择谁先行动</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>单槽实验：选择谁先行动</h2><div id="controls" hidden>
+<label>下一枚输入<input type="number" id="operand" min="-99" max="99" value="3" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="inject">送入 x</button>
+<button type="button" data-action="fire">尝试 P</button>
+<button type="button" data-action="relay">中继 R</button>
+<button type="button" data-action="take">消费 C</button>
+<button type="button" data-action="ack">递送 ACK</button>
+<button type="button" data-action="unseed">从无种子开始</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>(x, v, r, y)</dt><dd id="v-slots"></dd></div>
+<div><dt>y 空位许可</dt><dd id="v-permit"></dd></div>
+<div><dt>C 已取走</dt><dd id="v-history"></dd></div>
+<div><dt>P 的阻塞原因</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>初始 (2,0,—,—)。P 触发得到 (—,—,2,2)。若 C 先消费并返回确认，r 仍占用；R 回送 2 并补入 x=3 后才能产生 5。若 R 先动，P 要等 C 消费及 ACK 返回。</p></noscript></body></html>
