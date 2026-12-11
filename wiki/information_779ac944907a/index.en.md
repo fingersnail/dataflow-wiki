@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:22:56Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:22:56Z'
+  updated_at: '2026-12-11T11:50:48Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,7 +22,7 @@ links:
 
 # I-structures
 
-An I-structure allows incremental construction. A producer allocates empty elements, shares a reference, and defines each element once. A consumer can request an element before it is filled. The system defers that read and sends the value to its requester when the write occurs. Other indices can be filled or read independently. [Arvind, Nikhil and Pingali, *I-structures: Data Structures for Parallel Computing*](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf)
+An I-structure lets a producer share a reference to an array while some elements are still undefined. Each slot may be written **at most once**. A reader can request a slot immediately. If nobody ever writes it, the request stays pending indefinitely and the reader receives no default value. Other slots can be filled and read independently. [Arvind, Nikhil and Pingali, §§5.1.2–5.1.4](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
 
 ## Who waits when the read precedes the write?
 
@@ -38,8 +38,18 @@ Suppose element i is newly allocated. A and B are two downstream operations that
 | Producer writes 7 | Present: 7 | — | A=7, B=7 |
 | C reads i later | Present: 7 | — | C=7 |
 
-When the producer writes 7 to i, the system retains 7 and issues a copy to each waiting destination. The diagram groups the write and the dispatch of replies. Their delivery order does not affect the value read. A later reader C also obtains 7. Defining i a second time violates the single-assignment rule. Testing whether it is full to decide program output would expose arrival timing. Single assignment and deferred reads let many consumers depend on the same definition. [Original I-structures paper](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf)
+The first write of 7 makes slot i present. The controller issues replies carrying 7 to A and B, and a later read by C also returns 7. The figure shows when replies are issued. Their arrival times can differ. Once i is present, another write is a run-time error, whether it supplies 7 again or a different value such as 8. [Memo 269, §5.1.2, printed pp. 16–17](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+The storage controller inspects the slot state to choose between recording a destination and sending a reply. An Id program can request the value, but has no operation for testing whether the slot is empty, waiting or present and branching on that state. A program therefore cannot use the fact that A is waiting to choose a different output. [Memo 269, §§5.1.3–5.1.4](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19). [Arvind and Nikhil, §III.C, Fig. 7](https://www.cs.cmu.edu/afs/cs/academic/class/15740-f19/www/papers/arvind90.pdf#page=7)
 
 ## How does this differ from constructing a new array value for each update?
 
-Consider a length-four array and an update at i. A naive immutable update can allocate a new array, copy the other three elements and place 7 at i, leaving the old array intact. Sharing or compiler optimization can reduce this copying. I-structure readers already refer to the same partially filled object. The producer supplies i’s first definition, and cannot use that operation to replace an existing definition with a new version. A reader that needs every element still has to wait for the last required element. [VAL array construction and element-wise mapping](../information_e0b6d771e85a/index.en.md)
+Take four slots numbered 1 through 4 and set i=2. A dash marks an undefined slot. [Memo 269, §3.2, functional array update](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=8)
+
+| Read at i | Immutable array update | First write to an I-structure |
+| --- | --- | --- |
+| Before | The old array is `[4,2,6,1]`. Its reference reads 2. | Readers share `[4,—,6,1]`. An early read of i waits. |
+| Supply 7 | A naive implementation copies the other three elements into a new array and sets i to 7. | The producer fills the empty slot with 7. The controller replies to the waiting reader. |
+| After | The old reference still reads 2. The new reference reads 7 from `[4,7,6,1]`. | The same reference now reads 7. The slot has received its sole definition. |
+
+The immutable update produces two array values. Sharing storage or a compiler optimization may avoid copying unchanged elements while preserving both values. The I-structure example uses one array throughout. A reader that needs several of its elements must obtain a value for each one. [VAL array construction and element-wise mapping](../information_e0b6d771e85a/index.en.md)
