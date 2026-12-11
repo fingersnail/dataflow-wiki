@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="675" viewBox="0 0 420 675" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif"><title id="title">When the Q switch is open, trace the three pulses that cannot reach R.B.</title><desc id="desc">An ideal column sums currents set by row inputs and crosspoint conductances. FPSA gates rows with pulses and emits a pulse when column integration reaches threshold. In the example P contributes 1×2+2×1=4 counts and Q contributes 1×3=3. Direct connections carry pulses during the window, so the receiver can accumulate while the source is still producing pulses. With Q disconnected R counts only four. Reconnect Q and repeat from zero: the two ports contribute seven by window end.</desc><style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><defs><marker id="tip" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 3.5L1 6" fill="none" stroke="#344f63"/></marker></defs><rect x="6" y="5" width="408" height="108" rx="8" fill="#f7f9fb" stroke="#879aa8"/><text x="16" y="24" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">FPSA · configurable routing</text><rect x="17" y="38" width="111" height="47" rx="4" fill="#fff" stroke="#72879a"/><text x="72.5" y="58" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">PE</text><text x="72.5" y="76" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">crossbar</text><rect x="153" y="38" width="111" height="47" rx="4" fill="#fff" stroke="#72879a"/><text x="208.5" y="58" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Buffer</text><text x="208.5" y="76" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">buffer counts</text><rect x="289" y="38" width="111" height="47" rx="4" fill="#fff" stroke="#72879a"/><text x="344.5" y="58" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">CLB</text><text x="344.5" y="76" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">issue control</text><path d="M343 86V96H72V86" fill="none" stroke="#8a6138" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#tip)"/><path d="M128 58H151" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/><text x="205" y="138" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">↓ Direct PE connections and switch detail</text><g transform="translate(0 148)">
+<rect x="6" y="6" width="408" height="187" rx="8" fill="#f7f9fb" stroke="#879aa8"/>
+<text x="16" y="25" text-anchor="start" font-size="14" font-weight="650" fill="#192f42">FPSA · one column inside P</text>
+<text x="18" y="67" text-anchor="start" font-size="14" font-weight="400" fill="#192f42">x₀=1</text>
+<path d="M80 62H182" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.22;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M80 62H182" keyPoints="0;0;1;1" keyTimes="0;0.04;0.22;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="178" y="57" width="10" height="10" rx="4" fill="#405d72" stroke="#72879a"/>
+<text x="197" y="55" text-anchor="start" font-size="13" font-weight="400" fill="#192f42">G₀ ∝ 2</text>
+<text x="18" y="114" text-anchor="start" font-size="14" font-weight="400" fill="#192f42">x₁=2</text>
+<path d="M80 109H182" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.22;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M80 109H182" keyPoints="0;0;1;1" keyTimes="0;0.04;0.22;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="178" y="104" width="10" height="10" rx="4" fill="#405d72" stroke="#72879a"/>
+<text x="197" y="102" text-anchor="start" font-size="13" font-weight="400" fill="#192f42">G₁ ∝ 1</text>
+<path d="M183 49V138" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<rect x="124" y="140" width="118" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="183.0" y="160" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Integrate, fire</text>
+<path d="M243 155H268" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.25;0.39;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M243 155H268" keyPoints="0;0;1;1" keyTimes="0;0.25;0.39;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<rect x="270" y="132" width="123" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="331.5" y="152" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">P.out</text>
+<text x="331.5" y="170" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">10101010</text>
+<text x="14" y="219" text-anchor="start" font-size="15" font-weight="650" fill="#192f42">Configurable fabric → teaching receiver R</text>
+<rect x="16" y="241" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="68.5" y="261" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">P.out</text>
+<text x="68.5" y="279" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">4 pulses</text>
+<rect x="16" y="304" width="105" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="68.5" y="324" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Q.out</text>
+<text x="68.5" y="342" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">3 pulses</text>
+<rect x="178" y="248" width="92" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="224.0" y="268" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Sₚ · ON</text>
+<rect x="178" y="312" width="92" height="30" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="224.0" y="332" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">Sᵩ · OFF</text>
+<rect x="319" y="239" width="82" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="360.0" y="259" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">R.A</text>
+<text x="360.0" y="277" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">4</text>
+<rect x="319" y="304" width="82" height="47" rx="4" fill="#fff" stroke="#72879a"/>
+<text x="360.0" y="324" text-anchor="middle" font-size="14" font-weight="650" fill="#192f42">R.B</text>
+<text x="360.0" y="342" text-anchor="middle" font-size="13" font-weight="400" fill="#192f42">0</text>
+<path d="M121 263H176" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.42;0.57;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M121 263H176" keyPoints="0;0;1;1" keyTimes="0;0.42;0.57;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M270 263H317" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.58;0.72;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M270 263H317" keyPoints="0;0;1;1" keyTimes="0;0.58;0.72;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M121 327H176" fill="none" stroke="#345e77" stroke-width="1.7" marker-end="url(#tip)"/>
+<circle class="moving" r="4.8" opacity="0" fill="#bf621a"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.44;0.58;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/><animateMotion path="M121 327H176" keyPoints="0;0;1;1" keyTimes="0;0.44;0.58;1" calcMode="linear" dur="8s" repeatCount="indefinite"/></circle>
+<text x="292" y="331" text-anchor="middle" font-size="20" font-weight="650" fill="#192f42">×</text>
+<text x="210" y="383" text-anchor="middle" font-size="14" font-weight="400" fill="#192f42">Window end: P alone gives 4; P and Q give 7</text>
+</g><g transform="translate(9 572)"><text x="0" y="-2" font-size="14" font-weight="650">Mapping a logical dot product to receiver ports</text><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">P · column</text><text x="59.0" y="46" font-size="14" text-anchor="middle">1×2 + 2×1</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">P.out → SP</text><text x="200.0" y="46" font-size="14" text-anchor="middle">10101010</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">R.A</text><text x="341.0" y="46" font-size="14" text-anchor="middle">4</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#tip)"/><text x="200" y="78" font-size="14" text-anchor="middle">Q.out = 01010100 → SQ open → R.B receives 0</text></g></svg>

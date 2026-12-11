@@ -5,8 +5,8 @@
 <noscript><style>.scene[hidden]{display:block!important}nav{display:none}</style></noscript>
 <script defer src="../accelerator-motion/diagram.js"></script><script defer src="../figure-size.js"></script></head><body><main>
 
-<span class="anchor" id="map" data-scene="scene-0" data-time="0"></span>
-<span class="anchor" id="vmm" data-scene="scene-0" data-time="0.8"></span>
+<span class="anchor" id="map" data-scene="scene-map" data-time="0"></span>
+<span class="anchor" id="vmm" data-scene="scene-0" data-time="0"></span>
 <span class="anchor" id="open" data-scene="scene-1" data-time="8"></span>
 <span class="anchor" id="connect" data-scene="scene-0" data-time="8"></span>
 <span class="anchor" id="mode-0" data-scene="scene-0"></span>
@@ -59,10 +59,11 @@
 <g class="packet" data-wire="s0-P-Ps" data-start="5.79" data-end="6.51"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
 <g class="packet" data-wire="s0-Ps-r" data-start="6.52" data-end="7.34"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 112" role="img" aria-label="Ports and state"><defs><marker id="port0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="8" y="6" width="170" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="93.0" y="21" font-size="12" text-anchor="middle">P → SP → R.A</text><text x="93.0" y="40" font-size="14" text-anchor="middle">10101010</text><path d="M178 27H245" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/><rect x="248" y="6" width="144" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="320.0" y="21" font-size="12" text-anchor="middle">R.A</text><text x="320.0" y="40" font-size="14" text-anchor="middle" data-readings="[[0, &quot;0&quot;], [1.7, &quot;1&quot;], [3.58, &quot;2&quot;], [5.46, &quot;3&quot;], [7.34, &quot;4&quot;]]">4</text><rect x="8" y="60" width="170" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="93.0" y="75" font-size="12" text-anchor="middle">Q → SQ → R.B</text><text x="93.0" y="94" font-size="14" text-anchor="middle">01010100</text><path d="M178 81H245" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port0)"/><rect x="248" y="60" width="144" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="320.0" y="75" font-size="12" text-anchor="middle">R.B</text><text x="320.0" y="94" font-size="14" text-anchor="middle" data-readings="[[0, &quot;0&quot;], [2.64, &quot;1&quot;], [4.52, &quot;2&quot;], [6.4, &quot;3&quot;]]">3</text></svg>
 
 <figcaption>Each arriving pulse increments R. Four P pulses and three Q pulses reach the receiver in one window.</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="9" hidden>
-<svg viewBox="0 0 475 202" role="img" aria-label="Q emits the same three pulses. Its open switch prevents them reaching R.">
+<svg viewBox="0 0 475 202" role="img" aria-label="Q’s pulses in slots 2, 4 and 6 stop at the open switch. They are lost. Reconnecting starts a fresh run with empty counts.">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
 <path id="s1-P-Ps" class="wire" d="M 131.5 50.0 L 195.0 50.0" marker-end="url(#s1-arrow)"/>
 <path id="s1-Ps-r" class="wire" d="M 287.0 63.72 L 370.0 88.47" marker-end="url(#s1-arrow)"/>
@@ -104,9 +105,33 @@
 <g class="packet" data-wire="s1-P-Ps" data-start="5.79" data-end="6.51"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
 <g class="packet" data-wire="s1-Ps-r" data-start="6.52" data-end="7.34"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">1</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 112" role="img" aria-label="Ports and state"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="8" y="6" width="170" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="93.0" y="21" font-size="12" text-anchor="middle">P → SP → R.A</text><text x="93.0" y="40" font-size="14" text-anchor="middle">10101010</text><path d="M178 27H245" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port1)"/><rect x="248" y="6" width="144" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="320.0" y="21" font-size="12" text-anchor="middle">R.A</text><text x="320.0" y="40" font-size="14" text-anchor="middle" data-readings="[[0, &quot;0&quot;], [1.7, &quot;1&quot;], [3.58, &quot;2&quot;], [5.46, &quot;3&quot;], [7.34, &quot;4&quot;]]">4</text><rect x="8" y="60" width="170" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="93.0" y="75" font-size="12" text-anchor="middle">Q → SQ → R.B</text><text x="93.0" y="94" font-size="14" text-anchor="middle">01010100</text><path d="M178 81H196L214 67M224 81H245" fill="none" stroke="#97573c" stroke-width="2" marker-end="url(#port1)"/><rect x="248" y="60" width="144" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="320.0" y="75" font-size="12" text-anchor="middle">R.B</text><text x="320.0" y="94" font-size="12" text-anchor="middle" data-readings="[[0, &quot;0 received / 0 missed&quot;], [1.81, &quot;0 received / 1 missed&quot;], [3.69, &quot;0 received / 2 missed&quot;], [5.57, &quot;0 received / 3 missed&quot;]]">0 received / 3 missed</text></svg>
 
-<figcaption>Q emits the same three pulses. Its open switch prevents them reaching R.</figcaption></figure>
+<figcaption>Q’s pulses in slots 2, 4 and 6 stop at the open switch. They are lost. Reconnecting starts a fresh run with empty counts.</figcaption></figure>
+<figure class="scene" id="scene-map" data-duration="1" hidden><svg viewBox="0 0 390 245" role="img" aria-label="Map row inputs and conductances to one logical output"><defs><marker id="pair-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#456070"/></marker></defs>
+<text x="9" y="22" text-anchor="start" fill="#213b4b" font-size="16" font-weight="650">P · two rows feed the same output column</text>
+<path d="M156 45V127" fill="none" stroke="#456070" stroke-width="1.7" marker-end="url(#pair-tip)"/>
+<text x="15" y="57" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">x₀ = 1</text>
+<path d="M69 52H151" fill="none" stroke="#456070" stroke-width="1.7" marker-end="url(#pair-tip)"/>
+<circle cx="156" cy="52" r="5" fill="#d79648" stroke="#6a4927"/>
+<text x="169" y="57" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">G ∝ 2</text>
+<text x="15" y="96" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">x₁ = 2</text>
+<path d="M69 91H151" fill="none" stroke="#456070" stroke-width="1.7" marker-end="url(#pair-tip)"/>
+<circle cx="156" cy="91" r="5" fill="#d79648" stroke="#6a4927"/>
+<text x="169" y="96" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">G ∝ 1</text>
+<text x="10" y="146" text-anchor="start" fill="#213b4b" font-size="15" font-weight="650">P column sum   1×2 + 2×1 = 4</text>
+<path d="M8 158H380" fill="none" stroke="#456070" stroke-width="1.7"/>
+<text x="9" y="181" text-anchor="start" fill="#213b4b" font-size="16" font-weight="650">Q · third row for that logical output</text>
+<text x="15" y="209" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">x₂ = 1</text>
+<path d="M69 204H151" fill="none" stroke="#456070" stroke-width="1.7" marker-end="url(#pair-tip)"/>
+<path d="M156 194V220" fill="none" stroke="#456070" stroke-width="1.7" marker-end="url(#pair-tip)"/>
+<circle cx="156" cy="204" r="5" fill="#d79648" stroke="#6a4927"/>
+<text x="169" y="209" text-anchor="start" fill="#213b4b" font-size="14" font-weight="400">G ∝ 3</text>
+<text x="9" y="239" text-anchor="start" fill="#213b4b" font-size="15" font-weight="650">Q column sum   1×3 = 3</text>
+</svg><figcaption>Each dot pairs a row input count with its weight-setting conductance G. P and Q have separate physical columns for the same logical output y₀. Both partial sums survive rectification.</figcaption></figure>
 <nav aria-label="Configuration">
+<a href="#map">Pair rows and conductances</a>
+<a href="#vmm">Read the two pulse trains</a>
 <a href="#mode-0">P + Q</a>
 <a href="#mode-1">P only</a>
 </nav>
