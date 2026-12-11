@@ -1,6 +1,7 @@
 """Check local media references in Wiki Markdown source files."""
 
 import argparse
+from itertools import takewhile
 from pathlib import Path
 import sys
 from html.parser import HTMLParser
@@ -58,7 +59,8 @@ def check_wiki_assets(root: Path) -> list[str]:
             errors.append(f"{article.relative_to(root)}: 词条语言版本为空")
             continue
         for block in parser.parse(source):
-            for token in block.children or ():
+            children = block.children or []
+            for position, token in enumerate(children):
                 if token.type not in {"image", "link_open"}:
                     continue
                 ref = token.attrs["src" if token.type == "image" else "href"]
@@ -87,7 +89,11 @@ def check_wiki_assets(root: Path) -> list[str]:
                             labels.feed(target.read_text(encoding="utf-8"))
                             figures[target] = labels
                         labels = figures[target]
-                        caption = " ".join(token.content.split()).casefold()
+                        label = token.content
+                        if token.type == "link_open":
+                            words = takewhile(lambda child: child.type != "link_close", children[position + 1:])
+                            label = "".join(child.content for child in words)
+                        caption = " ".join(label.split()).casefold()
                         if labels.headings.intersection({labels.title, caption}):
                             errors.append(f"{article.relative_to(root)}: {ref}: 图内重复显示图题")
                     if not target.stem.endswith((".zh", ".en")):

@@ -76,11 +76,12 @@ def test_reject_absolute_or_escaping_asset(tmp_path, article_pair, ref):
     assert len(check_wiki_assets(tmp_path)) == 2
 
 
-def test_embedded_figure_titles_appear_only_in_article(article_pair, tmp_path):
+@pytest.mark.parametrize("label", ["![Waiting for a slot]", "[Waiting for a **slot**]"])
+def test_embedded_figure_titles_appear_only_in_article(article_pair, tmp_path, label):
     asset = tmp_path / "assets" / "slots.html"
     asset.parent.mkdir(exist_ok=True)
     for article in article_pair:
-        article.write_text("![Waiting for a slot](@asset/slots.html)", encoding="utf-8")
+        article.write_text(label + "(@asset/slots.html)", encoding="utf-8")
     asset.write_text("<title>Slot reuse</title><h2>Two slots</h2><svg><title>Two slots</title></svg>", encoding="utf-8")
     assert not check_wiki_assets(tmp_path)
     for duplicate in ("Slot <em>reuse</em>", "Waiting for a slot"):
