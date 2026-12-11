@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architecture and systems
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:24:55Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:24:55Z'
+  updated_at: '2026-12-11T12:06:40Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -26,7 +26,7 @@ An inference service can package several models into one endpoint. Triton ensemb
 
 ## When can the service reply?
 
-Consider a service that summarizes three sound samples. For this example the input is [1, 3, 2]. One component computes the mean, (1+3+2)/3 = 2. A second component computes the peak, 3. The response component takes both and writes a two-element vector in the order [mean, peak]. Both branches read the same sample vector and can start independently.
+This worked example uses samples [1, 3, 2] for request A and [5, 5, 5] for request B. Within each invocation, the mean and peak operators both read that invocation’s sample vector. Its response operator needs both scalars and writes them in [mean, peak] order. A and B label the requests in the trace.
 
 ![Choose which branch finishes first and follow the join.](@asset/ensemble-rendezvous/steps.en.html?instance=ensemble-rendezvous)
 
@@ -40,6 +40,14 @@ Consider a service that summarizes three sound samples. For this example the inp
 | Peak ready first | [1, 3, 2] | … | 3 | — |
 | Join | [1, 3, 2] | 2 | 3 | [2, 3] |
 
-## Two requests in flight
+## Which results can be joined across two requests?
 
-Suppose a second request arrives with samples [5, 5, 5]. Its mean and peak are both 5. If its mean arrives while the first request’s peak is ready, those values still belong to different invocations. The correct responses are [2, 3] and [5, 5]. A trace of the pipeline must preserve the association between each intermediate result and its request.
+First let A’s peak operator compute 3 from [1, 3, 2]. Then deliver the remaining tensors in the order shown. A dash means the value is still unavailable.
+
+| New tensor | A: mean / peak → response | B: mean / peak → response |
+| --- | --- | --- |
+| mean(B)=5 | — / 3 → — | 5 / — → — |
+| mean(A)=2 | 2 / 3 → [2, 3] | 5 / — → — |
+| peak(B)=5 | 2 / 3 → [2, 3] | 5 / 5 → [5, 5] |
+
+Start with A’s peak already available. B’s mean operator produces 5 from B’s samples. A still lacks a mean and B still lacks a peak. Both response operators wait. A’s mean operator produces (1+3+2)/3=2. A’s response operator now has mean 2 and peak 3 from A. It runs and returns [2, 3]. B still has no response. B’s peak operator produces 5 from [5, 5, 5]. B’s response operator can now run and return [5, 5].
