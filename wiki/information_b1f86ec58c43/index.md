@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:17:54Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T10:17:54Z'
+  updated_at: '2026-12-11T11:09:32Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
@@ -26,9 +26,11 @@ Google 第一代张量处理器（TPU）用一个 256×256 的 8 位整数乘加
 
 ## 同一列怎样形成点积？
 
-将一列缩成两个单元，上下权重分别为 3、5。主机送指令，Read_Weights 把权重从权重存储器读进 FIFO，矩阵乘指令使用装载的块。给第一行激活 [2,4]，上单元产生 6，下单元再加 20，累加器接收 26。下一行 [1,2] 复用权重，得到另一个输出 13。Multiply/Convolve 可指定累加到已有结果；激活指令再从累加器取数，将处理后的数据送回统一缓冲。图只保留一列的因果顺序。[§2，指令及脉动执行](https://arxiv.org/pdf/1704.04760)
+把阵列的一列缩成上下两个单元。本例的权重是 3、5，两行输入激活值分别是 [2,4] 和 [1,2]。主机发出 `Read_Weights` 指令，把权重块从权重存储器读入片上的权重 FIFO。FIFO 是按先入先出顺序向阵列供给权重块的队列。矩阵乘单元从队首取块，从阵列顶部装入权重，上单元保留 3，下单元保留 5。[Jouppi 等，§2，PDF 第 3–4 页](https://arxiv.org/pdf/1704.04760#page=3)
 
-![保持权重固定，推进两行激活，检查两个输出是否使用不同的累加位置。](@asset/tpu-weight-tile/steps.zh.html?instance=tpu-weight-tile)
+`MatrixMultiply/Convolve` 指令让矩阵乘单元从统一缓冲区接收激活值，把结果写到阵列下方的累加器。第一行从左侧送入 2 和 4。上单元把 2×3=6 向下传，下单元把自己的乘积 4×5=20 加到 6 上，将 26 写入第一行的位置。第二行复用相同的权重，将 1×3+2×5=13 写入另一个位置。矩阵乘指令也可指定累加到已有结果。`Activate` 指令随后从累加器取值，将处理后的数据送回统一缓冲区。图中四帧只表示一列的因果顺序。[§2，图 4](https://arxiv.org/pdf/1704.04760#page=4)
+
+![从上单元的 6 向下追踪，哪一格加上 20？第二行算完时，26 和 13 各存在哪里？](@asset/tpu-weight-tile/steps.zh.html?instance=tpu-weight-tile)
 
 [关键状态表（独立静态页）](index.html)
 
