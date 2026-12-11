@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:27:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:27:11Z'
+  updated_at: '2026-12-11T10:40:59Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -15,7 +15,7 @@ links:
   source:
     - https://www.capsl.udel.edu/pub/doc/papers/Zuckerman-EXADAPT2011.pdf
     - https://research.spec.org/icpe_proceedings/2023/proceedings/p161.pdf
-  related: []
+  related: ["information_d778dcca2a51"]
   derived_from: []
   supersedes: []
 ---
@@ -27,6 +27,8 @@ A codelet is a small unit of sequential work enabled by events. A regular codele
 ## What does the last event after a fork establish?
 
 A **threaded procedure** (TP) groups the codelet graph of an asynchronous invocation with the data its codelets use. In this example an entry forks work to A and B. They write 2 and 3 into separate slots in the TP instance and each signal join node J. The event says that the corresponding slot is available; the value remains in the slot. Assume the implementation’s synchronization makes the producer’s write visible before the successor reads it. [Codelet graphs and TPs, §2.3](https://research.spec.org/icpe_proceedings/2023/proceedings/p161.pdf#page=2)
+
+![One TP activation forks round k into A and B. Two completion events release J. Continuing resets its count before the next fork.](@asset/codelet-round-join/graph.en.svg)
 
 ![Follow a fork and join inside one TP, then inspect how the next round reinitializes its dependencies.](@asset/codelet-round-join/steps.en.html?instance=codelet-round-join)
 
@@ -45,3 +47,5 @@ B’s early signal cannot launch J by itself. The last event makes J ready. Only
 Place a decision after J. On continuation, initialize two outstanding dependencies for the next round before the entry activates A and B. On exit, send one completion event to the caller. A stale event could let the next join through after just one producer reports. Conversely, making the first round wait for its own eventual completion would prevent it from starting. Manuscript §3.3.1.4 characterizes well-behaved graphs through matching inputs, freedom from circular waiting dependencies and cleanup of internal state, and describes structured conditional and loop constructions. This loop starts its next activation after the preceding one completes.
 
 Visibility of TP data also requires a memory model. If the notification could become observable ahead of the value it announces, a zero dependency count alone would not make J’s read safe. The implementation must supply the appropriate synchronization and memory ordering. The model specifies eligibility; a runtime such as DARTS handles concrete queues and placement. See Gao and Dennis, *Dataflow Model of Computation*, manuscript §§3.3.1–3.3.2. [Model and DARTS runtime](https://research.spec.org/icpe_proceedings/2023/proceedings/p161.pdf#page=2)
+
+[The DARTS runtime](../information_d778dcca2a51/index.en.md) shows how queue placement and worker assignment implement the readiness rule.
