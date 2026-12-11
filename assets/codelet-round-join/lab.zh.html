@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在两个 TP 激活之间分配执行机会</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在两个 TP 激活之间分配执行机会</title><meta name="dataflow-figure-height" content="560"><meta name="dataflow-figure-height-narrow" content="464"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>TP 实例<input type="number" id="tp" min="1" max="2" value="1" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="A">完成 A</button>
@@ -10,4 +10,4 @@
 <div><dt>TP 2 状态</dt><dd id="v-two"></dd></div>
 <div><dt>已使能的 J</dt><dd id="v-queue"></dd></div>
 <div><dt>实际交付顺序</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>TP1 的 A 发布 2，TP2 的 B 发布 4，两边的 J 各缺一份事件。TP2 的 A 发布 4 后，J2 已使能；调度 J2 才得到 8。TP1 的 B 发布 3 后再调度 J1，得到 5。</p></noscript></body></html>
+<noscript><p>TP1 的 A 发布 2，TP2 的 B 发布 4，两边的 J 各缺一份事件。TP2 的 A 发布 4 后，J2 已使能；调度 J2 才得到 8。TP1 的 B 发布 3 后再调度 J1，得到 5。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

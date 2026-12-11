@@ -1,4 +1,5 @@
 "use strict";
+let modelView;
 const english = document.documentElement.lang === "en";
 const word = (zh, en) => english ? en : zh;
 const input = id => document.getElementById(id).valueAsNumber;
@@ -37,6 +38,8 @@ function advance(action) {
     }
 }
 function render() {
+    modelView?.();
+    
     value("slots", [x,v,r,y].map(val => val ?? empty).join(", "));
     value("permit", {ready:word("已到 P","at P"),used:word("已用","spent"),flight:word("在途","in transit")}[permit]);
     value("history", history.join(", ") || empty);
@@ -55,3 +58,26 @@ document.querySelector("nav").addEventListener("click", event => {
     if (button) update(button.dataset.action);
 });
 update("reset");
+
+const modelScript = document.createElement("script");
+modelScript.src = "../process-diagrams/model-view.js";
+modelScript.onload = () => {
+    modelView = window.mountModelView(({scene, node, cell, line, strip, label, rect, local}) => {
+        const free=permit==="ready", fire=missing().length===0;
+        scene(185,local("蓝色边传数值；下方虚线送回输出确认。加法器必须同时收到两个输入，并能交付两个结果。","Blue paths carry values. The dashed return path carries an acknowledgement. The adder needs both inputs and space for both outputs."));
+        line([[75,85],[142,85]],x===null?"empty":"value");
+        line([[251,85],[328,85]],y===null?"empty":"value");
+        line([[185,65],[185,28],[264,28]],r===null?"empty":"value");
+        line([[310,28],[310,52],[121,52],[121,76],[141,76]],v===null?"empty":"value");
+        line([[365,111],[365,146],[200,146],[200,110]],free?"ready":"wait",true);
+        node(10,66,65,"x",x,x===null?"empty":"value");
+        node(143,66,108,"P · x + v",fire?local("可执行","ready"):local("等待","waiting"),fire?"ready":"wait");
+        node(329,66,66,"y",y,y===null?"empty":"value");
+        cell(265,15,43,"R",r===null?"empty":"value");
+        label(190,19,"r = "+(r??"∅"));
+        label(125,47,"v = "+(v??"∅"));
+        label(14,171,"ACK(y) · "+(free?local("已返回","returned"):permit==="flight"?local("在途","in flight"):local("等待消费","await read")));
+    });
+    modelView();
+};
+document.head.append(modelScript);

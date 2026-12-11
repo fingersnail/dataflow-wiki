@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: schedule an invocation in the recursion tree</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: schedule an invocation in the recursion tree</title><meta name="dataflow-figure-height" content="544"><meta name="dataflow-figure-height-narrow" content="560"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Root argument (apply on reset)<input type="number" id="n" min="0" max="6" value="3" step="1"></label>
 <label>Invocation to advance<input type="number" id="id" min="1" max="64" value="1" step="1"></label>
@@ -11,4 +11,4 @@
 <div><dt>Runnable IDs</dt><dd id="v-ready"></dd></div>
 <div><dt>Allocated / peak live</dt><dd id="v-cost"></dd></div>
 <div><dt>Root result</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>F(3) starts as #1, creating #2=F(2)→#1.L and #3=F(1)→#1.R. Return #3 first: the root holds (empty,1) and cannot add. Expanding #2 creates F(1) and F(0); their returns allow #2 to deliver 1 to the root’s left slot. The root returns 2. Five frames are created. Expanding #2 before returning #3 can keep all five live; returning #3 first limits the peak to four.</p></noscript></body></html>
+<noscript><p>F(3) starts as #1, creating #2=F(2)→#1.L and #3=F(1)→#1.R. Return #3 first: the root holds (empty,1) and cannot add. Expanding #2 creates F(1) and F(0); their returns allow #2 to deliver 1 to the root’s left slot. The root returns 2. Five frames are created. Expanding #2 before returning #3 can keep all five live; returning #3 first limits the peak to four.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

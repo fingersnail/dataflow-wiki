@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="../process-diagrams/diagram.css">
   <script defer src="../process-diagrams/diagram.js"></script>
   <script defer src="motion.js"></script>
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><script defer src="../figure-size.js"></script></head>
 <body>
   <section class="state" id="t1" aria-labelledby="title-t1" tabindex="-1">
     <h2 id="title-t1">边界 1</h2>
     <h3>未插级 · 汇合前的 FIFO</h3>
-    <dl><div><dt>短侧到达</dt><dd>a</dd></div><div><dt>长侧到达</dt><dd>—</dd></div><div><dt>配成对</dt><dd>—</dd></div><div><dt>短侧队列</dt><dd>a</dd></div></dl>
+    
     <p>短路径发出 a，长路径还未到。</p>
     <h3>短路插入两级</h3>
     <svg viewBox="0 0 350 144" role="img" aria-label="a 刚进入第一级，尚未送到汇合。">
@@ -28,11 +28,14 @@
     </svg>
     <p>a 刚进入第一级，尚未送到汇合。</p>
     <nav><a href="#t2">下一步</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>短侧到达</dt><dd>a</dd></div><div><dt>长侧到达</dt><dd>—</dd></div><div><dt>配成对</dt><dd>—</dd></div><div><dt>短侧队列</dt><dd>a</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="t2" aria-labelledby="title-t2" tabindex="-1">
     <h2 id="title-t2">边界 2</h2>
     <h3>未插级 · 汇合前的 FIFO</h3>
-    <dl><div><dt>短侧到达</dt><dd>b</dd></div><div><dt>长侧到达</dt><dd>—</dd></div><div><dt>配成对</dt><dd>—</dd></div><div><dt>短侧队列</dt><dd>a,b</dd></div></dl>
+    
     <p>b 也要等，短侧有两项在途。</p>
     <h3>短路插入两级</h3>
     <svg viewBox="0 0 350 144" role="img" aria-label="b 进入第一级时，a 从第一级移入第二级。">
@@ -47,11 +50,14 @@
     <p>b 进入第一级时，a 从第一级移入第二级。</p>
     <nav><a href="#t3">下一步</a>
 <a href="#t1">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>短侧到达</dt><dd>b</dd></div><div><dt>长侧到达</dt><dd>—</dd></div><div><dt>配成对</dt><dd>—</dd></div><div><dt>短侧队列</dt><dd>a,b</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="t3" aria-labelledby="title-t3" tabindex="-1">
     <h2 id="title-t3">边界 3</h2>
     <h3>未插级 · 汇合前的 FIFO</h3>
-    <dl><div><dt>短侧到达</dt><dd>c</dd></div><div><dt>长侧到达</dt><dd>a</dd></div><div><dt>配成对</dt><dd>a</dd></div><div><dt>短侧队列</dt><dd>b,c</dd></div></dl>
+    
     <p>长侧交付 a，汇合消费两侧的 a，同时短侧接纳 c。</p>
     <h3>短路插入两级</h3>
     <svg viewBox="0 0 350 144" role="img" aria-label="a 从第二级送到汇合，配上长路 a。同时 b 移入第二级，c 进入第一级。">
@@ -66,11 +72,14 @@
     <p>a 从第二级送到汇合，配上长路 a。同时 b 移入第二级，c 进入第一级。</p>
     <nav><a href="#t4">下一步</a>
 <a href="#t1">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>短侧到达</dt><dd>c</dd></div><div><dt>长侧到达</dt><dd>a</dd></div><div><dt>配成对</dt><dd>a</dd></div><div><dt>短侧队列</dt><dd>b,c</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="t4" aria-labelledby="title-t4" tabindex="-1">
     <h2 id="title-t4">边界 4</h2>
     <h3>未插级 · 汇合前的 FIFO</h3>
-    <dl><div><dt>短侧到达</dt><dd>—</dd></div><div><dt>长侧到达</dt><dd>b</dd></div><div><dt>配成对</dt><dd>b</dd></div><div><dt>短侧队列</dt><dd>c</dd></div></dl>
+    
     <p>长侧交付 b，队首 b 离开。</p>
     <h3>短路插入两级</h3>
     <svg viewBox="0 0 350 144" role="img" aria-label="第二级交出 b，与长路 b 配对。c 移入第二级。">
@@ -85,11 +94,14 @@
     <p>第二级交出 b，与长路 b 配对。c 移入第二级。</p>
     <nav><a href="#t5">下一步</a>
 <a href="#t1">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>短侧到达</dt><dd>—</dd></div><div><dt>长侧到达</dt><dd>b</dd></div><div><dt>配成对</dt><dd>b</dd></div><div><dt>短侧队列</dt><dd>c</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="t5" aria-labelledby="title-t5" tabindex="-1">
     <h2 id="title-t5">边界 5</h2>
     <h3>未插级 · 汇合前的 FIFO</h3>
-    <dl><div><dt>短侧到达</dt><dd>—</dd></div><div><dt>长侧到达</dt><dd>c</dd></div><div><dt>配成对</dt><dd>c</dd></div><div><dt>短侧队列</dt><dd>∅</dd></div></dl>
+    
     <p>最后一对 c 离开，队列排空。</p>
     <h3>短路插入两级</h3>
     <svg viewBox="0 0 350 144" role="img" aria-label="第二级交出 c，与长路 c 配对，两级都已空。">
@@ -104,6 +116,9 @@
     <p>第二级交出 c，与长路 c 配对，两级都已空。</p>
     <nav>
 <a href="#t1">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>短侧到达</dt><dd>—</dd></div><div><dt>长侧到达</dt><dd>c</dd></div><div><dt>配成对</dt><dd>c</dd></div><div><dt>短侧队列</dt><dd>∅</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

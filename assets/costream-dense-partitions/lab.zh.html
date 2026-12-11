@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：矩阵切在哪一维？</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：矩阵切在哪一维？</title><meta name="dataflow-figure-height" content="544"><meta name="dataflow-figure-height-narrow" content="560"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>输出行数<input type="number" id="m" min="2" max="12" value="2" step="1"></label>
 <label>输入列数<input type="number" id="n" min="2" max="12" value="4" step="1"></label>
@@ -11,4 +11,4 @@
 <div><dt>主机合并加法数</dt><dd id="v-merge"></dd></div>
 <div><dt>返回的数值</dt><dd id="v-payload"></dd></div>
 <div><dt>完整输出</dt><dd id="v-y"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>2 行 4 列，第一行点积 1+4+9+16=30，第二行 2+6+12+20=40。按行切传 16 B、回 4 B（40）；按列切传 8 B、回 8 B（25、32），主机分别加 5、8，仍得 [30,40]。这里只计常驻权重下的每样本有效载荷，链路延迟、打包和归约时间会影响实际选择。</p></noscript></body></html>
+<noscript><p>2 行 4 列，第一行点积 1+4+9+16=30，第二行 2+6+12+20=40。按行切传 16 B、回 4 B（40）；按列切传 8 B、回 8 B（25、32），主机分别加 5、8，仍得 [30,40]。这里只计常驻权重下的每样本有效载荷，链路延迟、打包和归约时间会影响实际选择。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

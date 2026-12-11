@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单槽实验：选择谁先行动</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单槽实验：选择谁先行动</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="480"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>下一枚输入<input type="number" id="operand" min="-99" max="99" value="3" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="inject">送入 x</button>
@@ -13,4 +13,4 @@
 <div><dt>y 空位许可</dt><dd id="v-permit"></dd></div>
 <div><dt>C 已取走</dt><dd id="v-history"></dd></div>
 <div><dt>P 的阻塞原因</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>初始 (2,0,—,—)。P 触发得到 (—,—,2,2)。若 C 先消费并返回确认，r 仍占用；R 回送 2 并补入 x=3 后才能产生 5。若 R 先动，P 要等 C 消费及 ACK 返回。</p></noscript></body></html>
+<noscript><p>初始 (2,0,—,—)。P 触发得到 (—,—,2,2)。若 C 先消费并返回确认，r 仍占用；R 回送 2 并补入 x=3 后才能产生 5。若 R 先动，P 要等 C 消费及 ACK 返回。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

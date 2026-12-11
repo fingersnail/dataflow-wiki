@@ -5,41 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Id and the translation of dataflow programs</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">Bind the array and seed</h2>
-<dl><div><dt>Read or write</dt><dd>a</dd></div><div><dt>Add destination</dt><dd>L/0.L</dd></div><div><dt>Partial sum</dt><dd>0</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: ·, s = 0. Array bound; no read yet." style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Index i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Partial sum s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">·</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Array bound; no read yet.</text></svg>
+
     <p>The array descriptor is bound. a[2]=3, a[1] is empty and the L/0 sum is 0.</p>
     <nav><a href="#wait">Next step</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Read or write</dt><dd>a</dd></div><div><dt>Add destination</dt><dd>L/0.L</dd></div><div><dt>Partial sum</dt><dd>0</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
     <h2 id="title-wait">Register the reader</h2>
-<dl><div><dt>Read or write</dt><dd>read a[1]</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + ?</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: waiting, s = 0. Read of a[1] waits for its producer." style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Index i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Partial sum s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">waiting</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read of a[1] waits for its producer.</text></svg>
+
     <p>Reading the empty element registers the L/0 add's right port as the destination. The left port holds 0.</p>
     <nav><a href="#fill">Next step</a>
 <a href="#seed">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Read or write</dt><dd>read a[1]</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + ?</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="fill" aria-labelledby="title-fill" tabindex="-1">
     <h2 id="title-fill">Producer stores 4</h2>
-<dl><div><dt>Read or write</dt><dd>a[1] ← 4</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + 4 = 4</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: 4, s = 4. 0 + 4 = 4" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Index i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Partial sum s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0 + 4 = 4</text></svg>
+
     <p>A single store delivers 4 to the deferred reader. The L/0 add can produce 4.</p>
     <nav><a href="#next">Next step</a>
 <a href="#seed">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Read or write</dt><dd>a[1] ← 4</dd></div><div><dt>Add destination</dt><dd>L/0.R</dd></div><div><dt>Partial sum</dt><dd>0 + 4 = 4</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
     <h2 id="title-next">Read 3 in the next iteration</h2>
-<dl><div><dt>Read or write</dt><dd>read a[2]</dd></div><div><dt>Add destination</dt><dd>L/1.R</dd></div><div><dt>Partial sum</dt><dd>4 + 3 = 7</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 2, a[i]: 3, s = 7. 4 + 3 = 7" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Index i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Partial sum s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">2</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">3</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">7</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4 + 3 = 7</text></svg>
+
     <p>The backedge delivers 4 on the left of L/1. Full element 2 returns 3 on the right.</p>
     <nav><a href="#return">Next step</a>
 <a href="#seed">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Read or write</dt><dd>read a[2]</dd></div><div><dt>Add destination</dt><dd>L/1.R</dd></div><div><dt>Partial sum</dt><dd>4 + 3 = 7</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
     <h2 id="title-return">Exit and return</h2>
-<dl><div><dt>Read or write</dt><dd>—</dd></div><div><dt>Add destination</dt><dd>Caller</dd></div><div><dt>Partial sum</dt><dd>7</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 3, a[i]: ·, s = 7. Loop exits and returns 7 to the caller." style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Index i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Read a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Partial sum s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">3</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">·</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">7</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">Loop exits and returns 7 to the caller.</text></svg>
+
     <p>At i=3 the false test routes the final sum 7 to the caller.</p>
     <nav>
 <a href="#seed">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Read or write</dt><dd>—</dd></div><div><dt>Add destination</dt><dd>Caller</dd></div><div><dt>Partial sum</dt><dd>7</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

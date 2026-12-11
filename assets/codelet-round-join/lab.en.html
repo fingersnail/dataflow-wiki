@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allocate execution opportunities across two TP activations</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allocate execution opportunities across two TP activations</title><meta name="dataflow-figure-height" content="560"><meta name="dataflow-figure-height-narrow" content="464"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>TP instance<input type="number" id="tp" min="1" max="2" value="1" step="1"></label>
 <nav aria-label="Experiment controls"><button type="button" data-action="A">Finish A</button>
@@ -10,4 +10,4 @@
 <div><dt>TP 2 state</dt><dd id="v-two"></dd></div>
 <div><dt>Enabled joins</dt><dd id="v-queue"></dd></div>
 <div><dt>Actual delivery order</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>A1 publishes 2 and B2 publishes 4. Each join still lacks one event. A2 then publishes 4, enabling J2. Dispatch J2 to obtain 8. After B1 publishes 3, dispatch J1 to obtain 5.</p></noscript></body></html>
+<noscript><p>A1 publishes 2 and B2 publishes 4. Each join still lacks one event. A2 then publishes 4, enabling J2. Dispatch J2 to obtain 8. After B1 publishes 3, dispatch J1 to obtain 5.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

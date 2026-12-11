@@ -9,41 +9,61 @@
   <link rel="stylesheet" href="../process-diagrams/diagram.css">
   <script defer src="../process-diagrams/diagram.js"></script>
   <script defer src="motion.js"></script>
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><script defer src="../figure-size.js"></script></head>
 <body>
   <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
     <h2 id="title-empty">分配数组</h2>
-<dl><div><dt>槽 i</dt><dd>空</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="左端列出尚未得到回复的读者。填满槽后，值送回右端列出的读者。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="5" y="33" width="87" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R[]</text><text x="48.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M94,53 L129,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M124,50L129,53L124,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="131" y="33" width="94" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A[j]</text><text x="178.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M226,53 L258,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M253,50L258,53L253,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="260" y="33" width="140" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="330.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R ← A[j]</text><text x="330.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>数组已有可传给读者的引用，元素 i 还没有值。</p>
     <nav><a href="#read-a">下一步</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>槽 i</dt><dd>空</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="read-a" aria-labelledby="title-read-a" tabindex="-1">
     <h2 id="title-read-a">A 请求读 i</h2>
-<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="左端列出尚未得到回复的读者。填满槽后，值送回右端列出的读者。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="5" y="33" width="87" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R[]</text><text x="48.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><path d="M94,53 L129,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M124,50L129,53L124,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="131" y="33" width="94" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A[j]</text><text x="178.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M226,53 L258,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M253,50L258,53L253,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="260" y="33" width="140" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="330.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R ← A[j]</text><text x="330.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>存储器记下回复目的地 A，A 的依赖运算等待。</p>
     <nav><a href="#read-b">下一步</a>
 <a href="#empty">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="read-b" aria-labelledby="title-read-b" tabindex="-1">
     <h2 id="title-read-b">B 也请求 i</h2>
-<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A, B</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="左端列出尚未得到回复的读者。填满槽后，值送回右端列出的读者。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="5" y="33" width="87" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R[]</text><text x="48.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">A, B</text><path d="M94,53 L129,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M124,50L129,53L124,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="131" y="33" width="94" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A[j]</text><text x="178.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M226,53 L258,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M253,50L258,53L253,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="260" y="33" width="140" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="330.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R ← A[j]</text><text x="330.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>B 的回复目的地也被保存，两个读者都尚未收到值。</p>
     <nav><a href="#write">下一步</a>
 <a href="#empty">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>槽 i</dt><dd>等写入</dd></div><div><dt>待回复</dt><dd>A, B</dd></div><div><dt>发出的回复</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="write" aria-labelledby="title-write" tabindex="-1">
     <h2 id="title-write">生产者写 7</h2>
-<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>A=7, B=7</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="左端列出尚未得到回复的读者。填满槽后，值送回右端列出的读者。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="5" y="33" width="87" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R[]</text><text x="48.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M94,53 L129,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M124,50L129,53L124,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="131" y="33" width="94" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A[j]</text><text x="178.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">7</text><path d="M226,53 L258,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M253,50L258,53L253,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="260" y="33" width="140" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="330.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R ← A[j]</text><text x="330.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">A=7, B=7</text></svg>
+
     <p>槽置为已填并向 A、B 各发一份 7，清除待回复记录。</p>
     <nav><a href="#late">下一步</a>
 <a href="#empty">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>A=7, B=7</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="late" aria-labelledby="title-late" tabindex="-1">
     <h2 id="title-late">C 再读 i</h2>
-<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>C=7</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="左端列出尚未得到回复的读者。填满槽后，值送回右端列出的读者。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="5" y="33" width="87" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R[]</text><text x="48.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M94,53 L129,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M124,50L129,53L124,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="131" y="33" width="94" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A[j]</text><text x="178.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">7</text><path d="M226,53 L258,53" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M253,50L258,53L253,56" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="260" y="33" width="140" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="330.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">R ← A[j]</text><text x="330.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">C=7</text></svg>
+
     <p>槽已有值，存储器可以直接回复 C。读不会把槽清空。</p>
     <nav>
 <a href="#empty">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>槽 i</dt><dd>已填 7</dd></div><div><dt>待回复</dt><dd>—</dd></div><div><dt>发出的回复</dt><dd>C=7</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

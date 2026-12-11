@@ -1,4 +1,5 @@
 "use strict";
+let modelView;
 const english = document.documentElement.lang === "en";
 const word = (zh, en) => english ? en : zh;
 const input = id => document.getElementById(id).valueAsNumber;
@@ -36,6 +37,8 @@ function advance(action) {
 }
 const list = xs => "[" + xs.join(", ") + "]";
 function render() {
+    modelView?.();
+    
     value("rates", width + " / " + stride);
     value("q", list(queue));
     value("pending", pending.map(list).join(" / "));
@@ -56,3 +59,27 @@ document.querySelector("nav").addEventListener("click", event => {
     if (button) update(button.dataset.action);
 });
 update("reset");
+
+const modelScript = document.createElement("script");
+modelScript.src = "../process-diagrams/model-view.js";
+modelScript.onload = () => {
+    modelView = window.mountModelView(({scene, node, cell, line, strip, label, rect, local}) => {
+        scene(222,local("蓝色输入位于下一个窗口，前面的元素先移出。窗口和复制到两路，汇合器每次只接收轮到的分支。","Blue input values belong to the next window, oldest first. Its sum is duplicated to both lanes. The join accepts only the lane whose turn it is."));
+        label(12,23,local("输入窗口","Window")+"   w="+width+" · s="+stride);
+        strip(13,33,381,queue,{capacity:Math.max(width,queue.length),limit:8,tone:i=>i<width?"value":"empty"});
+        const full=queue.length>=width&&stride<=width;
+        node(13,104,67,"Σ",full?queue.slice(0,width).reduce((a,b)=>a+b,0):"∅",full?"ready":"empty");
+        [0,1].forEach(i=>{
+            const y=i?151:78;
+            line([[80,124],[98,124],[98,y+17],[111,y+17]],pending[i].length?"value":"empty");
+            node(113,y-3,69,i?"−s":"s",pending[i][0],pending[i].length?"value":"empty");
+            line([[183,y+17],[201,y+17]],lanes[i].length?"ready":"empty");
+            cell(202,y+4,55,lanes[i][0],lanes[i].length?"ready":"empty");
+            line([[258,y+17],[281,y+17],[281,123],[307,123]],turn===i?"ready":"empty",turn!==i);
+        });
+        node(309,102,85,local("轮到","Turn"),turn?"−s":"s","ready");
+        label(12,210,local("输出","Output")+"   "+(output.slice(-9).join(" → ")||"∅"));
+    });
+    modelView();
+};
+document.head.append(modelScript);

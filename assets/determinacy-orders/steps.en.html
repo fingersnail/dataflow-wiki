@@ -5,56 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Determinacy of Dataflow Graphs</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
     <h2 id="title-start">Duplicate input 3</h2>
-<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>∅</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+
     <p>A and B each have a copy of 3. Either may go first.</p>
     <nav><a href="#a">Run A first</a>
 <a href="#b">Run B first</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>∅</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
     <h2 id="title-a">Run A first</h2>
-<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text></svg>
+
     <p>A produces 4. Subtraction lacks its right input. A first-arrival merger would emit 4 first.</p>
     <nav><a href="#ab">Next step</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="ab" aria-labelledby="title-ab" tabindex="-1">
     <h2 id="title-ab">Then run B</h2>
-<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4, 6</text></svg>
+
     <p>B produces 6. Both designated inputs to subtraction are now present.</p>
     <nav><a href="#end-ab">Next step</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="end-ab" aria-labelledby="title-end-ab" tabindex="-1">
     <h2 id="title-end-ab">A→B→S</h2>
-<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">−2</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4, 6</text></svg>
+
     <p>S consumes left 4 and right 6 and emits −2.</p>
     <nav>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>4, 6</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
     <h2 id="title-b">Run B first</h2>
-<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6</text></svg>
+
     <p>B produces 6. Subtraction lacks its left input. A first-arrival merger emits 6 first.</p>
     <nav><a href="#ba">Next step</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="ba" aria-labelledby="title-ba" tabindex="-1">
     <h2 id="title-ba">Then run A</h2>
-<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6, 4</text></svg>
+
     <p>A’s 4 reaches the left port. The earlier 6 is still on the right.</p>
     <nav><a href="#end-ba">Next step</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>4</dd></div><div><dt>S right</dt><dd>6</dd></div><div><dt>S output</dt><dd>—</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="end-ba" aria-labelledby="title-end-ba" tabindex="-1">
     <h2 id="title-end-ba">B→A→S</h2>
-<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The two results feed fixed subtractor ports. The separate FIFO logs arrival order." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="13" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A · x+1</text><text x="54.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="13" y="62" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="54.5" y="77" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B · 2x</text><text x="54.5" y="94" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M97,26 L127,26 L127,42 L173,42" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,39L173,42L168,45" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M97,82 L127,82 L127,65 L173,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M168,62L173,65L168,68" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="175" y="34" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="216.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">L − R</text><text x="216.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">−2</text><rect x="292" y="34" width="109" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="346.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="346.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6, 4</text></svg>
+
     <p>S again emits −2. The merger’s output stream starts with 6.</p>
     <nav>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>S left</dt><dd>—</dd></div><div><dt>S right</dt><dd>—</dd></div><div><dt>S output</dt><dd>−2</dd></div><div><dt>Merger stream</dt><dd>6, 4</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

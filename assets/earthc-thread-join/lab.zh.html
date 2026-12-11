@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有共享写入时如何划分线程</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有共享写入时如何划分线程</title><meta name="dataflow-figure-height" content="528"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>共享位置初值<input type="number" id="initial" min="-30" max="30" value="2" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="pure">独立调用，重新开始</button>
@@ -12,4 +12,4 @@
 <div><dt>u / v</dt><dd id="v-slots"></dd></div>
 <div><dt>J 尚缺的通知</dt><dd id="v-deps"></dd></div>
 <div><dt>u − v</dt><dd id="v-ans"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>初值 2。独立版 G 可先算 4，F 给出 5，J 得 1。同址版 F 还把 5 写回，G 必须随后读 5 得 10，J 得 −5。把独立版的调度照搬过来会改变结果。</p></noscript></body></html>
+<noscript><p>初值 2。独立版 G 可先算 4，F 给出 5，J 得 1。同址版 F 还把 5 写回，G 必须随后读 5 得 10，J 得 −5。把独立版的调度照搬过来会改变结果。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

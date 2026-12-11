@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vary path skew and measure waiting storage</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vary path skew and measure waiting storage</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="576"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Long latency<input type="number" id="slow" min="1" max="8" value="3" step="1"></label>
 <label>Extra short-path stages<input type="number" id="extra" min="0" max="7" value="0" step="1"></label>
@@ -12,4 +12,4 @@
 <div><dt>Unpaired queues</dt><dd id="v-q"></dd></div>
 <div><dt>Peak unmatched at join</dt><dd id="v-peak"></dd></div>
 <div><dt>Joined groups</dt><dd id="v-pairs"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>A three-cycle long path and a one-cycle short path starting one group per cycle peak at two waiting items. Two extra stages reduce that peak to zero. With four extra stages, group 1 arrives first on the long side at time 3 and that side peaks at two.</p></noscript></body></html>
+<noscript><p>A three-cycle long path and a one-cycle short path starting one group per cycle peak at two waiting items. Two extra stages reduce that peak to zero. With four extra stages, group 1 arrives first on the long side at time 3 and that side peaks at two.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

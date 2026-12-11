@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>匹配存储：把操作数送给不同调用</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>匹配存储：把操作数送给不同调用</title><meta name="dataflow-figure-height" content="560"><meta name="dataflow-figure-height-narrow" content="480"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>调用编号<input type="number" id="call" min="1" max="8" value="1" step="1"></label>
 <label>操作数<input type="number" id="operand" min="-99" max="99" value="10" step="1"></label>
@@ -9,4 +9,4 @@
 <dl><div><dt>仍在等待的调用与端口</dt><dd id="v-wait"></dd></div>
 <div><dt>按调用配对的差</dt><dd id="v-results"></dd></div>
 <div><dt>仅按端口所得的差</dt><dd id="v-naive"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>给调用 1 左端送 10，再给调用 2 右端送 7。按端口会立即算 3，按标签则有两项在等。给调用 1 右端送 1，它产生 9 并释放自己的表项；调用 2 的右值仍在。</p></noscript></body></html>
+<noscript><p>给调用 1 左端送 10，再给调用 2 右端送 7。按端口会立即算 3，按标签则有两项在等。给调用 1 右端送 1，它产生 9 并释放自己的表项；调用 2 的右值仍在。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

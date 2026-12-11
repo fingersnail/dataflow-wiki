@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: deliver the index and arithmetic result separately</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: deliver the index and arithmetic result separately</title><meta name="dataflow-figure-height" content="528"><meta name="dataflow-figure-height-narrow" content="576"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Operand<input type="number" id="x" min="-99" max="99" value="4" step="1"></label>
 <label>Predicate (0 false, 1 true)<input type="number" id="p" min="0" max="1" value="0" step="1"></label>
@@ -14,4 +14,4 @@
 <div><dt>Mux can deliver</dt><dd id="v-valid"></dd></div>
 <div><dt>Both data inputs available</dt><dd id="v-all"></dd></div>
 <div><dt>Received values</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>With x=4 and false, control first gives index 1 and two empty data ports. Acceptance produces nothing. Delivering data puts 3 on port 1, enabling acceptance and recording [3]. Start a true call and send data first: port 0 holds 5. Deliver index 0 and accept to record [3,5]. Only one data port participates in either call.</p></noscript></body></html>
+<noscript><p>With x=4 and false, control first gives index 1 and two empty data ports. Acceptance produces nothing. Delivering data puts 3 on port 1, enabling acceptance and recording [3]. Start a true call and send data first: port 0 holds 5. Deliver index 0 and accept to record [3,5]. Only one data port participates in either call.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

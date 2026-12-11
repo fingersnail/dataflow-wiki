@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Issue reads and writes to two independent slots</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Issue reads and writes to two independent slots</title><meta name="dataflow-figure-height" content="592"><meta name="dataflow-figure-height-narrow" content="496"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Slot<input type="number" id="slot" min="1" max="2" value="1" step="1"></label>
 <label>Value to store<input type="number" id="data" min="-99" max="99" value="7" step="1"></label>
@@ -9,4 +9,4 @@
 <dl><div><dt>Slots 1 / 2</dt><dd id="v-slots"></dd></div>
 <div><dt>Deferred request IDs</dt><dd id="v-pending"></dd></div>
 <div><dt>Replies issued</dt><dd id="v-replies"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>R1 and R2 read slot 1. Store zero in slot 2 and let R3 read it: only R3 receives zero. Storing 7 in slot 1 releases R1=7 and R2=7. Storing either 7 or 8 there again is illegal. Reset to try another order.</p></noscript></body></html>
+<noscript><p>R1 and R2 read slot 1. Store zero in slot 2 and let R3 read it: only R3 receives zero. Storing 7 in slot 1 releases R1=7 and R2=7. Storing either 7 or 8 there again is illegal. Reset to try another order.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

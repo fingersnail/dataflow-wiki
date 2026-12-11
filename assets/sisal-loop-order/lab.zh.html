@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：独立映射与跨轮前缀和</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：独立映射与跨轮前缀和</title><meta name="dataflow-figure-height" content="576"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>选择下标 J<input type="number" id="j" min="1" max="5" value="3" step="1"></label>
 <label>首个输入（复位生效）<input type="number" id="x" min="-9" max="9" value="1" step="1"></label>
@@ -9,4 +9,4 @@
 <div><dt>并行 for 的平方</dt><dd id="v-map"></dd></div>
 <div><dt>按前值递推的前缀和</dt><dd id="v-prefix"></dd></div>
 <div><dt>下一依赖</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>输入 [1,2,3,4,5]，先选 J=3：平方第 3 项为 9，前缀第 3 项仍空。选 1、2 后前缀为 [1,3,—,—,—]；重选 3 得 3+3=6。再选 4、5，平方数组为 [1,4,9,16,25]，前缀为 [1,3,6,10,15]。首次计算 J=3 的平方无需重做，显示的两个数组分别属于两种程序。</p></noscript></body></html>
+<noscript><p>输入 [1,2,3,4,5]，先选 J=3：平方第 3 项为 9，前缀第 3 项仍空。选 1、2 后前缀为 [1,3,—,—,—]；重选 3 得 3+3=6。再选 4、5，平方数组为 [1,4,9,16,25]，前缀为 [1,3,6,10,15]。首次计算 J=3 的平方无需重做，显示的两个数组分别属于两种程序。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

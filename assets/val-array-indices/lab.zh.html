@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选择下标，观察数组与顺序接口</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>选择下标，观察数组与顺序接口</title><meta name="dataflow-figure-height" content="576"><meta name="dataflow-figure-height-narrow" content="480"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>求值下标 J（1 至 5）<input type="number" id="j" min="1" max="5" value="3" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="square">完成 J×J</button>
@@ -8,4 +8,4 @@
 <div><dt>暂存的 (J,值)</dt><dd id="v-hold"></dd></div>
 <div><dt>顺序接口下一个下标</dt><dd id="v-next"></dd></div>
 <div><dt>已交付的值</dt><dd id="v-seq"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>先算 J=2、4，数组为 [—,4,—,16,—]，顺序输出为空。再算 J=1，交付 1、4；16 继续等 J=3。</p></noscript></body></html>
+<noscript><p>先算 J=2、4，数组为 [—,4,—,16,—]，顺序输出为空。再算 J=1，交付 1、4；16 继续等 J=3。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

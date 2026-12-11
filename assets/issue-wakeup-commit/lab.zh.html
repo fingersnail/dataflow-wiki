@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：选择发射项，按序提交</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：选择发射项，按序提交</title><meta name="dataflow-figure-height" content="640"><meta name="dataflow-figure-height-narrow" content="592"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>乘法延迟（拍，复位生效）<input type="number" id="lat" min="1" max="8" value="3" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="old">发射最老就绪项并走一拍</button>
@@ -12,4 +12,4 @@
 <div><dt>写回的物理值</dt><dd id="v-wb"></dd></div>
 <div><dt>下一提交项</dt><dd id="v-head"></dd></div>
 <div><dt>已提交的 R1</dt><dd id="v-arch"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>乘法延迟 3，初始 R1=0。先选最年轻项 I3，拍末 P9=9，I4 已可发射；提交被队首 I1 阻挡。再选最年轻项 I4 得 P11=10。随后发射 I1，三拍后 P8=6，I2 再得 P10=7。依次提交 I1、I2、I3、I4，R1 的可见变化为 0→6→9。若一开始选 I1，可更早启动长乘法，两种次序提交相同数值。</p></noscript></body></html>
+<noscript><p>乘法延迟 3，初始 R1=0。先选最年轻项 I3，拍末 P9=9，I4 已可发射；提交被队首 I1 阻挡。再选最年轻项 I4 得 P11=10。随后发射 I1，三拍后 P8=6，I2 再得 P10=7。依次提交 I1、I2、I3、I4，R1 的可见变化为 0→6→9。若一开始选 I1，可更早启动长乘法，两种次序提交相同数值。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：有界缓冲中的循环累加</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：有界缓冲中的循环累加</title><meta name="dataflow-figure-height" content="464"><meta name="dataflow-figure-height-narrow" content="512"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>下一输入<input type="number" id="x" min="-99" max="99" value="2" step="1"></label>
 <label>乘积缓冲容量（复位生效）<input type="number" id="cap" min="1" max="5" value="1" step="1"></label>
@@ -12,4 +12,4 @@
 <div><dt>待接收的新和</dt><dd id="v-held"></dd></div>
 <div><dt>已接收的和</dt><dd id="v-sum"></dd></div>
 <div><dt>已完成迭代数</dt><dd id="v-steps"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>容量 1，读 2 得 [10]；再读 3 受阻。比较 10 留待交付的 0，这时可读 3 得 [15]。接收 0 前不能比较 15；接收后比较 15 并接收，和为 15。再处理 4 得 35。容量改为 2，最初可同时排入 [10,15]，三轮最终仍为 35。</p></noscript></body></html>
+<noscript><p>容量 1，读 2 得 [10]；再读 3 受阻。比较 10 留待交付的 0，这时可读 3 得 [15]。接收 0 前不能比较 15；接收后比较 15 并接收，和为 15。再处理 4 得 35。容量改为 2，最初可同时排入 [10,15]，三轮最终仍为 35。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

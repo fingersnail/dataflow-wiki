@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>改变延迟差，测量等待空间</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>改变延迟差，测量等待空间</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="576"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>长路延迟<input type="number" id="slow" min="1" max="8" value="3" step="1"></label>
 <label>短路增加的级数<input type="number" id="extra" min="0" max="7" value="0" step="1"></label>
@@ -12,4 +12,4 @@
 <div><dt>两侧未配对队列</dt><dd id="v-q"></dd></div>
 <div><dt>汇合前峰值（两侧合计）</dt><dd id="v-peak"></dd></div>
 <div><dt>已配对组号</dt><dd id="v-pairs"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>长路三拍，短路一拍，每拍启动一组，峰值为 2。短路加两级后峰值为 0；若加四级，第 3 拍长侧组 1 先到，峰值转到长侧且为 2。</p></noscript></body></html>
+<noscript><p>长路三拍，短路一拍，每拍启动一组，峰值为 2。短路加两级后峰值为 0；若加四级，第 3 拍长侧组 1 先到，峰值转到长侧且为 2。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

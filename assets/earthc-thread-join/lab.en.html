@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partition threads with an interfering write</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partition threads with an interfering write</title><meta name="dataflow-figure-height" content="528"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Initial shared value<input type="number" id="initial" min="-30" max="30" value="2" step="1"></label>
 <nav aria-label="Experiment controls"><button type="button" data-action="pure">Restart independent calls</button>
@@ -12,4 +12,4 @@
 <div><dt>u / v</dt><dd id="v-slots"></dd></div>
 <div><dt>Outstanding notifications</dt><dd id="v-deps"></dd></div>
 <div><dt>u − v</dt><dd id="v-ans"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>Start from 2. Independent G can produce 4 first; F yields 5 and J returns 1. With aliasing, F stores 5, so G must read 5 and produce 10. J returns −5. Reusing the independent schedule could change the result.</p></noscript></body></html>
+<noscript><p>Start from 2. Independent G can produce 4 first; F yields 5 and J returns 1. With aliasing, F stores 5, so G must read 5 and produce 10. J returns −5. Reusing the independent schedule could change the result.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

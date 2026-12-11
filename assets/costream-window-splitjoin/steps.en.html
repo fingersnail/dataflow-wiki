@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The COStream Language</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
     <h2 id="title-empty">Only 1 is present</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+    
+    <p>The right neighbor is missing. Sending 2 completes the first window and distributes its sum 3 to both branches. Choose which branch finishes first.</p>
+    <nav><a href="#neg">Send 2, finish negation first</a>
+         <a href="#pos">Send 2, finish identity first</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1</dd></div>
       <div><dt>Sum</dt><dd>—</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -17,13 +23,17 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>∅</dd></div>
     </dl>
-    <p>The right neighbor is missing. Sending 2 completes the first window and distributes its sum 3 to both branches. Choose which branch finishes first.</p>
-    <nav><a href="#neg">Send 2, finish negation first</a>
-         <a href="#pos">Send 2, finish identity first</a></nav>
+    </details>
   </section>
   <section class="state" id="neg" aria-labelledby="title-neg" tabindex="-1">
     <h2 id="title-neg">Negation finishes first</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1, 2</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">−3</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+    
+    <p>The join attempts to read identity, whose queue is empty. −3 stays in the negation output queue.</p>
+    <nav><a href="#both">Finish identity</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1, 2</dd></div>
       <div><dt>Sum</dt><dd>3</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -31,13 +41,17 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>∅</dd></div>
     </dl>
-    <p>The join attempts to read identity, whose queue is empty. −3 stays in the negation output queue.</p>
-    <nav><a href="#both">Finish identity</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="pos" aria-labelledby="title-pos" tabindex="-1">
     <h2 id="title-pos">Identity finishes first</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1, 2</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+    
+    <p>Identity is already available. This path completes the other branch before operating the join; in the experiment you can take 3 immediately.</p>
+    <nav><a href="#both">Finish negation</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1, 2</dd></div>
       <div><dt>Sum</dt><dd>3</dd></div>
       <div><dt>Identity queue</dt><dd>3</dd></div>
@@ -45,13 +59,17 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>∅</dd></div>
     </dl>
-    <p>Identity is already available. This path completes the other branch before operating the join; in the experiment you can take 3 immediately.</p>
-    <nav><a href="#both">Finish negation</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="both" aria-labelledby="title-both" tabindex="-1">
     <h2 id="title-both">Both branches have finished</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1, 2</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">−3</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+    
+    <p>Either completion order reaches these queues. The first read is from identity.</p>
+    <nav><a href="#taken">Take 3</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1, 2</dd></div>
       <div><dt>Sum</dt><dd>3</dd></div>
       <div><dt>Identity queue</dt><dd>3</dd></div>
@@ -59,13 +77,17 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>∅</dd></div>
     </dl>
-    <p>Either completion order reaches these queues. The first read is from identity.</p>
-    <nav><a href="#taken">Take 3</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="taken" aria-labelledby="title-taken" tabindex="-1">
     <h2 id="title-taken">Identity consumed</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1, 2</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">−3</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text></svg>
+    
+    <p>Taking 3 advances the turn to negation.</p>
+    <nav><a href="#one">Take −3</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1, 2</dd></div>
       <div><dt>Sum</dt><dd>3</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -73,13 +95,17 @@
       <div><dt>Next read</dt><dd>Negate</dd></div>
       <div><dt>Output so far</dt><dd>3</dd></div>
     </dl>
-    <p>Taking 3 advances the turn to negation.</p>
-    <nav><a href="#one">Take −3</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="one" aria-labelledby="title-one" tabindex="-1">
     <h2 id="title-one">First window joined</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 1, 2</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3, −3</text></svg>
+    
+    <p>Taking −3 returns the turn to identity. The input popped 1 and retained 2 for the next window.</p>
+    <nav><a href="#two">Send 4 and join</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>1, 2</dd></div>
       <div><dt>Sum</dt><dd>3</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -87,13 +113,17 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>3, −3</dd></div>
     </dl>
-    <p>Taking −3 returns the turn to identity. The input popped 1 and retained 2 for the next window.</p>
-    <nav><a href="#two">Send 4 and join</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="two" aria-labelledby="title-two" tabindex="-1">
     <h2 id="title-two">Window [2,4]</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 2, 4</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">6</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3, −3, 6, −6</text></svg>
+    
+    <p>Send 4, reuse input 2, pop 2 and retain 4. Both branches complete and deliver 6 then −6.</p>
+    <nav><a href="#four">Send 8 and join</a>
+         <a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>2, 4</dd></div>
       <div><dt>Sum</dt><dd>6</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -101,13 +131,16 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>3, −3, 6, −6</dd></div>
     </dl>
-    <p>Send 4, reuse input 2, pop 2 and retain 4. Both branches complete and deliver 6 then −6.</p>
-    <nav><a href="#four">Send 8 and join</a>
-         <a href="#empty">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="four" aria-labelledby="title-four" tabindex="-1">
     <h2 id="title-four">Window [4,8]</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="The window sum fans out to identity and negation; their results interleave at the output." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="4" y="34" width="89" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">Σ 4, 8</text><text x="48.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">12</text><path d="M94,53 L116,53 L116,25 L142,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,22L142,25L137,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M94,53 L116,53 L116,83 L142,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M137,80L142,83L137,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="144" y="5" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">s</text><text x="178.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="144" y="63" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="178.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">−s</text><text x="178.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M214,25 L243,25 L243,48 L268,48" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,45L268,48L263,51" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M214,83 L243,83 L243,61 L268,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M263,58L268,61L263,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="270" y="33" width="130" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="335.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">FIFO</text><text x="335.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">… , 12, −12</text></svg>
+    
+    <p>Send 8, pop 4 and retain 8. Deliver 12 then −12. The remaining 8 cannot form a window alone.</p>
+    <nav><a href="#empty">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>Input window</dt><dd>4, 8</dd></div>
       <div><dt>Sum</dt><dd>12</dd></div>
       <div><dt>Identity queue</dt><dd>—</dd></div>
@@ -115,8 +148,7 @@
       <div><dt>Next read</dt><dd>Identity</dd></div>
       <div><dt>Output so far</dt><dd>3, −3, 6, −6, 12, −12</dd></div>
     </dl>
-    <p>Send 8, pop 4 and retain 8. Deliver 12 then −12. The remaining 8 cannot form a window alone.</p>
-    <nav><a href="#empty">Reset</a></nav>
+    </details>
   </section>
 </body>
 </html>

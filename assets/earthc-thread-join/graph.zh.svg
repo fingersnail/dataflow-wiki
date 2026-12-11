@@ -1,23 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desc" viewBox="0 0 400 310">
-<title id="desc">F 和 G 将返回值写到 J 的不同槽，写完各发一次通知。计数归零后，J 可以被调度。</title>
-<style>text{font:15px system-ui,sans-serif;text-anchor:middle;fill:#183846}.label{font-size:13px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}</style>
-<defs><marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#315d6b"/></marker></defs>
-<rect width="100%" height="100%" fill="white"/>
-<path d="M55 41V100" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M343 41V100" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M103 135H131" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
-<path d="M297 135H269" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
-<path d="M200 154V204" fill="none" stroke="#315d6b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
-<path d="M52 150V223H97" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M343 150V223H303" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M200 253V271" fill="none" stroke="#315d6b" stroke-width="2" marker-end="url(#arrow)"/>
-<g><rect x="14" y="10" width="154" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="91" y="29">F: f(a) → 9</text></g>
-<g><rect x="232" y="10" width="154" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="309" y="29">G: g(b) → 5</text></g>
-<g><rect x="10" y="101" width="95" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="57.5" y="120">左槽 u</text><text x="57.5" y="137">9</text></g>
-<g><rect x="296" y="101" width="94" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="343" y="120">右槽 v</text><text x="343" y="137">5</text></g>
-<g><rect x="132" y="105" width="136" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="124">J 的同步计数</text><text x="200" y="141">2 → 1 → 0</text></g>
-<g><rect x="98" y="205" width="204" height="48" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="224">调度 J</text><text x="200" y="241">读取 u、v</text></g>
-<g><rect x="133" y="272" width="134" height="31" rx="6" fill="#eff7f4" stroke="#417568"/><text x="200" y="291">9 − 5 = 4</text></g>
-<text class="label" x="107" y="91">通知</text>
-<text class="label" x="290" y="91">通知</text>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="description" width="480" height="369" viewBox="0 0 330 254">
+<title id="description">F 和 G 将返回值写到 J 的不同槽，写完各发一次通知。计数归零后，J 可以被调度。</title>
+<style>
+text { font: 15px system-ui,sans-serif; fill: #232830; }
+.strong { font-weight: 650; font-size: 17px; }
+.small { font-size: 13.5px; fill: #444b56; }
+.token { font-size: 15px; font-weight: 600; }
+.wire,.signal,.rule { fill: none; stroke: #656b76; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.signal { stroke-dasharray: 4 4; }
+.rule { stroke: #cdd1d7; stroke-width: 1; }
+.state { fill: #f0f2f5; stroke: #b9c0c8; stroke-width: 1; }
+.output { fill: #e4edf7; stroke: #a5b7cb; stroke-width: 1; }
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#656b76" stroke-width="1.4"/></marker></defs>
+<path class="wire" d="M77 31 V47" marker-end="url(#arrow)"/>
+<path class="wire" d="M251 31 V47" marker-end="url(#arrow)"/>
+<path class="signal" d="M80 78 V120 H115" marker-end="url(#arrow)"/>
+<path class="signal" d="M248 78 V120 H216" marker-end="url(#arrow)"/>
+<path class="signal" d="M165 154 V176" marker-end="url(#arrow)"/>
+<path class="wire" d="M36 64 H16 V189 H74" marker-end="url(#arrow)"/>
+<path class="wire" d="M292 64 H312 V189 H256" marker-end="url(#arrow)"/>
+<path class="wire" d="M165 204 V219" marker-end="url(#arrow)"/>
+<text x="77" y="23" class="strong" text-anchor="middle">F · f(a) = 9</text>
+<text x="251" y="23" class="strong" text-anchor="middle">G · g(b) = 5</text>
+<rect class="state" x="36" y="51" width="82" height="23" rx="4"/>
+<text x="77" y="67" class="token" text-anchor="middle">u = 9</text>
+<rect class="state" x="210" y="51" width="82" height="23" rx="4"/>
+<text x="251" y="67" class="token" text-anchor="middle">v = 5</text>
+<text x="165" y="100" class="small" text-anchor="middle">写完后各通知一次</text>
+<text x="165" y="126" class="strong" text-anchor="middle">2 → 1 → 0</text>
+<text x="165" y="146" class="small" text-anchor="middle">J 的同步计数</text>
+<text x="165" y="195" class="strong" text-anchor="middle">调度 J，读 u、v</text>
+<rect class="output" x="113.5" y="225" width="103" height="23" rx="4"/>
+<text x="165" y="241" class="token" text-anchor="middle">9 − 5 = 4</text>
 </svg>

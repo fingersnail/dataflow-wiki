@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CIRCT Handshake Dialect</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="start" aria-labelledby="title-start" tabindex="-1">
     <h2 id="title-start">Inputs available</h2>
@@ -23,10 +23,13 @@
   <section class="state" id="false-index" aria-labelledby="title-false-index" tabindex="-1">
     <h2 id="title-false-index">False predecessor arrives</h2>
 <svg viewBox="0 0 380 126" role="img" aria-label="Selected predecessor F"><text x="190" y="17">cond_br</text><path class="edge" d="M180 23L90 46M200 23L290 46M90 73L176 96M290 73L204 96"/><rect x="42" y="46" width="96" height="28" rx="5" style="fill:white"/><rect x="242" y="46" width="96" height="28" rx="5" style="fill:#b9e8d0"/><text x="90" y="66">T · 4 + 1</text><text x="290" y="66">F · 4 − 1</text><text x="190" y="119">mux [1] → —</text></svg>
-    <dl><div><dt>Control path</dt><dd>F → control_merge[1] → 1</dd></div><div><dt>Data path</dt><dd>4 − 1 → mux.d1 · waiting</dd></div><div><dt>Mux output</dt><dd>—</dd></div></dl>
+    
     <p>The false predecessor is port 1. The control merge emits a control token and index 1. The mux still needs the subtraction result.</p>
     <nav><a href="#false-out">Deliver subtraction result</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Control path</dt><dd>F → control_merge[1] → 1</dd></div><div><dt>Data path</dt><dd>4 − 1 → mux.d1 · waiting</dd></div><div><dt>Mux output</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="false-out" aria-labelledby="title-false-out" tabindex="-1">
     <h2 id="title-false-out">False path outputs 3</h2>
@@ -45,10 +48,13 @@
   <section class="state" id="true-index" aria-labelledby="title-true-index" tabindex="-1">
     <h2 id="title-true-index">True predecessor arrives</h2>
 <svg viewBox="0 0 380 126" role="img" aria-label="Selected predecessor T"><text x="190" y="17">cond_br</text><path class="edge" d="M180 23L90 46M200 23L290 46M90 73L176 96M290 73L204 96"/><rect x="42" y="46" width="96" height="28" rx="5" style="fill:#b9e8d0"/><rect x="242" y="46" width="96" height="28" rx="5" style="fill:white"/><text x="90" y="66">T · 4 + 1</text><text x="290" y="66">F · 4 − 1</text><text x="190" y="119">mux [0] → —</text></svg>
-    <dl><div><dt>Control path</dt><dd>T → control_merge[0] → 0</dd></div><div><dt>Data path</dt><dd>4 + 1 → mux.d0 · waiting</dd></div><div><dt>Mux output</dt><dd>—</dd></div></dl>
+    
     <p>The true predecessor is port 0. Index 0 selects the addition result.</p>
     <nav><a href="#true-out">Deliver addition result</a>
 <a href="#start">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>Control path</dt><dd>T → control_merge[0] → 0</dd></div><div><dt>Data path</dt><dd>4 + 1 → mux.d0 · waiting</dd></div><div><dt>Mux output</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="true-out" aria-labelledby="title-true-out" tabindex="-1">
     <h2 id="title-true-out">True path outputs 5</h2>

@@ -5,56 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>数据流图中的循环与递归</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">选择一条轨迹</h2>
-<dl><div><dt>活跃实例</dt><dd>入口</dd></div><div><dt>回边或返回目的</dt><dd>—</dd></div><div><dt>已到达的值</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
+
     <p>循环从初值开始；递归从 F(2) 开始。</p>
     <nav><a href="#loop">追踪计数循环</a>
 <a href="#fork">追踪递归</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>入口</dd></div><div><dt>回边或返回目的</dt><dd>—</dd></div><div><dt>已到达的值</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="loop" aria-labelledby="title-loop" tabindex="-1">
     <h2 id="title-loop">送入初值</h2>
-<dl><div><dt>活跃实例</dt><dd>L/0</dd></div><div><dt>回边或返回目的</dt><dd>L/0</dd></div><div><dt>已到达的值</dt><dd>i=0</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
+
     <p>循环 L 的第 0 轮收到计数 0，条件为真。</p>
     <nav><a href="#again">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>L/0</dd></div><div><dt>回边或返回目的</dt><dd>L/0</dd></div><div><dt>已到达的值</dt><dd>i=0</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="again" aria-labelledby="title-again" tabindex="-1">
     <h2 id="title-again">第一次回边</h2>
-<dl><div><dt>活跃实例</dt><dd>L/1</dd></div><div><dt>回边或返回目的</dt><dd>L/1</dd></div><div><dt>已到达的值</dt><dd>i=1</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
+
     <p>加一结果带着下一轮的编号进入条件节点。</p>
     <nav><a href="#exit">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>L/1</dd></div><div><dt>回边或返回目的</dt><dd>L/1</dd></div><div><dt>已到达的值</dt><dd>i=1</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
     <h2 id="title-exit">第二次回边并退出</h2>
-<dl><div><dt>活跃实例</dt><dd>L/2</dd></div><div><dt>回边或返回目的</dt><dd>循环出口</dd></div><div><dt>已到达的值</dt><dd>i=2</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="14" y="32" width="78" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="53.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i</text><text x="53.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M94,52 L143,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M138,49L143,52L138,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="145" y="32" width="92" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="191.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">i &lt; 2</text><text x="191.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M238,52 L303,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M298,49L303,52L298,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="305" y="32" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="345.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="345.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M190,74 L190,94 L52,94 L52,75" style="stroke:#4d6281;stroke-width:1.8;fill:none;stroke-dasharray:4 3"/><path d="M49,80L52,75L55,80" style="stroke:#4d6281;stroke-width:1.8;fill:none"/></svg>
+
     <p>i=2 时条件为假，结果送出循环。</p>
     <nav>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>L/2</dd></div><div><dt>回边或返回目的</dt><dd>循环出口</dd></div><div><dt>已到达的值</dt><dd>i=2</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
     <h2 id="title-fork">建立两个子调用</h2>
-<dl><div><dt>活跃实例</dt><dd>P, C1, C0</dd></div><div><dt>回边或返回目的</dt><dd>C1 → P.L / C0 → P.R</dd></div><div><dt>已到达的值</dt><dd>(—, —)</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="9" y="5" width="80" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="49.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C1</text><text x="49.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><rect x="9" y="63" width="80" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="49.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C0</text><text x="49.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M90,25 L169,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,22L169,25L164,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M90,83 L169,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,80L169,83L164,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="171" y="5" width="70" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="206.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.L</text><text x="206.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><rect x="171" y="63" width="70" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="206.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.R</text><text x="206.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><path d="M242,25 L266,25 L266,49 L298,49" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,46L298,49L293,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M242,83 L266,83 L266,62 L298,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,59L298,62L293,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="300" y="34" width="91" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P · +</text><text x="345.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+
     <p>P 发出 F(1) 与 F(0)，各带不同上下文和返回目的。</p>
     <nav><a href="#right">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>P, C1, C0</dd></div><div><dt>回边或返回目的</dt><dd>C1 → P.L / C0 → P.R</dd></div><div><dt>已到达的值</dt><dd>(—, —)</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="right" aria-labelledby="title-right" tabindex="-1">
     <h2 id="title-right">右值先到</h2>
-<dl><div><dt>活跃实例</dt><dd>P, C1</dd></div><div><dt>回边或返回目的</dt><dd>P.R</dd></div><div><dt>已到达的值</dt><dd>(—, 0)</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="9" y="5" width="80" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="49.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C1</text><text x="49.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><rect x="9" y="63" width="80" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C0</text><text x="49.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M90,25 L169,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,22L169,25L164,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M90,83 L169,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,80L169,83L164,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="171" y="5" width="70" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="206.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.L</text><text x="206.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text><rect x="171" y="63" width="70" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="206.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.R</text><text x="206.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M242,25 L266,25 L266,49 L298,49" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,46L298,49L293,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M242,83 L266,83 L266,62 L298,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,59L298,62L293,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="300" y="34" width="91" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="345.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P · +</text><text x="345.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">∅</text></svg>
+
     <p>C0 返回 0 至右槽。P 的加法仍等左槽。</p>
     <nav><a href="#join">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>P, C1</dd></div><div><dt>回边或返回目的</dt><dd>P.R</dd></div><div><dt>已到达的值</dt><dd>(—, 0)</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
     <h2 id="title-join">左值到达并汇合</h2>
-<dl><div><dt>活跃实例</dt><dd>P</dd></div><div><dt>回边或返回目的</dt><dd>P.L → ADD</dd></div><div><dt>已到达的值</dt><dd>(1, 0) → 1</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="循环沿回边传迭代值；递归示例中，两个子调用分别写回父帧的左右端口。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="9" y="5" width="80" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C1</text><text x="49.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><rect x="9" y="63" width="80" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">C0</text><text x="49.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M90,25 L169,25" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,22L169,25L164,28" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M90,83 L169,83" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M164,80L169,83L164,86" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="171" y="5" width="70" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="206.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.L</text><text x="206.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><rect x="171" y="63" width="70" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="206.0" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P.R</text><text x="206.0" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M242,25 L266,25 L266,49 L298,49" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,46L298,49L293,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M242,83 L266,83 L266,62 L298,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M293,59L298,62L293,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="300" y="34" width="91" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="345.5" y="49" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">P · +</text><text x="345.5" y="66" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text></svg>
+
     <p>C1 返回 1 至左槽；P 取出两个值并向其调用者返回 1。</p>
     <nav>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>活跃实例</dt><dd>P</dd></div><div><dt>回边或返回目的</dt><dd>P.L → ADD</dd></div><div><dt>已到达的值</dt><dd>(1, 0) → 1</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

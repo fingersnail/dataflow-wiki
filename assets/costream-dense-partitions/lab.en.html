@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: which matrix dimension crosses the cut?</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: which matrix dimension crosses the cut?</title><meta name="dataflow-figure-height" content="544"><meta name="dataflow-figure-height-narrow" content="560"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Output rows<input type="number" id="m" min="2" max="12" value="2" step="1"></label>
 <label>Input columns<input type="number" id="n" min="2" max="12" value="4" step="1"></label>
@@ -11,4 +11,4 @@
 <div><dt>Host merge additions</dt><dd id="v-merge"></dd></div>
 <div><dt>Returned values</dt><dd id="v-payload"></dd></div>
 <div><dt>Complete output</dt><dd id="v-y"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>For two rows and four columns the dot products are 1+4+9+16=30 and 2+6+12+20=40. A row cut sends 16 B and returns 4 B (40). A column cut sends 8 B and returns 8 B (25,32); adding host terms 5 and 8 gives the same [30,40]. These are per-sample payloads with resident weights. Link latency, packing and reduction time affect the actual choice.</p></noscript></body></html>
+<noscript><p>For two rows and four columns the dot products are 1+4+9+16=30 and 2+6+12+20=40. A row cut sends 16 B and returns 4 B (40). A column cut sends 8 B and returns 8 B (25,32); adding host terms 5 and 8 gives the same [30,40]. These are per-sample payloads with resident weights. Link latency, packing and reduction time affect the actual choice.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

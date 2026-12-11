@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single-slot experiment: choose the next actor</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Single-slot experiment: choose the next actor</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="480"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Next input<input type="number" id="operand" min="-99" max="99" value="3" step="1"></label>
 <nav aria-label="Experiment controls"><button type="button" data-action="inject">Supply x</button>
@@ -13,4 +13,4 @@
 <div><dt>Permission for y</dt><dd id="v-permit"></dd></div>
 <div><dt>Consumed by C</dt><dd id="v-history"></dd></div>
 <div><dt>What P is waiting for</dt><dd id="v-need"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>Starting at (2,0,—,—), firing P gives (—,—,2,2). If C consumes first and the ACK returns, r is still occupied. Relay 2 and supply x=3 to produce 5. If R moves first, P must wait for C and its ACK.</p></noscript></body></html>
+<noscript><p>Starting at (2,0,—,—), firing P gives (—,—,2,2). If C consumes first and the ACK returns, r is still occupied. Relay 2 and supply x=3 to produce 5. If R moves first, P must wait for C and its ACK.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

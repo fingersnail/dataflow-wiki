@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Codelet Execution Model</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="split" aria-labelledby="title-split" tabindex="-1">
     <h2 id="title-split">Fork at entry</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+    
+    <p>The entry activates A and B. Both dependencies are outstanding.</p>
+    <nav><a href="#b">Finish B</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>0</dd></div>
       <div><dt>Valid A, B</dt><dd>—, —</dd></div>
       <div><dt>Events needed</dt><dd>2</dd></div>
@@ -17,12 +22,17 @@
       <div><dt>J output this round</dt><dd>—</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>The entry activates A and B. Both dependencies are outstanding.</p>
-    <nav><a href="#b">Finish B</a></nav>
+    </details>
   </section>
   <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
     <h2 id="title-b">B publishes 3</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+    
+    <p>B writes its data slot, then signals J. The dependence on A is still outstanding.</p>
+    <nav><a href="#a">Finish A</a>
+         <a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>0</dd></div>
       <div><dt>Valid A, B</dt><dd>—, 3</dd></div>
       <div><dt>Events needed</dt><dd>1</dd></div>
@@ -30,13 +40,17 @@
       <div><dt>J output this round</dt><dd>—</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>B writes its data slot, then signals J. The dependence on A is still outstanding.</p>
-    <nav><a href="#a">Finish A</a>
-         <a href="#split">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
     <h2 id="title-a">A publishes 2</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+    
+    <p>A writes its slot and signals J. Both values are valid. J has no processing resource yet and its output is empty.</p>
+    <nav><a href="#join">Assign resources and dispatch J</a>
+         <a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>0</dd></div>
       <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
       <div><dt>Events needed</dt><dd>0</dd></div>
@@ -44,13 +58,18 @@
       <div><dt>J output this round</dt><dd>—</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>A writes its slot and signals J. Both values are valid. J has no processing resource yet and its output is empty.</p>
-    <nav><a href="#join">Assign resources and dispatch J</a>
-         <a href="#split">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
     <h2 id="title-join">Dispatch J</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">5</text></svg>
+    
+    <p>A processing resource is available and the scheduler selects J. J reads both slots and computes 2+3=5. Choose whether to start another round.</p>
+    <nav><a href="#next">Continue to round 1</a>
+         <a href="#exit">Exit and notify caller</a>
+         <a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>0</dd></div>
       <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
       <div><dt>Events needed</dt><dd>0</dd></div>
@@ -58,14 +77,17 @@
       <div><dt>J output this round</dt><dd>5</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>A processing resource is available and the scheduler selects J. J reads both slots and computes 2+3=5. Choose whether to start another round.</p>
-    <nav><a href="#next">Continue to round 1</a>
-         <a href="#exit">Exit and notify caller</a>
-         <a href="#split">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
     <h2 id="title-next">Continue: fork round 1</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+    
+    <p>The entry activates A and B for a new round. Storage may retain the old bits for 2 and 3; neither slot is valid for this round. Both events are required again.</p>
+    <nav><a href="#next-b">Deliver B’s new event</a>
+         <a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>1</dd></div>
       <div><dt>Valid A, B</dt><dd>—, —</dd></div>
       <div><dt>Events needed</dt><dd>2</dd></div>
@@ -73,13 +95,16 @@
       <div><dt>J output this round</dt><dd>—</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>The entry activates A and B for a new round. Storage may retain the old bits for 2 and 3; neither slot is valid for this round. Both events are required again.</p>
-    <nav><a href="#next-b">Deliver B’s new event</a>
-         <a href="#split">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="next-b" aria-labelledby="title-next-b" tabindex="-1">
     <h2 id="title-next-b">Only B publishes 4 in round 1</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+    
+    <p>B writes a new value, 4, satisfying only B’s dependence. Last round’s 2 cannot participate. J still needs this round’s A event.</p>
+    <nav><a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>1</dd></div>
       <div><dt>Valid A, B</dt><dd>—, 4</dd></div>
       <div><dt>Events needed</dt><dd>1</dd></div>
@@ -87,12 +112,16 @@
       <div><dt>J output this round</dt><dd>—</dd></div>
       <div><dt>Caller events received</dt><dd>0</dd></div>
     </dl>
-    <p>B writes a new value, 4, satisfying only B’s dependence. Last round’s 2 cannot participate. J still needs this round’s A event.</p>
-    <nav><a href="#split">Reset</a></nav>
+    </details>
   </section>
   <section class="state" id="exit" aria-labelledby="title-exit" tabindex="-1">
     <h2 id="title-exit">Exit: notify caller</h2>
-    <dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="A and B notify the join of the same round. A missing input keeps that join waiting." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="7" y="5" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">A</text><text x="48.5" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><rect x="7" y="63" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="48.5" y="78" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">B</text><text x="48.5" y="95" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">3</text><path d="M92,25 L134,25 L134,44 L177,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,41L177,44L172,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M92,83 L134,83 L134,62 L177,62" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M172,59L177,62L172,65" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="179" y="32" width="113" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="235.5" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · pending</text><text x="235.5" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M294,52 L328,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M323,49L328,52L323,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="330" y="32" width="68" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="364.0" y="47" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">OUT</text><text x="364.0" y="64" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">5</text></svg>
+    
+    <p>Round 0 is the final round. The exit edge sends one completion event to the caller. The result is 5 and the procedure ends.</p>
+    <nav><a href="#split">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl>
       <div><dt>k</dt><dd>0</dd></div>
       <div><dt>Valid A, B</dt><dd>2, 3</dd></div>
       <div><dt>Events needed</dt><dd>0</dd></div>
@@ -100,8 +129,7 @@
       <div><dt>J output this round</dt><dd>5</dd></div>
       <div><dt>Caller events received</dt><dd>1</dd></div>
     </dl>
-    <p>Round 0 is the final round. The exit edge sends one completion event to the caller. The result is 5 and the procedure ends.</p>
-    <nav><a href="#split">Reset</a></nav>
+    </details>
   </section>
 </body>
 </html>

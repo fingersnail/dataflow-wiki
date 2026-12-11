@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：分开发送索引和算术结果</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：分开发送索引和算术结果</title><meta name="dataflow-figure-height" content="528"><meta name="dataflow-figure-height-narrow" content="576"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>操作数<input type="number" id="x" min="-99" max="99" value="4" step="1"></label>
 <label>谓词（0 假，1 真）<input type="number" id="p" min="0" max="1" value="0" step="1"></label>
@@ -14,4 +14,4 @@
 <div><dt>mux 可交付</dt><dd id="v-valid"></dd></div>
 <div><dt>两数据输入均可用</dt><dd id="v-all"></dd></div>
 <div><dt>接收记录</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>x=4，假调用先送控制，索引为 1、两个数据槽都空；接收仍无结果。传数据使端口 1 保存 3，此时输出可用，接收后记录 [3]。再以真谓词调用，先传数据，端口 0 保存 5；索引 0 到达并接收后记录 [3,5]。两次均只用一个数据端口。</p></noscript></body></html>
+<noscript><p>x=4，假调用先送控制，索引为 1、两个数据槽都空；接收仍无结果。传数据使端口 1 保存 3，此时输出可用，接收后记录 [3]。再以真谓词调用，先传数据，端口 0 保存 5；索引 0 到达并接收后记录 [3,5]。两次均只用一个数据端口。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

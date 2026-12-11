@@ -5,41 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Id 与数据流程序的翻译</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">绑定数组和初值</h2>
-<dl><div><dt>读或写地址</dt><dd>a</dd></div><div><dt>加法目的</dt><dd>L/0.L</dd></div><div><dt>部分和</dt><dd>0</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: ·, s = 0. 数组已绑定；还未读取。" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">索引 i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读口 a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">部分和 s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">·</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">数组已绑定；还未读取。</text></svg>
+
     <p>数组描述符已绑定，a[2]=3，a[1] 仍空；L/0 的和为 0。</p>
     <nav><a href="#wait">下一步</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>读或写地址</dt><dd>a</dd></div><div><dt>加法目的</dt><dd>L/0.L</dd></div><div><dt>部分和</dt><dd>0</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="wait" aria-labelledby="title-wait" tabindex="-1">
     <h2 id="title-wait">登记读取者</h2>
-<dl><div><dt>读或写地址</dt><dd>read a[1]</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + ?</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: 等待, s = 0. 读 a[1] 正在等待生产者。" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">索引 i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读口 a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">部分和 s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">等待</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读 a[1] 正在等待生产者。</text></svg>
+
     <p>读端向空元素发请求，记录 L/0 加法右端的返回目的。左端已持有 0。</p>
     <nav><a href="#fill">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>读或写地址</dt><dd>read a[1]</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + ?</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="fill" aria-labelledby="title-fill" tabindex="-1">
     <h2 id="title-fill">生产者填入 4</h2>
-<dl><div><dt>读或写地址</dt><dd>a[1] ← 4</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + 4 = 4</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 1, a[i]: 4, s = 4. 0 + 4 = 4" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">索引 i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读口 a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">部分和 s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">1</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">0 + 4 = 4</text></svg>
+
     <p>一次写入将 4 交给挂起的读取者。L/0 的加法可以产生 4。</p>
     <nav><a href="#next">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>读或写地址</dt><dd>a[1] ← 4</dd></div><div><dt>加法目的</dt><dd>L/0.R</dd></div><div><dt>部分和</dt><dd>0 + 4 = 4</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
     <h2 id="title-next">下一轮读到 3</h2>
-<dl><div><dt>读或写地址</dt><dd>read a[2]</dd></div><div><dt>加法目的</dt><dd>L/1.R</dd></div><div><dt>部分和</dt><dd>4 + 3 = 7</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 2, a[i]: 3, s = 7. 4 + 3 = 7" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">索引 i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读口 a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">部分和 s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">2</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">3</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">7</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">4 + 3 = 7</text></svg>
+
     <p>回边把 4 送入 L/1 的左端，已满元素 2 给右端返回 3。</p>
     <nav><a href="#return">下一步</a>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>读或写地址</dt><dd>read a[2]</dd></div><div><dt>加法目的</dt><dd>L/1.R</dd></div><div><dt>部分和</dt><dd>4 + 3 = 7</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="return" aria-labelledby="title-return" tabindex="-1">
     <h2 id="title-return">条件转假，返回</h2>
-<dl><div><dt>读或写地址</dt><dd>—</dd></div><div><dt>加法目的</dt><dd>调用者</dd></div><div><dt>部分和</dt><dd>7</dd></div></dl>
+    <svg viewBox="0 0 330 104" role="img" aria-label="i = 3, a[i]: ·, s = 7. 循环退出，向调用者返回 7。" style="width:min(100%,30rem);height:auto;display:block;margin:.4rem 0"><text x="49" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">索引 i</text><text x="164" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">读口 a[i]</text><text x="279" y="25" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">部分和 s</text><rect x="23" y="40" width="52" height="24" rx="4" style="fill:#eef1f4;stroke:#bcc4cd;stroke-width:1"/><text x="49" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">3</text><rect x="123" y="40" width="82" height="24" rx="4" style="fill:white;stroke:#dadee4;stroke-width:1"/><text x="164" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">·</text><rect x="247" y="40" width="64" height="24" rx="4" style="fill:#e3edf8;stroke:#a0b2c8;stroke-width:1"/><text x="279" y="57" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">7</text><path d="M79 53 H117m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><path d="M210 53 H240m-5 -4 5 4 -5 4" style="stroke:#57616d;stroke-width:1.5;fill:none"/><text x="165" y="92" text-anchor="middle" style="font:15px system-ui,sans-serif;text-anchor:middle;fill:#24292f">循环退出，向调用者返回 7。</text></svg>
+
     <p>i=3 时退出测试把最终的和 7 送交调用者。</p>
     <nav>
 <a href="#seed">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>读或写地址</dt><dd>—</dd></div><div><dt>加法目的</dt><dd>调用者</dd></div><div><dt>部分和</dt><dd>7</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：可重叠窗口与固定轮次汇合</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：可重叠窗口与固定轮次汇合</title><meta name="dataflow-figure-height" content="560"><meta name="dataflow-figure-height-narrow" content="640"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>下一项<input type="number" id="sample" min="-99" max="99" value="1" step="1"></label>
 <label>窗口宽度（复位生效）<input type="number" id="width" min="1" max="6" value="2" step="1"></label>
@@ -16,4 +16,4 @@
 <div><dt>待取结果：恒等／取负</dt><dd id="v-branches"></dd></div>
 <div><dt>下一轮分支</dt><dd id="v-next"></dd></div>
 <div><dt>已交付</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>宽度 2、步长 1，送入 1、2，执行窗口求和，两路各收到 3。先完成取负分支并尝试汇合：恒等队列空，−3 留在取负队列，累计输出为空。再完成恒等分支，取两次依次得到 3、−3。继续送入 4、8，各形成一窗，最终得到 [3,−3,6,−6,12,−12]；每窗改让恒等先完成，交付次序相同。</p></noscript></body></html>
+<noscript><p>宽度 2、步长 1，送入 1、2，执行窗口求和，两路各收到 3。先完成取负分支并尝试汇合：恒等队列空，−3 留在取负队列，累计输出为空。再完成恒等分支，取两次依次得到 3、−3。继续送入 4、8，各形成一窗，最终得到 [3,−3,6,−6,12,−12]；每窗改让恒等先完成，交付次序相同。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

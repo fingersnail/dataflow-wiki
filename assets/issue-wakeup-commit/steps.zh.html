@@ -5,41 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>乱序发射与数据依赖</title>
   <link rel="stylesheet" href="steps.css">
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
 <body>
   <section class="state" id="dispatch" aria-labelledby="title-dispatch" tabindex="-1">
     <h2 id="title-dispatch">指令进入窗口</h2>
-<dl><div><dt>可申请的指令</dt><dd>I1, I3</dd></div><div><dt>本步发射</dt><dd>I1</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="上方标出数据依赖。圆点表示可选，三角表示发射，勾表示已提交。底部给出提交顺序。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><path d="M50,37 L50,16 L149,16 L149,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M146,32L149,37L152,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M250,37 L250,16 L349,16 L349,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M346,32L349,37L352,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="9" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I1</text><text x="49.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">▶</text><rect x="109" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="149.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I2</text><text x="149.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="209" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="249.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I3</text><text x="249.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">●</text><rect x="309" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="349.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I4</text><text x="349.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><text x="11" y="101" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:start">ROB  →   I1   →   I2   →   I3   →   I4</text></svg>
+
     <p>I1 与 I3 的输入都在，选择器本次取 I1。</p>
     <nav><a href="#short">下一步</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>可申请的指令</dt><dd>I1, I3</dd></div><div><dt>本步发射</dt><dd>I1</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="short" aria-labelledby="title-short" tabindex="-1">
     <h2 id="title-short">独立加法被选中</h2>
-<dl><div><dt>可申请的指令</dt><dd>I3</dd></div><div><dt>本步发射</dt><dd>I3</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="上方标出数据依赖。圆点表示可选，三角表示发射，勾表示已提交。底部给出提交顺序。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><path d="M50,37 L50,16 L149,16 L149,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M146,32L149,37L152,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M250,37 L250,16 L349,16 L349,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M346,32L349,37L352,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="9" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="49.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I1</text><text x="49.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="109" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="149.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I2</text><text x="149.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="209" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="249.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I3</text><text x="249.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">▶</text><rect x="309" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="349.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I4</text><text x="349.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><text x="11" y="101" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:start">ROB  →   I1   →   I2   →   I3   →   I4</text></svg>
+
     <p>乘法仍在进行；I3 使用加法端口。</p>
     <nav><a href="#younger">下一步</a>
 <a href="#dispatch">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>可申请的指令</dt><dd>I3</dd></div><div><dt>本步发射</dt><dd>I3</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="younger" aria-labelledby="title-younger" tabindex="-1">
     <h2 id="title-younger">短结果唤醒 I4</h2>
-<dl><div><dt>可申请的指令</dt><dd>I4</dd></div><div><dt>本步发射</dt><dd>I4</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="上方标出数据依赖。圆点表示可选，三角表示发射，勾表示已提交。底部给出提交顺序。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><path d="M50,37 L50,16 L149,16 L149,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M146,32L149,37L152,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M250,37 L250,16 L349,16 L349,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M346,32L349,37L352,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="9" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="49.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I1</text><text x="49.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="109" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="149.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I2</text><text x="149.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="209" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="249.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I3</text><text x="249.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="309" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="349.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I4</text><text x="349.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">▶</text><text x="11" y="101" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:start">ROB  →   I1   →   I2   →   I3   →   I4</text></svg>
+
     <p>P9 可用，只有 I4 等 P9；I2 继续等 P8。</p>
     <nav><a href="#older">下一步</a>
 <a href="#dispatch">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>可申请的指令</dt><dd>I4</dd></div><div><dt>本步发射</dt><dd>I4</dd></div><div><dt>已提交前缀</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="older" aria-labelledby="title-older" tabindex="-1">
     <h2 id="title-older">长结果唤醒 I2</h2>
-<dl><div><dt>可申请的指令</dt><dd>I2</dd></div><div><dt>本步发射</dt><dd>I2</dd></div><div><dt>已提交前缀</dt><dd>I1</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="上方标出数据依赖。圆点表示可选，三角表示发射，勾表示已提交。底部给出提交顺序。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><path d="M50,37 L50,16 L149,16 L149,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M146,32L149,37L152,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M250,37 L250,16 L349,16 L349,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M346,32L349,37L352,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="9" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I1</text><text x="49.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">✓</text><rect x="109" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="149.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I2</text><text x="149.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">▶</text><rect x="209" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="249.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I3</text><text x="249.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="309" y="40" width="81" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="349.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I4</text><text x="349.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><text x="11" y="101" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:start">ROB  →   I1   →   I2   →   I3   →   I4</text></svg>
+
     <p>P8 就绪，I2 发射。队首 I1 已完成，可以提交。</p>
     <nav><a href="#retire">下一步</a>
 <a href="#dispatch">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>可申请的指令</dt><dd>I2</dd></div><div><dt>本步发射</dt><dd>I2</dd></div><div><dt>已提交前缀</dt><dd>I1</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="retire" aria-labelledby="title-retire" tabindex="-1">
     <h2 id="title-retire">提交其余结果</h2>
-<dl><div><dt>可申请的指令</dt><dd>—</dd></div><div><dt>本步发射</dt><dd>—</dd></div><div><dt>已提交前缀</dt><dd>I1 → I2 → I3 → I4</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="上方标出数据依赖。圆点表示可选，三角表示发射，勾表示已提交。底部给出提交顺序。" style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><path d="M50,37 L50,16 L149,16 L149,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M146,32L149,37L152,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M250,37 L250,16 L349,16 L349,37" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M346,32L349,37L352,32" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="9" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="49.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I1</text><text x="49.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">✓</text><rect x="109" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="149.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I2</text><text x="149.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">✓</text><rect x="209" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="249.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I3</text><text x="249.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">✓</text><rect x="309" y="40" width="81" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="349.5" y="55" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">I4</text><text x="349.5" y="72" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">✓</text><text x="11" y="101" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:start">ROB  →   I1   →   I2   →   I3   →   I4</text></svg>
+
     <p>I2 完成后，提交逻辑可依次退休 I2、I3、I4。此帧汇总多个提交机会。</p>
     <nav>
 <a href="#dispatch">复位</a></nav>
+    <details><summary>查看这一步的数值</summary>
+<dl><div><dt>可申请的指令</dt><dd>—</dd></div><div><dt>本步发射</dt><dd>—</dd></div><div><dt>已提交前缀</dt><dd>I1 → I2 → I3 → I4</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: overlapping windows and a cyclic join</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: overlapping windows and a cyclic join</title><meta name="dataflow-figure-height" content="560"><meta name="dataflow-figure-height-narrow" content="640"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Next sample<input type="number" id="sample" min="-99" max="99" value="1" step="1"></label>
 <label>Width (apply on reset)<input type="number" id="width" min="1" max="6" value="2" step="1"></label>
@@ -16,4 +16,4 @@
 <div><dt>Results queued: identity / negate</dt><dd id="v-branches"></dd></div>
 <div><dt>Next branch</dt><dd id="v-next"></dd></div>
 <div><dt>Delivered</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>With width 2 and stride 1, send 1 and 2, then fire the sum. Each branch receives 3. Finish negation first and try the join: identity is empty, −3 stays queued, and nothing is delivered. Finish identity, then take twice to obtain 3 followed by −3. Sending 4 and then 8 forms two more windows and yields [3,−3,6,−6,12,−12]. Finishing identity first in each window gives the same sequence.</p></noscript></body></html>
+<noscript><p>With width 2 and stride 1, send 1 and 2, then fire the sum. Each branch receives 3. Finish negation first and try the join: identity is empty, −3 stays queued, and nothing is delivered. Finish identity, then take twice to obtain 3 followed by −3. Sending 4 and then 8 forms two more windows and yields [3,−3,6,−6,12,−12]. Finishing identity first in each window gives the same sequence.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

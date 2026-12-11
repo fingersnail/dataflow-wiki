@@ -9,34 +9,50 @@
   <link rel="stylesheet" href="../process-diagrams/diagram.css">
   <script defer src="../process-diagrams/diagram.js"></script>
   <script defer src="motion.js"></script>
-</head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><script defer src="../figure-size.js"></script></head>
 <body>
   <section class="state" id="fork" aria-labelledby="title-fork" tabindex="-1">
     <h2 id="title-fork">Create an activation</h2>
-<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>—</dd></div><div><dt>J events needed</dt><dd>2</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="F and G signal J separately. Dependency count δ reaching zero lets J read both ports." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="6" y="5" width="76" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="44.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F</text><text x="44.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="6" y="61" width="76" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="44.0" y="76" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">G</text><text x="44.0" y="93" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><path d="M84,25 L130,25 L130,44 L168,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,41L168,44L163,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M84,81 L130,81 L130,61 L168,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,58L168,61L163,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="170" y="33" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="211.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · δ</text><text x="211.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">2</text><path d="M254,52 L307,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M302,49L307,52L302,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="309" y="33" width="88" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="353.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F − G</text><text x="353.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>Reserve u and v slots for this activation. Join thread J needs two completion events.</p>
     <nav><a href="#g">Next step</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>—</dd></div><div><dt>J events needed</dt><dd>2</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="g" aria-labelledby="title-g" tabindex="-1">
     <h2 id="title-g">G returns first</h2>
-<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>1</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="F and G signal J separately. Dependency count δ reaching zero lets J read both ports." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="6" y="5" width="76" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="44.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F</text><text x="44.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text><rect x="6" y="61" width="76" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="44.0" y="76" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">G</text><text x="44.0" y="93" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">5</text><path d="M84,25 L130,25 L130,44 L168,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,41L168,44L163,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M84,81 L130,81 L130,61 L168,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,58L168,61L163,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="170" y="33" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="211.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · δ</text><text x="211.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">1</text><path d="M254,52 L307,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M302,49L307,52L302,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="309" y="33" width="88" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="353.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F − G</text><text x="353.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>G writes 5 into v, then signals J. One event remains.</p>
     <nav><a href="#f">Next step</a>
 <a href="#fork">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>u</dt><dd>—</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>1</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="f" aria-labelledby="title-f" tabindex="-1">
     <h2 id="title-f">F returns next</h2>
-<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="F and G signal J separately. Dependency count δ reaching zero lets J read both ports." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="6" y="5" width="76" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="44.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F</text><text x="44.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">9</text><rect x="6" y="61" width="76" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="44.0" y="76" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">G</text><text x="44.0" y="93" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">5</text><path d="M84,25 L130,25 L130,44 L168,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,41L168,44L163,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M84,81 L130,81 L130,61 L168,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,58L168,61L163,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="170" y="33" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="211.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · δ</text><text x="211.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M254,52 L307,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M302,49L307,52L302,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="309" y="33" width="88" height="40" rx="6" style="fill:#fff;stroke:#a1a8b2;stroke-width:1.5"/><text x="353.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F − G</text><text x="353.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">—</text></svg>
+
     <p>F writes u=9 and signals. J is now ready.</p>
     <nav><a href="#join">Next step</a>
 <a href="#fork">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>—</dd></div></dl>
+    </details>
   </section>
   <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
     <h2 id="title-join">Schedule J</h2>
-<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>4</dd></div></dl>
+    <svg viewBox="0 0 408 109" role="img" aria-label="F and G signal J separately. Dependency count δ reaching zero lets J read both ports." style="width:min(100%,33rem);height:auto;display:block;margin:.35rem 0"><rect x="6" y="5" width="76" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="44.0" y="20" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F</text><text x="44.0" y="37" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">9</text><rect x="6" y="61" width="76" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="44.0" y="76" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">G</text><text x="44.0" y="93" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">5</text><path d="M84,25 L130,25 L130,44 L168,44" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,41L168,44L163,47" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M84,81 L130,81 L130,61 L168,61" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M163,58L168,61L163,64" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="170" y="33" width="83" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="211.5" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">J · δ</text><text x="211.5" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">0</text><path d="M254,52 L307,52" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><path d="M302,49L307,52L302,55" style="stroke:#4d6281;stroke-width:1.8;fill:none"/><rect x="309" y="33" width="88" height="40" rx="6" style="fill:#dfedff;stroke:#4a709e;stroke-width:1.5"/><text x="353.0" y="48" style="font:12px system-ui,sans-serif;fill:#263545;text-anchor:middle">F − G</text><text x="353.0" y="65" style="font:14px system-ui,sans-serif;fill:#263545;text-anchor:middle">4</text></svg>
+
     <p>J reads both slots of this activation and computes 4 in source operand order.</p>
     <nav>
 <a href="#fork">Reset</a></nav>
+    <details><summary>Inspect this state</summary>
+<dl><div><dt>u</dt><dd>9</dd></div><div><dt>v</dt><dd>5</dd></div><div><dt>J events needed</dt><dd>0</dd></div><div><dt>Return value</dt><dd>4</dd></div></dl>
+    </details>
   </section>
 </body>
 </html>

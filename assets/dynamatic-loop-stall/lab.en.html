@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: accumulate through a bounded channel</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: accumulate through a bounded channel</title><meta name="dataflow-figure-height" content="464"><meta name="dataflow-figure-height-narrow" content="512"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Next input<input type="number" id="x" min="-99" max="99" value="2" step="1"></label>
 <label>Product capacity (apply on reset)<input type="number" id="cap" min="1" max="5" value="1" step="1"></label>
@@ -12,4 +12,4 @@
 <div><dt>Pending next sum</dt><dd id="v-held"></dd></div>
 <div><dt>Accepted sum</dt><dd id="v-sum"></dd></div>
 <div><dt>Iterations completed</dt><dd id="v-steps"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>With capacity 1, reading 2 queues [10] and reading 3 is blocked. Comparing 10 leaves pending feedback 0 and frees room to read 3, queuing [15]. Comparing 15 must wait until 0 is accepted; compare and accept to obtain 15. Processing 4 gives 35. At capacity 2, [10,15] can queue before the first comparison. The final sum is still 35.</p></noscript></body></html>
+<noscript><p>With capacity 1, reading 2 queues [10] and reading 3 is blocked. Comparing 10 leaves pending feedback 0 and frees room to read 3, queuing [15]. Comparing 15 must wait until 0 is accepted; compare and accept to obtain 15. Processing 4 gives 35. At capacity 2, [10,15] can queue before the first comparison. The final sum is still 35.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

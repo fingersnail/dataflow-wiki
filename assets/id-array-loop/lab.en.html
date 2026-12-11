@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: which element wakes which iteration?</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: which element wakes which iteration?</title><meta name="dataflow-figure-height" content="496"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Loop length (apply on reset)<input type="number" id="n" min="0" max="6" value="2" step="1"></label>
 <label>Write index<input type="number" id="k" min="1" max="6" value="1" step="1"></label>
@@ -14,4 +14,4 @@
 <div><dt>Delivered reply</dt><dd id="v-reply"></dd></div>
 <div><dt>Loop-carried sum</dt><dd id="v-s"></dd></div>
 <div><dt>Function result</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>For n=2, read element 1, then define element 2 as −3. The read still waits on 1 and the sum is 0. Defining element 1 as 7 delivers a reply; the sum remains 0 until consumption changes it to 7. Reading the already present element 2 immediately returns −3. Consume it to return 4. Even rewriting a defined slot with the same value is rejected. With n=0 the entry returns 0 immediately.</p></noscript></body></html>
+<noscript><p>For n=2, read element 1, then define element 2 as −3. The read still waits on 1 and the sum is 0. Defining element 1 as 7 delivers a reply; the sum remains 0 until consumption changes it to 7. Reading the already present element 2 immediately returns −3. Consume it to return 4. Even rewriting a defined slot with the same value is rejected. With n=0 the entry returns 0 immediately.</p><p><a href="steps.en.html">Open the step-by-step diagram</a></p></noscript></body></html>

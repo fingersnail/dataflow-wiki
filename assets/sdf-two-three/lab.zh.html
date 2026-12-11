@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从速率方程到可执行的周期</title><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从速率方程到可执行的周期</title><meta name="dataflow-figure-height" content="528"><meta name="dataflow-figure-height-narrow" content="528"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>每次生产<input type="number" id="p" min="1" max="10" value="2" step="1"></label>
 <label>每次消费<input type="number" id="c" min="1" max="10" value="3" step="1"></label>
@@ -12,4 +12,4 @@
 <div><dt>队列</dt><dd id="v-q"></dd></div>
 <div><dt>实际次数 (P,C)</dt><dd id="v-counts"></dd></div>
 <div><dt>峰值 / 容量</dt><dd id="v-peak"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>改为生产 4、消费 6，最小次数仍为 (3,2)。容量 8 时按 P P C P C，队长依次 4、8、2、6、0。容量 7 时，第一批 4 枚放入后，既不够读出 6 枚，也没有空间再放入 4 枚。</p></noscript></body></html>
+<noscript><p>改为生产 4、消费 6，最小次数仍为 (3,2)。容量 8 时按 P P C P C，队长依次 4、8、2、6、0。容量 7 时，第一批 4 枚放入后，既不够读出 6 枚，也没有空间再放入 4 枚。</p><p><a href="steps.zh.html">逐步浏览图解</a></p></noscript></body></html>

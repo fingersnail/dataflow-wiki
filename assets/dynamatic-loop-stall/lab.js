@@ -32,3 +32,11 @@ document.querySelector("nav").addEventListener("click", event => {
     if (button) update(button.dataset.action);
 });
 update("reset");
+
+const viewScript = document.createElement("script");
+viewScript.src = "./flow-view.js";
+viewScript.onload = () => window.connectDynamaticView(() => ({
+    capacity, products, inputs, held, sum,
+    lastEdge: typeof lastEdge === "undefined" ? null : lastEdge
+}));
+document.head.append(viewScript);
