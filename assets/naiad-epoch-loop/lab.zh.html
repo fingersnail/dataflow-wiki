@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改变回调行为与反馈消费量</title><style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:56rem;color:#17333d;background:#f5f9f8}h1{font-size:1.25rem;margin:0}form{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}label{display:grid;gap:.25rem}select,button{max-width:100%;font:inherit;padding:.35rem;border:1px solid #547773;border-radius:4px;background:white}output{display:block;white-space:pre-line;background:white;border-left:4px solid #16736b;padding:.75rem;margin:1rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #baceca;text-align:start;padding:.3rem;overflow-wrap:anywhere}</style>
+<h1>改变回调行为与反馈消费量</h1><p>入口已关，已有一条 (0,1) 反馈。旧回调可以仍在运行、返回且不发送，或返回前再发送一条。v 消费反馈后不再转发。选择消费预算，计算现在能否交付 (0,1)。</p><form><label>旧回调<select id="old"><option value="open">运行中</option><option value="quiet">无发送返回</option><option value="emit">发送后返回</option></select></label>
+<label>最多消费条数<select id="budget"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+<button type="reset">复位</button></form><output aria-live="polite"></output><noscript><h2>改变回调行为与反馈消费量</h2><p>入口已关，已有一条 (0,1) 反馈。旧回调可以仍在运行、返回且不发送，或返回前再发送一条。v 消费反馈后不再转发。选择消费预算，计算现在能否交付 (0,1)。</p><table><thead><tr><th scope="col">旧回调</th><th scope="col">最多消费条数</th><th scope="col">旧回调已结束</th><th scope="col">待处理反馈</th><th scope="col">(0,1) 可交付</th></tr></thead><tbody><tr><td>运行中</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>无发送返回</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>发送后返回</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>发送后返回</td><td>2</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></noscript>
+<script>
+const form = document.querySelector("form");
+const output = document.querySelector("output");
+const zh = document.documentElement.lang === "zh";
+const tr = (cn, en) => zh ? cn : en;
+function calculate() {
+  const value = name => form.elements.namedItem(name).value;
+const old=value("old"), completed=old!=="open";
+  const issued=1+Number(old==="emit");
+  const remaining=Math.max(0,issued-Number(value("budget")));
+  const readings=[Number(completed),remaining,Number(completed && remaining===0)];
+  const names = ["旧回调已结束~Earlier callback finished", "待处理反馈~Pending feedback", "(0,1) 可交付~(0,1) deliverable"] ;
+  output.textContent = readings.map((v,i) => {
+    const parts = names[i].split("~");
+    const label = zh ? parts[0] : (parts[1] || parts[0]);
+    return label + " = " + v;
+  }).join("\n");
+}
+form.addEventListener("change", calculate);
+form.addEventListener("reset", () => setTimeout(calculate, 0));
+calculate();
+</script></html>
