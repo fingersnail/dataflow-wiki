@@ -9,6 +9,7 @@ def article_pair(tmp_path):
     for name in ("concept_0123456789ab", "information_abcdef012345"):
         article = tmp_path / "wiki" / name / "index.md"
         article.parent.mkdir(parents=True)
+        article.with_name("index.en.md").write_text("# Example", encoding="utf-8")
         articles.append(article)
     return articles
 
@@ -34,7 +35,7 @@ def test_local_image_is_shared_even_if_only_one_article_uses_it(tmp_path, articl
     article = article_pair[0]
     article.write_text("![令牌](token.svg)", encoding="utf-8")
     article.with_name("token.svg").touch()
-    article_pair[1].write_text("", encoding="utf-8")
+    article_pair[1].write_text("# 令牌", encoding="utf-8")
     assert "assets/" in check_wiki_assets(tmp_path)[0]
 
 
@@ -42,4 +43,28 @@ def test_external_media_and_code_examples_are_not_local_assets(tmp_path, article
     for article in article_pair:
         article.write_text("![图](https://example.org/chart.svg)\n\n"
                            "`![示例](missing.svg)`\n", encoding="utf-8")
+    assert check_wiki_assets(tmp_path) == []
+
+
+@pytest.mark.parametrize("missing_name", ["index.md", "index.en.md"])
+def test_missing_translation(tmp_path, article_pair, missing_name):
+    for article in article_pair:
+        article.write_text("# 示例", encoding="utf-8")
+    missing = article_pair[0].with_name(missing_name)
+    missing.unlink()
+    assert check_wiki_assets(tmp_path) == [f"{missing.relative_to(tmp_path)}: 缺少词条语言版本"]
+
+
+def test_english_page_checks_localized_media_pair(tmp_path, article_pair):
+    for article in article_pair:
+        article.write_text("# 示例", encoding="utf-8")
+    english = article_pair[0].with_name("index.en.md")
+    english.write_text("![State](../../assets/net/state.en.svg)", encoding="utf-8")
+    asset = tmp_path / "assets/net/state.en.svg"
+    asset.parent.mkdir(parents=True)
+    asset.touch()
+    errors = check_wiki_assets(tmp_path)
+    assert len(errors) == 1
+    assert "index.en.md" in errors[0] and "state.zh.svg" in errors[0]
+    asset.with_name("state.zh.svg").touch()
     assert check_wiki_assets(tmp_path) == []

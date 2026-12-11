@@ -16,8 +16,18 @@ def check_wiki_assets(root: Path) -> list[str]:
     parser = MarkdownIt("commonmark")
     assets = (root / "assets").resolve()
     errors = []
-    for article in sorted((root / "wiki").glob("*/index.md")):
-        for block in parser.parse(article.read_text(encoding="utf-8")):
+    article_dirs = sorted(path for path in (root / "wiki").iterdir() if path.is_dir())
+    articles = [directory / name for directory in article_dirs
+                for name in ("index.md", "index.en.md")]
+    for article in articles:
+        if not article.is_file():
+            errors.append(f"{article.relative_to(root)}: 缺少词条语言版本")
+            continue
+        source = article.read_text(encoding="utf-8")
+        if not source.strip():
+            errors.append(f"{article.relative_to(root)}: 词条语言版本为空")
+            continue
+        for block in parser.parse(source):
             for token in block.children or ():
                 if token.type not in {"image", "link_open"}:
                     continue
@@ -34,6 +44,13 @@ def check_wiki_assets(root: Path) -> list[str]:
                     issue = "本地素材须使用指向仓库 assets/ 的相对路径"
                 elif not target.is_file():
                     issue = "共享素材文件不存在"
+                elif target.stem.endswith((".zh", ".en")):
+                    stem, lang = target.stem.rsplit(".", 1)
+                    other = "zh" if lang == "en" else "en"
+                    companion = target.with_name(f"{stem}.{other}{target.suffix}")
+                    if companion.is_file():
+                        continue
+                    issue = f"缺少对应语言素材 {companion.name}"
                 else:
                     continue
                 errors.append(f"{article.relative_to(root)}: {ref}: {issue}")
