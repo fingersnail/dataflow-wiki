@@ -62,7 +62,9 @@ async function htmlFigure(frame, url, id, alt) {
     status.textContent = target && !ids.has(target) ? t("原步骤已移除。","This step is no longer available.") : "";
     const href = new URL(url);
     if (target && ids.has(target)) href.hash = target;
-    if (iframe.src !== href.href) iframe.src = href.href;
+    // A link inside the figure can move its document while iframe.src still
+    // names the original state. An explicit article deep link must win.
+    if (target || iframe.src !== href.href) iframe.src = href.href;
     if (target) frame.scrollIntoView({block:"nearest"});
   }
   if (!scripted) iframe.addEventListener("load", () => {

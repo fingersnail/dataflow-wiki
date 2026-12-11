@@ -190,6 +190,11 @@ async function check() {
     await page.locator("#language").click();
     await page.locator(".discussion").waitFor();
     await page.waitForFunction(()=>document.querySelector("article iframe").contentWindow.location.hash==="#ready");
+    const readyURL = page.url();
+    await iframe.locator("#ready").getByRole("link",{name:"Reset"}).click();
+    await page.waitForURL(/--empty$/);
+    await page.evaluate(url => { location.hash = new URL(url).hash; }, readyURL);
+    await page.waitForFunction(()=>document.querySelector("article iframe").contentWindow.location.hash==="#ready");
     if (process.env.TEST_WEBM) {
       await page.locator("video").evaluate(async video => {
         await video.play(); video.pause(); video.currentTime = 1;
