@@ -3,15 +3,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>类脑计算的图表示与编译</h1><nav aria-label="选择状态"><a href="#graph">1 · 逻辑图</a>
-<a href="#place">2 · 放置</a>
-<a href="#route">3 · 路由与核对</a></nav>
-<section id="graph" tabindex="-1"><h2>1 · 逻辑图</h2><div class="route"><div><small>核 P</small><b>2a−b</b></div>
-<div><small>核 Q</small><b>ReLU(u+c)</b></div>
-<div><small>跨核边</small><b>u</b></div></div><p>将 ReLU 保留在归约之后。</p><a href="#place">下一步 →</a></section>
-<section id="place" tabindex="-1"><h2>2 · 放置</h2><div class="route"><div><small>核 P</small><b>2·1−3 = −1</b></div>
-<div><small>核 Q</small><b>c = 2</b></div>
-<div><small>跨核边</small><b>P → Q</b></div></div><p>P 有两个输入，Q 接收本地 c 和 P 的 u。</p><a href="#route">下一步 →</a></section>
-<section id="route" tabindex="-1"><h2>3 · 路由与核对</h2><div class="route"><div><small>核 P</small><b>−1</b></div>
-<div><small>核 Q</small><b>ReLU(−1+2)=1</b></div>
-<div><small>跨核边</small><b>u = −1</b></div></div><p>按相同推理实例将 u 与 c 合并。</p><a href="#graph">回到起点</a></section></main></html>
+pre{display:block;max-width:100%;margin:.4rem 0;padding:.5rem;background:#edf5f4;font:600 clamp(.68rem,3vw,.95rem)/1.25 monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style><main><h1>类脑计算的图表示与编译</h1><p>整流线性单元 ReLU(x)=max(0,x) 会把负输入变成零。 a=1, b=3, c=2.</p><nav aria-label="选择步骤"><a href="#graph">1 · 原三输入节点</a> <a href="#place">2 · 放置到两个核</a> <a href="#route">3 · 传递有符号部分和</a> <a href="#early">4 · 反例：在 P 提前截断</a></nav>
+<section id="graph" tabindex="-1"><h2>原三输入节点</h2><pre>a ─(+2)─┐
+b ─(−1)─┼→ Σ → ReLU → y
+c ─(+1)─┘</pre><div class="route"><div><small>节点输入与计算</small><b>a×2、b×(−1)、c×1 → 同一节点</b></div><div><small>跨核边</small><b>未放置</b></div><div><small>输出端</small><b>ReLU(2−3+2)=1</b></div></div><a href="#place">拆为两个节点</a></section>
+<section id="place" tabindex="-1"><h2>放置到两个核</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>节点输入与计算</small><b>(a,b) → P: u=2a−b</b></div><div><small>跨核边</small><b>P.u → Q</b></div><div><small>输出端</small><b>(u,c) → Q: ReLU(u+c)</b></div></div><a href="#route">核对输出</a></section>
+<section id="route" tabindex="-1"><h2>传递有符号部分和</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>节点输入与计算</small><b>P: 2×1−3=−1</b></div><div><small>跨核边</small><b>P.u → Q: −1</b></div><div><small>输出端</small><b>ReLU(−1+2)=1</b></div></div><a href="#early">同一输入，在 P 提前截断</a></section>
+<section id="early" tabindex="-1"><h2>反例：在 P 提前截断</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → ReLU → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>节点输入与计算</small><b>P: ReLU(−1)=0</b></div><div><small>跨核边</small><b>P.u → Q: 0</b></div><div><small>输出端</small><b>ReLU(0+2)=2</b></div></div><a href="#graph">回到原图</a></section>
+</main></html>

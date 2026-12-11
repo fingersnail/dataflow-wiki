@@ -3,15 +3,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>Graph representation and compilation for neuromorphic computing</h1><nav aria-label="Select state"><a href="#graph">1 · Logical graph</a>
-<a href="#place">2 · Place</a>
-<a href="#route">3 · Route and check</a></nav>
-<section id="graph" tabindex="-1"><h2>1 · Logical graph</h2><div class="route"><div><small>Core P</small><b>2a−b</b></div>
-<div><small>Core Q</small><b>ReLU(u+c)</b></div>
-<div><small>Inter-core edge</small><b>u</b></div></div><p>Keep ReLU after the reduction.</p><a href="#place">Next step →</a></section>
-<section id="place" tabindex="-1"><h2>2 · Place</h2><div class="route"><div><small>Core P</small><b>2·1−3 = −1</b></div>
-<div><small>Core Q</small><b>c = 2</b></div>
-<div><small>Inter-core edge</small><b>P → Q</b></div></div><p>P takes two inputs. Q takes local c and u from P.</p><a href="#route">Next step →</a></section>
-<section id="route" tabindex="-1"><h2>3 · Route and check</h2><div class="route"><div><small>Core P</small><b>−1</b></div>
-<div><small>Core Q</small><b>ReLU(−1+2)=1</b></div>
-<div><small>Inter-core edge</small><b>u = −1</b></div></div><p>Combine u with c from the same inference.</p><a href="#graph">Start again</a></section></main></html>
+pre{display:block;max-width:100%;margin:.4rem 0;padding:.5rem;background:#edf5f4;font:600 clamp(.68rem,3vw,.95rem)/1.25 monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style><main><h1>Graph representation and compilation for neuromorphic computing</h1><p>The rectified linear unit ReLU(x)=max(0,x) maps a negative input to zero. a=1, b=3, c=2.</p><nav aria-label="Select step"><a href="#graph">1 · Original three-input node</a> <a href="#place">2 · Place on two cores</a> <a href="#route">3 · Route the signed sum</a> <a href="#early">4 · Counterexample: clamp on P</a></nav>
+<section id="graph" tabindex="-1"><h2>Original three-input node</h2><pre>a ─(+2)─┐
+b ─(−1)─┼→ Σ → ReLU → y
+c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>a×2, b×(−1), c×1 → one node</b></div><div><small>Inter-core edge</small><b>Unmapped</b></div><div><small>Output</small><b>ReLU(2−3+2)=1</b></div></div><a href="#place">Split into two nodes</a></section>
+<section id="place" tabindex="-1"><h2>Place on two cores</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>(a,b) → P: u=2a−b</b></div><div><small>Inter-core edge</small><b>P.u → Q</b></div><div><small>Output</small><b>(u,c) → Q: ReLU(u+c)</b></div></div><a href="#route">Check output</a></section>
+<section id="route" tabindex="-1"><h2>Route the signed sum</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>P: 2×1−3=−1</b></div><div><small>Inter-core edge</small><b>P.u → Q: −1</b></div><div><small>Output</small><b>ReLU(−1+2)=1</b></div></div><a href="#early">Same inputs: clamp on P</a></section>
+<section id="early" tabindex="-1"><h2>Counterexample: clamp on P</h2><pre>a ─(+2)─┐
+        ├→ P: Σ → ReLU → u
+b ─(−1)─┘
+
+P.u ─(+1)─┐
+          ├→ Q: Σ → ReLU → y
+  c ─(+1)─┘</pre><div class="route"><div><small>Inputs and computation</small><b>P: ReLU(−1)=0</b></div><div><small>Inter-core edge</small><b>P.u → Q: 0</b></div><div><small>Output</small><b>ReLU(0+2)=2</b></div></div><a href="#graph">Back to original graph</a></section>
+</main></html>
