@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allocate execution opportunities across two TP activations</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Allocate execution opportunities across two TP activations</h2><div id="controls" hidden>
+<label>TP instance<input type="number" id="tp" min="1" max="2" value="1" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="A">Finish A</button>
+<button type="button" data-action="B">Finish B</button>
+<button type="button" data-action="J">Dispatch J</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>TP 1 state</dt><dd id="v-one"></dd></div>
+<div><dt>TP 2 state</dt><dd id="v-two"></dd></div>
+<div><dt>Eligible joins</dt><dd id="v-queue"></dd></div>
+<div><dt>Actual delivery order</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>A1 publishes 2 and B2 publishes 4; no join is ready. A2 publishes 4, allowing J2 to deliver 8. B1 then publishes 3 and J1 delivers 5.</p></noscript></body></html>

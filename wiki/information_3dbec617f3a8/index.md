@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:27:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:40:59Z'
+  updated_at: '2026-12-11T12:24:08Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Codelet 执行模型
 
 Codelet 是按事件启动的一小段顺序工作。普通 codelet 收齐规定的输入事件后就绪，调度器取得所需资源后才让它运行；在该模型的非抢占执行假设下，它执行完这一段，再向后继发出事件。弧可以表示数据可用、资源可用或必须先完成的工作。[Zuckerman 等，Codelet 程序执行模型](https://www.capsl.udel.edu/pub/doc/papers/Zuckerman-EXADAPT2011.pdf)
+
+## TP 激活的寿命与私有依赖状态
+
+线程化过程（TP）的一次激活持有本次调用的参数、局部数据和 codelet 依赖状态。同一个 TP 类型可以有多个活跃实例；实例 1 的 A 完成和实例 2 的 B 完成只能各满足各自的一项依赖。过早回收实例会让迟到通知指向失效的位置，因此在其未完成工作和对外依赖处理完之前需要保留相应存储。[Codelet 执行模型](https://www.capsl.udel.edu/pub/doc/papers/Zuckerman-EXADAPT2011.pdf)
+
+## 就绪集合、执行次序与粒度
+
+下例有两个汇合 codelet，模型记录哪些可以运行，每次调度只选择一个。每个实例收到 A、B 后才能执行自己的 J，即便两个 J 同时就绪，它们可以依次交付。把更多计算合入一个 codelet 可减少投递开销，却延长了执行到完成之前别人等待资源的时间；拆分时应使等待另一事件的工作位于后继中。[DARTS 运行时](../information_d778dcca2a51/index.md)
+
+![在两个 TP 激活之间分配执行机会](@asset/codelet-round-join/lab.zh.html?instance=codelet-round-join-lab)
+
+TP1 的 A 发布 2，TP2 的 B 发布 4，此时无 J 就绪。TP2 的 A 再发布 4，选择 J2 得 8。最后 TP1 的 B 发布 3，J1 得 5。
 
 ## 分叉后，最后到达的事件说明了什么？
 

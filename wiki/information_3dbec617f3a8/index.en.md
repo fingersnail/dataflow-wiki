@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:27:11Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:40:59Z'
+  updated_at: '2026-12-11T12:24:08Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # The Codelet Execution Model
 
 A codelet is a small unit of sequential work enabled by events. A regular codelet becomes ready when its required input events are present and can run once scheduled with the resources it needs. Under the model’s nonpreemptive execution assumption it finishes that unit of work and signals its successors. An arc can represent data availability, a resource becoming available, or a precedence constraint. [Zuckerman et al., Codelet program execution model](https://www.capsl.udel.edu/pub/doc/papers/Zuckerman-EXADAPT2011.pdf)
+
+## TP lifetime and private dependency state
+
+An activation of a threaded procedure holds invocation parameters, local data and codelet dependency state. Several instances of the same TP type can be active. Completion of A in instance 1 and B in instance 2 satisfies one dependence in each. Reclaiming an instance early would leave late notifications without valid destinations. Its state must therefore remain available while work and externally referenced dependencies are outstanding. [Codelet execution model](https://www.capsl.udel.edu/pub/doc/papers/Zuckerman-EXADAPT2011.pdf)
+
+## Ready sets, selection order and granularity
+
+The experiment tracks two joins and dispatches one at a time. Each invocation needs its own A and B. Even when both joins are eligible, delivery can occur in either order. Larger codelets reduce dispatch overhead but occupy their execution resource longer before completing. Splitting is appropriate when subsequent work needs another event. [DARTS runtime](../information_d778dcca2a51/index.en.md)
+
+![Allocate execution opportunities across two TP activations](@asset/codelet-round-join/lab.en.html?instance=codelet-round-join-lab)
+
+A1 publishes 2 and B2 publishes 4; no join is ready. A2 publishes 4, allowing J2 to deliver 8. B1 then publishes 3 and J1 delivers 5.
 
 ## What does the last event after a fork establish?
 
