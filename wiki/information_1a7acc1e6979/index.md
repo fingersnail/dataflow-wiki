@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:13:41.531Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:13:41.531Z"
+  updated_at: "2026-12-11T10:39:08.797Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -27,25 +27,34 @@ TRIPS 是得克萨斯大学奥斯汀分校研制的处理器，采用显式数�
 
 ## 一次加法的两个目标
 
-下面是教学块的数据路径。块入口读入 4，加法指令带立即数 3。加法的两个目标分别是存储指令的数据口与 R7 的块输出。存储地址 p 由另一条路径送达。无条件分支提供下一个块的地址 N。
+设寄存器 R1、R2 分别保存 4 和 3，另一路提供地址 p。普通双输入 ADD 把和送到两个目标。ST 是存储指令，需要地址和数据两个输入。WRITE R7 表示块的寄存器写输出，M[p] 表示地址 p 处的内存字。块末分支 BR 把下一块地址 N 送给全局控制片区。初始 R7 和 M[p] 都是 0。
 
 ```text
-4 → ADD(+3) ┬→ ST.data       p → ST.addr
-            └→ WRITE R7      BR → N
+读 R1 (4) → ADD 左输入
+读 R2 (3) → ADD 右输入
+ADD.T0 → ST.data      p → ST.addr
+ADD.T1 → WRITE R7
+BR → N
 ```
 
-在两个输入都到达前，存储可以占有一个输入位置。执行单元、寄存器块和数据块通过片上网络传递操作数和完成信息。下表的“先算”和“先送”是从同一初态作出的两种选择。
+这里的 T0、T1 是同一条普通 ADD 指令的两个显式目标字段，各指定消费位置。原型的带立即数格式只保留 T0。本例将 3 从 R2 送进右输入，因此两条结果边都能直接编码。ST 的地址和数据可按任一次序到达。[指令格式，图 1](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=2)
 
 ![先送加法结果，再决定存储地址何时到达。观察工作值与已提交值。](@asset/trips-block-commit/trace.zh.html?instance=trips-block-commit)
 
 | 事件 | 块内等待或产生的值 | 待提交写入 | 已提交 (R7,M[p]) |
 | --- | --- | --- | --- |
 | 取入指令块 | — | — | 0, 0 |
-| 先算 4+3 | ST.data=7 | R7=7 | 0, 0 |
+| 先算 4+3 | ADD.T0 → ST.data=7 | ADD.T1 → WRITE R7=7 | 0, 0 |
 | 先送地址 p | ST.addr=p | — | 0, 0 |
-| 补齐输入及分支结果 | ST(p,7) | R7=7 · M[p]=7 | 0, 0 |
-| 按序提交该块 | — | — | 7, 7 |
+| 补齐输入及分支结果 | RT + DT + BR(N) → GT | R7=7 · M[p]=7 | 0, 0 |
+| GT 按序发出提交命令 | GT → RT, DT | R7=7 · M[p]=7 | 0, 0 |
+| RT、DT 执行提交 | — | — | 7, 7 |
+| GT 收齐确认，释放块资源 | RT, DT → GT | — | 7, 7 |
 
-## 块完成后还要等什么？
+## 收到结果后，谁让写入生效？
 
-原型的完成协议收集编译时规定的寄存器写、存储及一个分支结果。输出齐备表示完成。提交还要求该块轮到按序生效，控制路径有效。随后寄存器和数据块将暂存输出并入已提交状态。错路投机块可以被撤销，因此后一块即使提前算出结果，也不能提前改变已提交的 R7。图中的两项写入描述同一个体系结构边界，硬件在多个片区之间完成这次协议需要通信。[Sankaralingam 等，§4.4、图 5b](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)；底本 §4.1，第 207–211 页。
+1. **完成。** 寄存器片区（RT）报告本块预期的寄存器写已到，数据片区（DT）报告预期的存储已到。全局控制片区（GT）还要从操作数网络收到 BR 给出的 N。三项到齐，GT 才判定块完成。此时读已提交状态仍得 (0,0)。
+2. **提交命令。** 有效块轮到按序提交时，GT 向各片区广播命令。在原型中，较老块的命令均已发出即可保持顺序，各片区按序处理。
+3. **更新与确认。** RT 将 7 写入体系结构寄存器 R7，DT 将 7 写入 M[p]。两类片区各自汇总并回传提交确认。GT 收齐两路确认，才知道这块占用的资源可以释放。图中的 (7,7) 是两处写入都已生效后的读数。
+
+[提交消息时序，图 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [完成、提交与确认协议，§4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)。另见 Gao 与 Dennis《Dataflow Model of Computation》§4.1，第 207–211 页。

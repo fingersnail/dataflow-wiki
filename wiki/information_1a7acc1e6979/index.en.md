@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:13:41.531Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:13:41.531Z"
+  updated_at: "2026-12-11T10:39:08.797Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -27,25 +27,34 @@ TRIPS is a University of Texas at Austin processor implementing an Explicit Data
 
 ## Two targets for one sum
 
-In this teaching block a read supplies 4 to an add-immediate instruction with constant 3. The sum targets the store’s data port and the block output for R7. The address p follows a separate path. An unconditional branch supplies the next-block address N.
+Suppose R1 holds 4, R2 holds 3, and a separate path supplies address p. An ordinary two-input ADD sends its sum to two destinations. ST is a store instruction with address and data inputs. WRITE R7 denotes the block's register-write output. M[p] denotes the memory word at p. The block-ending branch BR sends the next block address N to the global control tile. R7 and M[p] both start at zero.
 
 ```text
-4 → ADD(+3) ┬→ ST.data       p → ST.addr
-            └→ WRITE R7      BR → N
+Read R1 (4) → ADD left input
+Read R2 (3) → ADD right input
+ADD.T0 → ST.data      p → ST.addr
+ADD.T1 → WRITE R7
+BR → N
 ```
 
-One store operand can wait while the other is in transit. Execution, register and data tiles exchange operands and completion information over on-chip networks. The two first-delivery rows are alternatives from the same initial state.
+T0 and T1 are explicit target fields in the same ordinary ADD. Each identifies a consumer position. The prototype's immediate format retains only T0. Supplying 3 from R2 leaves both target fields available for the result edges. The store address and data may arrive in either order. [Instruction formats, Fig. 1](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=2)
 
 ![Deliver the sum and delay the store address. Compare working and committed values.](@asset/trips-block-commit/trace.en.html?instance=trips-block-commit)
 
 | Event | Block-local values | Buffered outputs | Committed (R7,M[p]) |
 | --- | --- | --- | --- |
 | Fetch the block | — | — | 0, 0 |
-| Compute 4+3 first | ST.data=7 | R7=7 | 0, 0 |
+| Compute 4+3 first | ADD.T0 → ST.data=7 | ADD.T1 → WRITE R7=7 | 0, 0 |
 | Deliver p first | ST.addr=p | — | 0, 0 |
-| Supply remaining input and branch result | ST(p,7) | R7=7 · M[p]=7 | 0, 0 |
-| Commit the block in order | — | — | 7, 7 |
+| Supply remaining input and branch result | RT + DT + BR(N) → GT | R7=7 · M[p]=7 | 0, 0 |
+| GT sends commit in order | GT → RT, DT | R7=7 · M[p]=7 | 0, 0 |
+| RT and DT commit the writes | — | — | 7, 7 |
+| GT receives both acknowledgments and releases resources | RT, DT → GT | — | 7, 7 |
 
-## What remains after the block completes?
+## Who makes the buffered writes take effect?
 
-The prototype’s completion protocol collects a statically specified set of register writes, stores and one branch outcome. Collecting the outputs establishes completion. Commit also requires a valid control path and the block’s turn in program order. Register and data tiles then incorporate buffered outputs into committed state. A wrong-path speculative block can be discarded, so even a younger block that computes early cannot change committed R7 early. The two writes identify one architectural boundary. Physically, implementing it takes communication among tiles. [Sankaralingam et al., §4.4, Fig. 5b](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7). See the primer, §4.1, pp. 207–211.
+1. **Completion.** The register tiles (RTs) report that the expected register writes have arrived. The data tiles (DTs) report arrival of the expected stores. The global control tile (GT) also receives the branch target N over the operand network. With all three inputs the GT detects completion. Committed state still reads (0,0).
+2. **Commit command.** When the valid block's turn comes, the GT broadcasts its commit command. In the prototype the GT can send it once all older blocks' commands have been sent. Each tile handles them in order.
+3. **Update and acknowledgment.** The responsible RT writes 7 to architectural register R7. The responsible DT stores 7 at M[p]. Both groups of tiles aggregate and return commit acknowledgments. Once the GT has both acknowledgments it can safely release the block's resources. The reading (7,7) shows the state after both writes take effect.
+
+[Commit message sequence, Fig. 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [Completion, commit and acknowledgment protocol, §4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7). See also Gao and Dennis, *Dataflow Model of Computation*, §4.1, pp. 207–211.
