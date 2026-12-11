@@ -14,7 +14,6 @@ importance: 5
 ai_generated: true
 links:
   source:
-    - https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/
     - https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -29,7 +28,7 @@ Maxeler 数据流引擎在现场可编程门阵列（FPGA）上运行配置好�
 
 ## 两个向量怎样穿过引擎？
 
-主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。Imperial 的 Vector Sum Example 给出了向量求和的构建、主机运行及仿真入口。 [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
+主机准备 A=[2,7] 和 B=[3,4]。加法内核每次接收相同索引的一对值，管理器把输出流接回主机缓冲区。 MaxCompiler 2009.1 教程提供了一个原样传回输入流的示例。其 Makefile 中，`make sim` 编译 Java 类并启动 PassThroughSimRunner，`make hw` 生成 FPGA 配置并链接主机可执行程序。下文向量求和的两拍延迟是教学设定。 [MaxCompiler 2009.1，清单 5](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=15)
 
 下面的时序是教学假设。每对输入被接收后两拍产生结果，前一对尚在流水中时，内核最快可在下一拍接收新的一对（启动间隔为一拍）。假设下游始终能接收结果。输入空拍仅表示这一拍没有接收新的一对，已经进入流水的项照常前进。
 

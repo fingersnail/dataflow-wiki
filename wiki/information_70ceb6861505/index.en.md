@@ -14,7 +14,6 @@ importance: 5
 ai_generated: true
 links:
   source:
-    - https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/
     - https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -29,7 +28,7 @@ A Maxeler dataflow engine runs a configured circuit on a field-programmable gate
 
 ## How do two vectors pass through the engine?
 
-The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. Imperial’s Vector Sum Example provides build, host execution and simulation instructions. [Imperial CAS, Vector Sum Example](https://cas.ee.ic.ac.uk/wiki/wiki/maxeler_maxcompiler/)
+The host prepares A=[2,7] and B=[3,4]. The adder kernel accepts a pair of values at the same index. The manager connects its output stream to the host buffer. The MaxCompiler 2009.1 tutorial supplies a runnable pass-through example. In its Makefile, `make sim` compiles the Java classes and runs PassThroughSimRunner. The `make hw` target builds the FPGA configuration and links the host executable. The vector sum below uses an assumed two-tick latency. [MaxCompiler 2009.1, Listing 5](https://sepwww.stanford.edu/data/media/public/docs/sep139/bob1/Fig/Etc/tut.pdf#page=15)
 
 Assume a teaching pipeline that produces a result two ticks after accepting its input pair. Its initiation interval is one tick, so it can accept another pair on the next tick while the first is in flight. The output is always accepted. An input bubble leaves the input slot empty for one tick. Items already in the pipeline keep advancing.
 
