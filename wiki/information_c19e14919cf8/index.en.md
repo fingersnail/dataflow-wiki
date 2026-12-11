@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:29:04.472Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:29:04.472Z"
+  updated_at: "2026-12-11T10:33:01.610Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -22,7 +22,7 @@ links:
 
 # Plasticine and Reconfigurable Spatial Architectures
 
-2–4](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
+Plasticine is a Stanford reconfigurable spatial accelerator for parallel patterns such as map and reduce. The compiler assigns arithmetic to pattern compute units (PCUs), on-chip storage and access to pattern memory units (PMUs), and routes values between them. For the sum of four integer squares, input batches can enter a pipeline while the reduction carries a partial sum across batches. [Prabhakar et al., ISCA 2017, sections 2–4](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
 ## Where does the sum of squares run?
 

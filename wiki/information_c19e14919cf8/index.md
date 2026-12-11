@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:29:04.472Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:29:04.472Z"
+  updated_at: "2026-12-11T10:33:01.609Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -22,7 +22,7 @@ links:
 
 # Plasticine 与可重构空间架构
 
-Plasticine 是斯坦福提出的可重构空间加速器，面向 map、reduce 等并行模式。编译器把算术映射到模式计算单元 PCU，把片上数据的放置与访问映射到模式存储单元 PMU，再配置单元间的网络。对于四个整数的平方和，数组的分段能逐批进入计算流水，而归约必须保存跨批次的部分和。[Prabhakar 等，ISCA 2017，
+Plasticine 是斯坦福提出的可重构空间加速器，面向 map、reduce 等并行模式。编译器把算术映射到模式计算单元 PCU，把片上数据的放置与访问映射到模式存储单元 PMU，再配置单元间的网络。对于四个整数的平方和，数组的分段能逐批进入计算流水，而归约必须保存跨批次的部分和。[Prabhakar 等，ISCA 2017，第 2–4 节](https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf)
 
 ## 四个数的平方和怎样分布？
 

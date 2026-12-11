@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plasticine 与可重构空间架构</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>Plasticine 与可重构空间架构</h1>
-<p>Plasticine 是斯坦福提出的可重构空间加速器，面向 map、reduce 等并行模式。编译器把算术映射到模式计算单元 PCU，把片上数据的放置与访问映射到模式存储单元 PMU，再配置单元间的网络。对于四个整数的平方和，数组的分段能逐批进入计算流水，而归约必须保存跨批次的部分和。[Prabhakar 等，ISCA 2017，</p>
+<p>Plasticine 是斯坦福提出的可重构空间加速器，面向 map、reduce 等并行模式。编译器把算术映射到模式计算单元 PCU，把片上数据的放置与访问映射到模式存储单元 PMU，再配置单元间的网络。对于四个整数的平方和，数组的分段能逐批进入计算流水，而归约必须保存跨批次的部分和。<a href="https://ppl.stanford.edu/papers/isca17-raghu-plasticine.pdf">Prabhakar 等，ISCA 2017，第 2–4 节</a></p>
 <h2>四个数的平方和怎样分布？</h2>
 <p>主机准备输入和输出地址，装入事先生成的配置并启动内核。片上控制逻辑推进循环计数及传输。假设输入由片外读入 PMU，可并行访问一对相邻元素；向量网络把这一对送至 PCU 通道，乘法阶段逐通道算平方，归约阶段合并。图以两条逻辑通道缩小真实设计，省略流水填充周期。</p>
 <pre><code class="language-text">主机配置 → 计数器及地址生成
