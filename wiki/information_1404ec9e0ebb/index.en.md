@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 4
+  number: 5
   created_at: "2026-12-11T10:21:18.060Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:35:55Z"
+  updated_at: "2026-12-11T12:23:34.984Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -45,3 +45,17 @@ Both paths in the figure and table begin at the common start. Compare the two ro
 ## Why can the order change?
 
 C reads a value that A produces. Running B early leaves that value unchanged. If B instead wrote to the location read by A, the relation between the store and the load would need to be checked too. The values 4 and 10 are the two calculated results in this example. [CARE and strands](https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12)
+
+## How does a compiler-supplied partial order narrow hardware selection?
+
+### Why the program cannot specify every latency
+
+Register definitions and uses tell the compiler that C needs the value loaded by A. Control conditions and potential memory aliases can further restrict movement. The actual load return time still depends on the memory system. CARE makes compiled instruction groups scheduling objects: hardware can check their external inputs and use the chosen sequence inside the group. Tracking many independent short instructions separately consumes selection resources. Grouping can also hold an otherwise independent operation behind a slower partner. [Márquez and Gao, CARE architecture overview](https://doi.org/10.1007/978-3-540-39707-6_3)
+
+### Comparing the first visible output across partitions
+
+A issues at tick 0. The experiment permits one group issue per tick and makes its arithmetic visible at the end of the row. Independent B=3+1 and dependent C=2x can form one group or two. With separate groups this schedule prioritizes B. With a combined group it waits for x. The comparison counts issues and tracks visibility. Issue width, internal instruction latency and functional-unit capacity affect real processors, so these ticks are not benchmark measurements of CARE. Even with identical final arithmetic, a consumer of B can receive its input several ticks later because of a grouping decision.
+
+![What if independent work shares a group with a load consumer?](@asset/care-strand-window/experiment.en.html?instance=care-strand-window-lab)
+
+Without scripts: With x=5 returning at tick 5, separate B produces 4 at tick 1 and C produces 10 at tick 5, for three group issues including A. Combining them yields both values at tick 5 in two issues including A.
