@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:31:33.606Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -41,4 +41,4 @@ Let A compute 2×3, B compute 4×5, and J sum both products. J starts with depen
 
 ## Which queue feeds a worker?
 
-The implementation has TP and codelet schedulers. In the thesis’s static policy an enabled codelet enters its designated scheduler’s queue. In the dynamic policy schedulers in a cluster compete for a shared ready queue. The TP layer can also steal pending procedures from other clusters. Whether a worker with no local work can take another worker’s queued codelet therefore depends on policy. Neither mapping changes J’s requirement that 6 and 20 be available before it can compute 26. [Thesis, §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54), [DARTS source](https://github.com/szuckerm/DARTS). The figure is a hand trace. The evaluations in the primer (sections 3.3.2–3.3.3) use specific applications and platforms.
+The implementation has TP and codelet schedulers. In the thesis’s static policy an enabled codelet enters its designated scheduler’s queue. In the dynamic policy schedulers in a cluster compete for a shared ready queue. The TP layer can also steal pending procedures from other clusters. Whether a worker with no local work can take another worker’s queued codelet therefore depends on policy. Neither mapping changes J’s requirement that 6 and 20 be available before it can compute 26. [Thesis, §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54), [DARTS source](https://github.com/szuckerm/DARTS). The figure is a hand trace.

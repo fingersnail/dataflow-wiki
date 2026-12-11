@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Check the staged blobs against the publisher's private source exclusions."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+
+rules_file = Path(os.fsdecode(git("rev-parse", "--git-path", "info/private-sources.json").strip()))
+if not rules_file.is_file():
+    sys.exit(0)
+
+rules = json.loads(rules_file.read_text())
+protected = set(rules["blob_ids"])
+markers = [item.encode() for item in rules["markers"]]
+paths = git("diff", "--cached", "--no-renames", "--name-only", "--diff-filter=AMT", "-z")
+blocked = []
+for raw_path in paths.split(b"\0"):
+    if not raw_path:
+        continue
+    path = os.fsdecode(raw_path)
+    # Consult the snapshot that will be committed, including git commit --only.
+    oid = git("rev-parse", "--verify", ":" + path).decode().strip()
+    if oid in protected or any(marker in raw_path for marker in markers):
+        blocked.append(path)
+    elif git("cat-file", "-t", oid).strip() == b"blob":
+        data = git("cat-file", "blob", oid)
+        if any(marker in data for marker in markers):
+            blocked.append(path)
+
+if blocked:
+    for path in blocked:
+        print(f"Private reference found in staged content: {path}", file=sys.stderr)
+    sys.exit(1)

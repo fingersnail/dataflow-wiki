@@ -1,52 +1,30 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DynAX 与 SWARM 运行时</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>DynAX 与 SWARM 运行时</h1>
-<p>DynAX 是研究在大规模异构系统上表达并发、局部性和资源需求的项目。书稿将它与 ET International 开发的运行时 SWARM（SWift Adaptive Runtime Machine）联系起来。研究目标包括编程模型、编译器和调度。可以实际追踪的一项软件操作是，一组共同完成工作的 codelet 怎样告诉发起方“结果可用”或“工作已取消”。参见 Gao 与 Dennis《Dataflow Model of Computation》§3.4，第 184–194 页。<a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
-<h2>一个块的完成通知</h2>
-<p>SWARM 用 codelet complex 表示协作完成一个任务的一组 codelet。发起方使入口 codelet 就绪，交给它输入和可选的 chain 实例。这个实例描述工作结束后怎样继续。需要跨多个 codelet 的局部信息可以留在私有上下文中。下图把同一个块的成功与失败作为两条备选路径。<a href="https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=104">Suetterlein，第 6 章</a></p>
-<p><iframe title="选择成功或取消，观察哪个后继取得控制。" src="../../assets/swarm-chain/trace.zh.html?instance=swarm-chain"></iframe></p>
+<p>DynAX 是 ET International 牵头的面向超大规模计算的软件项目。它的 SWARM 运行时在先决条件满足后调度 codelet。调用者可以指定工作完成后交给哪个后继，以及后继执行时使用的上下文。<a href="https://modelado.org/DynAX">项目介绍</a> · <a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
+<h2>结果发给谁？</h2>
+<p>多个 codelet 可以合作完成一个任务，共用一份私有上下文。发起方可以在提供输入的同时指定后继 codelet，并给出这个后继需要的上下文。这样，同一个任务就能服务于两个后续计算。<a href="https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46">Arteaga Molina，§2.2.3</a></p>
+<p>假设数据块里有 2 和 5 两项，求和任务算出 7。在开始前选择哪个后继接收结果，再观察结果的去向。</p>
+<p><iframe title="选择后继 codelet，观察相同的和被送到哪里。" src="../../assets/swarm-chain/trace.zh.html?instance=swarm-chain"></iframe></p>
 <table>
 <thead>
 <tr>
-<th>事件</th>
-<th>发起方</th>
-<th>复合任务</th>
-<th>延续对象</th>
+<th>选择</th>
+<th>求和任务做什么</th>
+<th>后继做什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>建立延续对象</td>
-<td>保持输入有效</td>
-<td>—</td>
-<td>run / cancel</td>
+<td>收集结果</td>
+<td>2 + 5 = 7</td>
+<td>将 7 存入块 A 对应的结果位置</td>
 </tr>
 <tr>
-<td>启动入口 codelet</td>
-<td>等待结果</td>
-<td>处理块 A</td>
-<td>待用</td>
-</tr>
-<tr>
-<td>正常结束</td>
-<td>接收结果</td>
-<td>完成</td>
-<td>run</td>
-</tr>
-<tr>
-<td>遇错取消</td>
-<td>收到取消</td>
-<td>终止</td>
-<td>cancel</td>
-</tr>
-<tr>
-<td>消费延续</td>
-<td>可处理后续工作</td>
-<td>—</td>
-<td>已消费一次</td>
+<td>检查阈值</td>
+<td>2 + 5 = 7</td>
+<td>将 7 与阈值 6 比较，记下结果为真</td>
 </tr>
 </tbody>
 </table>
-<h2>与 DARTS 对照哪一步？</h2>
-<p>在这个 SWARM 例子里，运行或取消 chain 是工作协议，具体哪条线程执行后继由运行时选择。locale 描述工作与存储的放置范围，就绪任务可在相应调度器等待。<a href="../../?lang=zh&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS</a> 也需把就绪工作交给线程，但其 threaded procedure 和 codelet 队列提供了另一种组织上下文与分派工作的方式。SWARM 的 chain 不能直接解释为 DARTS 的依赖计数。</p>
-<p>书目 [159] 是 codelet 模型技术备忘录，[160] 讨论模型实现。二者为项目背景；上表分支约定来自书稿 §3.4 的 SWARM chaining 描述。图中的两条路径不构成系统性能测试。</p>
+<p>两种情况下，求和任务完成的运算相同，后继决定结果接下来给谁使用。<a href="../../?lang=zh&amp;page=wiki&amp;id=information_d778dcca2a51">DARTS</a> 也表达小任务之间的依赖，其线程化过程用来组织同一次调用中的 codelet。</p>
 </main></body></html>

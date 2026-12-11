@@ -1,55 +1,39 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The ICT Dataflow Processing Unit (DPU)</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>The ICT Dataflow Processing Unit (DPU)</h1>
-<p>The Dataflow Processing Unit (DPU) of the High-Throughput Computer Research Center at the Chinese Academy of Sciences’ Institute of Computing Technology targets high-throughput computing. It organizes tasks into execution blocks (ExeBlocks), combining dependencies among blocks with local control. A PE holds instructions, operands, static block configuration and dynamic execution state. DPU here designates this specific research processor, described by Gao and Dennis in <em>Dataflow Model of Computation</em>, §4.4, pp. 226–233.</p>
-<h2>Put the multiply and add in one block</h2>
-<p>The example for <a href="../../?lang=en&amp;page=wiki&amp;id=information_30f0016dda22">the team’s SPU</a> placed the multiply and add on separate PEs and transmitted 12 on a forward path. Here take the same inputs and place both operations in one DPU execution block, holding the intermediate in the PE. Configuration storage supplies mapping information. An iteration controller distributes instructions and local constants. Instruction RAM, operand RAM and the PE block controller support distinct task contexts for the same block.</p>
-<pre><code class="language-text">MCU / scheduler → execution block → PE control → LOAD → CAL → STORE
-                                                 base   12,14    ↓
-Other PEs ←→ on-chip network ←→ FLOW                            SPM
-</code></pre>
-<p><iframe title="Vary input arrival and distinguish configuration, block activation and writeback." src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock"></iframe></p>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The ICT DPU processor family</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.html">中文</a></nav><main><h1>The ICT DPU processor family</h1>
+<p>The High-throughput Computer Research Center of the Institute of Computing Technology lists three DPU chips. DPU-m targets media processing, DPU-s signal processing, and DPU-g graph processing. These workloads expose different opportunities to run several operations at once. <a href="https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html">Research center overview</a></p>
+<h2>Which operation is waiting?</h2>
+<p>Imagine a signal-processing task computing <code>3 × 4 + 2</code>. Giving the task its multiplication and addition operations determines what to compute. Until the input samples arrive, the task has no product to pass to the adder. With both factors ready it produces 12, and the adder can produce 14. This dependency holds whether the two operations share a processing element or occupy separate ones. The diagram illustrates a task on a hypothetical processing element.</p>
+<p><iframe title="Compare a task waiting for its inputs with one ready to run." src="../../assets/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock"></iframe></p>
 <table>
 <thead>
 <tr>
 <th>Event</th>
-<th>Block control state</th>
-<th>PE operands or result</th>
-<th>SPM output</th>
+<th>Available values</th>
+<th>Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Configure block and base</td>
-<td>Configured</td>
-<td>—</td>
-<td>—</td>
+<td>Allocate the task</td>
+<td>Addition constant 2</td>
+<td>Pending</td>
 </tr>
 <tr>
-<td>Input dependency pending</td>
-<td>Waiting</td>
-<td>—</td>
-<td>—</td>
+<td>Receive 3 and 4</td>
+<td>Both multiplication inputs</td>
+<td>Pending</td>
 </tr>
 <tr>
-<td>Inputs already staged</td>
-<td>Eligible</td>
-<td>3,4,2</td>
-<td>—</td>
+<td>Multiply</td>
+<td>12 and 2</td>
+<td>Pending</td>
 </tr>
 <tr>
-<td>Dispatch and compute</td>
-<td>Running</td>
-<td>3×4=12 → 12+2=14</td>
-<td>—</td>
-</tr>
-<tr>
-<td>Finish the store</td>
-<td>Complete</td>
+<td>Add and write</td>
 <td>14</td>
 <td>14</td>
 </tr>
 </tbody>
 </table>
-<h2>Which boundaries does the value cross?</h2>
-<p>The block information buffer holds descriptions fixed after configuration. A status buffer tracks task and subtask identifiers and changing counters. LOAD, CAL, FLOW and STORE are locally scheduled functional stages. Several can serve different work concurrently. The arrows follow only this example’s dependences. This placement reduces inter-PE traffic while concentrating more arithmetic on one PE. On a larger graph, local storage and contention on the different networks also matter. The microarchitecture follows the primer’s Figs. 4.15–4.17 and reference [209] (Xu Tan, 2019). The team’s <a href="https://ict.cas.cn/sourcedb/cn/jssrck/201310/t20131028_3963829.html">publication record</a> identifies related work. The full dissertation was unavailable for independent verification of implementation scale.</p>
+<p>The <a href="../../?lang=en&amp;page=wiki&amp;id=information_30f0016dda22">SPU article</a> follows the same calculation across two processing elements in a teaching example. Splitting the operators adds a transfer of the intermediate product.</p>
 </main></body></html>

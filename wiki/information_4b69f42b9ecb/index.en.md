@@ -21,7 +21,7 @@ links:
 
 # Heterogeneous Compilation in COStream
 
-A COStream compiler expands an operator network into a rate-annotated graph, assigns actors or batches to processors, and schedules computation and transfers across cut edges. On an x86 cluster the partition trades off node load against inter-node traffic. A CPU/GPU target also introduces device storage limits, host transfers and opportunities to replicate independent work subject to state dependences. Gao and Dennis, *Dataflow Model of Computation*, manuscript §§6.2.3–6.2.5 discuss target-specific partitioning, schedules and neural network examples. [Wei et al., COStream compiler framework, Fig. 3](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
+A COStream compiler expands an operator network into a rate-annotated graph, assigns actors or batches to processors, and schedules computation and transfers across cut edges. On an x86 cluster the partition trades off node load against inter-node traffic. A CPU/GPU target also introduces device storage limits, host transfers and opportunities to replicate independent work subject to state dependences. [Wei et al., COStream compiler framework, Fig. 3](https://www.sciencedirect.com/science/article/pii/S1877050914002932)
 
 ## How can the same layer be partitioned two ways?
 
@@ -42,4 +42,4 @@ Use `host input → dense fully connected layer (4 inputs, 2 outputs) → elemen
 
 ## How does the partition become a schedule?
 
-The cluster mapping has input preparation, remote computation and result collection stages. In the hybrid mapping the host can compute its row after submitting the GPU input, then wait for the matching GPU row before gathering that sample. Overlapping the next sample’s transfer with current computation requires independent buffers. Batching amortizes fixed launch costs but increases in-flight storage and device memory demand. The manuscript’s OpenCL code generation and work expansion in §6.2.4 address such constraints. The 24 B and 20 B are payload counts across the specified boundary per sample, and the operation counts are analytical. Predicting time requires bandwidth, launch overhead and measured device rates. [How COStream expresses window rates](../information_b6f1e5ebaff4/index.en.md)
+The cluster mapping has input preparation, remote computation and result collection stages. In the hybrid mapping the host can compute its row after submitting the GPU input, then wait for the matching GPU row before gathering that sample. Overlapping the next sample’s transfer with current computation requires independent buffers. Batching amortizes fixed launch costs but increases in-flight storage and device memory demand. The 24 B and 20 B are payload counts across the specified boundary per sample, and the operation counts are analytical. Predicting time requires bandwidth, launch overhead and measured device rates. [How COStream expresses window rates](../information_b6f1e5ebaff4/index.en.md)

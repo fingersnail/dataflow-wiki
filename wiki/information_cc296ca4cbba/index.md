@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:26:04.411Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:26:04.411Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -41,4 +41,4 @@ links:
 
 ## 下限能解释什么？
 
-甲的 P0 和链路同时限制在每两拍一项。乙把链路占用减半，P1 仍需发射两次，运算上限没有改善。若链路只能每两拍传一字，甲的链路下限升到四拍，乙为两拍；若输入只有每拍一字，两种放置都至少四拍。这些下限没有证明可排出无冲突时间表；实际设计还要安排到达不同步的 u、v 在哪里等。Gao 与 Dennis《Dataflow Model of Computation》§4.2（第 214–219 页）分别讨论计算、互连和存储的设计。
+甲的 P0 和链路同时限制在每两拍一项。乙把链路占用减半，P1 仍需发射两次，运算上限没有改善。若链路只能每两拍传一字，甲的链路下限升到四拍，乙为两拍；若输入只有每拍一字，两种放置都至少四拍。这些下限没有证明可排出无冲突时间表；实际设计还要安排到达不同步的 u、v 在哪里等。

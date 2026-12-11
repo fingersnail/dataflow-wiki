@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:26:04.411Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:26:04.411Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -41,4 +41,4 @@ For each resource divide demand per result by capacity per tick to obtain a lowe
 
 ## What can the bound explain?
 
-P0 and the link both constrain mapping A to at most one result every two ticks. B halves link occupancy but P1 still needs two issues per result. If the link carries a word only every two ticks, A’s link bound becomes four ticks and B’s two. At one input word per tick, both mappings require at least four ticks. A bound does not establish a conflict-free schedule. A real design must also provide storage when u and v arrive at different times. Gao and Dennis, *Dataflow Model of Computation*, §4.2, pp. 214–219, discusses the compute, interconnect and memory design choices.
+P0 and the link both constrain mapping A to at most one result every two ticks. B halves link occupancy but P1 still needs two issues per result. If the link carries a word only every two ticks, A’s link bound becomes four ticks and B’s two. At one input word per tick, both mappings require at least four ticks. A bound does not establish a conflict-free schedule. A real design must also provide storage when u and v arrive at different times.

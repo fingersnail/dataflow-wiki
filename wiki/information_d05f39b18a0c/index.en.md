@@ -22,7 +22,7 @@ links:
 
 # Nonserial polyadic dynamic programming
 
-Interval dynamic programming splits a long interval into two shorter ones and chooses the cheapest candidate among possible splits. Each candidate uses two subproblems, hence polyadic. The values can come from several earlier levels, hence nonserial. Intervals of equal length at different starting positions can proceed in parallel once the shorter intervals are readable. Equation 5.2 and Figure 5.11 of Gao and Dennis, *Dataflow Model of Computation*, §5.4, printed pp. 254–271, strip away application-specific costs to expose these dependencies. [Tan et al., locality analysis](https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf)
+Interval dynamic programming splits a long interval into two shorter ones and chooses the cheapest candidate among possible splits. Each candidate uses two subproblems, hence polyadic. The values can come from several earlier levels, hence nonserial. Intervals of equal length at different starting positions can proceed in parallel once the shorter intervals are readable. [Tan et al., locality analysis](https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf)
 
 Let m[i,j] be the optimal cost for the closed interval [i,j]. The split index k is the last index of the left subinterval, giving children [i,k] and [k+1,j]. For each i≤k<j, compare the candidate m[i,k]+m[k+1,j] with the running minimum. Its initial value ∞ means that no candidate has been compared yet.
 
@@ -40,5 +40,3 @@ Use diagonal entries m[0,0]=2, m[1,1]=5 and m[2,2]=1. The short intervals m[0,1]
 | Evaluate k=0 and finish | 2 + 6 = 8 | 7 + 1 = 8 | Tie, final value 8 · 2/2 |
 
 Both candidates are computed locally. For the target cell alone, each remote input (2 and 7) crosses the boundary once. With eight-byte entries and local accesses excluded, input traffic is 16 bytes, or 24 bytes including a remote result write. The two parenthesizations of this abstract recurrence sum the same leaves. Actual matrix-chain optimization also includes a dimension- and split-dependent multiplication cost. Tiling lets several cells reuse transferred values. Local capacity and the number of independent blocks constrain the tile size. [Tan, Sun and Bu, §2 Fig. 1 and §3 on locality](https://www.cecs.uci.edu/~papers/ipdps06/pdfs/103-POHLL-paper-1.pdf#page=2)
-
-Gao and Dennis analyze transfer and compute time in §5.4.3 of *Dataflow Model of Computation*. Their Table 5.2 (printed p. 270) reports IBM Cyclops64 (C64) measurements at n=1024 of 90.43 seconds serially and 6.99 seconds with 16 threads. These measurements reflect the memory hierarchy, schedule and tiling in that study.

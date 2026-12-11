@@ -45,7 +45,7 @@ Follow the window operator with a splitjoin. A duplicate splitter sends each sum
 
 ## How can the rates and boundary cases be checked?
 
-Once the window fills, each firing peeks at two items, pops one and pushes one. Each sum feeds one firing of each branch. One round of the joiner consumes one item from each branch and outputs two. Four inputs give only three complete windows because the final 8 has no right neighbour. The minimal Python reference below checks the values and join order. A COStream compilation also involves graph expansion, partitioning and code generation. See the manuscript §6.2.2, Figs. 6.1 and 6.4–6.5 for window, duplicate and weighted round-robin semantics.
+Once the window fills, each firing peeks at two items, pops one and pushes one. Each sum feeds one firing of each branch. One round of the joiner consumes one item from each branch and outputs two. Four inputs give only three complete windows because the final 8 has no right neighbour. The minimal Python reference below checks the values and join order. A COStream compilation also involves graph expansion, partitioning and code generation.
 
 ```python
 xs = [1, 2, 4, 8]

@@ -51,6 +51,6 @@ int combine(int a, int b) {
 
 ## 哪些决定来自编译器，哪些来自运行时？
 
-EARTH-McCAT 先生成结构化中间表示并分析标量、指针和数组依赖，再识别可以并行执行的循环与语句，最后划分线程并生成 Threaded-C。编译器决定哪里需要跨线程的值和通知；把每条算术指令都切成线程也会增加同步开销。EARTH-MANNA 执行生成的代码时，同步单元处理通知，满足条件的线程进入就绪队列，执行单元取得线程才运行其顺序指令。书稿 §2.2.4–2.2.6、图 2.9 与图 2.15 分别描述编译阶段和运行平台。[Hendren 等，1997 年期刊版条目](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
+EARTH-McCAT 先生成结构化中间表示并分析标量、指针和数组依赖，再识别可以并行执行的循环与语句，最后划分线程并生成 Threaded-C。编译器决定哪里需要跨线程的值和通知；把每条算术指令都切成线程也会增加同步开销。EARTH-MANNA 执行生成的代码时，同步单元处理通知，满足条件的线程进入就绪队列，执行单元取得线程才运行其顺序指令。[Hendren 等，1997 年期刊版条目](https://www.sable.mcgill.ca/~hendren/goodpubs.html)
 
 [EARTH 多线程架构](../information_5bb3e31e1f33/index.md)沿一次跨节点通知追踪同步单元与执行单元的分工。

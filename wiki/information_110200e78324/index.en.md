@@ -21,11 +21,11 @@ links:
 
 # Dataflow Graph Balancing and Buffer Allocation
 
-When one input forks onto paths of different lengths, the earlier result needs storage until its partner arrives. Balancing can insert value-preserving delay stages into the short path so both results have the same path latency. Buffer allocation asks where slots are needed and whether the available execution resources can sustain the intended rate. Gao and Dennis discuss FIFOs built from identity actors and the constraints imposed by registers and functional units in *Dataflow Model of Computation*, manuscript §§1.5.2–1.5.3. [Gao’s code mapping monograph](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
+When one input forks onto paths of different lengths, the earlier result needs storage until its partner arrives. Balancing can insert value-preserving delay stages into the short path so both results have the same path latency. Buffer allocation asks where slots are needed and whether the available execution resources can sustain the intended rate. [Gao’s code mapping monograph](https://link.springer.com/book/10.1007/978-1-4615-3988-9)
 
 ## How far apart are the results from one input?
 
-Start a, b and c at times 0, 1 and 2. The short path has one one-cycle operator. The long path has three in series. Assume each stage accepts an input every cycle, the sink always accepts output, and a join pairs results in FIFO order. Taking the long path as the reference, the extra short-path delay d satisfies `1+d=3`: two pass-through stages. After balancing, both a results arrive at time 3, followed by b at 4 and c at 5. This teaching pipeline permits simultaneous boundary reads and writes. Its timing assumptions differ from the manuscript’s cycle-boundary single-slot static machine.
+Start a, b and c at times 0, 1 and 2. The short path has one one-cycle operator. The long path has three in series. Assume each stage accepts an input every cycle, the sink always accepts output, and a join pairs results in FIFO order. Taking the long path as the reference, the extra short-path delay d satisfies `1+d=3`: two pass-through stages. After balancing, both a results arrive at time 3, followed by b at 4 and c at 5. This teaching pipeline permits simultaneous boundary reads and writes.
 
 ![Step through both paths and the FIFO at the join. Note the simultaneous arrival and departure at time 3.](@asset/balance-buffer-join/steps.en.html?instance=balance-buffer-join)
 

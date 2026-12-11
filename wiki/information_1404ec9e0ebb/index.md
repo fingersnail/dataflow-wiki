@@ -5,15 +5,16 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:21:18.060Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:30:23.349Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12
     - https://www.eecis.udel.edu/~pollock/vita-2013.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -22,7 +23,7 @@ links:
 
 # CARE 编译器辅助重排序引擎
 
-编译器辅助重排序引擎（Compiler Aided Reorder Engine，CARE）把选择就绪工作的任务分给编译器和硬件。编译器把适合连续执行的一条或多条指令组成一个 strand（指令组），写出组与组之间必须遵守的依赖。处理器在运行时检查候选组的外部操作数、控制和访存条件，再选择可以发射的组。见 Gao 与 Dennis《Dataflow Model of Computation》§2.3.1、§2.3.5。
+CARE（Compiler Aided Reorder Engine）把指令组织成称为 strand 的小组。如果其中一组需要取数结果，它就得等内存返回。在这段时间，与这次取数无关的另一组可以先执行。下面的例子跟踪这两类依赖。[McGuiness 的研究介绍](https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12)
 
 ## 哪些关系在编译时已经确定？
 
@@ -41,10 +42,6 @@ links:
 | 晚返回 ② · A 返回 x | A → C；B 独立 | C | u=3 · x=5 · B=4 |
 | 合流 · 执行剩余的一个 strand | A → C；B 独立 | — | u=3 · x=5 · B=4 · C=10 |
 
-## 窗口实际检查什么？
+## 哪些次序可以改变？
 
-记分牌检查候选 strand 所需的外部寄存器值。计算结构寄存器文件（CSRF）跟踪控制及访存先后关系的动态状态。例如，若一条更早的存储可能写 x，调度器还要判断该存储与 A 的顺序，仅读寄存器就绪位无法判断 A 会读到哪个值。分组减少单独发射的次数，较长的组也可能推迟其中原本能提前执行的指令。
-
-Gao 与 Dennis《Dataflow Model of Computation》§2.3.1、§2.3.7 介绍了按 strand 组织代码的仿真，并报告了对 SPECint2000 程序自动编译生成 strand 的实验。§2.3 的书目说明记载 Andrés Márquez 于 2004 年完成学位论文。特拉华大学的 Lori Pollock 在博士委员会记录中列有 Márquez 的课题 *The Multistrand Architecture*，日期为 2004 年 1 月。[Pollock 履历，PDF 第 17 页](https://www.eecis.udel.edu/~pollock/vita-2013.pdf#page=17)
-
-本例的 4 和 10 分别由 3+1 和 2×5 算出。原学位论文实验附录中的仿真配置和性能数值尚未经独立核验。
+C 要读 A 产生的值。提前执行 B 并不会改变这个值。如果改成由 B 写入 A 要读的位置，就要另外检查这次写与读的先后关系。表中的 4 和 10 分别是这道例题中两个算式的结果。[CARE 与 strand](https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12)

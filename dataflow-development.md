@@ -10,6 +10,12 @@
 
 按工程目录规范放置代码。页面负责组织读者看到的内容，Wiki 页面引擎解析 Markdown 和资源引用，通用流图画板负责绘图与编辑，同一教学示例的图定义、数据和静态说明一同维护。优先复用已有组件和 Portal 已约定的协议。PostgreSQL 保存资源索引，词条正文和素材随仓库管理，公开页面直接反映 Release 中的当前源码。具体功能边界以 SPEC.md 索引到的专题设计为准。
 
+## 公开材料的范围
+
+私下提供的参考材料仅供团队选题。作者应从读者可查阅的原始资料核实技术细节，自己撰写说明、设计例子和绘图。提交前检查双语正文、静态页、图注、替代文本以及共享素材，清除内部材料的题名、定位信息、原文件和源自其中的图表或数据。只有内部出处的具体说法，等有公开依据再发表。
+
+发布机的提交钩子会用保存在 Git 内部目录的文件指纹和文字标记检查暂存区。作者和评审员仍需核对图表、翻译和数据的出处。
+
 ## Portal 页面组件
 
 全站顶栏、Wiki 和资源看板、Wiki 目录侧栏共用 Portal 的液态玻璃主题。组件源码放在 `src/components/portal/`。本次样式来自 Portal 提交 `8e32f56ef` 下的 `management_portal/static/`。`portal_design_system.css` 提供控件与对话框，`liquid-glass.css` 取自 `portal_themes.css`。`board.css` 的分组、卡片、侧栏树和工具栏分别取自 `knowledge_board.css`、`portal_workbench.css` 和 `resource_tabs.css`。`nav-glass.js` 复用 `portal_theme.js` 的顶栏选中动画，按浏览器的动态效果偏好运行。

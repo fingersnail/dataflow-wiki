@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:14:27.083Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:45:36.306Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -60,4 +60,4 @@ L7、S7 分别指第 7 波的加载、存储，L8、S8 属于第 8 波。每个�
 
 ![让 J 提前到达，再送入选定分支的请求。观察哪个编号证明衔接，以及 x 是否改变。](@asset/wave-memory-order/branch.zh.html?instance=wave-branch)
 
-[TRIPS](information_1a7acc1e6979) 的块边界决定一组寄存器写与存储何时提交。WaveScalar 的波号在这里回答的是哪次动态执行发出了这个请求、前面是否还缺一次访问。WaveCache 是执行该指令集的处理器设计。Gao 与 Dennis《Dataflow Model of Computation》§4.1 也将指令驻留和处理单元映射与访存排序分别介绍。
+[TRIPS](information_1a7acc1e6979) 的块边界决定一组寄存器写与存储何时提交。WaveScalar 的波号在这里回答的是哪次动态执行发出了这个请求、前面是否还缺一次访问。WaveCache 是执行该指令集的处理器设计。

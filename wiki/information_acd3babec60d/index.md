@@ -42,4 +42,4 @@ links:
 
 ## 今天的 Python 调用在哪一层执行？
 
-TensorFlow 2 默认即时执行，直接调用操作可立即得到张量。`tf.function` 可针对输入签名追踪 Python 函数，生成并复用具体计算图；一种输入签名的图不必覆盖所有 Python 类型或形状。图边表达的是被追踪计算中的依赖。上面的发送、接收和控制边解释 2016 年论文的分布式图执行；现代运行时的具体优化和设备传输须在相应版本及放置配置下核对。书稿 §6.4、图 6.33 用 TensorFlow 计算图说明算法层与服务层的分工。[TensorFlow 官方图执行指南](https://www.tensorflow.org/guide/intro_to_graphs)
+TensorFlow 2 默认即时执行，直接调用操作可立即得到张量。`tf.function` 可针对输入签名追踪 Python 函数，生成并复用具体计算图；一种输入签名的图不必覆盖所有 Python 类型或形状。图边表达的是被追踪计算中的依赖。上面的发送、接收和控制边解释 2016 年论文的分布式图执行；现代运行时的具体优化和设备传输须在相应版本及放置配置下核对。[TensorFlow 官方图执行指南](https://www.tensorflow.org/guide/intro_to_graphs)

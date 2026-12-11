@@ -5,45 +5,36 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:27:29.042Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:27:29.042Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
-    - https://ict.cas.cn/sourcedb/cn/jssrck/201310/t20131028_3963829.html
+    - https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html
   related: ["information_30f0016dda22"]
   derived_from: []
   supersedes: []
 ---
 
-# The ICT Dataflow Processing Unit (DPU)
+# The ICT DPU processor family
 
-The Dataflow Processing Unit (DPU) of the High-Throughput Computer Research Center at the Chinese Academy of Sciences’ Institute of Computing Technology targets high-throughput computing. It organizes tasks into execution blocks (ExeBlocks), combining dependencies among blocks with local control. A PE holds instructions, operands, static block configuration and dynamic execution state. DPU here designates this specific research processor, described by Gao and Dennis in *Dataflow Model of Computation*, §4.4, pp. 226–233.
+The High-throughput Computer Research Center of the Institute of Computing Technology lists three DPU chips. DPU-m targets media processing, DPU-s signal processing, and DPU-g graph processing. These workloads expose different opportunities to run several operations at once. [Research center overview](https://english.ict.cas.cn/rese/divi/cs/202302/t20230209_326889.html)
 
-## Put the multiply and add in one block
+## Which operation is waiting?
 
-The example for [the team’s SPU](information_30f0016dda22) placed the multiply and add on separate PEs and transmitted 12 on a forward path. Here take the same inputs and place both operations in one DPU execution block, holding the intermediate in the PE. Configuration storage supplies mapping information. An iteration controller distributes instructions and local constants. Instruction RAM, operand RAM and the PE block controller support distinct task contexts for the same block.
+Imagine a signal-processing task computing `3 × 4 + 2`. Giving the task its multiplication and addition operations determines what to compute. Until the input samples arrive, the task has no product to pass to the adder. With both factors ready it produces 12, and the adder can produce 14. This dependency holds whether the two operations share a processing element or occupy separate ones. The diagram illustrates a task on a hypothetical processing element.
 
-```text
-MCU / scheduler → execution block → PE control → LOAD → CAL → STORE
-                                                 base   12,14    ↓
-Other PEs ←→ on-chip network ←→ FLOW                            SPM
-```
+![Compare a task waiting for its inputs with one ready to run.](@asset/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock)
 
-![Vary input arrival and distinguish configuration, block activation and writeback.](@asset/ict-dpu-exeblock/trace.en.html?instance=ict-dpu-exeblock)
+| Event | Available values | Output |
+| --- | --- | --- |
+| Allocate the task | Addition constant 2 | Pending |
+| Receive 3 and 4 | Both multiplication inputs | Pending |
+| Multiply | 12 and 2 | Pending |
+| Add and write | 14 | 14 |
 
-| Event | Block control state | PE operands or result | SPM output |
-| --- | --- | --- | --- |
-| Configure block and base | Configured | — | — |
-| Input dependency pending | Waiting | — | — |
-| Inputs already staged | Eligible | 3,4,2 | — |
-| Dispatch and compute | Running | 3×4=12 → 12+2=14 | — |
-| Finish the store | Complete | 14 | 14 |
-
-## Which boundaries does the value cross?
-
-The block information buffer holds descriptions fixed after configuration. A status buffer tracks task and subtask identifiers and changing counters. LOAD, CAL, FLOW and STORE are locally scheduled functional stages. Several can serve different work concurrently. The arrows follow only this example’s dependences. This placement reduces inter-PE traffic while concentrating more arithmetic on one PE. On a larger graph, local storage and contention on the different networks also matter. The microarchitecture follows the primer’s Figs. 4.15–4.17 and reference [209] (Xu Tan, 2019). The team’s [publication record](https://ict.cas.cn/sourcedb/cn/jssrck/201310/t20131028_3963829.html) identifies related work. The full dissertation was unavailable for independent verification of implementation scale.
+The [SPU article](information_30f0016dda22) follows the same calculation across two processing elements in a teaching example. Splitting the operators adds a transfer of the intermediate product.

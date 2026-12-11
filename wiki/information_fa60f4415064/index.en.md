@@ -21,7 +21,7 @@ links:
 
 # Determinacy of Dataflow Graphs
 
-Gao and Dennis call a static dataflow graph *well-behaved* when each set of input tokens corresponds to exactly one set of result tokens at the outputs (*Dataflow Model of Computation*, §1.2.3, printed pp. 30–31). With the inputs, initial tokens and observed outputs fixed, **determinacy** asks what result each completed execution produces. In the subtraction below, every order that completes delivers −2. **Liveness** asks whether the required result will eventually be produced. If the scheduler never runs B, the right operand never arrives and S produces no result. S has no output in that execution. When observing a stream, the result includes the order of values on its channel.
+With the inputs, initial tokens and observed outputs fixed, **determinacy** asks what result each completed execution produces. In the subtraction below, every order that completes delivers −2. **Liveness** asks whether the required result will eventually be produced. If the scheduler never runs B, the right operand never arrives and S produces no result. S has no output in that execution. When observing a stream, the result includes the order of values on its channel.
 
 ## Does it matter which side of a subtraction finishes first?
 

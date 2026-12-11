@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:13:41.531Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:39:08.797Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -57,4 +57,4 @@ T0 and T1 are explicit target fields in the same ordinary ADD. Each identifies a
 2. **Commit command.** When the valid block's turn comes, the GT broadcasts its commit command. In the prototype the GT can send it once all older blocks' commands have been sent. Each tile handles them in order.
 3. **Update and acknowledgment.** The responsible RT writes 7 to architectural register R7. The responsible DT stores 7 at M[p]. Both groups of tiles aggregate and return commit acknowledgments. Once the GT has both acknowledgments it can safely release the block's resources. The reading (7,7) shows the state after both writes take effect.
 
-[Commit message sequence, Fig. 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [Completion, commit and acknowledgment protocol, §4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7). See also Gao and Dennis, *Dataflow Model of Computation*, §4.1, pp. 207–211.
+[Commit message sequence, Fig. 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [Completion, commit and acknowledgment protocol, §4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7).

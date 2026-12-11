@@ -5,15 +5,16 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:21:56.913Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:21:56.913Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=13
     - https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -47,4 +48,4 @@ MAGMA work and dependencies → TNT thread runtime ──────→ hardwar
 
 The hardware thread unit supplies registers and instruction execution. TNT’s thread virtual machine exposes thread creation, synchronization and management. A MAGMA task becomes eligible when its required data have arrived and its dependencies hold. The runtime can prepare its argument locations before dispatch and move output back as required after computation. A scalar output is the simplest case.
 
-The evaluation in the primer (§3.2.4, pp. 165–167) used the C64 toolset 2.4, GCC 4.1 and FAST. FAST executes target-compatible binaries and models multichip components for execution-driven performance estimation. The table is a worked example with no measured cycle counts. [TNT paper](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf)
+Del Cuvillo describes how MAGMA uses several C64 threads to move data before a computation starts. The example above follows dependencies; its steps have no assigned duration. [TNT and MAGMA](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=13)

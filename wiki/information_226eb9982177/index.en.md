@@ -27,7 +27,7 @@ The Field Programmable Synapse Array (FPSA) maps neural vector-matrix multiplica
 
 ## Follow three contributions to one output
 
-An ideal crossbar drives inputs on rows, represents weights with conductances and sums currents along each column. For nonnegative input [1,2,1] and weight column [2,1,3], the logical dot product is 7. Suppose a teaching array has just two usable input rows. P computes 1×2+2×1=4 and Q computes 1×3=3. Wires must bring both to a reduction before the nonlinearity. FPSA encodes numerical values through spike counts over a sampling window to reduce peripheral overhead. A logical integer need not correspond to a single voltage amplitude. Gao and Dennis illustrate ideal column summation in *Dataflow Model of Computation*, §6.3.4, Fig. 6.31. [PE and spike coding](https://par.nsf.gov/servlets/purl/10111327)
+An ideal crossbar drives inputs on rows, represents weights with conductances and sums currents along each column. For nonnegative input [1,2,1] and weight column [2,1,3], the logical dot product is 7. Suppose a teaching array has just two usable input rows. P computes 1×2+2×1=4 and Q computes 1×3=3. Wires must bring both to a reduction before the nonlinearity. FPSA encodes numerical values through spike counts over a sampling window to reduce peripheral overhead. A logical integer need not correspond to a single voltage amplitude. [PE and spike coding](https://par.nsf.gov/servlets/purl/10111327)
 
 ![Map the dot product and follow the routes required by its two partial sums.](@asset/fpsa-vmm-route/steps.en.html?instance=fpsa-vmm-route)
 

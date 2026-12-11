@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:25:27.206Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:25:27.206Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -43,4 +43,4 @@ Maxeler 数据流引擎用 FPGA 上配置好的运算电路处理主机送来的
 
 若每数 4 字节，每接受一对且交付一项，就需输入 8 字节、输出 4 字节。主机接口若每拍只能提供总共 4 字节输入，稳定状态平均至少两拍才能供齐一对；加深流水不会增加这条接口的供数率。这里的预算按块已在主机内存、忽略配置及传输启动费用计算。实际系统可用板上内存改变经过主机接口的数据量。
 
-电路的连线和延迟由编译配置决定。[Monsoon](information_8ea078700523) 的等待槽则需要区分运行时可能交错的调用实例。Gao 与 Dennis《Dataflow Model of Computation》§4.1，第 212–214 页给出 Maxeler 的主机、引擎及编译流程。
+电路的连线和延迟由编译配置决定。[Monsoon](information_8ea078700523) 的等待槽则需要区分运行时可能交错的调用实例。

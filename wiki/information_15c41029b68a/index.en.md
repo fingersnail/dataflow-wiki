@@ -31,11 +31,11 @@ Let one node P accumulate two successive inputs, 2 and 3. P consumes the new inp
 
 ![Fire the adder once, return the feedback token, then try a second firing before C takes its result. The dashed ACK (acknowledgement) arrow returns permission to P.](@asset/static-feedback/steps.en.html?instance=static-feedback)
 
-After the first firing, R can take its copy of 2 and return it, and the source can supply 3. P now has the next pair, 3 and 2, but the old value 2 still occupies the arc to C. Try firing P now. All four data slots retain their contents. C must take 2 before P can write 5 to the same slot. This worked example follows the ordinary actor rule: a firing consumes all required inputs and produces a token on each output arc. Conditional gates have their own rules. See Gao and Dennis, *Dataflow Model of Computation*, manuscript §1.2.1, Figs. 1.4–1.6.
+After the first firing, R can take its copy of 2 and return it, and the source can supply 3. P now has the next pair, 3 and 2, but the old value 2 still occupies the arc to C. Try firing P now. All four data slots retain their contents. C must take 2 before P can write 5 to the same slot. This worked example follows the ordinary actor rule: a firing consumes all required inputs and produces a token on each output arc. Conditional gates have their own rules.
 
 ## How does P learn that a remote slot is free?
 
-In the abstract graph, P is enabled when all inputs have tokens and all outputs are empty. One machine implementation returns an **acknowledgement** in the reverse direction when the consumer takes a token. P spends one permission per output when it sends a result and must recover each permission before firing again. The solid feedback arc carries a number that P adds. The dashed acknowledgement reports that the slot on `y` is available again. To isolate this signal in the example, assume permissions for the other arcs become available as soon as their slots are freed. See the same manuscript, §1.2.2, Figs. 1.11 and 1.13.
+In the abstract graph, P is enabled when all inputs have tokens and all outputs are empty. One machine implementation returns an **acknowledgement** in the reverse direction when the consumer takes a token. P spends one permission per output when it sends a result and must recover each permission before firing again. The solid feedback arc carries a number that P adds. The dashed acknowledgement reports that the slot on `y` is available again. To isolate this signal in the example, assume permissions for the other arcs become available as soon as their slots are freed.
 
 | Snapshot | x | Return v | To R (r) | To C (y) | Permission at P for y |
 | --- | --- | --- | --- | --- | --- |

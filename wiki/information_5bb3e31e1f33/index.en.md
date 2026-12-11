@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:13:02.484Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:32:42.326Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -47,4 +47,4 @@ The two alternative rows both start from the initial state. Storing a value alon
 
 ## How does MANNA implement these roles?
 
-On EARTH-MANNA-D the application processor executes EU work. A communication processor runs the runtime responsible for most SU work. Both processors can access the event and ready queues in shared memory. EARTH-MANNA-S performs both roles on one processor. Data deposition, count-to-zero and queue insertion can therefore be traced on either mapping, while the ability to service signals concurrently with user code depends on the implementation. [Theobald, ch. 7](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=182). See Gao and Dennis, *Dataflow Model of Computation*, sections 2.2.3 and 2.2.6. [Single-processor mapping](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=185).
+On EARTH-MANNA-D the application processor executes EU work. A communication processor runs the runtime responsible for most SU work. Both processors can access the event and ready queues in shared memory. EARTH-MANNA-S performs both roles on one processor. Data deposition, count-to-zero and queue insertion can therefore be traced on either mapping, while the ability to service signals concurrently with user code depends on the implementation. [Theobald, ch. 7](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=182). [Single-processor mapping](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=185).

@@ -40,6 +40,6 @@ Suppose source s fires at step t and its synaptic delay to q is one step. For a 
 | Threshold and reset | — | 1.1 | 1 / 0 |
 | Silent alternative | — | 0.6 | 0 / 0.6 |
 
-## Which timing belongs to which network?
+## How can two runs be compared?
 
-In Gao and Dennis, *Dataflow Model of Computation*, §6.3.3, Tables 6.3–6.5, 10,000 steps of 0.1 ms simulate one second. Table 6.5 uses 375,000 neurons and about 1% mean firing probability per neuron per step. Normalized to BSim wall time of 1.00, GeNN takes 5.80. The 1.00 is a ratio. Fig. 6.29 separately uses 750,000 neurons and varies the GPU count at fixed network size, reaching about 2.3× at best on four GPUs. Table 6.4 distinguishes a single GTX 1080 server from a four-Tesla-P100 server. Cross-device events and synchronization vary with firing rate, and comparisons also depend on whether the network fits one GPU.
+Repeat the example with s firing every step and then with s silent for several steps. Run each case for the same number of steps and record the delivered events and elapsed time. This gives simulation steps per second under two event loads. Placing q on a different GPU adds a device transfer for each delivered event, so report placement and connectivity when comparing timings.

@@ -5,15 +5,16 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:21:18.060Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:30:23.349Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12
     - https://www.eecis.udel.edu/~pollock/vita-2013.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -22,7 +23,7 @@ links:
 
 # CARE, the Compiler Aided Reorder Engine
 
-The Compiler Aided Reorder Engine (CARE) divides the work of finding ready instructions between the compiler and the processor. The compiler groups one or more instructions suited to uninterrupted execution into a strand and records dependencies between strands. At run time the processor checks each candidate’s external operands and its control and memory prerequisites before selecting a strand to issue. Gao and Dennis describe this division in *Dataflow Model of Computation*, §§2.3.1 and 2.3.5.
+The Compiler Aided Reorder Engine (CARE) uses small groups of instructions called strands. Consider a group that needs the result of a load: a long memory wait can leave the rest of the machine free to run an independent group. The example below shows which work depends on the load. [McGuiness, introduction](https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12)
 
 ## What does the compiler already know?
 
@@ -41,10 +42,6 @@ Both paths in the figure and table begin at the common start. Compare the two ro
 | Late ② · A returns x | A → C · B independent | C | u=3 · x=5 · B=4 |
 | Join · execute the remaining strand | A → C · B independent | — | u=3 · x=5 · B=4 · C=10 |
 
-## What does the window actually check?
+## Why can the order change?
 
-The scoreboard checks the external register values a candidate strand needs. The computation structure register file (CSRF) tracks the dynamic state of control and memory dependencies. For example, if an earlier store might write x, the scheduler must account for its ordering relative to A. Register readiness alone cannot determine which value A will read. Grouping instructions reduces the number of issue decisions. A longer group can also delay work that could otherwise start earlier.
-
-Gao and Dennis, *Dataflow Model of Computation*, §§2.3.1 and 2.3.7, describe simulations of stranded code and experiments compiling SPECint2000 programs into strands automatically. The bibliographic notes for §2.3 date Andrés Márquez’s dissertation to 2004. In her list of doctoral committees at the University of Delaware, Lori Pollock records Márquez’s project as *The Multistrand Architecture*, January 2004. [Pollock’s CV, PDF p. 17](https://www.eecis.udel.edu/~pollock/vita-2013.pdf#page=17)
-
-The values 4 and 10 in the example come from 3+1 and 2×5. The simulation configurations and performance figures in the original dissertation’s experimental appendix have yet to be independently verified.
+C reads a value that A produces. Running B early leaves that value unchanged. If B instead wrote to the location read by A, the relation between the store and the load would need to be checked too. The values 4 and 10 are the two calculated results in this example. [CARE and strands](https://uhra.herts.ac.uk/id/eprint/18868/1/McGuiness_MRes_thesis_v6.pdf#page=12)

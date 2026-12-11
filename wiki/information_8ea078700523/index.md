@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:11:00.504Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:18:57.655Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -52,6 +52,6 @@ Monsoon 是 MIT 与 Motorola 研制的数据流多处理机。假设两次调用
 
 槽在匹配时就恢复为空，调用的其他指令仍可使用同一帧。编译器生成的图在这次调用的所有帧用途结束后显式释放整帧。若旧令牌还会访问 103 就把基址 100 交给新调用，旧令牌可能读到新调用的值。这就是帧复用必须等待完成的原因。[原论文，§2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
-在整机中，包交换网络连接处理单元及保存共享数据结构的 I-structure 存储单元。上述 103、203 均在目标处理单元的本地帧存储。处理路径依次经过取指、地址计算、存在状态检查、帧存取、算术和结果令牌形成，目标在别处的令牌经网络发出。[原论文，§3、图 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)；另见 Gao 等《Dataflow Model of Computation》§1.3.3，第 39–43 页。
+在整机中，包交换网络连接处理单元及保存共享数据结构的 I-structure 存储单元。上述 103、203 均在目标处理单元的本地帧存储。处理路径依次经过取指、地址计算、存在状态检查、帧存取、算术和结果令牌形成，目标在别处的令牌经网络发出。[原论文，§3、图 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5)
 
 [MIT 机器的关联查找](information_685084a79cbf)用目的指令与调用上下文搜索等待池。[曼彻斯特数据流机器](information_bbcd15c0fc5b)展示两组输入交错时，这个池会同时保存几项。在 ETS 中，调用开始时分配的帧已经给出了等待位置。代价是每个活跃调用都要预留帧空间，即使某些槽在大部分时间里为空。

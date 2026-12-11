@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中科院计算所 SPU 科学计算处理器</title><style>body{font:1rem/1.65 system-ui;margin:auto;padding:1em;max-width:52em;color:#193348}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #888}iframe{width:100%;height:24em;border:0}pre{overflow-x:auto}</style><body><nav><a href="index.en.html">English</a></nav><main><h1>中科院计算所 SPU 科学计算处理器</h1>
-<p>中国科学院计算技术研究所高通量计算机研究中心的 Scientific Processing Unit（SPU）是用于科学计算的细粒度数据流加速器。RISC 主控核安排任务和数据搬运，微控单元 MCU 配置处理单元阵列，处理单元 PE 之间直接传递中间值。这里的 SPU 专指 Gao 与 Dennis《Dataflow Model of Computation》§4.3（第 219–226 页）所述项目。</p>
+<p>Scientific Processing Unit（SPU）是一种面向科学计算的细粒度数据流加速器。主控 CPU 发起计算、安排数据搬运。微控制器初始化处理单元（PE）阵列，各 PE 保存指令和操作数，把中间结果直接交付给使用它的节点。<a href="https://doi.org/10.1007/s42514-019-00015-7">叶晓春等，§3</a></p>
 <h2>数据缓冲与控制缓冲各保存什么？</h2>
-<p>取一个上下文，把乘法映到 PE0，加法映到 PE1。每个 PE 的指令存储保存操作，操作数缓冲按上下文保存输入，控制信息记录输入和后继的可接收状态。RISC 核借 DMA 把输入送至片上暂存器 SPM。MCU 启动映射和初始化，注入激活信息。</p>
+<p>取一个上下文，把乘法映到 PE0，加法映到 PE1。每个 PE 的指令存储保存操作，操作数缓冲按上下文保存输入，控制信息记录输入和后继的可接收状态。CPU 核借 DMA 把输入送至片上暂存器 SPM。MCU 启动映射和初始化，注入激活信息。</p>
 <pre><code class="language-text">主存 ↔ DMA ↔ SPM → PE0[3,4] ──乘积──→ PE1[?,2] → SPM
-RISC → MCU → 配置缓冲 → PE 阵列    ←──可接收信号──
+CPU → MCU → 配置缓冲 → PE 阵列    ←──可接收信号──
           ↑────────── 末指令完成 ────────────┘
 </code></pre>
 <p><iframe title="保持输入齐备，改变后继能否接收，观察乘法何时触发。" src="../../assets/ict-spu-context/trace.zh.html?instance=ict-spu-context"></iframe></p>
@@ -52,5 +52,5 @@ RISC → MCU → 配置缓冲 → PE 阵列    ←──可接收信号──
 </table>
 <h2>为什么两个乘数都在还要等？</h2>
 <p>PE0 一旦发出结果，PE1 就必须有对应上下文的位置。操作数走正向网络，反向消息让上游了解到下游消费进度。末指令报告结束后，MCU 把完成上下文的数量与配置值比较，相等时本任务结束，主控核可安排 DMA 取回结果。手算例省略网络竞争和 DMA 延迟。</p>
-<p>微结构依据为底本图 4.10–4.13 及书目 [208] Xiaowei Shen 的 SPU 学位工作。团队的相关公开论文可从<a href="https://ict.cas.cn/sourcedb/cn/jssrck/201310/t20131028_3963829.html">计算所研究人员论文目录</a>定位；学位论文全文及具体实现规模尚待独立复核。</p>
+<p>这里假定后继位置被占用时不能再接收一个乘积，用来展示容量约束如何推迟生产者。论文第 3 节给出了触发控制器、操作数缓冲和两个方向的通信网络。<a href="https://doi.org/10.1007/s42514-019-00015-7">SPU</a></p>
 </main></body></html>

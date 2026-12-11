@@ -5,15 +5,16 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 3
+  number: 4
   created_at: "2026-12-11T10:17:29.775Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T11:07:26.005Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://engineering.unt.edu/cse/research/labs/csrl/files/IEEE-PDT-1996.pdf#page=10
     - https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -22,7 +23,7 @@ links:
 
 # Recursive Program Graphs and the McGill Dataflow Architecture
 
-Recursive calls can share a single program graph. The McGill Dataflow Architecture (MDFA) is hybrid. Within one call, static dataflow rules allow a node to run when its inputs are ready. At runtime each call gets a separate activation. Its **frame** is the storage area holding that call’s local state. A parent making a recursive call specifies a **continuation**, the operation to resume when the child returns. In factorial the continuation is a multiply in the parent’s frame. See Gao and Dennis, *Dataflow Model of Computation*, §§1.4–1.4.2, printed pp. 43–44.
+Recursive calls can share a single program graph. The McGill Dataflow Architecture (MDFA) is hybrid. Within one call, static dataflow rules allow a node to run when its inputs are ready. At runtime each call gets a separate activation. Its **frame** is the storage area holding that call’s local state. A parent making a recursive call specifies a **continuation**, the operation to resume when the child returns. In factorial the continuation is a multiply in the parent’s frame.
 
 ## Which multiply receives the return?
 
@@ -59,10 +60,8 @@ Choose the external caller’s input. The table has two paths from the same star
 
 With F(2) as root, B saves the argument 2−1 supplied by A. C later returns the constant 1 from F(0). These two values meet at M in B’s frame. B sends its product to A, which multiplies by its own 2. When the external caller requests F(1) directly, B receives its argument 1 from that caller and returns its product there. This path omits A’s frame and its 2×1 multiply.
 
-## Three boundaries
+## Frames and scheduling
 
-**Rumbaugh’s recursive program graph.** An activity processor runs one procedure activation at a time. When the parent executes Apply, another processor initializes the child’s local state and saves a pointer to the caller. The child uses that pointer to return its result. See Gao and Dennis, *Dataflow Model of Computation*, §1.4.1, printed pp. 43–44.
+**McGill’s invocation frame.** The memory overlay manager allocates a frame and sends its base address to the dataflow instruction scheduling unit (DISU). Tokens for that invocation carry the base address. The frame holds synchronization counts and local variables. The shared instruction M specifies a fixed offset for n. The pipelined instruction processing unit (PIPU) adds the token’s base address to that offset. Using B’s base reads 1. Using A’s base reads 2. DISU tracks dependencies and fires ready instructions. PIPU receives the scheduling signal and executes the instruction. [Monti, master’s thesis, ch. 2, PDF p. 28 and Figs. 2.6–2.7](https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf#page=28)
 
-**McGill’s invocation frame.** The memory overlay manager allocates a frame and sends its base address to the dataflow instruction scheduling unit (DISU). Tokens for that invocation carry the base address. The frame holds synchronization counts and local variables. The shared instruction M specifies a fixed offset for n. The pipelined instruction processing unit (PIPU) adds the token’s base address to that offset. Using B’s base reads 1. Using A’s base reads 2. See Gao and Dennis, *Dataflow Model of Computation*, §1.4.2, printed p. 44. DISU tracks dependencies and fires ready instructions. PIPU receives the scheduling signal and executes the instruction. [Monti, master’s thesis, ch. 2, PDF p. 28 and Figs. 2.6–2.7](https://www.collectionscanada.ca/obj/thesescanada/vol1/QMM/TC-QMM-60009.pdf#page=28)
-
-**The Super-Actor Machine.** The compiler groups several nodes into a super-actor that runs sequentially, reducing synchronization across its boundary. The bracket in the graph illustrates a possible grouping. Once the child result arrives, one scheduling decision can launch the local read, multiply and return. See Gao and Dennis, *Dataflow Model of Computation*, §1.4.3, starting on printed p. 44.
+**The Super-Actor Machine.** The compiler groups several nodes into a super-actor that runs sequentially, reducing synchronization across its boundary. The bracket in the graph illustrates a possible grouping. Once the child result arrives, one scheduling decision can launch the local read, multiply and return. [SAM execution units](https://engineering.unt.edu/cse/research/labs/csrl/files/IEEE-PDT-1996.pdf#page=10)

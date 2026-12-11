@@ -5,15 +5,16 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:21:56.913Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:21:56.913Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=13
     - https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf
   related: ["information_8f7096e24c31"]
   derived_from: []
@@ -47,4 +48,4 @@ MAGMA 工作与依赖 → TNT 线程运行时 ───────────�
 
 硬件线程单元提供寄存器及指令执行资源。TNT 的线程虚拟机提供创建、同步和管理执行线程的接口。MAGMA 的工作在所需数据搬入并满足依赖后可激活；运行时可以在启动前准备好参数位置，计算结束后按需要将结果搬出。本例的单个标量结果只是最小情形。
 
-底本 §3.2.4（第 165–167 页）的实验采用 C64 工具集 2.4、GCC 4.1 和 FAST。FAST 运行与目标二进制兼容的程序并模拟多芯片部件，精度属于执行驱动的性能估计。表中步骤为手算，未给出实测时钟数。[TNT 论文](https://www.capsl.udel.edu/pub/doc/papers/wmpp-ipdps05.pdf)
+Del Cuvillo 描述了 MAGMA 怎样用多个 C64 线程在计算前搬运数据。上面的步骤用于跟踪依赖，表中没有为它们指定执行时间。[TNT 与 MAGMA](https://www.capsl.udel.edu/pub/doc/theses/doctor/DelCuvillo/DelCuvillo.pdf#page=13)

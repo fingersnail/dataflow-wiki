@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:28:26.702Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:31:44.126Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -43,4 +43,4 @@ EM-4 是日本电子技术综合研究所研究的数据流多处理机。它允
 
 芯片级处理单元 EMC-R 同时支持基于包的环形流水和基于寄存器的块内流水。强连通期间仍受数据依赖约束。块已接收全部外部输入且没有可再触发的节点时，处理单元退出强连通状态。例中恰好只有两个节点，局部化省掉中间边的一次包传输，具体吞吐仍取决于映射和机器资源。[EM-4 系统论文，§2.1.2–2.1.3](https://people.csail.mit.edu/bradley/other_papers/SakaiKoYa91.pdf#page=2)
 
-日本的 SIGMA-1 是另一个数据流机项目，Gao 与 Dennis 在 §1.3.3 将它列入带标记机器的历史背景。关于其处理器和实验应查 SIGMA-1 自身的项目资料。[日本信息处理学会的历史资料](https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf)
+日本的 SIGMA-1 是另一个数据流机项目。关于其处理器和实验应查 SIGMA-1 自身的项目资料。[日本信息处理学会的项目资料](https://museum.ipsj.or.jp/guide/pdf/magazine/IPSJ-MGN430211.pdf)

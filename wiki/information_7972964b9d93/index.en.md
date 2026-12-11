@@ -5,15 +5,16 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:24:49.216Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:24:49.216Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
 links:
   source:
+    - https://modelado.org/DynAX
     - https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf
     - https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf
   related: ["information_d778dcca2a51"]
@@ -23,24 +24,19 @@ links:
 
 # DynAX and the SWARM Runtime
 
-DynAX was a research project on expressing concurrency, locality and resource needs on large heterogeneous systems. Gao and Dennis connect it with SWARM (SWift Adaptive Runtime Machine), a runtime developed by ET International. The project’s goals span programming models, compilation and scheduling. One concrete software operation is how a group of collaborating codelets tells its initiator that a result is available or the work was canceled. See *Dataflow Model of Computation*, §3.4, pp. 184–194. [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
+DynAX was an exascale software project led by ET International. Its SWARM runtime schedules a codelet once its prerequisites are satisfied. A caller can identify which codelet receives control next and supply the context it will need. [Project overview](https://modelado.org/DynAX) · [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-## Completing one tile
+## Where does the result go?
 
-A SWARM codelet complex groups codelets that cooperate on a task. Its initiator readies an entry codelet and supplies input and an optional chain instance describing how to continue. A private context frame can retain information across codelets. The figure traces successful and failed processing of the same tile as alternatives. [Suetterlein, ch. 6](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=104)
+A codelet complex can keep a private context while its codelets cooperate on a task. Along with the input, the caller may specify a next codelet and the context for it. A continuation lets the caller use the same computation in two places without writing two versions of it. [Arteaga Molina, §2.2.3](https://udspace.udel.edu/bitstream/19716/21768/1/ArteagaMolina_udel_0060D_12852.pdf#page=46)
 
-![Choose success or cancellation and inspect the continuation.](@asset/swarm-chain/trace.en.html?instance=swarm-chain)
+Suppose a tile contains 2 and 5. A task sums them to produce 7. Before it starts, choose which consumer receives the result.
 
-| Event | Initiator | Codelet complex | Chain instance |
-| --- | --- | --- | --- |
-| Create a chain | Keep input live | — | run / cancel |
-| Ready the entry codelet | Await outcome | Process tile A | Pending |
-| Return normally | Receive result | Complete | run |
-| Cancel on error | Receive cancellation | Terminated | cancel |
-| Consume the chain | May continue | — | Consumed once |
+![Choose the next codelet and trace the destination of the same sum.](@asset/swarm-chain/trace.en.html?instance=swarm-chain)
 
-## Which step corresponds to DARTS?
+| Choice | Work performed by the tile task | Work performed by the continuation |
+| --- | --- | --- |
+| Collect a result | 2 + 5 = 7 | Store 7 in the output for tile A |
+| Check a threshold | 2 + 5 = 7 | Compare 7 with limit 6 and record true |
 
-Running or canceling a chain is an application protocol here. The runtime chooses the thread that executes the continuation. A locale describes placement for work and storage, and ready work can wait at its scheduler. [DARTS](information_d778dcca2a51) also assigns ready work to threads, using threaded procedures and codelet queues to organize context and dispatch. A SWARM chain has different semantics from a DARTS dependency count.
-
-Bibliography item [159] is the codelet model technical memo and [160] describes a model implementation. They provide project background. The branch convention in the table follows the SWARM chaining description in §3.4 of the primer. It provides a control trace without a performance measurement.
+The arithmetic is identical in both cases. The continuation describes who receives the result. [DARTS](information_d778dcca2a51) also expresses dependencies between small pieces of work; its threaded procedures organize the codelets of an invocation.

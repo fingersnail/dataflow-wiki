@@ -53,32 +53,6 @@
 </tbody>
 </table>
 <p>When the enabling conditions hold, the instruction cell requests transmission. The arbitration network admits competing packets and routes each by opcode. After acceptance the cell can reset its inputs. The operation unit carries the destination addresses alongside the computation until its result appears. The distribution network delivers each value-bearing packet to its addressed register. If M already holds 4 on its right, receiving 5 enables it to issue a multiply packet. If S lacks its left operand, 5 waits at S.R. The two first-delivery rows are alternative paths. The trace observes delivery and omits subsequent consumer issue. <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">Original paper, Figs. 2–5</a></p>
-<h2>Who holds the 5?</h2>
-<p>Gao and Dennis’s <em>Dataflow Model of Computation</em> (§1.2.2.2, especially pp. 29–30) calls the arrangement above <strong>argument-flow</strong>. Both packets carry 5, and both destination cells have operand storage. In the <strong>argument-fetching</strong> design surveyed there, the producer writes its result once to operand memory. The instructions for M and S reference that location. Readiness signals enable the consumers and the cell-fetch unit retrieves 5 when assembling each operation packet. This saves writes to multiple receivers at fan-out. Each consumer still needs to obtain the value, and reusing its memory location must wait for prior readers. A remote fetch may require a network round trip. The dependence is the same in both cases. The placement of the value determines who initiates its transfer. <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">Value delivery and forwarding in the original design</a></p>
-<table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Argument-flow</th>
-<th>Argument-fetching</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Write result</td>
-<td>Distribution network → M.L writes 5 and → S.R writes 5</td>
-<td>Result unit → operand memory location X writes 5</td>
-</tr>
-<tr>
-<td>Notify</td>
-<td>Both value-bearing packets reach their receivers</td>
-<td>Result unit → enable entries for M and S sends one readiness signal to each</td>
-</tr>
-<tr>
-<td>Obtain operands</td>
-<td>M and S each hold a copy in their operand register</td>
-<td>Cell-fetch unit reads X on behalf of M and again for S, obtaining 5 each time</td>
-</tr>
-</tbody>
-</table>
+<h2>Where does each input wait?</h2>
+<p>M needs two values. If its right port already holds 4, delivering the packet addressed to M.L completes its pair. S still needs its own packet, even though the two packets carry the same 5. The address chooses the operand register; the value supplies the operand. <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">Dennis and Misunas, distribution network</a></p>
 </main></body></html>

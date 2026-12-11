@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:11:00.504Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:18:57.656Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -52,6 +52,6 @@ Stop after delivering B’s 20. Both slots contain data, yet neither call has bo
 
 Matching empties the slot while other instructions may still use the frame. The compiler emits an explicit frame release after all uses of that invocation’s frame finish. Reassigning base address 100 while an old token could still access 103 would let that token encounter the new call’s data. [Original paper, §2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=2)
 
-A packet network connects processing elements and I-structure units holding shared data structures. Slots 103 and 203 both reside in the target processor’s local frame store. A token passes through instruction fetch, address calculation, presence check, frame access, arithmetic and result-token formation. The network carries remote results to their destinations. [Original paper, §3, Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5). See also Gao et al., *Dataflow Model of Computation*, §1.3.3, pp. 39–43.
+A packet network connects processing elements and I-structure units holding shared data structures. Slots 103 and 203 both reside in the target processor’s local frame store. A token passes through instruction fetch, address calculation, presence check, frame access, arithmetic and result-token formation. The network carries remote results to their destinations. [Original paper, §3, Fig. 2](https://www.cs.cmu.edu/~18742/papers/Papadopoulos1990.pdf#page=5).
 
 [Associative matching in MIT’s machine](information_685084a79cbf) searches the waiting pool by destination and invocation context. The [Manchester machine](information_bbcd15c0fc5b) illustrates how interleaving two sets of inputs affects pool occupancy. With ETS the frame allocation already determines the waiting place. Each active call reserves frame space, including slots that may spend much of their lifetime empty.

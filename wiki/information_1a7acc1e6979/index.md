@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:13:41.531Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:39:08.797Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -57,4 +57,4 @@ BR → N
 2. **提交命令。** 有效块轮到按序提交时，GT 向各片区广播命令。在原型中，较老块的命令均已发出即可保持顺序，各片区按序处理。
 3. **更新与确认。** RT 将 7 写入体系结构寄存器 R7，DT 将 7 写入 M[p]。两类片区各自汇总并回传提交确认。GT 收齐两路确认，才知道这块占用的资源可以释放。图中的 (7,7) 是两处写入都已生效后的读数。
 
-[提交消息时序，图 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [完成、提交与确认协议，§4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)。另见 Gao 与 Dennis《Dataflow Model of Computation》§4.1，第 207–211 页。
+[提交消息时序，图 5(b)](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=6) · [完成、提交与确认协议，§4.4](https://www.cs.utexas.edu/~skeckler/pubs/micro06_trips.pdf#page=7)。

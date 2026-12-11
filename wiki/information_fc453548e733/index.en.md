@@ -25,7 +25,7 @@ links:
 
 Tianjic uses configurable functional cores (FCores) to run conventional artificial neural networks (ANNs), spiking neural networks (SNNs) and interfaces between them on one processor. An ANN layer applies weighted accumulation and activation to numerical inputs. A spiking configuration updates state over time and tests a threshold to emit an event. Interpreting traffic between cores therefore requires the modes at both ends. [Pei et al., Figs. 1–3](https://www.nature.com/articles/s41586-019-1424-8)
 
-Within a core, the axon unit receives router inputs. The dendrite unit accumulates contributions with stored synaptic weights, the soma unit applies nonlinearity or firing logic and the router forwards outputs. Hybrid configurations let a group of cores turn one network’s results into a representation usable by another. A mapping must specify encoding, timing and destination cores. Gao and Dennis discuss the core path in *Dataflow Model of Computation*, §§6.3.5–6.3.7, pp. 347–351.
+Within a core, the axon unit receives router inputs. The dendrite unit accumulates contributions with stored synaptic weights, the soma unit applies nonlinearity or firing logic and the router forwards outputs. Hybrid configurations let a group of cores turn one network’s results into a representation usable by another. A mapping must specify encoding, timing and destination cores.
 
 ![Select the vision, speech or decision path and inspect its payload.](@asset/tianjic-hybrid/steps.en.html?instance=tianjic-hybrid)
 

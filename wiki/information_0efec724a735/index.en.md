@@ -25,7 +25,7 @@ When a program processes successive inputs, one input can be in a later part of 
 
 ## Why does a new input have to skip a cycle?
 
-Consider the chain `F(x)=x+1 → M(u)=2u → H(v)=v−1`. Supply 1, 2 and 3 in order, labelled I1, I2 and I3. Give each stage its own unit and each internal arc one slot. A cycle lasts τ. At its start each node checks for input and output space. A firing completes within that cycle, and the next eligibility check sees its effects at the next boundary. Source data and an output sink are always available. This worked example uses the ideal timing assumptions in Gao and Dennis, *Dataflow Model of Computation*, manuscript §§1.5.1.2–1.5.1.3.
+Consider the chain `F(x)=x+1 → M(u)=2u → H(v)=v−1`. Supply 1, 2 and 3 in order, labelled I1, I2 and I3. Give each stage its own unit and each internal arc one slot. A cycle lasts τ. At its start each node checks for input and output space. A firing completes within that cycle, and the next eligibility check sees its effects at the next boundary. Source data and an output sink are always available.
 
 In cycle 0, F takes 1 and produces 2 into the F→M slot. At the start of cycle 1 the slot is full. M can take 2, but F cannot yet write the next group’s value there. At the start of cycle 2 the slot is empty and H has received the intermediate value 4 for I1. F can now work on I2 while H works on I1. Each cell in the diagram spans a full cycle. The last table column reports the value newly delivered at the end of the cycle. [How a single-capacity arc is released](../information_15c41029b68a/index.en.md#static-feedback--ready)
 
@@ -43,6 +43,6 @@ In cycle 0, F takes 1 and produces 2 into the F→M slot. At the start of cycle 
 
 ## How do latency, initiation interval and throughput differ?
 
-Trace I1 across the three stages, from acceptance at time 0 to delivery at 3τ. Its **end-to-end latency** is 3τ. Along the F row, starts occur at 0, 2τ and 4τ, giving an **initiation interval** of 2τ. Read stages by row in the figure and by column in the static table. H starts at 2τ, 4τ and 6τ. Its right-hand boundaries mark delivery at 3τ, 5τ and 7τ. With continuing input the **steady-state throughput** is one result per 2τ. The manuscript also uses *latency* in §1.5.1.3 for the interval between consecutive activations. Here *initiation interval* specifies those two endpoints.
+Trace I1 across the three stages, from acceptance at time 0 to delivery at 3τ. Its **end-to-end latency** is 3τ. Along the F row, starts occur at 0, 2τ and 4τ, giving an **initiation interval** of 2τ. Read stages by row in the figure and by column in the static table. H starts at 2τ, 4τ and 6τ. Its right-hand boundaries mark delivery at 3τ, 5τ and 7τ. With continuing input the **steady-state throughput** is one result per 2τ.
 
 The first three groups take 7τ from start to drain, giving a batch average of 3/(7τ). Waiting for each group to finish before admitting the next would take 9τ. More independent inputs amortize pipeline fill and drain. Buffers supporting simultaneous reads and writes, shared execution units or dependencies between iterations would require a new schedule.

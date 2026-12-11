@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 1
+  number: 2
   created_at: "2026-12-11T10:25:27.206Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:25:27.206Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -43,4 +43,4 @@ The host prepares A=[2,7] and B=[3,4]. The manager connects the input streams to
 
 At four bytes per number, accepting a pair and returning one result costs eight input bytes and four output bytes. If the host link supplies four aggregate input bytes per tick, it needs at least two ticks per pair on average in steady state. Extra pipeline depth cannot increase that link’s delivery rate. This budget starts with blocks in host memory and omits configuration and transfer startup. Board memory can change how much traffic crosses the host link.
 
-Circuit wiring and latency follow from the compiled configuration. [Monsoon](information_8ea078700523) instead needs to identify interleaved invocations in its waiting slots. Gao and Dennis, *Dataflow Model of Computation*, §4.1, pp. 212–214, describes the Maxeler host, engine and compilation flow.
+Circuit wiring and latency follow from the compiled configuration. [Monsoon](information_8ea078700523) instead needs to identify interleaved invocations in its waiting slots.

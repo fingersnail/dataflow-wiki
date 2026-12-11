@@ -53,32 +53,6 @@
 </tbody>
 </table>
 <p>指令单元在输入满足其使能条件时请求发包。仲裁网络从同时到达的请求中选包，并依操作码路由；包一旦获接收，该指令单元就能复位其输入状态。运算单元保留目的地址直至相应结果出现。分配网络把带数值的数据包送往各自的寄存器。若 M 的右值 4 已经存在，M 收到 5 就具备发出乘法操作包的条件。若 S 缺左值，5 留在 S.R 等待。表中两个“先交”行是替代路径。时间线在交付处观察，省略消费者后续发包。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">原论文，图 2–5</a></p>
-<h2>谁保存 5？</h2>
-<p>Gao 与 Dennis《Dataflow Model of Computation》§1.2.2.2（特别是第 29–30 页）用 <strong>argument-flow</strong> 描述上面的安排。发往 M 和 S 的两包各带一个 5，各目的单元都有自己的操作数存储。书中另述的 <strong>argument-fetching</strong> 将结果写一次到操作数存储器。M 和 S 的指令给出该位置的地址；生产者发就绪信号，取指单元在准备相应操作包时读出 5。这样可以省去扇出时的两处值写入，但两个消费者仍须各取得自己的输入，存储位置的复用还要等旧读者完成。跨处理单元取数时还需考虑请求与应答。两种方案表达同一条依赖，数据存放的位置决定了哪一侧发起传值。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=5">原论文中的值传递和转发指令</a></p>
-<table>
-<thead>
-<tr>
-<th>动作</th>
-<th>Argument-flow</th>
-<th>Argument-fetching</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>写结果</td>
-<td>分配网络 → M.L 写 5，→ S.R 写 5</td>
-<td>结果单元 → 操作数存储位置 X 写 5</td>
-</tr>
-<tr>
-<td>通知</td>
-<td>两个带值包分别到达目标</td>
-<td>结果单元 → M 和 S 的使能项，各送一次就绪信号</td>
-</tr>
-<tr>
-<td>取操作数</td>
-<td>M、S 的输入寄存器各保存一份 5</td>
-<td>取指单元为 M 读 X，再为 S 读 X，各取得 5</td>
-</tr>
-</tbody>
-</table>
+<h2>两个使用者各自在等什么？</h2>
+<p>M 需要两个操作数。如果右端口已有 4，发给 M.L 的包到达后，M 就凑齐了输入。S 还得等发给自己的包，即使两个包携带的都是 5。地址决定把值填到哪个操作数寄存器，包里的值才是参加运算的操作数。<a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf#page=2">Dennis 与 Misunas 的分配网络</a></p>
 </main></body></html>

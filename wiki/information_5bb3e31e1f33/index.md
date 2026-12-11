@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:13:02.484Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:32:42.326Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -47,4 +47,4 @@ EARTH（Efficient Architecture for Running THreads）把一段可连续执行的
 
 ## MANNA 怎样承担这两个角色？
 
-EARTH-MANNA-D 用应用处理器执行 EU 工作，通信处理器运行承担大部分 SU 职责的运行时；两个处理器可访问共享的事件队列和就绪队列。EARTH-MANNA-S 在一个处理器上承担两种职责。由此可以在两种映射上追踪同一次“数据落地、计数归零、fiber 入队”，而处理信号与执行用户指令能否同时进行则取决于具体平台。[Theobald，第 7 章](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=182)；Gao 与 Dennis《Dataflow Model of Computation》§2.2.3、§2.2.6。[单处理器映射](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=185)。
+EARTH-MANNA-D 用应用处理器执行 EU 工作，通信处理器运行承担大部分 SU 职责的运行时；两个处理器可访问共享的事件队列和就绪队列。EARTH-MANNA-S 在一个处理器上承担两种职责。由此可以在两种映射上追踪同一次“数据落地、计数归零、fiber 入队”，而处理信号与执行用户指令能否同时进行则取决于具体平台。[Theobald，第 7 章](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=182)[单处理器映射](https://mcgill.scholaris.ca/server/api/core/bitstreams/f2e95b78-759a-4aaf-97d1-8b95698fde35/content#page=185)。

@@ -5,10 +5,10 @@ project: 数据流小站
 section: Architectures and systems
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:22:38.022Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:31:12.059Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -45,6 +45,6 @@ O → L ← N
 
 ## From a language update to a codelet
 
-Gao and Dennis, *Dataflow Model of Computation*, sections 3.5.2–3.5.4 (pp. 195–199), translates an array update into an operation producing a new value. The compiler converts each method into a graph, divides suitable loop iterations among codelet instances, then generates instructions for each codelet. A codelet can process one array segment and pass the result handle to a join. Readers share frozen objects. A chunk becomes reclaimable once the last reference disappears. The table counts only edges from roots to L and assumes no other readers.
+The compiler converts each method into a graph, divides suitable loop iterations among codelet instances, then generates instructions for each codelet. A codelet can process one array segment and pass the result handle to a join. Readers share frozen objects. A chunk becomes reclaimable once the last reference disappears. The table counts only edges from roots to L and assumes no other readers.
 
 Adjacent streaming tasks can pass the handle of a completed chunk. The receiver keeps the chunk live while processing it, and the producer can prepare the next one. References determine which versions are readable. Task dependencies determine when the next computation can start. [Dennis and Lim, task and storage design](https://carrv.github.io/2017/papers/dennis-fresh_breeze-carrv2017.pdf)

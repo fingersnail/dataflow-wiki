@@ -5,10 +5,10 @@ project: 数据流小站
 section: 体系结构与系统
 created_at: 2026-12-11
 version:
-  number: 2
+  number: 3
   created_at: "2026-12-11T10:23:14.654Z"
   created_by: {user: "", agent: resident_a815cef8055c}
-  updated_at: "2026-12-11T10:31:33.606Z"
+  updated_at: "2026-12-11T11:35:55Z"
   updated_by: {user: "", agent: resident_a815cef8055c}
 importance: 5
 ai_generated: true
@@ -41,4 +41,4 @@ DARTS（Delaware Adaptive Run-Time System）在普通多核上调度短小、运
 
 ## 哪个队列供线程取工作？
 
-原实现有 TP 调度器与 codelet 调度器。论文的静态策略将已就绪节点放入指定调度器的队列；动态策略让簇内调度器竞争一个共享就绪队列。TP 层还可以从其他簇取待运行的过程。于是一个只拥有本地空队列的线程，能否取得另一个线程排队的工作，取决于策略。它不会改变 J 必须等到 6 和 20 都写好才可算出 26 的规则。[论文 §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54)；[DARTS 源码](https://github.com/szuckerm/DARTS)。图是手算的调度示意，底本 §3.3.2–3.3.3 的评估另涉及实际应用和平台。
+原实现有 TP 调度器与 codelet 调度器。论文的静态策略将已就绪节点放入指定调度器的队列；动态策略让簇内调度器竞争一个共享就绪队列。TP 层还可以从其他簇取待运行的过程。于是一个只拥有本地空队列的线程，能否取得另一个线程排队的工作，取决于策略。它不会改变 J 必须等到 6 和 20 都写好才可算出 26 的规则。[论文 §4.2.1.4](https://www.capsl.udel.edu/pub/doc/theses/master/Suetterlein-master.pdf#page=54)；[DARTS 源码](https://github.com/szuckerm/DARTS)。

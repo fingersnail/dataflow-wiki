@@ -22,7 +22,7 @@ links:
 
 # Data movement in blocked DGEMM
 
-Double-precision general matrix multiplication (DGEMM) performs many multiply-accumulates on the same inputs. Giving one workgroup two neighboring output tiles lets them share a panel of A. Splitting the reduction dimension into panels lets the next panel load while the current one computes. An accounting for a small patch of C separates bytes saved from transfers rescheduled. Gao and Dennis discuss blocking and software pipelining on Fermi in *Dataflow Model of Computation*, §5.3, printed pp. 246–254. [Tan et al., §2.2 and Fig. 4 on double buffering](https://doi.org/10.1145/2063384.2063431)
+Double-precision general matrix multiplication (DGEMM) performs many multiply-accumulates on the same inputs. Giving one workgroup two neighboring output tiles lets them share a panel of A. Splitting the reduction dimension into panels lets the next panel load while the current one computes. An accounting for a small patch of C separates bytes saved from transfers rescheduled. [Tan et al., §2.2 and Fig. 4 on double buffering](https://doi.org/10.1145/2063384.2063431)
 
 ## Two adjacent 2 × 2 output tiles
 
@@ -45,4 +45,4 @@ Two rounds give 32 multiply-accumulates or 64 FLOP counting the multiply and add
 
 In the joint group each input slot holds 12×8=96 bytes. Two slots plus eight double-precision register accumulators require 192+64=256 bytes of on-chip capacity. One slot plus the accumulators needs 160 bytes. Capacity measures space occupied at one time. The table measures cumulative traffic across the global-memory boundary. Slot 1 can take over and slot 0 can be released when every new panel in slot 1 is ready and both L and R have finished reading slot 0. Switching roles transfers no payload, so joint traffic stays at 192/0.
 
-Tan et al. scheduled global loads into registers, stores into shared memory and synchronization on a Tesla C2050. Their native machine-code implementation reached a measured peak of 362 GFLOP/s. Section 5.3 of the manuscript, printed p. 253, Fig. 5.10, also presents this evaluation. The example’s traffic and capacity are hand counts from tile sizes. [Tan et al., measured peak in the abstract and algorithm in §2.2, Fig. 4](https://doi.org/10.1145/2063384.2063431)
+Tan et al. scheduled global loads into registers, stores into shared memory and synchronization on a Tesla C2050. Their native machine-code implementation reached a measured peak of 362 GFLOP/s. The example’s traffic and capacity are hand counts from tile sizes. [Tan et al., measured peak in the abstract and algorithm in §2.2, Fig. 4](https://doi.org/10.1145/2063384.2063431)
