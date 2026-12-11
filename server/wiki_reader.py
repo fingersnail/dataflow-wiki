@@ -1,5 +1,6 @@
 """Script-free Wiki views rendered from the Markdown in the current worktree."""
 import re
+import unicodedata
 from pathlib import PurePosixPath
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit, urlunsplit
 
@@ -75,9 +76,64 @@ def reader_link(ref, rid, lang):
     return "../wiki/" + rid + "/" + ref
 
 
+def section_outline(tokens):
+    """Build the outline from parsed headings. Generated URLs match the JS reader."""
+    headings = []
+    counts = {}
+    reserved = set()
+    for i, token in enumerate(tokens):
+        if token.type != "heading_open" or token.tag == "h1":
+            continue
+        inline = tokens[i + 1]
+        children = inline.children or []
+        anchor = None
+        if children and children[-1].type == "text":
+            anchor = re.search(r"\s*\{#([a-z][a-z0-9_-]*)\}\s*$", children[-1].content, re.I)
+            if anchor:
+                children[-1].content = children[-1].content[:anchor.start()]
+        label = "".join(child.content for child in children
+                        if child.type in {"text", "code_inline", "image"}).strip()
+        counts[token.tag] = counts.get(token.tag, 0) + 1
+        ordinal = f"{token.tag}-{counts[token.tag]}"
+        authored = anchor.group(1) if anchor else ""
+        reserved.update((authored, ordinal))
+        headings.append((token, inline, label, authored, ordinal))
+
+    used = set()
+    aliases = []
+    outline = []
+    parents = []
+    for token, inline, label, authored, ordinal in headings:
+        slug = re.sub(r"[\W_]+", "-", unicodedata.normalize("NFC", label).lower()).strip("-")
+        base = authored or "section-" + (slug or ordinal)
+        target = base
+        suffix = 2
+        while target in used or (target in reserved and target != authored):
+            target = f"{base}-{suffix}"
+            suffix += 1
+        used.add(target)
+        token.attrSet("id", target)
+        aliases.append((inline, ordinal))
+        level = int(token.tag[1:])
+        node = {"id": target, "label": label or ordinal, "children": []}
+        while parents and parents[-1][0] >= level:
+            parents.pop()
+        (parents[-1][1] if parents else outline).append(node)
+        parents.append((level, node["children"]))
+    for inline, ordinal in aliases:
+        if ordinal not in used:
+            alias = Token("html_inline", "", 0)
+            # ordinal consists only of the heading tag and an integer.
+            alias.content = f'<span class="sectionAlias" id="{ordinal}" aria-hidden="true"></span>'
+            inline.children.insert(0, alias)
+            used.add(ordinal)
+    return outline
+
+
 def render_body(body, rid, lang):
     env = {}
     tokens = parser.parse(body, env)
+    outline = section_outline(tokens)
     for block in tokens:
         if not block.children:
             continue
@@ -112,7 +168,7 @@ def render_body(body, rid, lang):
                 token.attrSet("src", src)
             children.append(token)
         block.children = children
-    return parser.renderer.render(tokens, parser.options, env)
+    return parser.renderer.render(tokens, parser.options, env), outline
 
 
 @reader.get("/api/wiki-reader")
@@ -128,5 +184,6 @@ def wiki_reader():
     path = ROOT / "wiki" / rid / filenames[lang]
     _, body = read_source(path)
     other = "en" if lang == "zh" else "zh"
-    return render_template("wiki_reader.html", lang=lang, body=render_body(body, rid, lang),
+    html, outline = render_body(body, rid, lang)
+    return render_template("wiki_reader.html", lang=lang, body=html, outline=outline,
                            other_url=article_url(rid, other), source="../wiki/" + rid + "/" + path.name)

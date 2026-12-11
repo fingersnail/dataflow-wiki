@@ -10,6 +10,8 @@ const repo = {id:repoId,type:"repo",title_zh:"源码",title_en:"Source code",sum
 function markdown(en) {
   return ["---","version:","  number: 2","---","# "+(en?record.title_en:record.title_zh),
     en?"Arrival enables addition.":"到达触发加法。","",
+    "## "+(en?"Input rules":"输入规则"), "", "#### State {#state}", "",
+    "## "+(en?"Input rules":"输入规则"), "",
     "$a+b$","","![diagram](@asset/arithmetic-flow/graph.json)","",
     "![again](@asset/arithmetic-flow/graph.json)","",
     "[addition](@asset/addition-firing/states."+ (en?"en":"zh") +".html)","",
@@ -96,6 +98,38 @@ async function check() {
     await page.keyboard.press("Escape");
     await page.getByRole("link",{name:"Arithmetic graph"}).click();
     await page.locator(".discussion").waitFor();
+
+    let outline = page.getByRole("navigation",{name:"On this page"});
+    assert.deepEqual(await outline.locator("a").evaluateAll(links => links.map(a => a.hash)),
+      ["#section-input-rules", "#state", "#section-input-rules-2"]);
+    assert.equal(await outline.locator("li li a").textContent(),"State");
+    await outline.getByRole("link",{name:"State",exact:true}).click();
+    await page.waitForURL(/#state$/);
+    await outline.getByRole("link",{name:"Input rules"}).last().click();
+    await page.waitForURL(/#section-input-rules-2$/);
+    await page.goBack();
+    await page.waitForURL(/#state$/);
+    await page.goForward();
+    await page.waitForURL(/#section-input-rules-2$/);
+    assert.equal(await page.locator("#h2-2").evaluate(alias => alias.parentElement.id),"section-input-rules-2");
+    await page.setViewportSize({width:390,height:800});
+    await page.locator("#language").click();
+    await page.locator(".discussion").waitFor();
+    assert.match(page.url(), /#h2-2$/);
+    assert.equal(await page.locator(".articleOutline").evaluate(e=>e.open),false);
+    await page.locator(".articleOutline summary").focus();
+    await page.keyboard.press("Enter");
+    outline = page.getByRole("navigation",{name:"本页目录"});
+    await outline.getByRole("link",{name:"输入规则"}).first().focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(()=>decodeURIComponent(location.hash)==="#section-输入规则");
+    await page.reload();
+    await page.locator(".discussion").waitFor();
+    const headingY = await page.locator("#section-输入规则").evaluate(h=>h.getBoundingClientRect().top);
+    assert.ok(headingY >= 0 && headingY < 170, "Direct Chinese section link should scroll below the header: "+headingY);
+    await page.locator("#language").click();
+    await page.locator(".discussion").waitFor();
+    await page.setViewportSize({width:1280,height:800});
 
     const figures = page.locator(".media").filter({has:page.locator(".flowCanvas")});
     assert.equal(await figures.count(),2);

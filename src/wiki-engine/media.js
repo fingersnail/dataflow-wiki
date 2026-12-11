@@ -53,6 +53,8 @@ async function htmlFigure(frame, url, id, alt) {
   const scripted = !!doc.querySelector("script");
   iframe.setAttribute("sandbox",scripted ? "allow-scripts" : "allow-same-origin");
   iframe.title = alt;
+  const height = doc.querySelector('meta[name="dataflow-figure-height"]')?.content.trim();
+  if (height && /^\d{1,4}$/.test(height)) iframe.style.height = Math.min(1000, Math.max(240, Number(height))) + "px";
   const ids = new Set([...doc.querySelectorAll("[id]")].map(el => el.id));
   const status = el("p");
   function restore() {

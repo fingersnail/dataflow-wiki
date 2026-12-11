@@ -39,3 +39,20 @@ def test_bilingual_discovery_and_assets(tmp_path, monkeypatch):
     html = client.get(f"/api/wiki-reader?id={other}&lang=en").get_data(as_text=True)
     assert f'href="?id={rid}&amp;lang=zh"' in html
     assert client.get("/api/wiki-reader?id=missing").status_code == 404
+
+
+def test_section_outline_preserves_labels_and_fragment_targets(tmp_path, monkeypatch):
+    monkeypatch.setattr(wiki_reader, "ROOT", tmp_path)
+    client = app.test_client()
+    rid = "information_1234567890ab"
+    for lang, title, label, slug in [("zh", "静态反馈", "输入规则", "输入规则"),
+                                     ("en", "Static feedback", "Input rules", "input-rules")]:
+        body = f"## **{label}**\n\n### Marking {{#marking}}\n\n#### State\n\n## {label}"
+        article(tmp_path, rid, title, lang, body)
+    for lang, slug in [("zh", "输入规则"), ("en", "input-rules")]:
+        html = client.get(f"/api/wiki-reader?id={rid}&lang={lang}").get_data(as_text=True)
+        for target in [f"section-{slug}", "marking", "section-state", f"section-{slug}-2"]:
+            assert html.count(f'id="{target}"') == 1
+            assert f'href="#{target}"' in html
+        assert 'id="h2-2"' in html and "{#marking}" not in html
+        assert html.index('href="#marking"') < html.index('href="#section-state"')

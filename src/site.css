@@ -181,3 +181,38 @@ body:has(.wikiRail) .reader {padding-inline-start:max(70px,4vw)}
   body:has(.wikiRail) .reader {padding-left:47px;padding-right:12px}
   .project {padding-inline:10px}
 }
+
+/* The article outline follows the reader; the activity rail opens the site index. */
+.articleLayout {min-width:0}
+.articleLayout .prose {min-width:0}
+.articleOutline {
+  min-width:0;
+  margin:0 0 1rem;
+  padding:.45rem .8rem;
+  border:1px solid var(--lg-card-border,#dedee1);
+  border-radius:14px;
+  color:var(--text,#212126);
+  background:var(--lg-card-bg,#f5f5f7);
+  box-shadow:var(--lg-card-shadow);
+  font:13px/1.42 var(--portal-font,system-ui,sans-serif)
+}
+.articleOutline summary {cursor:pointer;padding:.35rem 0;font-weight:650}
+.articleOutline nav {margin-top:.3rem;overflow:auto;max-height:48dvh;overscroll-behavior:contain}
+.articleOutline ol {margin:0;padding:0;list-style:none}
+.articleOutline ol ol {margin-left:.35rem;border-left:1px solid var(--border-strong,#d5d5da);padding-left:.55rem}
+.articleOutline a {display:block;padding:.32rem .45rem;text-decoration:none;color:inherit;border-radius:6px;overflow-wrap:anywhere}
+.articleOutline a:is(:hover,:focus-visible),.articleOutline a[aria-current] {background:var(--nav-selected,#e6e6e9)}
+.articleOutline a[aria-current] {font-weight:650}
+.prose :is(h2,h3,h4,h5,h6) {position:relative}
+.sectionAlias {position:absolute;top:0;left:0}
+@media(min-width:1000px) {
+  .reader:has(.articleLayout) {max-width:1230px}
+  .articleLayout {display:grid;grid-template-columns:minmax(0,1fr) clamp(13rem,20vw,16rem);gap:clamp(1.5rem,3vw,2.6rem);align-items:start}
+  .articleLayout>.prose {grid-column:1;grid-row:1}
+  .articleOutline {position:sticky;top:calc(var(--site-nav-height,48px) + 1rem);grid-column:2;grid-row:1;margin:0}
+  .articleOutline nav {max-height:calc(100dvh - var(--site-nav-height,48px) - 6rem)}
+}
+@media(max-width:999px) {
+  .portalBoardShell .articleOutline {position:sticky;top:var(--site-nav-height,54px);z-index:3}
+  .portalBoardShell .articleLayout .prose :is([id],figure) {scroll-margin-top:calc(var(--site-nav-height,54px) + 3.4rem)}
+}

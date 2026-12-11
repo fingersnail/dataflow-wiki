@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}" data-portal-theme="liquid-glass">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ "Wiki 阅读" if lang == "zh" else "Wiki reader" }} · Dataflow Wiki</title>
+  <link rel="stylesheet" href="../src/components/portal/portal_design_system.css">
+  <link rel="stylesheet" href="../src/components/portal/liquid-glass.css">
   <link rel="stylesheet" href="../src/site.css">
 </head>
 <body>
@@ -19,7 +21,22 @@
         <li><a href="{{ href }}">{{ title }}</a></li>
       {% endfor %}</ul>
     {% else %}
+      {% if outline %}
+      <div class="articleLayout">
+        {% set contents = "本页目录" if lang == "zh" else "On this page" %}
+        <details class="articleOutline" open>
+          <summary>{{ contents }}</summary>
+          <nav aria-label="{{ contents }}">
+            <ol>{% for item in outline recursive %}
+              <li><a href="#{{ item.id }}">{{ item.label }}</a>
+                {% if item.children %}<ol>{{ loop(item.children) }}</ol>{% endif %}
+              </li>
+            {% endfor %}</ol>
+          </nav>
+        </details>
+      {% endif %}
       <article class="prose">{{ body|safe }}</article>
+      {% if outline %}</div>{% endif %}
       <p><a href="{{ source }}">{{ "Markdown 原文" if lang == "zh" else "Markdown source" }}</a></p>
     {% endif %}
   </main>

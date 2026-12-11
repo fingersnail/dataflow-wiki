@@ -1,5 +1,6 @@
 import {Marked} from "../components/portal/vendor/marked/marked.esm.js";
 import purify from "../components/portal/vendor/dompurify/purify.es.js";
+import {mountSections, revealArticleFragment} from "./sections.js";
 import {enhanceMedia} from "./media.js";
 import {el, t, issue, read, markdownUrl, resources, resourceUrl, validId, publicURL} from "../site.js";
 
@@ -40,9 +41,14 @@ export async function renderArticle(root, source, prefix = "") {
   for (const node of root.querySelectorAll("p,h2,h3,h4,h5,h6,blockquote,li")) {
     const kind = node.tagName.toLowerCase();
     counts.set(kind, (counts.get(kind)||0)+1);
-    const anchor = node.lastChild?.nodeType === Node.TEXT_NODE && /\s*\{#([a-z][a-z0-9_-]+)\}\s*$/i.exec(node.lastChild.data);
+    const anchor = node.lastChild?.nodeType === Node.TEXT_NODE && /\s*\{#([a-z][a-z0-9_-]*)\}\s*$/i.exec(node.lastChild.data);
     if (anchor) node.lastChild.data = node.lastChild.data.slice(0,anchor.index);
-    node.id = prefix + (anchor?.[1] || node.id || kind+"-"+counts.get(kind));
+    const ordinal = kind + "-" + counts.get(kind);
+    if (!prefix && /^h[2-6]$/.test(kind)) {
+      node.dataset.ordinalAnchor = ordinal;
+      if (anchor || node.id) node.dataset.authoredAnchor = "";
+    }
+    node.id = prefix + (anchor?.[1] || node.id || ordinal);
   }
   for (const a of root.querySelectorAll("a")) {
     const raw = a.getAttribute("href") || "";
@@ -56,10 +62,11 @@ export async function renderArticle(root, source, prefix = "") {
       else a.replaceWith(issue(t("找不到引用","Unresolved reference")+" · "+id));
     } else a.href = url.href;
   }
+  if (!prefix) mountSections(root);
   if (root.querySelector(".tex")) {
     const {default:katex} = await import("../components/portal/vendor/katex/katex.js");
     for (const node of root.querySelectorAll(".tex")) katex.render(node.textContent,node,{output:"mathml",displayMode:node.classList.contains("block"),throwOnError:false});
   }
   await enhanceMedia(root,source.path,prefix);
-  if (!prefix && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (!prefix && location.hash) revealArticleFragment(root);
 }
