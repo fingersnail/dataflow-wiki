@@ -1,4 +1,4 @@
-import {el, button, field, t, localized} from "../../site.js";
+import {el, button, field, t, localized, translatedWidget} from "../../site.js";
 import "../portal/vendor/d3/d3.min.js";
 
 const {select, drag} = globalThis.d3;
@@ -29,6 +29,12 @@ export function flowCanvas(root, original, editable = false, highlighted = []) {
   const legend = el("p", null, "legend");
   const controls = el("div", null, "canvasTools");
   root.append(shell); shell.append(legend, controls);
+  const viewKey = root.closest("figure")?.id || "standalone";
+  const saved = translatedWidget(shell, "canvas-" + viewKey, () => ({graph, active, zoom, serial, editable}));
+  if (saved) {
+    ({graph, active, zoom, serial, editable} = saved);
+    scene.attr("transform","translate(300 150) scale("+zoom+") translate(-300 -150)");
+  }
   function selectItem(item) { active = item.id; draw(); editor(); }
   function draw() {
     legend.textContent = graph.kind === "controlflow" ? t("箭头表示控制转移，边标签说明分支条件。", "Arrows show control transfers. Edge labels identify branches.") :
@@ -99,7 +105,7 @@ export function flowCanvas(root, original, editable = false, highlighted = []) {
     const bar = el("div",null,"toolLine");
     const add = button(t("添加节点","Add node"), () => {
       const count = graph.nodes.length;
-      const node = {id:nextId("n"), label:t("节点 ","Node ") + (count+1), x:70+((count%4)*150), y:55+((Math.floor(count/4)%3)*90)};
+      const node = {id:nextId("n"), label:{zh:"节点 " + (count+1), en:"Node " + (count+1)}, x:70+((count%4)*150), y:55+((Math.floor(count/4)%3)*90)};
       graph.nodes.push(node); selectItem(node);
     });
     const reset = button(t("恢复原例","Reset graph"), () => {
@@ -110,13 +116,22 @@ export function flowCanvas(root, original, editable = false, highlighted = []) {
       zoom = clamp(zoom*factor,0.5,2);
       scene.attr("transform","translate(300 150) scale("+zoom+") translate(-300 -150)");
     }
-    bar.append(field(t("图类型","Graph type"),kind), add, button("−",()=>scale(1/1.2)), button("+",()=>scale(1.2)), reset);
+    const smaller = button("−",()=>scale(1/1.2)), larger = button("+",()=>scale(1.2));
+    smaller.setAttribute("aria-label", t("缩小","Zoom out"));
+    larger.setAttribute("aria-label", t("放大","Zoom in"));
+    bar.append(field(t("图类型","Graph type"),kind), add, smaller, larger, reset);
     controls.append(bar);
     const chosen = [...graph.nodes,...graph.edges].find(v => v.id === active);
     if (chosen) {
       const edit = el("div",null,"toolLine"), name = el("input");
       name.value = localized(chosen.label) || "";
-      const rename = () => { chosen.label = name.value; draw(); };
+      const rename = () => {
+        chosen.label = name.value;
+        draw();
+        for (const option of controls.querySelectorAll("form select option")) {
+          if (option.value === chosen.id) option.textContent = labelOf(chosen);
+        }
+      };
       name.addEventListener("input",rename);
       edit.append(field(t("标签","Label"),name), button(t("删除选中项","Delete selected"), () => {
         graph.nodes = graph.nodes.filter(n => n.id !== active);

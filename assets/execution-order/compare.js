@@ -1,4 +1,4 @@
-import {el, t, button} from "../../src/site.js";
+import {el, t, button, translatedWidget} from "../../src/site.js";
 const phases = [
   ["wait", "等待输入", "Waiting for input", "等待操作数", "Waiting for operands"],
   ["operand-a", "a 已到达，等待 b", "a arrived; waiting for b", "a 已载入，等待 b", "a loaded; waiting for b"],
@@ -82,7 +82,15 @@ export function comparison(root, anchor = "compare") {
     return true;
   }
   paint();
-  if (!restore() && !reduced.matches && anchor === "compare") start();
+  const saved = translatedWidget(panel, anchor, url => {
+    if (anchor === "compare" || url.hash.startsWith(prefix)) url.hash = prefix + phases[phase][0];
+    return {phase, playing:Boolean(clock)};
+  });
+  if (saved) {
+    phase = saved.phase;
+    if (saved.playing && !reduced.matches) start();
+    else paint();
+  } else if (!restore() && !reduced.matches && anchor === "compare") start();
   const abort = new AbortController();
   addEventListener("hashchange", restore, {signal:abort.signal});
   addEventListener("pagehide", () => { stop(); abort.abort(); }, {once:true});

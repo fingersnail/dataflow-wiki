@@ -62,13 +62,21 @@ async function check() {
     await page.getByRole("button",{name:"Play",exact:true}).click();
     await page.waitForFunction(()=>document.querySelector(".data").dataset.phase === "3");
     await page.getByRole("button",{name:"Pause"}).click();
+    const stoppedAt = await page.locator(".position").textContent();
+    await page.locator("#language").click();
+    await page.getByRole("button",{name:"播放",exact:true}).waitFor();
+    assert.equal(await page.locator(".position").textContent(), stoppedAt);
+    await page.locator("#language").click();
 
+    await page.locator(".portalCommandLauncher").waitFor();
     await page.keyboard.press("Control+k");
     await page.locator("#portalCommandInput").fill("DFG");
     await page.waitForFunction(()=>document.querySelectorAll(".portalCommandItem").length===2);
     await page.locator("#portalCommandType").selectOption("repo");
     await page.waitForFunction(()=>document.querySelectorAll(".portalCommandItem").length===1);
     await page.getByRole("button",{name:"Preview",exact:true}).click();
+    await page.getByRole("link",{name:"Open full page"}).waitFor();
+    assert.doesNotMatch(await page.locator("dialog[open] .portalDetailBody").innerText(), /Loading…/);
     await page.getByRole("link",{name:"Open full page"}).click();
     await page.getByRole("heading",{name:"Source code",exact:true}).waitFor();
     assert.equal(await page.getByText("GitHub").getAttribute("href"),"https://github.com/llvm/circt");
@@ -141,6 +149,14 @@ async function check() {
     await page.getByRole("link",{name:"Open graph editor"}).click();
     await page.getByLabel("Graph type").selectOption("controlflow");
     for (let n=0;n<3;n++) await page.getByRole("button",{name:"Add node"}).click();
+    await page.getByLabel("Label",{exact:true}).fill("Done");
+    assert.equal(await page.getByLabel("To",{exact:true}).locator("option").last().textContent(),"Done");
+    await page.locator("#language").click();
+    await page.getByRole("button",{name:"添加节点"}).waitFor();
+    assert.equal(await page.locator("g.node").count(),3);
+    assert.equal(await page.getByLabel("图类型").inputValue(),"controlflow");
+    assert.equal(await page.getByLabel("标签",{exact:true}).inputValue(),"Done");
+    await page.locator("#language").click();
     for (const [target,label] of [["n2","true"],["n3","false"]]) {
       await page.locator("g.node").first().click();
       await page.getByLabel("From",{exact:true}).selectOption("n1");
