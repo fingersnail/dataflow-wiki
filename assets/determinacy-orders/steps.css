@@ -16,3 +16,8 @@ svg path.edge { fill: none; stroke: #3e7469; stroke-width: 2; }
 dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: .4rem; margin: .5rem 0; }
 dl div { padding: .5rem; border: 1px solid #9ebbb4; background: white; border-radius: .3rem; }
 dt { font-size: .9rem; } dd { margin: .25rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.state-picker { display: flex; flex-wrap: wrap; gap: .15rem .75rem; margin: .25rem 0; }
+.state-picker a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0;
+  color: #285773; background: white; border: 0; text-underline-offset: .16em; }
+.state-picker a:focus-visible { outline: 2px solid #285773; outline-offset: 1px; }

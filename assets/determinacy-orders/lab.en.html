@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schedule two producers and compare observations</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="496"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schedule two producers and compare observations</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="496"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="../process-diagrams/model-view.js"></script><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>Input<input type="number" id="seed" min="-50" max="50" value="3" step="1"></label>
 <nav aria-label="Experiment controls"><button type="button" data-action="start">Fork current input</button>
@@ -7,6 +7,7 @@
 <button type="button" data-action="B">Run B</button>
 <button type="button" data-action="S">Run subtraction</button>
 <button type="button" data-action="reset">Reset</button></nav>
+<p>Enabled nodes <strong id="enabled-nodes"></strong></p>
 <dl><div><dt>Subtraction ports L, R</dt><dd id="v-pair"></dd></div>
 <div><dt>Subtraction output</dt><dd id="v-answer"></dd></div>
 <div><dt>Arrival-ordered stream</dt><dd id="v-log"></dd></div>

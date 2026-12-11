@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调度两个生产者，选择观察对象</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="496"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>调度两个生产者，选择观察对象</title><meta name="dataflow-figure-height" content="512"><meta name="dataflow-figure-height-narrow" content="496"><link rel="stylesheet" href="../process-diagrams/experiment.css"><script defer src="../process-diagrams/model-view.js"></script><script defer src="lab.js"></script><link rel="stylesheet" href="../process-diagrams/model-lab.css"><script defer src="../figure-size.js"></script></head>
 <body><div id="controls" hidden>
 <label>输入<input type="number" id="seed" min="-50" max="50" value="3" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="start">复制当前输入</button>
@@ -7,6 +7,7 @@
 <button type="button" data-action="B">执行 B</button>
 <button type="button" data-action="S">执行减法</button>
 <button type="button" data-action="reset">复位</button></nav>
+<p>当前可执行节点 <strong id="enabled-nodes"></strong></p>
 <dl><div><dt>减法端口 L、R</dt><dd id="v-pair"></dd></div>
 <div><dt>减法输出</dt><dd id="v-answer"></dd></div>
 <div><dt>按到达归并的流</dt><dd id="v-log"></dd></div>
