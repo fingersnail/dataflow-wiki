@@ -6,11 +6,14 @@
 <label>Stride (apply on reset)<input type="number" id="stride" min="1" max="6" value="1" step="1"></label>
 <nav aria-label="Experiment controls"><button type="button" data-action="send">Send one</button>
 <button type="button" data-action="fire">Fire window sum</button>
+<button type="button" data-action="identity">Finish identity</button>
+<button type="button" data-action="negate">Finish negation</button>
 <button type="button" data-action="join">Take next branch item</button>
 <button type="button" data-action="reset">Reset</button></nav>
 <dl><div><dt>Input queue</dt><dd id="v-q"></dd></div>
 <div><dt>Peek / pop</dt><dd id="v-rates"></dd></div>
-<div><dt>Identity / negate</dt><dd id="v-branches"></dd></div>
+<div><dt>Inputs waiting: identity / negate</dt><dd id="v-pending"></dd></div>
+<div><dt>Results queued: identity / negate</dt><dd id="v-branches"></dd></div>
 <div><dt>Next branch</dt><dd id="v-next"></dd></div>
 <div><dt>Delivered</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>With width 2 and stride 1, send 1, 2, 4. Two sums pop 1 and then 2, leaving [4]. The identity queue holds [3,6] and the negated queue [−3,−6]. Four join actions deliver [3,−3,6,−6]. With stride 2, the first window leaves only 4, so the next sum waits for a fourth sample.</p></noscript></body></html>
+<noscript><p>With width 2 and stride 1, send 1 and 2, then fire the sum. Each branch receives 3. Finish negation first and try the join: identity is empty, −3 stays queued, and nothing is delivered. Finish identity, then take twice to obtain 3 followed by −3. Sending 4 and then 8 forms two more windows and yields [3,−3,6,−6,12,−12]. Finishing identity first in each window gives the same sequence.</p></noscript></body></html>

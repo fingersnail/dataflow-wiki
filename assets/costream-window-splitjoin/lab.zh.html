@@ -6,11 +6,14 @@
 <label>步长（复位生效）<input type="number" id="stride" min="1" max="6" value="1" step="1"></label>
 <nav aria-label="实验操作"><button type="button" data-action="send">送入一项</button>
 <button type="button" data-action="fire">执行一次窗口求和</button>
+<button type="button" data-action="identity">完成恒等分支</button>
+<button type="button" data-action="negate">完成取负分支</button>
 <button type="button" data-action="join">取下一分支项</button>
 <button type="button" data-action="reset">复位</button></nav>
 <dl><div><dt>输入队列</dt><dd id="v-q"></dd></div>
 <div><dt>查看 / 移出</dt><dd id="v-rates"></dd></div>
-<div><dt>保持 / 取负</dt><dd id="v-branches"></dd></div>
+<div><dt>待算输入：恒等／取负</dt><dd id="v-pending"></dd></div>
+<div><dt>待取结果：恒等／取负</dt><dd id="v-branches"></dd></div>
 <div><dt>下一轮分支</dt><dd id="v-next"></dd></div>
 <div><dt>已交付</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
-<noscript><p>宽度 2、步长 1，送入 1、2、4。两次求和先移出 1，再移出 2；队尾留下 [4]。保持队列为 [3,6]，负值队列为 [−3,−6]。连续取四项得到 [3,−3,6,−6]。同样输入改用步长 2，第一窗后只余 4，第二次求和须等第四个样本。</p></noscript></body></html>
+<noscript><p>宽度 2、步长 1，送入 1、2，执行窗口求和，两路各收到 3。先完成取负分支并尝试汇合：恒等队列空，−3 留在取负队列，累计输出为空。再完成恒等分支，取两次依次得到 3、−3。继续送入 4、8，各形成一窗，最终得到 [3,−3,6,−6,12,−12]；每窗改让恒等先完成，交付次序相同。</p></noscript></body></html>

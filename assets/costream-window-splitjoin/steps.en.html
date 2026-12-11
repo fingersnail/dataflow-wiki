@@ -9,30 +9,114 @@
 <body>
   <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
     <h2 id="title-empty">Only 1 is present</h2>
-<dl><div><dt>Window</dt><dd>1</dd></div><div><dt>Sum</dt><dd>—</dd></div><div><dt>Branch values</dt><dd>—</dd></div><div><dt>Output so far</dt><dd>∅</dd></div></dl>
-    <p>The window needs two visible values before it can run.</p>
-    <nav><a href="#one">Next step</a></nav>
+    <dl>
+      <div><dt>Input window</dt><dd>1</dd></div>
+      <div><dt>Sum</dt><dd>—</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>—</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>∅</dd></div>
+    </dl>
+    <p>The right neighbor is missing. Sending 2 completes the first window and distributes its sum 3 to both branches. Choose which branch finishes first.</p>
+    <nav><a href="#neg">Send 2, finish negation first</a>
+         <a href="#pos">Send 2, finish identity first</a></nav>
+  </section>
+  <section class="state" id="neg" aria-labelledby="title-neg" tabindex="-1">
+    <h2 id="title-neg">Negation finishes first</h2>
+    <dl>
+      <div><dt>Input window</dt><dd>1, 2</dd></div>
+      <div><dt>Sum</dt><dd>3</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>−3</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>∅</dd></div>
+    </dl>
+    <p>The join attempts to read identity, whose queue is empty. −3 stays in the negation output queue.</p>
+    <nav><a href="#both">Finish identity</a>
+         <a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="pos" aria-labelledby="title-pos" tabindex="-1">
+    <h2 id="title-pos">Identity finishes first</h2>
+    <dl>
+      <div><dt>Input window</dt><dd>1, 2</dd></div>
+      <div><dt>Sum</dt><dd>3</dd></div>
+      <div><dt>Identity queue</dt><dd>3</dd></div>
+      <div><dt>Negation queue</dt><dd>—</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>∅</dd></div>
+    </dl>
+    <p>Identity is already available. This path completes the other branch before operating the join; in the experiment you can take 3 immediately.</p>
+    <nav><a href="#both">Finish negation</a>
+         <a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="both" aria-labelledby="title-both" tabindex="-1">
+    <h2 id="title-both">Both branches have finished</h2>
+    <dl>
+      <div><dt>Input window</dt><dd>1, 2</dd></div>
+      <div><dt>Sum</dt><dd>3</dd></div>
+      <div><dt>Identity queue</dt><dd>3</dd></div>
+      <div><dt>Negation queue</dt><dd>−3</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>∅</dd></div>
+    </dl>
+    <p>Either completion order reaches these queues. The first read is from identity.</p>
+    <nav><a href="#taken">Take 3</a>
+         <a href="#empty">Reset</a></nav>
+  </section>
+  <section class="state" id="taken" aria-labelledby="title-taken" tabindex="-1">
+    <h2 id="title-taken">Identity consumed</h2>
+    <dl>
+      <div><dt>Input window</dt><dd>1, 2</dd></div>
+      <div><dt>Sum</dt><dd>3</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>−3</dd></div>
+      <div><dt>Next read</dt><dd>Negate</dd></div>
+      <div><dt>Output so far</dt><dd>3</dd></div>
+    </dl>
+    <p>Taking 3 advances the turn to negation.</p>
+    <nav><a href="#one">Take −3</a>
+         <a href="#empty">Reset</a></nav>
   </section>
   <section class="state" id="one" aria-labelledby="title-one" tabindex="-1">
-    <h2 id="title-one">Window [1,2]</h2>
-<dl><div><dt>Window</dt><dd>1,2</dd></div><div><dt>Sum</dt><dd>3</dd></div><div><dt>Branch values</dt><dd>3, −3</dd></div><div><dt>Output so far</dt><dd>3, −3</dd></div></dl>
-    <p>Read two items, pop 1 and retain 2. Duplicate the sum 3 to both branches.</p>
-    <nav><a href="#two">Next step</a>
-<a href="#empty">Reset</a></nav>
+    <h2 id="title-one">First window joined</h2>
+    <dl>
+      <div><dt>Input window</dt><dd>1, 2</dd></div>
+      <div><dt>Sum</dt><dd>3</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>—</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>3, −3</dd></div>
+    </dl>
+    <p>Taking −3 returns the turn to identity. The input popped 1 and retained 2 for the next window.</p>
+    <nav><a href="#two">Send 4 and join</a>
+         <a href="#empty">Reset</a></nav>
   </section>
   <section class="state" id="two" aria-labelledby="title-two" tabindex="-1">
     <h2 id="title-two">Window [2,4]</h2>
-<dl><div><dt>Window</dt><dd>2,4</dd></div><div><dt>Sum</dt><dd>6</dd></div><div><dt>Branch values</dt><dd>6, −6</dd></div><div><dt>Output so far</dt><dd>3, −3, 6, −6</dd></div></dl>
-    <p>Reuse the overlapping 2 and consume one item again. Join the branches in fixed order.</p>
-    <nav><a href="#four">Next step</a>
-<a href="#empty">Reset</a></nav>
+    <dl>
+      <div><dt>Input window</dt><dd>2, 4</dd></div>
+      <div><dt>Sum</dt><dd>6</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>—</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>3, −3, 6, −6</dd></div>
+    </dl>
+    <p>Send 4, reuse input 2, pop 2 and retain 4. Both branches complete and deliver 6 then −6.</p>
+    <nav><a href="#four">Send 8 and join</a>
+         <a href="#empty">Reset</a></nav>
   </section>
   <section class="state" id="four" aria-labelledby="title-four" tabindex="-1">
     <h2 id="title-four">Window [4,8]</h2>
-<dl><div><dt>Window</dt><dd>4,8</dd></div><div><dt>Sum</dt><dd>12</dd></div><div><dt>Branch values</dt><dd>12, −12</dd></div><div><dt>Output so far</dt><dd>3, −3, 6, −6, 12, −12</dd></div></dl>
-    <p>Emit the last pair and leave 8 at the input. Without another sample no further window can form.</p>
-    <nav>
-<a href="#empty">Reset</a></nav>
+    <dl>
+      <div><dt>Input window</dt><dd>4, 8</dd></div>
+      <div><dt>Sum</dt><dd>12</dd></div>
+      <div><dt>Identity queue</dt><dd>—</dd></div>
+      <div><dt>Negation queue</dt><dd>—</dd></div>
+      <div><dt>Next read</dt><dd>Identity</dd></div>
+      <div><dt>Output so far</dt><dd>3, −3, 6, −6, 12, −12</dd></div>
+    </dl>
+    <p>Send 8, pop 4 and retain 8. Deliver 12 then −12. The remaining 8 cannot form a window alone.</p>
+    <nav><a href="#empty">Reset</a></nav>
   </section>
 </body>
 </html>
