@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一个输出块 · 从读请求到写完成</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>一个输出块 · 从读请求到写完成</h1><nav aria-label="选择状态"><a href="#start">1 · 启动</a>
+<a href="#arrived">2 · B 已到</a>
+<a href="#ready">3 · 发布 B</a>
+<a href="#math">4 · 乘加</a>
+<a href="#pack">5 · 打包发布</a>
+<a href="#write">6 · 写完归还</a></nav>
+<section id="start" tabindex="-1"><h2>1 · 启动</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>0 / 0</b></div>
+<div><small>目的寄存器 C₀₀</small><b>0</b></div>
+<div><small>CB16 可读数</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>DRAM A、B → reader → NoC → L1 的 CB0、CB1。compute 已取得目的寄存器，writer 等 CB16。</p><a href="#arrived">下一步 →</a></section>
+<section id="arrived" tabindex="-1"><h2>2 · B 已到</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>1 / 0</b></div>
+<div><small>目的寄存器 C₀₀</small><b>0</b></div>
+<div><small>CB16 可读数</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>reader 已发布 A，B 的 NoC 读屏障也已返回。B 的槽仍是私有的。预测此时 compute 能否乘。</p><a href="#ready">下一步 →</a></section>
+<section id="ready" tabindex="-1"><h2>3 · 发布 B</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>1 / 1</b></div>
+<div><small>目的寄存器 C₀₀</small><b>0</b></div>
+<div><small>CB16 可读数</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>reader 推进 CB1 队尾。两个等待条件都满足，尚未执行乘加。</p><a href="#math">下一步 →</a></section>
+<section id="math" tabindex="-1"><h2>4 · 乘加</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>0 / 0</b></div>
+<div><small>目的寄存器 C₀₀</small><b>7</b></div>
+<div><small>CB16 可读数</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>compute 消费两块并弹出输入。单位阵保留 B 的左上角。结果在目的寄存器，writer 仍在等。</p><a href="#pack">下一步 →</a></section>
+<section id="pack" tabindex="-1"><h2>5 · 打包发布</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>0 / 0</b></div>
+<div><small>目的寄存器 C₀₀</small><b>—</b></div>
+<div><small>CB16 可读数</small><b>1</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>compute 把目的块打包到 CB16 并发布，随后释放寄存器。writer 可以取队首地址。</p><a href="#write">下一步 →</a></section>
+<section id="write" tabindex="-1"><h2>6 · 写完归还</h2><div class="route"><div><small>CB0 / CB1 可读数</small><b>0 / 0</b></div>
+<div><small>目的寄存器 C₀₀</small><b>—</b></div>
+<div><small>CB16 可读数</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>7</b></div></div><p>CB16 → writer 经 NoC → DRAM C。写屏障返回后 writer 弹出队首，输出槽可复用。</p><a href="#start">回到起点</a></section></main></html>

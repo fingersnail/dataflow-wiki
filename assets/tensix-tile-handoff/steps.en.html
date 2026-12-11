@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One output tile · from read request to completed write</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
+</style><main><h1>One output tile · from read request to completed write</h1><nav aria-label="Select state"><a href="#start">1 · Launch</a>
+<a href="#arrived">2 · B has arrived</a>
+<a href="#ready">3 · Publish B</a>
+<a href="#math">4 · Multiply</a>
+<a href="#pack">5 · Pack and publish</a>
+<a href="#write">6 · Complete write</a></nav>
+<section id="start" tabindex="-1"><h2>1 · Launch</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>0 / 0</b></div>
+<div><small>Destination C₀₀</small><b>0</b></div>
+<div><small>CB16 readable</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>DRAM A,B → reader via NoC → L1 CB0,CB1. Compute has acquired its destination. The writer waits on CB16.</p><a href="#arrived">Next step →</a></section>
+<section id="arrived" tabindex="-1"><h2>2 · B has arrived</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>1 / 0</b></div>
+<div><small>Destination C₀₀</small><b>0</b></div>
+<div><small>CB16 readable</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>The reader published A and the NoC read barrier for B has returned. B’s slot is still private. Can compute multiply yet?</p><a href="#ready">Next step →</a></section>
+<section id="ready" tabindex="-1"><h2>3 · Publish B</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>1 / 1</b></div>
+<div><small>Destination C₀₀</small><b>0</b></div>
+<div><small>CB16 readable</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>The reader pushes B. Both waits can finish. The multiply-accumulate is still ahead.</p><a href="#math">Next step →</a></section>
+<section id="math" tabindex="-1"><h2>4 · Multiply</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>0 / 0</b></div>
+<div><small>Destination C₀₀</small><b>7</b></div>
+<div><small>CB16 readable</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>Compute multiplies and pops both inputs. The identity preserves B’s upper left element. The result is in registers and the writer still waits.</p><a href="#pack">Next step →</a></section>
+<section id="pack" tabindex="-1"><h2>5 · Pack and publish</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>0 / 0</b></div>
+<div><small>Destination C₀₀</small><b>—</b></div>
+<div><small>CB16 readable</small><b>1</b></div>
+<div><small>DRAM C₀₀</small><b>—</b></div></div><p>Compute packs the destination into CB16, publishes it and releases the registers. The writer can take the front address.</p><a href="#write">Next step →</a></section>
+<section id="write" tabindex="-1"><h2>6 · Complete write</h2><div class="route"><div><small>CB0 / CB1 readable</small><b>0 / 0</b></div>
+<div><small>Destination C₀₀</small><b>—</b></div>
+<div><small>CB16 readable</small><b>0</b></div>
+<div><small>DRAM C₀₀</small><b>7</b></div></div><p>CB16 → writer via NoC → DRAM C. The write barrier completes and the writer pops the output slot for reuse.</p><a href="#start">Start again</a></section></main></html>
