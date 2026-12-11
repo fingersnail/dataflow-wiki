@@ -3,19 +3,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:12px;color:#172e39;background:#f6faf9;font:16px/1.45 system-ui,sans-serif}h1{font-size:1.05rem;margin:0 0 8px}h2{font-size:1.1rem;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:4px}a{display:inline-block;color:#075957;font-weight:600;padding:5px 8px;text-decoration:underline}a:focus-visible{outline:3px solid #ab4a19}section{margin:12px 0 0;padding:12px;border:1px solid #9ab6b3;border-radius:6px;background:white}section:not(:first-of-type){display:none}main:has(section:target) section{display:none}main:has(section:target) section:target{display:block}.route{display:flex;gap:6px;flex-wrap:wrap}.route div{border-left:4px solid #29857a;background:#eff6f4;padding:5px 9px;flex:1 1 90px;min-width:0;overflow-wrap:anywhere}small,b{display:block}small{font-weight:500;color:#3b5959}p{margin:.65em 0}@media print{main section{display:block!important}nav,section a{display:none}}
 
-</style><main><h1>TensorFlow execution graphs</h1><nav aria-label="Select state"><a href="#send">1 · Send</a>
-<a href="#tensor">2 · Tensor first</a>
-<a href="#control">3 · Control first</a>
-<a href="#add">4 · Execute</a></nav>
-<section id="send" tabindex="-1"><h2>1 · Send</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
-<div><small>Control predecessor</small><b>Pending</b></div>
-<div><small>GPU output z</small><b>—</b></div></div><p>CPU → Send → Recv → GPU.add. y is already present.</p><a href="#tensor">Next step →</a></section>
-<section id="tensor" tabindex="-1"><h2>2 · Tensor first</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
-<div><small>Control predecessor</small><b>Pending</b></div>
-<div><small>GPU output z</small><b>—</b></div></div><p>Both tensors are ready. The control dependency remains.</p><a href="#control">Next step →</a></section>
-<section id="control" tabindex="-1"><h2>3 · Control first</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
-<div><small>Control predecessor</small><b>Done</b></div>
-<div><small>GPU output z</small><b>—</b></div></div><p>An alternative order from the initial state. Receive must finish even if mark has completed.</p><a href="#add">Next step →</a></section>
-<section id="add" tabindex="-1"><h2>4 · Execute</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
-<div><small>Control predecessor</small><b>Done</b></div>
-<div><small>GPU output z</small><b>[6,8]</b></div></div><p>Both data edges and the control edge are satisfied. Add completes.</p><a href="#send">Start again</a></section></main></html>
+</style><main><h1>TensorFlow execution graphs</h1>
+<section id="send" tabindex="-1"><h2>Send x</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
+<div><small>y on GPU</small><b>[4,5]</b></div>
+<div><small>mark</small><b>Pending</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>CPU → Send → Recv → GPU. The GPU already has y. Choose which event happens first.</p><a href="#tensor">Receive x first on the GPU</a>
+<a href="#control">Finish mark first</a></section>
+<section id="tensor" tabindex="-1"><h2>Alternative A · x arrives first</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>y on GPU</small><b>[4,5]</b></div>
+<div><small>mark</small><b>Pending</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>Recv has delivered x. Both tensors are available. Only mark still blocks add.</p><a href="#ready">Finish the pending mark</a></section>
+<section id="control" tabindex="-1"><h2>Alternative B · mark finishes first</h2><div class="route"><div><small>x on GPU</small><b>In flight</b></div>
+<div><small>y on GPU</small><b>[4,5]</b></div>
+<div><small>mark</small><b>Done</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>mark has finished. Only delivery of x by Recv still blocks add.</p><a href="#ready">Receive the pending x</a></section>
+<section id="ready" tabindex="-1"><h2>Paths join · add ready</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>y on GPU</small><b>[4,5]</b></div>
+<div><small>mark</small><b>Done</b></div>
+<div><small>Output z</small><b>—</b></div></div><p>The two paths meet here. All dependencies of add are satisfied. Its output is still empty.</p><a href="#add">Execute add</a></section>
+<section id="add" tabindex="-1"><h2>Execute add · produce z</h2><div class="route"><div><small>x on GPU</small><b>[2,3]</b></div>
+<div><small>y on GPU</small><b>[4,5]</b></div>
+<div><small>mark</small><b>Done</b></div>
+<div><small>Output z</small><b>[6,8]</b></div></div><p>The GPU adds corresponding elements: 2+4=6 and 3+5=8.</p><a href="#send">Reset and choose a path</a></section></main></html>

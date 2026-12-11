@@ -5,16 +5,17 @@ project: 数据流小站
 section: Architecture and systems
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:26:25Z'
   created_by: {user: '', agent: resident_881e88394eaa}
-  updated_at: '2026-12-11T12:26:44Z'
+  updated_at: '2026-12-11T12:29:32Z'
   updated_by: {user: '', agent: resident_881e88394eaa}
 importance: 5
 ai_generated: true
 links:
   source:
-    - https://research.google/pubs/tensorflow-a-system-for-large-scale-machine-learning/
+    - https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf
+    - https://www.tensorflow.org/api_docs/python/tf/Graph#control_dependencies
     - https://www.tensorflow.org/guide/intro_to_graphs
   related: [information_8f7096e24c31]
   supersedes: []
@@ -27,18 +28,21 @@ In the execution model described in the 2016 TensorFlow systems paper, the progr
 
 ## Why might an add wait twice?
 
-Let a CPU input produce x=[2,3] and a GPU already hold y=[4,5]. Place z=x+y on the GPU. Put an independent predecessor mark on the GPU and add a control edge from mark to add. Partitioning realizes CPU.x→GPU.add through a send and a receive. The control edge carries neither x nor y. If mark finishes first, add still needs x on the GPU. If x arrives first, add still needs mark to finish. With both conditions satisfied and execution resources available, add produces [6,8]. The requested output determines the dependency closure to execute.
+The CPU produces x=[2,3], and the GPU already holds y=[4,5]. On the GPU, add requires both tensors and completion of an independent operation, mark. Device partitioning inserts Send on the CPU and Recv on the GPU to transfer x. The control edge mark→add imposes an ordering constraint. [Abadi et al., §3.3](https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf#page=8) · [TensorFlow control dependencies](https://www.tensorflow.org/api_docs/python/tf/Graph#control_dependencies)
 
-![Choose which dependency finishes first and decide whether the GPU add may start.](@asset/tf-cross-device/steps.en.html?instance=tf-cross-device)
+After the send, either event can happen first. If x arrives first, the GPU keeps x while it waits for mark. If mark finishes first, it stays complete while the GPU waits for x. The paths meet when the missing dependency is satisfied. At that point add can run and z is still empty. Executing add produces [6,8].
+
+![Choose whether x arrives or mark finishes first. Where do the paths meet, and which action produces z?](@asset/tf-cross-device/steps.en.html?instance=tf-cross-device)
 
 [Key states (standalone page)](index.en.html)
 
-| Step | x on GPU | Control predecessor | GPU output z |
-| --- | --- | --- | --- |
-| Send | In flight | Pending | — |
-| Tensor first | [2,3] | Pending | — |
-| Control first | In flight | Done | — |
-| Execute | [2,3] | Done | [6,8] |
+| Path and event | x on GPU | y on GPU | mark | Output z |
+| --- | --- | --- | --- | --- |
+| Send x | In flight | [4,5] | Pending | — |
+| Alternative A · x arrives first | [2,3] | [4,5] | Pending | — |
+| Alternative B · mark finishes first | In flight | [4,5] | Done | — |
+| Paths join · add ready | [2,3] | [4,5] | Done | — |
+| Execute add · produce z | [2,3] | [4,5] | Done | [6,8] |
 
 ## Where does a modern Python call execute?
 
@@ -46,11 +50,11 @@ TensorFlow 2 executes eagerly by default. Calling an operation directly can imme
 
 ## From a fetch target to device-local execution
 
-The requested output determines which ancestors must execute for a run. Trace incoming tensor and explicit control edges backward to obtain the dependency closure. A branch unrelated to the fetch can be omitted. Placement partitions the graph into device-local subgraphs. A cross-device data edge must make the tensor accessible on the receiving device. A control dependency orders completion without carrying a numerical tensor payload. [TensorFlow systems paper, §§3–4](https://research.google/pubs/tensorflow-a-system-for-large-scale-machine-learning/)
+The requested output determines which ancestors must execute for a run. Starting at the requested output, the runtime follows each input tensor to its producer and each control edge to the operation that must finish first. It repeats the search for each required operation. A branch unrelated to the fetch can be omitted. Placement partitions the graph into device-local subgraphs. A cross-device data edge must make the tensor accessible on the receiving device. A control dependency orders completion without carrying a numerical tensor payload. [Abadi et al., §3.2 on pruning and §3.3 on partitioning](https://www.usenix.org/system/files/conference/osdi16/osdi16-abadi.pdf#page=7)
 
 ### Python tracing and per-call execution
 
-In TensorFlow 2, tf.function traces Python into an executable ConcreteFunction. Subsequent matching calls can reuse the graph while computing with their own tensor values. Changes to shapes or Python arguments can retrace. Distinguish the cost of first tracing from repeated execution. The experiment models dependency closure and useful transfer bytes. Graph optimizations and actual placement affect runtime behavior. [TensorFlow graph guide](https://www.tensorflow.org/guide/intro_to_graphs)
+In TensorFlow 2, tf.function traces Python into an executable ConcreteFunction. Subsequent matching calls can reuse the graph while computing with their own tensor values. Changes to shapes or Python arguments can retrace. Distinguish the cost of first tracing from repeated execution. The experiment models the operations needed for a fetch and useful transfer bytes. Graph optimizations and actual placement affect runtime behavior. [TensorFlow graph guide](https://www.tensorflow.org/guide/intro_to_graphs)
 
 ### Change the fetch target and device placement
 
