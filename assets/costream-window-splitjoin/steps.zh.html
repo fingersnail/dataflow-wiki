@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COStream 语言</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">仅有 1</h2>
+<dl><div><dt>窗口</dt><dd>1</dd></div><div><dt>和</dt><dd>—</dd></div><div><dt>两路值</dt><dd>—</dd></div><div><dt>累计输出</dt><dd>∅</dd></div></dl>
+    <p>窗口要看两个值，目前不能运行。</p>
+    <nav><a href="#one">下一步</a></nav>
+  </section>
+  <section class="state" id="one" aria-labelledby="title-one" tabindex="-1">
+    <h2 id="title-one">窗口 [1,2]</h2>
+<dl><div><dt>窗口</dt><dd>1,2</dd></div><div><dt>和</dt><dd>3</dd></div><div><dt>两路值</dt><dd>3, −3</dd></div><div><dt>累计输出</dt><dd>3, −3</dd></div></dl>
+    <p>读两个值，弹出 1，保留 2。和 3 复制到两路。</p>
+    <nav><a href="#two">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="two" aria-labelledby="title-two" tabindex="-1">
+    <h2 id="title-two">窗口 [2,4]</h2>
+<dl><div><dt>窗口</dt><dd>2,4</dd></div><div><dt>和</dt><dd>6</dd></div><div><dt>两路值</dt><dd>6, −6</dd></div><div><dt>累计输出</dt><dd>3, −3, 6, −6</dd></div></dl>
+    <p>读到重叠的 2，只再消耗一项。两路按固定次序合并。</p>
+    <nav><a href="#four">下一步</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="four" aria-labelledby="title-four" tabindex="-1">
+    <h2 id="title-four">窗口 [4,8]</h2>
+<dl><div><dt>窗口</dt><dd>4,8</dd></div><div><dt>和</dt><dd>12</dd></div><div><dt>两路值</dt><dd>12, −12</dd></div><div><dt>累计输出</dt><dd>3, −3, 6, −6, 12, −12</dd></div></dl>
+    <p>生成最后两项，8 留在输入端。没有后继样本时不再形成窗口。</p>
+    <nav>
+<a href="#empty">复位</a></nav>
+  </section>
+</body>
+</html>
