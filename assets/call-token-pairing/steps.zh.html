@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>带标记令牌的数据流</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="empty" aria-labelledby="title-empty" tabindex="-1">
+    <h2 id="title-empty">尚无输入</h2>
+<dl><div><dt>只看端口</dt><dd>—</dd></div><div><dt>调用 A</dt><dd>—</dd></div><div><dt>调用 B</dt><dd>—</dd></div></dl>
+    <p>两个调用共享节点 S。每次减法需要自己的左右操作数。</p>
+    <nav><a href="#a-left">送入 A 左 10</a></nav>
+  </section>
+  <section class="state" id="a-left" aria-labelledby="title-a-left" tabindex="-1">
+    <h2 id="title-a-left">A 左 10</h2>
+<dl><div><dt>只看端口</dt><dd>L10</dd></div><div><dt>调用 A</dt><dd>10 / —</dd></div><div><dt>调用 B</dt><dd>— / —</dd></div></dl>
+    <p>左端口先收到调用 A 的 10，两种配对方式都得等右输入。</p>
+    <nav><a href="#b-right">送入 B 右 7</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="b-right" aria-labelledby="title-b-right" tabindex="-1">
+    <h2 id="title-b-right">B 右 7</h2>
+<dl><div><dt>只看端口</dt><dd>10−7 = 3</dd></div><div><dt>调用 A</dt><dd>10 / —</dd></div><div><dt>调用 B</dt><dd>— / 7</dd></div></dl>
+    <p>只看端口会误算 10−7。按标记分开存放时，A 缺右输入，B 缺左输入。</p>
+    <nav><a href="#a-right">送入 A 右 1</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="a-right" aria-labelledby="title-a-right" tabindex="-1">
+    <h2 id="title-a-right">A 右 1</h2>
+<dl><div><dt>只看端口</dt><dd>R1</dd></div><div><dt>调用 A</dt><dd>10−1 = 9</dd></div><div><dt>调用 B</dt><dd>— / 7</dd></div></dl>
+    <p>A 的两值现可触发 S。B 的右值仍为 7。</p>
+    <nav><a href="#b-left">送入 B 左 20</a>
+<a href="#empty">复位</a></nav>
+  </section>
+  <section class="state" id="b-left" aria-labelledby="title-b-left" tabindex="-1">
+    <h2 id="title-b-left">B 左 20</h2>
+<dl><div><dt>只看端口</dt><dd>20−1 = 19</dd></div><div><dt>调用 A</dt><dd>已完成 9</dd></div><div><dt>调用 B</dt><dd>20−7 = 13</dd></div></dl>
+    <p>B 的完整一对产生 13。忽略标记的另一对会误算 20−1。</p>
+    <nav>
+<a href="#empty">复位</a></nav>
+  </section>
+</body>
+</html>
