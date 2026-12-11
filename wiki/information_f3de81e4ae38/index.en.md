@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:35:26Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:42:08Z'
+  updated_at: '2026-12-11T12:30:14Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -22,6 +22,18 @@ links:
 # Loops and recursion in dataflow graphs
 
 A single addition in a graph can execute many times. An edge identifies the receiving node and input port. A token's tag identifies the execution that owns the value. Two executions at the same code address can each be waiting for a different partner operand. [Tagged-token model](../information_7dcd7d4b290e/index.en.md)
+
+## Invocation frames, return addresses and tag reuse
+
+Several unfinished calls may share the same function body. An invocation frame holds its argument, return destination and partial results. Even two calls to F(1) need distinct parent IDs and operand positions. A returned frame can be reclaimed. A machine reusing bounded identifiers must ensure an old in-flight token cannot land in a new frame with the same ID. A loop may instead distinguish iterations within one context and use its exit test to decide whether to traverse the back edge. [Traub, loops and procedure calls](https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-370.pdf#page=80)
+
+## Tree expansion, scheduling order and live storage
+
+Use F(0)=0 and F(1)=1. Every other invocation creates F(n−1) and F(n−2), then adds their returned values. Branch dependencies remain fixed while subtrees may expand in different orders. Choose the oldest or newest runnable frame: total allocations expose repeated work, and peak live frames measure storage for that schedule. An iterative algorithm need only retain neighboring terms, such as (0,1)→(1,1)→(1,2). Reusing subresults changes both the work and the available parallelism.
+
+![Experiment: schedule an invocation in the recursion tree](@asset/loop-call-tags/lab.en.html?instance=loop-call-tags-lab)
+
+F(3) starts as #1, creating #2=F(2)→#1.L and #3=F(1)→#1.R. Return #3 first: the root holds (empty,1) and cannot add. Expanding #2 creates F(1) and F(0); their returns allow #2 to deliver 1 to the root’s left slot. The root returns 2. Five frames are created. Expanding #2 before returning #3 can keep all five live; returning #3 first limits the peak to four.
 
 ## How does a backedge supply the next iteration?
 

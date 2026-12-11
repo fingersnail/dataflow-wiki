@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：选择递归树中的可运行调用</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>实验：选择递归树中的可运行调用</h2><div id="controls" hidden>
+<label>根参数（复位生效）<input type="number" id="n" min="0" max="6" value="3" step="1"></label>
+<label>要推进的调用编号<input type="number" id="id" min="1" max="64" value="1" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="step">推进指定调用</button>
+<button type="button" data-action="oldest">推进最早可运行调用</button>
+<button type="button" data-action="newest">推进最新可运行调用</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>活动调用（编号、参数、目的、左右槽）</dt><dd id="v-frames"></dd></div>
+<div><dt>可运行编号</dt><dd id="v-ready"></dd></div>
+<div><dt>累计创建 / 同时存活峰值</dt><dd id="v-cost"></dd></div>
+<div><dt>根结果</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>F(3) 建立 #1，展开得 #2=F(2)→#1.L、#3=F(1)→#1.R。先返回 #3，根为 (空,1)，不能相加。#2 展开得 F(1)、F(0)，二者返回后 #2 交付 1 到根左槽；根相加得 2。共建五帧；若先展开 #2，五帧可同时存活，若先返回 #3，峰值为四。</p></noscript></body></html>

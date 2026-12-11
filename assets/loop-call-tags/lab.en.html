@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: schedule an invocation in the recursion tree</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Experiment: schedule an invocation in the recursion tree</h2><div id="controls" hidden>
+<label>Root argument (apply on reset)<input type="number" id="n" min="0" max="6" value="3" step="1"></label>
+<label>Invocation to advance<input type="number" id="id" min="1" max="64" value="1" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="step">Advance selected call</button>
+<button type="button" data-action="oldest">Advance oldest runnable call</button>
+<button type="button" data-action="newest">Advance newest runnable call</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>Live calls (ID, argument, destination, L/R slots)</dt><dd id="v-frames"></dd></div>
+<div><dt>Runnable IDs</dt><dd id="v-ready"></dd></div>
+<div><dt>Allocated / peak live</dt><dd id="v-cost"></dd></div>
+<div><dt>Root result</dt><dd id="v-out"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>F(3) starts as #1, creating #2=F(2)→#1.L and #3=F(1)→#1.R. Return #3 first: the root holds (empty,1) and cannot add. Expanding #2 creates F(1) and F(0); their returns allow #2 to deliver 1 to the root’s left slot. The root returns 2. Five frames are created. Expanding #2 before returning #3 can keep all five live; returning #3 first limits the peak to four.</p></noscript></body></html>
