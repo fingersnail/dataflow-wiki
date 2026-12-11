@@ -1,6 +1,6 @@
 import {Marked} from "../components/portal/vendor/marked/marked.esm.js";
 import purify from "../components/portal/vendor/dompurify/purify.es.js";
-import {mountSections, revealArticleFragment} from "./sections.js";
+import {mountSections} from "./sections.js";
 import {enhanceMedia} from "./media.js";
 import {el, t, issue, read, markdownUrl, resources, resourceUrl, validId, publicURL} from "../site.js";
 
@@ -68,5 +68,4 @@ export async function renderArticle(root, source, prefix = "") {
     for (const node of root.querySelectorAll(".tex")) katex.render(node.textContent,node,{output:"mathml",displayMode:node.classList.contains("block"),throwOnError:false});
   }
   await enhanceMedia(root,source.path,prefix);
-  if (!prefix && location.hash) revealArticleFragment(root);
 }

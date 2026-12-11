@@ -1,5 +1,6 @@
 import {el, t, title, summary, typeName, isWiki, link, pageUrl, resources, resourceUrl, markdownUrl, issue} from "../../site.js";
 import {articleSource,renderArticle} from "../../wiki-engine/index.js";
+import {revealArticleFragment} from "../../wiki-engine/sections.js";
 import {relations} from "../resources/index.js";
 import {discussion} from "./comments.js";
 
@@ -29,6 +30,7 @@ export async function detail(main, record, rows) {
     } catch (err) { body.append(issue(t("正文加载失败","Could not load article"),err),link(t("查看 Markdown","View Markdown"),markdownUrl(record.id))); }
     relations(main,record,rows);
     discussion(main,record,body,revision);
+    if (location.hash) revealArticleFragment(body);
   } else {
     main.append(el("p",typeName(record.type)+" · "+record.id,"meta"),el("p",summary(record),"lead"));
     relations(main,record,rows);
