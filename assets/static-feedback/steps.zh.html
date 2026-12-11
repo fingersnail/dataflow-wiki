@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>静态数据流模型</title>
   <link rel="stylesheet" href="steps.css">
-<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><link rel="stylesheet" href="../process-diagrams/diagram.css">
+  <script defer src="../process-diagrams/diagram.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="../figure-size.js"></script>
+</head>
 <body>
+  <nav class="state-picker" aria-label="检查关键状态"><a href="#blocked">查看被阻塞的 P</a> <a href="#consumed">确认在途</a> <a href="#ready">许可抵达</a></nav>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">起点 · 输出有空位</h2>
 <svg viewBox="0 0 370 193" role="img" aria-label="输入、回边和输出弧上的值，以及 C 返回的确认">

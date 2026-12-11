@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Static Dataflow Model</title>
   <link rel="stylesheet" href="steps.css">
-<link rel="stylesheet" href="../process-diagrams/model-steps.css"></head>
+<link rel="stylesheet" href="../process-diagrams/model-steps.css"><link rel="stylesheet" href="../process-diagrams/diagram.css">
+  <script defer src="../process-diagrams/diagram.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="../figure-size.js"></script>
+</head>
 <body>
+  <nav class="state-picker" aria-label="Inspect a state"><a href="#blocked">Inspect blocked P</a> <a href="#consumed">ACK in flight</a> <a href="#ready">Permission at P</a></nav>
   <section class="state" id="seed" aria-labelledby="title-seed" tabindex="-1">
     <h2 id="title-seed">Start · both outputs have room</h2>
 <svg viewBox="0 0 370 193" role="img" aria-label="Values on input, feedback, and output arcs, and acknowledgement from C">

@@ -62,21 +62,33 @@ update("reset");
 const modelScript = document.createElement("script");
 modelScript.src = "../process-diagrams/model-view.js";
 modelScript.onload = () => {
-    modelView = window.mountModelView(({scene, node, cell, line, strip, label, rect, local}) => {
-        const free=permit==="ready", fire=missing().length===0;
-        scene(185,local("蓝色边传数值；下方虚线送回输出确认。加法器必须同时收到两个输入，并能交付两个结果。","Blue paths carry values. The dashed return path carries an acknowledgement. The adder needs both inputs and space for both outputs."));
-        line([[75,85],[142,85]],x===null?"empty":"value");
-        line([[251,85],[328,85]],y===null?"empty":"value");
-        line([[185,65],[185,28],[264,28]],r===null?"empty":"value");
-        line([[310,28],[310,52],[121,52],[121,76],[141,76]],v===null?"empty":"value");
-        line([[365,111],[365,146],[200,146],[200,110]],free?"ready":"wait",true);
-        node(10,66,65,"x",x,x===null?"empty":"value");
-        node(143,66,108,"P · x + v",fire?local("可执行","ready"):local("等待","waiting"),fire?"ready":"wait");
-        node(329,66,66,"y",y,y===null?"empty":"value");
-        cell(265,15,43,"R",r===null?"empty":"value");
-        label(190,19,"r = "+(r??"∅"));
-        label(125,47,"v = "+(v??"∅"));
-        label(14,171,"ACK(y) · "+(free?local("已返回","returned"):permit==="flight"?local("在途","in flight"):local("等待消费","await read")));
+    modelView = window.mountModelView(({scene, node, cell, line, label, local}) => {
+        const needs = missing();
+        const tone = val => val === null ? "empty" : "value";
+        const permission = {
+            used: [333, local("许可已用", "spent")],
+            flight: [242, local("确认在途", "in transit")],
+            ready: [157, local("许可在 P", "at P")]
+        }[permit];
+        scene(227, local("实线传数值。C 取走 y 后发回确认，沿下方虚线把 y 的空位许可还给 P。",
+            "Solid arrows carry values. After taking y, C returns permission for that slot to P along the dashed path."));
+
+        line([[72,119],[125,119]], tone(x));
+        line([[202,96],[202,30],[245,30]], tone(r));
+        line([[291,30],[318,30],[318,71],[157,71],[157,96]], tone(v));
+        line([[222,119],[331,119]], tone(y));
+        line([[364,140],[364,172],[174,172],[174,140]], "wait", true);
+
+        node(10,98,62,"x",x,tone(x));
+        node(126,98,94,"P · x + v",needs.length ? local("等待","waiting") : local("可触发","enabled"),needs.length ? "wait" : "ready");
+        cell(246,17,44,"R",r !== null && v === null ? "ready" : "empty");
+        label(201,21,"r = " + (r ?? "∅"),"middle");
+        label(236,63,"v = " + (v ?? "∅"),"middle");
+        label(277,110,"y = " + (y ?? "∅"),"middle");
+        node(332,98,69,"C",local("已取 ","took ") + (history.at(-1) ?? "∅"),history.length ? "done" : "empty");
+        cell(permission[0]-33,156,66,permission[1],permit === "ready" ? "ready" : "wait");
+        label(12,177,"ACK(y)");
+        label(12,210,needs.length ? local("P 等待：","P needs: ") + needs.join(" + ") : local("P 可以触发","P can fire"));
     });
     modelView();
 };
