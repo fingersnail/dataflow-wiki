@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:30:30Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:30:30Z'
+  updated_at: '2026-12-11T12:28:41Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # 动态调度高层次综合（Dynamatic）
 
 Dynamatic 是把 C/C++ 内核编译为动态调度电路的高层次综合工具。算子通过握手通道接收和交付令牌；某条分支实际被选中、数据已经到达、接收端也可接收时，相应的传递才能完成。对依赖运行时条件的循环，这使电路可以沿实际选择的路径推进。[Dynamatic 作者教程，图 1–2](https://dynamatic.epfl.ch/papers/FPGA_20_Dynamatic_From_C_C_to_Dynamically_Scheduled_Circuits.pdf#page=2)
+
+## 源程序的顺序与电路的局部调度
+
+编译器把数组读取、算术、比较、分支和循环携带的值转换成有依赖关系的操作。数组地址互不冲突时，下一项乘积可以在前一项的和交付之前算好；加法仍须获得上轮的和。若读写地址可能重叠，移动一次加载还必须保持源程序允许的内存次序。Dynamatic 的作者用控制和存储依赖解释为什么有些运行时调度能利用静态排程必须预留的空档。[作者教程](https://dynamatic.epfl.ch/papers/FPGA_20_Dynamatic_From_C_C_to_Dynamically_Scheduled_Circuits.pdf)
+
+## 缓冲可以容纳提前工作，但反馈决定累加顺序
+
+本实验为乘积设置可调的先进先出缓冲，为循环反馈留一格。每个按钮对应一次获准的传递；按键次数不代表 FPGA 时钟。比较器只在反馈槽为空时取走队首。即使乘积恰为 10、不调用加法器，旁路仍要交付旧和，才能完成该轮。加深缓冲允许更多独立乘法提前完成，也占用更多存储；它无法消除和对自身前值的依赖。[内核源程序](https://github.com/EPFL-LAP/dynamatic/blob/f34dadd3a11a729e9d41c843907aa422273e7530/integration-test/if_loop_1/if_loop_1.c)
+
+![实验：有界缓冲中的循环累加](@asset/dynamatic-loop-stall/lab.zh.html?instance=dynamatic-loop-stall-lab)
+
+容量 1，读 2 得 [10]；再读 3 受阻。比较 10 留待交付的 0，这时可读 3 得 [15]。接收 0 前不能比较 15；接收后比较 15 并接收，和为 15。再处理 4 得 35。容量改为 2，最初可同时排入 [10,15]，三轮最终仍为 35。
 
 ## 从一个循环追踪到一次握手
 

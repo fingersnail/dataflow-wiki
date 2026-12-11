@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验：有界缓冲中的循环累加</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>实验：有界缓冲中的循环累加</h2><div id="controls" hidden>
+<label>下一输入<input type="number" id="x" min="-99" max="99" value="2" step="1"></label>
+<label>乘积缓冲容量（复位生效）<input type="number" id="cap" min="1" max="5" value="1" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="send">读取并乘 5</button>
+<button type="button" data-action="eval">比较并形成反馈</button>
+<button type="button" data-action="accept">接收循环反馈</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>已读取输入</dt><dd id="v-accepted"></dd></div>
+<div><dt>待比较乘积</dt><dd id="v-buf"></dd></div>
+<div><dt>待接收的新和</dt><dd id="v-held"></dd></div>
+<div><dt>已接收的和</dt><dd id="v-sum"></dd></div>
+<div><dt>已完成迭代数</dt><dd id="v-steps"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>容量 1，读 2 得 [10]；再读 3 受阻。比较 10 留待交付的 0，这时可读 3 得 [15]。接收 0 前不能比较 15；接收后比较 15 并接收，和为 15。再处理 4 得 35。容量改为 2，最初可同时排入 [10,15]，三轮最终仍为 35。</p></noscript></body></html>

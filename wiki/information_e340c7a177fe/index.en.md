@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 1
+  number: 2
   created_at: '2026-12-11T10:30:30Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T10:30:30Z'
+  updated_at: '2026-12-11T12:28:41Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # Dynamatic and Dynamically Scheduled High-Level Synthesis
 
 Dynamatic compiles C/C++ kernels into dynamically scheduled circuits. Operators receive and deliver tokens on handshake channels. A transfer on a selected path can complete once the required value is available and the receiver can accept it. A loop with data-dependent control can therefore make progress along the path actually taken. [Dynamatic tutorial by the authors, Figs. 1–2](https://dynamatic.epfl.ch/papers/FPGA_20_Dynamatic_From_C_C_to_Dynamically_Scheduled_Circuits.pdf#page=2)
+
+## Source order and local circuit scheduling
+
+The compiler turns loads, arithmetic, comparisons, branches and loop-carried values into operations linked by dependencies. For disjoint input addresses, the next product can be prepared before the preceding sum is accepted. Addition still needs the previous sum. Where reads and writes may alias, moving a load must also preserve permitted memory order. The Dynamatic tutorial explains how control and memory dependences can leave slack in a fixed schedule that a runtime schedule can exploit. [Authors’ tutorial](https://dynamatic.epfl.ch/papers/FPGA_20_Dynamatic_From_C_C_to_Dynamically_Scheduled_Circuits.pdf)
+
+## Buffering run-ahead work and serializing the recurrence
+
+The model gives products an adjustable first-in, first-out buffer and reserves one slot for feedback. Buttons represent permitted transfers; click counts do not measure FPGA cycles. The comparator removes the head only when the feedback slot is empty. Even a product of exactly 10, which bypasses addition, must deliver the old sum to finish its iteration. A deeper buffer admits more independent multiplication and uses more storage. It cannot remove the sum’s dependence on its preceding value. [Kernel source](https://github.com/EPFL-LAP/dynamatic/blob/f34dadd3a11a729e9d41c843907aa422273e7530/integration-test/if_loop_1/if_loop_1.c)
+
+![Experiment: accumulate through a bounded channel](@asset/dynamatic-loop-stall/lab.en.html?instance=dynamatic-loop-stall-lab)
+
+With capacity 1, reading 2 queues [10] and reading 3 is blocked. Comparing 10 leaves pending feedback 0 and frees room to read 3, queuing [15]. Comparing 15 must wait until 0 is accepted; compare and accept to obtain 15. Processing 4 gives 35. At capacity 2, [10,15] can queue before the first comparison. The final sum is still 35.
 
 ## Trace one loop down to a handshake
 

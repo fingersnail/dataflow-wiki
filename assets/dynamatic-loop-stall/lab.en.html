@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment: accumulate through a bounded channel</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>Experiment: accumulate through a bounded channel</h2><div id="controls" hidden>
+<label>Next input<input type="number" id="x" min="-99" max="99" value="2" step="1"></label>
+<label>Product capacity (apply on reset)<input type="number" id="cap" min="1" max="5" value="1" step="1"></label>
+<nav aria-label="Experiment controls"><button type="button" data-action="send">Read and multiply by 5</button>
+<button type="button" data-action="eval">Compare and form feedback</button>
+<button type="button" data-action="accept">Accept loop feedback</button>
+<button type="button" data-action="reset">Reset</button></nav>
+<dl><div><dt>Inputs read</dt><dd id="v-accepted"></dd></div>
+<div><dt>Products awaiting compare</dt><dd id="v-buf"></dd></div>
+<div><dt>Pending next sum</dt><dd id="v-held"></dd></div>
+<div><dt>Accepted sum</dt><dd id="v-sum"></dd></div>
+<div><dt>Iterations completed</dt><dd id="v-steps"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>With capacity 1, reading 2 queues [10] and reading 3 is blocked. Comparing 10 leaves pending feedback 0 and frees room to read 3, queuing [15]. Comparing 15 must wait until 0 is accepted; compare and accept to obtain 15. Processing 4 gives 35. At capacity 2, [10,15] can queue before the first comparison. The final sum is still 35.</p></noscript></body></html>
