@@ -20,12 +20,12 @@ export function comparison(root, anchor = "compare") {
   diagram.width = 456;
   diagram.height = 145;
   diagram.alt = t(
-    "左边，2 先到，3 到达后加法器才算出 5。右边，2 和 3 就绪后，加法器等待 ADD 指令到达才算出 5。",
-    "On the left, 2 waits for 3. When 3 arrives, the adder produces 5. On the right, both values wait until an ADD instruction reaches the adder, then 5 leaves."
+    "左边，2 先到，3 到达后加法器才算出 5。右边，只有 ADD 指令沿箭头移动。指令抵达时，固定的算式 2 + 3 在原位显示结果 5。",
+    "On the left, 2 waits for 3. When 3 arrives, the adder produces 5. On the right, only the ADD instruction moves. When it reaches the execution unit, the result 5 appears beside 2 + 3."
   );
   const snapshot = el("div", null, "executionSnapshot");
   snapshot.append(el("span", t("2 和 3 都已到达，得到 5。", "Both inputs have arrived, producing 5.")),
-    el("span", t("2 和 3 已就绪，等待 ADD。", "Both inputs are ready and waiting for ADD.")));
+    el("span", t("2 + 3 等待 ADD 指令到达。", "The execution unit is waiting for ADD.")));
   figure.append(names, diagram, snapshot);
   root.append(figure);
   // Old links to a playback step still take the reader to the comparison.

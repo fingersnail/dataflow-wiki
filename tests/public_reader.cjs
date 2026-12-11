@@ -82,20 +82,25 @@ async function check() {
       }
       const opacity = selector => Number(getComputedStyle(document.querySelector(selector)).opacity);
       return {a:position(".left .a").e,b:position(".left .b").e,addY:position(".command").f,
-        controlReady:opacity(".right .consume"),dataSum:opacity(".left .sum"),controlSum:opacity(".right .sum"),
-        dataX:position(".left .sum").e, controlX:position(".right .sum").e};
+        waiting:opacity(".right .pending-value"),dataSum:opacity(".left .sum"),controlSum:opacity(".right .written-value"),
+        dataX:position(".left .sum").e, readoutX:document.querySelector(".written-value").getBoundingClientRect().x};
     },fraction);
     const early = await sample(.14), waiting = await sample(.22), arrived = await sample(.54);
     assert.ok(early.a > early.b && early.a < waiting.a);
     assert.ok(waiting.a > waiting.b && arrived.a === arrived.b);
-    assert.ok(arrived.dataSum === 1 && arrived.controlReady === 1 && arrived.controlSum === 0);
+    assert.ok(arrived.dataSum === 1 && arrived.waiting === 1 && arrived.controlSum === 0);
     const entering = await sample(.66), issuing = await sample(.72), done = await sample(.94);
-    assert.ok(entering.addY > arrived.addY && issuing.addY > entering.addY && issuing.controlSum === 0);
-    assert.ok(entering.dataX > arrived.dataX && done.controlSum === 1 && done.controlX > 140);
+    assert.ok(entering.addY > arrived.addY && issuing.addY > entering.addY && issuing.controlSum === 1 && issuing.waiting === 0);
+    assert.ok(entering.dataX > arrived.dataX && done.controlSum === 1 && done.readoutX === arrived.readoutX);
+    const moving = await drawing.locator(".right").evaluate(group => group.getAnimations({subtree:true})
+      .filter(animation => animation.effect.getKeyframes().some(frame => "transform" in frame))
+      .map(animation => animation.effect.target.getAttribute("class")));
+    assert.deepEqual(moving, ["command"], "Only the instruction travels in the control-flow diagram");
+    assert.equal(await drawing.locator(".right .wire").count(),1);
     await drawing.emulateMedia({reducedMotion:"reduce"});
     assert.equal(await drawing.evaluate(()=>document.getAnimations().length),0);
     assert.equal(await drawing.locator(".left .sum").evaluate(n=>getComputedStyle(n).opacity),"1");
-    assert.equal(await drawing.locator(".right .sum").evaluate(n=>getComputedStyle(n).opacity),"0");
+    assert.equal(await drawing.locator(".right .written-value").evaluate(n=>getComputedStyle(n).opacity),"0");
     await drawing.close();
 
     await page.locator(".portalCommandLauncher").waitFor();
