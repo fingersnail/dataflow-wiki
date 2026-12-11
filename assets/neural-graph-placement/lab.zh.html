@@ -1,41 +1,19 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="700"><meta name="dataflow-figure-height-narrow" content="590">
-<title>改变输入，比较三种跨核表示</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
+<title>改变输入，比较四种跨核表示</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><div id="lab-figure"></div>
 <form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
 <label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
-<label>跨核表示<select id="edge"><option value="signed">有符号</option><option value="relu">ReLU</option><option value="sat">饱和 [−2,1]</option></select></label>
+<label>跨核表示<select id="edge"><option value="signed">有符号</option><option value="relu">ReLU</option><option value="events" selected>计数事件（两时隙）</option><option value="sat">饱和 [−2,1]</option></select></label>
+<button type="button" id="advance"></button>
 <button type="reset">复位</button></form>
 <details class="lab-notes"><summary>模型与数值</summary>
-<p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p>
+<p>固定 a=1。有符号边原样传递 u。其余三种模式分别在 P 整流、用两个时隙编码非负事件计数，或将 u 限幅到 [−2,1]。计数模式下，接收端等同一样本的两个时隙都结束才交付 e。</p>
 <output aria-live="polite"></output></details>
-<noscript><style>form,.lab-notes{display:none}</style><p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → 传值</th><th scope="col">参考 → 输出</th></tr></thead><tbody><tr><td>3,2</td><td>有符号</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>饱和</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>饱和</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript></main>
+<noscript><style>form,.lab-notes{display:none}</style><p>固定 a=1。有符号边原样传递 u。其余三种模式分别在 P 整流、用两个时隙编码非负事件计数，或将 u 限幅到 [−2,1]。计数模式下，接收端等同一样本的两个时隙都结束才交付 e。</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → 传值</th><th scope="col">参考 → 输出</th></tr></thead><tbody><tr><td>3,2</td><td>有符号</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>饱和</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>饱和</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table><table><thead><tr><th scope="col">同一样本 (1,3,2)</th><th scope="col">已数</th><th scope="col">已交付 e</th><th scope="col">计数边 y</th><th scope="col">有符号 y</th></tr></thead><tbody><tr><td>第一槽静默</td><td>0</td><td>—</td><td>—</td><td>1</td></tr><tr><td>第二槽静默，窗口关闭</td><td>0</td><td>0</td><td>2</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
-<script>
-const form = document.querySelector("form");
-const output = document.querySelector("output");
-const zh = document.documentElement.lang === "zh";
-const tr = (cn, en) => zh ? cn : en;
-function calculate() {
-  const value = name => form.elements.namedItem(name).value;
-const b=Number(value("b")), c=Number(value("c"));
-  const partial=2-b, encoding=value("edge");
-  const sent=encoding==="relu" ? Math.max(0,partial) : encoding==="sat" ? Math.max(-2,Math.min(1,partial)) : partial;
-  const reference=Math.max(0,partial+c), mapped=Math.max(0,sent+c);
-  drawLabFigure({b,c,partial,encoding,sent,reference,mapped});
-  output.textContent=[
-    "P: 2 × 1 − "+b+" = "+partial,
-    "P → Q: "+sent,
-    "Q: ReLU("+sent+" + "+c+") = "+mapped,
-    tr("原节点","Original node")+": ReLU("+partial+" + "+c+") = "+reference,
-    tr("末端误差","Output error")+" = "+(mapped-reference)
-  ].join("\n");
-}
-form.addEventListener("change", calculate);
-form.addEventListener("reset", () => setTimeout(calculate, 0));
-calculate();
-</script></body></html>
+</body></html>

@@ -1,5 +1,89 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>类脑计算的图表示与编译</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}.placement{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.5rem;margin:1rem 0;color:#222}.placement figure{margin:0}.placement figcaption{font-weight:650}.placement img{display:block;width:100%;max-width:28rem;height:auto;margin:.4rem auto}</style><h1>类脑计算的图表示与编译</h1><p>整流线性单元 ReLU(x)=max(0,x) 会把负输入变成零。 a=1, b=3, c=2.</p><div class="placement"><figure><figcaption>一个节点，三个输入</figcaption><img src="../../assets/neural-graph-placement/weighted-node.svg" width="358" height="190" alt="2a、−b 和 c 先输入同一个加法节点，再经 ReLU 输出 y = 1。"></figure><figure><figcaption>两个核，传递有符号部分和</figcaption><img src="../../assets/neural-graph-placement/signed-core-crossing.svg" width="358" height="251" alt="核 P 将 u = 2a − b = −1 送到核 Q。Q 加上 c = 2 再经 ReLU，得到 y = 1。"></figure></div><table><thead><tr><th scope="col">路径</th><th scope="col">节点输入与计算</th><th scope="col">跨核边</th><th scope="col">输出端</th></tr></thead><tbody>
-<tr><td>原三输入节点</td><td>a×2、b×(−1)、c×1 → 同一节点</td><td>未放置</td><td>ReLU(2−3+2)=1</td></tr>
-<tr><td>放置到两个核</td><td>(a,b) → P: u=2a−b</td><td>P.u → Q</td><td>(u,c) → Q: ReLU(u+c)</td></tr>
-<tr><td>传递有符号部分和</td><td>P: 2×1−3=−1</td><td>P.u → Q: −1</td><td>ReLU(−1+2)=1</td></tr>
-<tr><td>反例：在 P 提前截断</td><td>P: ReLU(−1)=0</td><td>P.u → Q: 0</td><td>ReLU(0+2)=2</td></tr></tbody></table><p><a href="index.md">词条全文（Markdown）</a> · <a href="index.en.html">English</a></p><h2>改变输入，比较三种跨核表示</h2><p>固定 a=1。改变 b 和 c，让 P 传递有符号的 u、在本地截断为非负数，或压到有符号的有限范围 [−2,1]。查看误差首次出现的边及末端输出。</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → 传值</th><th scope="col">参考 → 输出</th></tr></thead><tbody><tr><td>3,2</td><td>有符号</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>饱和</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>饱和</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>类脑计算的图表示与编译</title><style>body{font:1rem/1.5 system-ui;margin:auto;padding:1rem;max-width:65em;color:#16333c}table{border-collapse:collapse;width:100%}th,td{text-align:start;border-bottom:1px solid #b5c7cb;padding:.3em;overflow-wrap:anywhere}a{color:#075957}@media(max-width:600px){table{font-size:.84rem}}.placement{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.5rem;margin:1rem 0;color:#222}.placement figure{margin:0}.placement figcaption{font-weight:650}.placement img{display:block;width:100%;max-width:28rem;height:auto;margin:.4rem auto}</style><main><h1>类脑计算的图表示与编译</h1>
+<p>类脑网络可以把数值算子接到一个会记住上一步状态的神经元。编译需要同时保持数值和它生效的时刻。设每步输入一组三元组，用户节点先算 y=ReLU(2a−b+c)，其中 ReLU(x)=max(0,x)。下游神经元用 y 更新保存的电位，满足条件时发送脉冲。沿这段子图可以一直检查到接收端口。</p>
+<h2>从编程算子变换为目标执行原语</h2>
+<p>Zhang 等工具链先用编程算子图（POG）表示用户计算，再变换为执行原语图（EPG）。EPG 将原语组织成基本块。块之间的有向边表示控制流可以转到哪个块，块内的边表示哪个原语需要另一个原语的输出。下文的 P、Q 展开的是一个块内的映射。 <a href="https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/10/s41586-020-2782-y.pdf#page=4">Zhang 等，图 2b</a></p>
+<p>这一步调整算子粒度，将算子匹配到目标模板。目标缺少某项运算时，可以拆成多个原语，或采用须检验误差的近似。得到的图描述哪些运算可执行、它们依赖什么。之后才分区、排程并映射到具体部件。<a href="https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/10/s41586-020-2782-y.pdf#page=5">Zhang 等，图 3b–c 与 Methods 的 Toolchain</a></p>
+<p>设教学芯片的加权求和原语只接两个输入。将原来的三输入节点展开为 u=2a−b 和 y=ReLU(u+c)。新边必须能表示有符号的中间量。此时尚未选核：两个原语若能放在同一核，u 的依赖仍在，但核内排程可将它保存在本地。</p>
+<p>映射器拿到的是这组原语及连接关系：第二个求和原语需要有符号输入 u，有状态神经元接收 ReLU 的输出 y，保存的电位在下一步可读。下图把这张图中的两个求和原语分别放在 P、Q 上。</p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/neural-graph-placement/operator-to-ports.zh.svg" alt="从三输入算子定位到拆分出的有符号边，再沿 P 的发送端找到 Q 的接收端。"><figcaption>从三输入算子定位到拆分出的有符号边，再沿 P 的发送端找到 Q 的接收端。</figcaption></figure>
+<h2>给原语选核，按依赖排程并检查连线</h2>
+<p>把前一原语放在核 P，后一原语放在核 Q。P 等到同一步的 a 和 b 后求和，从输出端发送 u；Q 把它保留在接收端，等本步的 c 到达，才相加并执行 ReLU。两输入限制、端口和边编码是教学配置。论文图 3b 说明计算表示的变化，图 3c 说明分区、排程与放置。<a href="https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/10/s41586-020-2782-y.pdf#page=5">Zhang 等，图 3</a></p>
+<p><a href="../../assets/neural-graph-placement/steps.zh.html?instance=neural-graph-placement">从原节点的三条输入边追到拆分后的两个节点。用同一组输入，比较在 P 提前执行 ReLU 前后的跨核值和输出。</a></p>
+<p>取 (a,b,c)=(1,3,2)，P 应发送 −1，Q 得到 ReLU(−1+2)=1。若在 P 的发送端额外执行 ReLU，线上变成 0，Q 得到 2。沿路径第一次发生偏差的地方是发送端截断。即使连接能正确送达，网络的计算也可能已改变。</p>
+<h2>逐拍验证状态回边和输出事件</h2>
+<p>在 Q 后接一个离散的泄漏积分发放（LIF）原语。膜电位是跨步保存的状态，脉冲是沿输出边发送的事件。本例从电位 0 开始，每步计算 V*=0.5V+0.8y。达到或超过阈值 1 就发放一次并保存 0；低于阈值则保存 V*，不产生事件。下一步从核内状态边读保存值，下游神经元只沿路由收到实际发出的脉冲。<a href="https://neuronaldynamics.epfl.ch/online/Ch1.S3.html">Gerstner 等，积分、判阈与复位</a></p>
+<figure><img style="max-width:100%;height:auto" src="../../assets/neural-graph-placement/state-and-event.zh.svg" alt="沿状态回边进入下一步，再看发放事件去了哪里。"><figcaption>沿状态回边进入下一步，再看发放事件去了哪里。</figcaption></figure>
+<p>连续两步都输入 (1,3,2)，正确映射每次给出 y=1。第一步保存 0.8、无事件；第二步先到 1.2，再发一次并保存 0。若发送端提前截断，y=2，第一步就会发放。</p>
+<p>在两个 y=1 的样本之间插入一个 y=0 的样本。LIF 逐个处理这三个样本。中间一拍的输入贡献为零，原先保存的电位从 0.8 泄漏到 0.4。</p>
+<table><thead><tr><th scope="col">样本</th><th scope="col">y</th><th scope="col">判阈前 V*</th><th scope="col">保存的 V</th><th scope="col">R 收到的脉冲数</th></tr></thead><tbody><tr><td>t₁</td><td>1</td><td>0.5×0 + 0.8×1 = 0.8</td><td>0.8</td><td>0</td></tr><tr><td>t₂</td><td>0</td><td>0.5×0.8 + 0.8×0 = 0.4</td><td>0.4</td><td>0</td></tr><tr><td>t₃</td><td>1</td><td>0.5×0.4 + 0.8×1 = 1</td><td>0</td><td>1</td></tr></tbody></table>
+<p>R 在第三拍收到唯一一次脉冲。下方两时隙编码实验中，第一槽静默时的 y=— 表示 Q 还在等窗口关闭，此时尚无样本值可交给 LIF。</p>
+<h2>末端相同时如何找到第一条偏差边</h2>
+<p>令 a=1、b=6，则真实 u=−4。将边的表示范围限制为 [−2,1]，编码处首先把 −4 改为 −2。c=3 时原图输出 0，映射后输出 1；c=0 时两端都为 0。须逐一比较同一样本的 P 结果、接收值和 Q 输出。实验还可把非负值编码为两个时隙内的事件计数，零脉冲也须等窗口关闭才能确定。</p>
+<p><a href="../../assets/neural-graph-placement/lab.zh.html?instance=experiment">改变输入，比较四种跨核表示</a></p>
+<table>
+<thead>
+<tr>
+<th>边编码（a=1，b=6）</th>
+<th style="text-align:right">P 的输出</th>
+<th style="text-align:right">Q 收到</th>
+<th style="text-align:right">c</th>
+<th style="text-align:right">原图 y</th>
+<th style="text-align:right">映射后 y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保留符号</td>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>限幅</td>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>限幅</td>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>对 (1,3,2)，P 算出 −1，发送端将它编码为非负计数时丢失了负号。下表的两个时隙合起来传递<strong>一个样本</strong>；上图的 t₁、t₂ 则各处理一个样本。</p>
+<table>
+<thead>
+<tr>
+<th>同一样本 (1,3,2)</th>
+<th>已数</th>
+<th>已交付 e</th>
+<th>计数边 y</th>
+<th>有符号 y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一槽静默</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>1</td>
+</tr>
+<tr>
+<td>第二槽静默，窗口关闭</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</main></html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 454" role="img" aria-labelledby="title" font-family="system-ui,sans-serif"><title>One subgraph from programming operators to cores</title>
+<defs><marker id="tip" viewBox="0 0 7 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#38556a"/></marker></defs>
+<text x="8" y="21" text-anchor="start" fill="#182d39" font-size="17" font-weight="650">Programming operator graph (POG)</text>
+<text x="49" y="53" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">a, b, c</text>
+<path d="M77 48H95" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="99" y="30" width="157" height="33" rx="4" fill="#fff" stroke="#6d8391"/>
+<text x="177.5" y="50" text-anchor="middle" fill="#182d39" font-size="14" font-weight="650">ReLU(2a−b+c)</text>
+<path d="M256 48H284" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="288" y="30" width="90" height="33" rx="4" fill="#fff" stroke="#6d8391"/>
+<text x="333.0" y="50" text-anchor="middle" fill="#182d39" font-size="14" font-weight="650">LIF(V, y)</text>
+<text x="8" y="96" text-anchor="start" fill="#182d39" font-size="13" font-weight="400">Transform: two inputs per weighted sum on this target</text>
+<path d="M188 104V123" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="8" y="144" text-anchor="start" fill="#182d39" font-size="17" font-weight="650">Execution primitive graph (EPG)</text>
+<rect x="8" y="161" width="88" height="33" rx="4" fill="#fff" stroke="#6d8391"/>
+<text x="52.0" y="181" text-anchor="middle" fill="#182d39" font-size="14" font-weight="650">2a−b</text>
+<path d="M96 179H148" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="123" y="173" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">u</text>
+<rect x="151" y="161" width="127" height="33" rx="4" fill="#fff" stroke="#6d8391"/>
+<text x="214.5" y="181" text-anchor="middle" fill="#182d39" font-size="14" font-weight="650">ReLU(u+c)</text>
+<path d="M278 179H307" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="293" y="172" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">y</text>
+<rect x="310" y="161" width="72" height="33" rx="4" fill="#fff" stroke="#6d8391"/>
+<text x="346.0" y="181" text-anchor="middle" fill="#182d39" font-size="14" font-weight="650">LIF</text>
+<path d="M50 217V197 M212 217V197" stroke="#536f81" fill="none"/><path d="M50 213V197" stroke="#536f81" marker-end="url(#tip)"/><path d="M212 213V197" stroke="#536f81" marker-end="url(#tip)"/><text x="60" y="216" font-size="13">a,b</text><text x="220" y="216" font-size="13">c</text>
+<text x="12" y="230" text-anchor="start" fill="#182d39" font-size="13" font-weight="400">c enters the second primitive; u carries a signed value.</text>
+<path d="M188 239V260" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="8" y="282" text-anchor="start" fill="#182d39" font-size="16" font-weight="650">Mapping: core placement, local order and ports</text>
+<rect x="6" y="295" width="117" height="96" rx="4" fill="#f3f8fa" stroke="#6d8391"/>
+<rect x="207" y="295" width="177" height="96" rx="4" fill="#f3f8fa" stroke="#6d8391"/>
+<text x="64" y="315" text-anchor="middle" fill="#182d39" font-size="15" font-weight="650">Core P</text>
+<text x="295" y="315" text-anchor="middle" fill="#182d39" font-size="15" font-weight="650">Core Q</text>
+<text x="64" y="344" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">2×1−3 = −1</text>
+<text x="97" y="375" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">TX</text>
+<path d="M112 369H217" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="166" y="358" text-anchor="middle" fill="#182d39" font-size="15" font-weight="650">u = −1</text>
+<text x="236" y="375" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">RX</text>
+<text x="306" y="343" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">c=2</text>
+<text x="309" y="375" text-anchor="middle" fill="#182d39" font-size="13" font-weight="400">ReLU(−1+2)=1</text>
+<path d="M304 392V418" fill="none" stroke="#38556a" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="213" y="446" text-anchor="middle" fill="#182d39" font-size="14" font-weight="400">y=1 updates V; LIF tests the threshold for a spike</text>
+</svg>

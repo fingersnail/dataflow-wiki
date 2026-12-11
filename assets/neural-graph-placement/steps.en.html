@@ -13,6 +13,7 @@
 <span class="anchor" id="mode-1" data-scene="scene-1"></span>
 <span class="anchor" id="mode-2" data-scene="scene-2"></span>
 
+<span class="anchor" id="rx-await-c" data-scene="scene-1" data-time="4.6"></span>
 <figure class="scene" id="scene-0" data-duration="7.5">
 <svg viewBox="0 0 482 220" role="img" aria-label="All three weighted edges terminate at one rectifier. The signed sum is 2−3+2=1.">
 <defs><marker id="s0-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -46,7 +47,7 @@
 
 <figcaption>All three weighted edges terminate at one rectifier. The signed sum is 2−3+2=1.</figcaption></figure>
 <figure class="scene" id="scene-1" data-duration="7.5" hidden>
-<svg viewBox="0 0 482 220" role="img" aria-label="P forwards −1 before Q adds c=2. Keeping the partial sum signed preserves the result.">
+<svg viewBox="0 0 482 220" role="img" aria-label="Signed input from P and c arriving at Q">
 <defs><marker id="s1-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
 <path id="s1-a-p" class="wire" d="M 96.5 44.95 L 184.0 63.37" marker-end="url(#s1-arrow)"/>
 <path id="s1-b-p" class="wire" d="M 96.5 100.56 L 184.0 81.11" marker-end="url(#s1-arrow)"/>
@@ -80,10 +81,11 @@
 <g class="packet" data-wire="s1-a-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
 <g class="packet" data-wire="s1-b-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−3</text></g>
 <g class="packet" data-wire="s1-c-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
-<g class="packet" data-wire="s1-p-q" data-start="3.5" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−1</text></g>
+<g class="packet" data-wire="s1-p-q" data-start="3.5" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−1</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 72" role="img" aria-label="Ports and state"><defs><marker id="port1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">Core P · TX</text><text x="59.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3.4, &quot;−1&quot;]]">−1</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Core Q · RX</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [4.5, &quot;−1 · c=?&quot;], [5.5, &quot;−1 · c=2&quot;]]">−1 · c=2</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">Q · ReLU</text><text x="341.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [5.5, &quot;1&quot;]]">1</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port1)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port1)"/></svg>
 
-<figcaption>P forwards −1 before Q adds c=2. Keeping the partial sum signed preserves the result.</figcaption></figure>
+<figcaption data-readings="[[0, &quot;P waits for a and b. Q needs both u and c.&quot;], [2.4, &quot;P has computed u = −1.&quot;], [3.5, &quot;P has sent −1. Q awaits both operands.&quot;], [4.5, &quot;Q holds u = −1. Input c is still in flight, so y is empty.&quot;], [5.5, &quot;Q has received c = 2 and now produces y = ReLU(−1+2) = 1.&quot;]]">Q has received c = 2 and now produces y = ReLU(−1+2) = 1.</figcaption></figure>
 <figure class="scene" id="scene-2" data-duration="7.5" hidden>
 <svg viewBox="0 0 482 220" role="img" aria-label="Rectifying −1 at P sends 0 to Q. The extra rectifier changes the final result from 1 to 2.">
 <defs><marker id="s2-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 1L6 3.5L0 6" fill="none" stroke="#737b89"/></marker></defs>
@@ -119,15 +121,16 @@
 <g class="packet" data-wire="s2-a-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#f1b560"/><text y="-9" text-anchor="middle">2</text></g>
 <g class="packet" data-wire="s2-b-p" data-start="0.2" data-end="2.4"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">−3</text></g>
 <g class="packet" data-wire="s2-c-q" data-start="3" data-end="5.5"><circle r="5.5" fill="#c2a2e0"/><text y="-9" text-anchor="middle">2</text></g>
-<g class="packet" data-wire="s2-p-q" data-start="3.5" data-end="5.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">0</text></g>
+<g class="packet" data-wire="s2-p-q" data-start="3.5" data-end="4.5"><circle r="5.5" fill="#90b9ed"/><text y="-9" text-anchor="middle">0</text></g>
 </svg>
+<svg class="port-detail" viewBox="0 0 400 72" role="img" aria-label="Ports and state"><defs><marker id="port2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L5 3L0 6" fill="none" stroke="#516b78"/></marker></defs><rect x="4" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="59.0" y="27" font-size="12" text-anchor="middle">Core P · TX</text><text x="59.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [3.4, &quot;0&quot;]]">0</text><rect x="145" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="200.0" y="27" font-size="12" text-anchor="middle">Core Q · RX</text><text x="200.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [4.5, &quot;0 · c=?&quot;], [5.5, &quot;0 · c=2&quot;]]">0 · c=2</text><rect x="286" y="12" width="110" height="43" rx="3" fill="#f5f8fa" stroke="#647384"/><text x="341.0" y="27" font-size="12" text-anchor="middle">Q · ReLU</text><text x="341.0" y="46" font-size="14" text-anchor="middle" data-readings="[[0, &quot;—&quot;], [5.5, &quot;2&quot;]]">2</text><path d="M114 34H143" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port2)"/><path d="M255 34H284" fill="none" stroke="#516b78" stroke-width="1.6" marker-end="url(#port2)"/></svg>
 
 <figcaption>Rectifying −1 at P sends 0 to Q. The extra rectifier changes the final result from 1 to 2.</figcaption></figure>
 <nav aria-label="Configuration">
 <a href="#mode-0">Original node</a>
 <a href="#mode-1">Signed route</a>
 <a href="#mode-2">Early ReLU</a>
-</nav>
+ <a href="#rx-await-c">Hold u at Q until c arrives</a> · <a href="#route">Deliver c to Q</a></nav>
 <details open><summary>Read the values and reasoning</summary><dl class="records">
 <dt><a href="#graph">Original three-input node</a></dt>
 <dd class="record"><pre>a ─(+2)─┐

@@ -1,41 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dataflow-figure-height" content="700"><meta name="dataflow-figure-height-narrow" content="610">
-<title>Change the inputs and compare three inter-core representations</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
+<title>Change the inputs and compare four inter-core encodings</title><link rel="stylesheet" href="../accelerator-motion/laboratory.css">
 <link rel="stylesheet" href="../accelerator-motion/lab-plot.css">
 <script defer src="../figure-size.js"></script></head>
 <body><main><div id="lab-figure"></div>
 <form><label>b<select id="b"><option value="3">3</option><option value="0">0</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
 <label>c<select id="c"><option value="2">2</option><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="4">4</option></select></label>
-<label>Edge encoding<select id="edge"><option value="signed">Signed</option><option value="relu">ReLU</option><option value="sat">Saturate [−2,1]</option></select></label>
+<label>Edge encoding<select id="edge"><option value="signed">Signed</option><option value="relu">ReLU</option><option value="events" selected>Event count (two slots)</option><option value="sat">Saturate [−2,1]</option></select></label>
+<button type="button" id="advance"></button>
 <button type="reset">Reset</button></form>
 <details class="lab-notes"><summary>Model and numbers</summary>
-<p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p>
+<p>Fix a=1. The signed link carries u unchanged. The other modes rectify u at P, count pulses over two slots, or saturate u to [−2,1]. In count mode the receiver delivers e only after both slots of the same sample have elapsed.</p>
 <output aria-live="polite"></output></details>
-<noscript><style>form,.lab-notes{display:none}</style><p>Fix a=1. Vary b and c, then have P transmit signed u, clamp it at zero, or saturate it to the signed range [−2,1]. Inspect the first changed edge and the final output.</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → transmitted</th><th scope="col">Reference → output</th></tr></thead><tbody><tr><td>3,2</td><td>Signed</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>Saturate</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>Saturate</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table></noscript></main>
+<noscript><style>form,.lab-notes{display:none}</style><p>Fix a=1. The signed link carries u unchanged. The other modes rectify u at P, count pulses over two slots, or saturate u to [−2,1]. In count mode the receiver delivers e only after both slots of the same sample have elapsed.</p><table><thead><tr><th scope="col">b,c</th><th scope="col">P→Q</th><th scope="col">u → transmitted</th><th scope="col">Reference → output</th></tr></thead><tbody><tr><td>3,2</td><td>Signed</td><td>−1 → −1</td><td>1 → 1</td></tr><tr><td>3,2</td><td>ReLU</td><td>−1 → 0</td><td>1 → 2</td></tr><tr><td>6,3</td><td>Saturate</td><td>−4 → −2</td><td>0 → 1</td></tr><tr><td>6,0</td><td>Saturate</td><td>−4 → −2</td><td>0 → 0</td></tr></tbody></table><table><thead><tr><th scope="col">One sample (1,3,2)</th><th scope="col">Count</th><th scope="col">Delivered e</th><th scope="col">Event y</th><th scope="col">Signed y</th></tr></thead><tbody><tr><td>First slot silent</td><td>0</td><td>—</td><td>—</td><td>1</td></tr><tr><td>Second slot silent, window closed</td><td>0</td><td>0</td><td>2</td><td>1</td></tr></tbody></table></noscript></main>
 <script src="../accelerator-motion/lab-plot.js"></script>
 <script src="./lab-view.js"></script>
-<script>
-const form = document.querySelector("form");
-const output = document.querySelector("output");
-const zh = document.documentElement.lang === "zh";
-const tr = (cn, en) => zh ? cn : en;
-function calculate() {
-  const value = name => form.elements.namedItem(name).value;
-const b=Number(value("b")), c=Number(value("c"));
-  const partial=2-b, encoding=value("edge");
-  const sent=encoding==="relu" ? Math.max(0,partial) : encoding==="sat" ? Math.max(-2,Math.min(1,partial)) : partial;
-  const reference=Math.max(0,partial+c), mapped=Math.max(0,sent+c);
-  drawLabFigure({b,c,partial,encoding,sent,reference,mapped});
-  output.textContent=[
-    "P: 2 × 1 − "+b+" = "+partial,
-    "P → Q: "+sent,
-    "Q: ReLU("+sent+" + "+c+") = "+mapped,
-    tr("原节点","Original node")+": ReLU("+partial+" + "+c+") = "+reference,
-    tr("末端误差","Output error")+" = "+(mapped-reference)
-  ].join("\n");
-}
-form.addEventListener("change", calculate);
-form.addEventListener("reset", () => setTimeout(calculate, 0));
-calculate();
-</script></body></html>
+</body></html>
