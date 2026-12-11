@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>向两个独立槽发出读写请求</title><link rel="stylesheet" href="steps.css"><style>button,input{font:inherit;padding:.4em;min-height:44px}button{cursor:pointer}fieldset{border:1px solid #9ebbb4;margin:.5em 0;padding:.5em}label{display:inline-flex;gap:.4em;align-items:center;margin:.25em}input{width:6em}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.35em}dd{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #ae560d}</style><script defer src="lab.js"></script></head>
+<body><h2>向两个独立槽发出读写请求</h2><div id="controls" hidden>
+<label>槽编号<input type="number" id="slot" min="1" max="2" value="1" step="1"></label>
+<label>写入值<input type="number" id="data" min="-99" max="99" value="7" step="1"></label>
+<nav aria-label="实验操作"><button type="button" data-action="read">提交新读请求</button>
+<button type="button" data-action="write">尝试首次写入</button>
+<button type="button" data-action="reset">复位</button></nav>
+<dl><div><dt>槽 1 / 槽 2</dt><dd id="v-slots"></dd></div>
+<div><dt>等待回复的请求编号</dt><dd id="v-pending"></dd></div>
+<div><dt>已发出的回复</dt><dd id="v-replies"></dd></div></dl><p id="status" role="status"></p></div>
+<noscript><p>R1、R2 先读槽 1。向槽 2 写 0，再让 R3 读槽 2，只有 R3 得到 0。向槽 1 写 7 后才发出 R1=7、R2=7。再次写 7 或写 8 都违规。实验允许复位后重试。</p></noscript></body></html>

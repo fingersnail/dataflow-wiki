@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:22:56Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:50:48Z'
+  updated_at: '2026-12-11T12:21:06Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # I-structure
 
 I-structure 允许生产者在数组还有空槽时就把引用交给读者。每个槽**至多写入一次**。读者可以立即请求一个尚未定义的槽。如果一直没有人写它，这个读请求就一直等待，读者得不到默认值。其他槽仍可独立填充或读取。[Arvind、Nikhil 与 Pingali，§5.1.2–5.1.4](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+## 描述符、元素地址与回复目的地
+
+数组的描述符标识一组槽。消费者取得描述符和下标便可构造取数请求，不必等整个数组就绪。请求中的地址选择元素，另一个字段指出回复应送到哪次运算。两个消费者请求同一地址可以有两个不同目的地；存储系统必须分别保留它们，才能让两个后继都继续。[Arvind 与 Nikhil，§III.C](https://www.cs.cmu.edu/afs/cs/academic/class/15740-f19/www/papers/arvind90.pdf#page=7)
+
+## 元素级同步、空间开销和无法完成的读
+
+一个慢元素只拖住依赖它的运算。提前读同一个空槽 k 次会积累 k 个回复目的地；填入一个值可释放这些读者，也带来 k 次回复的通信工作。若两个生产者都先读对方尚空的槽，再打算定义自己的槽，两者可能永久等待。单次定义约束可以防止读到不同版本，却不能保证生产者最终完成。[Memo 269，§5.1](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+![向两个独立槽发出读写请求](@asset/istructure-deferred-read/lab.zh.html?instance=istructure-deferred-read-lab)
+
+R1、R2 先读槽 1。向槽 2 写 0，再让 R3 读槽 2，只有 R3 得到 0。向槽 1 写 7 后才发出 R1=7、R2=7。再次写 7 或写 8 都违规。实验允许复位后重试。
 
 ## 先读后写时，谁在等待？
 

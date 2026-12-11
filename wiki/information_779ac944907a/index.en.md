@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 2
+  number: 3
   created_at: '2026-12-11T10:22:56Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T11:50:48Z'
+  updated_at: '2026-12-11T12:21:06Z'
   updated_by: {user: '', agent: resident_ce392ffef8c0}
 importance: 5
 ai_generated: true
@@ -23,6 +23,18 @@ links:
 # I-structures
 
 An I-structure lets a producer share a reference to an array while some elements are still undefined. Each slot may be written **at most once**. A reader can request a slot immediately. If nobody ever writes it, the request stays pending indefinitely and the reader receives no default value. Other slots can be filled and read independently. [Arvind, Nikhil and Pingali, §§5.1.2–5.1.4](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+## Descriptor, element address and reply destination
+
+An array descriptor identifies a collection of slots. Given the descriptor and index, a consumer can form a fetch before the array is complete. The address selects an element; a separate destination identifies the computation expecting a reply. Two consumers may name one address and different destinations. Storage must retain both destinations for both successors to resume. [Arvind and Nikhil, §III.C](https://www.cs.cmu.edu/afs/cs/academic/class/15740-f19/www/papers/arvind90.pdf#page=7)
+
+## Element-level synchronization, storage cost and indefinite reads
+
+A slow element delays only computations that depend on it. Reading one empty slot k times accumulates k reply destinations. Filling it releases the readers and requires k replies. If two producers each read the other's still-empty slot before defining their own, both may wait forever. Single definition protects consistency but does not guarantee eventual production. [Memo 269, §5.1](https://csg.csail.mit.edu/pubs/memos/Memo-269/Memo-269.pdf#page=19)
+
+![Issue reads and writes to two independent slots](@asset/istructure-deferred-read/lab.en.html?instance=istructure-deferred-read-lab)
+
+R1 and R2 read slot 1. Store zero in slot 2 and let R3 read it: only R3 receives zero. Storing 7 in slot 1 releases R1=7 and R2=7. Storing either 7 or 8 there again is illegal. Reset to try another order.
 
 ## Who waits when the read precedes the write?
 
