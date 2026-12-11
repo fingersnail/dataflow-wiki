@@ -1,0 +1,20 @@
+:root { color-scheme:light; color:#26282c; background:#fff; }
+body { margin:auto; padding:10px 14px; background:white; }
+body.process-playing > .state { display:none !important; }
+.process-scene { margin:0 auto; max-width:36rem; font:14px/1.45 system-ui,sans-serif; color:#29282b; }
+.process-scene h2 { margin:2px 0 0; font:600 16px/1.4 system-ui,sans-serif; }
+.process-scene figcaption { margin:3px 0 0; color:#53545b; }
+.process-scene svg { width:100%; height:auto; display:block; max-height:185px; }
+.process-scene svg text { font:16px system-ui,sans-serif; fill:#37373d; }
+.process-scene svg text[text-anchor="middle"] { text-anchor:middle; }
+.process-scene svg text[text-anchor="start"] { text-anchor:start; }
+.process-scene svg text[text-anchor="end"] { text-anchor:end; }
+.process-scene .wire { fill:none; stroke:#99999f; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
+.process-scene svg .token circle { fill:#f4c369; stroke:none; }
+.process-scene svg .token.blue circle { fill:#bfcee9; }
+.process-scene svg .token text { fill:#23232a; font:600 13px system-ui,sans-serif; }
+.process-scene svg .reading { fill:#46434c; font:600 14px system-ui,sans-serif; }
+.process-scene svg .node { fill:#fff; stroke:#48484c; stroke-width:1.4; }
+/* A previously shared state link opens the original, inspectable snapshot. */
+.state nav a { background:#fff; color:#36353d; border:1px solid #c9c9ce; border-radius:5px; font-weight:500; }
+.state dl div { background:white; border-color:#d7d7db; }
