@@ -13,7 +13,7 @@ function markdown(en) {
     "## "+(en?"Input rules":"输入规则"), "", "#### State {#state}", "",
     "## "+(en?"Input rules":"输入规则"), "",
     "$a+b$","","![diagram](@asset/arithmetic-flow/graph.json)","",
-    "![again](@asset/arithmetic-flow/graph.json)","",
+    "![again](@asset/arithmetic-flow/graph.json)","","![comparison](@asset/execution-order/compare.js)","",
     "[addition](@asset/addition-firing/states."+ (en?"en":"zh") +".html)","",
     "![missing](@asset/missing/image.png)","","![video](@asset/test/clip.webm)","","![gif](@asset/test/still.gif)"].join("\n");
 }
@@ -39,36 +39,64 @@ async function check() {
     if (process.env.TEST_WEBM) {
       await page.route("**/assets/test/clip.webm",route => route.fulfill({contentType:"video/webm",path:process.env.TEST_WEBM}));
     }
-    // A cold Portal download must not hold the homepage or its step controls blank.
+    // The homepage diagram is available even while the Portal navigation loads.
     let resumePortal;
     const download = new Promise(resolve => { resumePortal = resolve; });
     await page.route("**/portal_ui_primitives.js", async route => {
       await download;
       await route.continue();
     }, {times:1});
+    const comparison = page.locator(".executionComparison");
     try {
       await page.goto(origin,{waitUntil:"commit"});
       await page.locator("main h1").waitFor();
-      await page.getByRole("button",{name:"步骤 1"}).click();
-      assert.equal(await page.locator(".position").textContent(),"01 / 05");
+      await comparison.locator("img").evaluate(img => img.decode());
+      assert.equal(await comparison.locator("button").count(),0);
+      assert.match(await comparison.locator(".executionSnapshot").innerText(),/等待 ADD/);
     } finally {
       resumePortal();
     }
     await page.locator(".portalCommandLauncher").waitFor();
-    await page.getByRole("button",{name:"下一步"}).click();
-    await page.getByRole("button",{name:"下一步"}).click();
-    assert.match(await page.locator(".control .phaseText").innerText(),/等待指令/);
     await page.locator("#language").click();
-    assert.match(await page.locator(".control .phaseText").innerText(),/waiting for ADD/);
-    assert.match(page.url(),/#compare--operands-ready$/);
-    await page.getByRole("button",{name:"Play",exact:true}).click();
-    await page.waitForFunction(()=>document.querySelector(".data").dataset.phase === "3");
-    await page.getByRole("button",{name:"Pause"}).click();
-    const stoppedAt = await page.locator(".position").textContent();
-    await page.locator("#language").click();
-    await page.getByRole("button",{name:"播放",exact:true}).waitFor();
-    assert.equal(await page.locator(".position").textContent(), stoppedAt);
-    await page.locator("#language").click();
+    assert.match(await comparison.locator(".executionSnapshot").innerText(),/waiting for ADD/);
+    const rendered = comparison.locator("img");
+    assert.match(await rendered.evaluate(img=>img.currentSrc), /#still$/);
+    const stillBefore = await rendered.screenshot();
+    await page.waitForTimeout(320);
+    assert.ok(stillBefore.equals(await rendered.screenshot()), "Reduced-motion illustration should stay still");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    await page.waitForFunction(()=>!document.querySelector(".executionComparison img").currentSrc.endsWith("#still"));
+    assert.equal(await comparison.locator(".executionSnapshot").isVisible(),false);
+    const imageUrl = await rendered.getAttribute("src");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    const drawing = await browser.newPage({reducedMotion:"no-preference"});
+    await drawing.goto(imageUrl);
+    // Sample the very same SVG timeline that the page displays.
+    const sample = async fraction => drawing.evaluate(f => {
+      for (const animation of document.getAnimations()) {
+        animation.pause();
+        animation.currentTime = animation.effect.getTiming().duration * f;
+      }
+      function position(selector) {
+        return new DOMMatrixReadOnly(getComputedStyle(document.querySelector(selector)).transform);
+      }
+      const opacity = selector => Number(getComputedStyle(document.querySelector(selector)).opacity);
+      return {a:position(".left .a").e,b:position(".left .b").e,addY:position(".command").f,
+        controlReady:opacity(".right .consume"),dataSum:opacity(".left .sum"),controlSum:opacity(".right .sum"),
+        dataX:position(".left .sum").e, controlX:position(".right .sum").e};
+    },fraction);
+    const early = await sample(.14), waiting = await sample(.22), arrived = await sample(.54);
+    assert.ok(early.a > early.b && early.a < waiting.a);
+    assert.ok(waiting.a > waiting.b && arrived.a === arrived.b);
+    assert.ok(arrived.dataSum === 1 && arrived.controlReady === 1 && arrived.controlSum === 0);
+    const entering = await sample(.66), issuing = await sample(.72), done = await sample(.94);
+    assert.ok(entering.addY > arrived.addY && issuing.addY > entering.addY && issuing.controlSum === 0);
+    assert.ok(entering.dataX > arrived.dataX && done.controlSum === 1 && done.controlX > 140);
+    await drawing.emulateMedia({reducedMotion:"reduce"});
+    assert.equal(await drawing.evaluate(()=>document.getAnimations().length),0);
+    assert.equal(await drawing.locator(".left .sum").evaluate(n=>getComputedStyle(n).opacity),"1");
+    assert.equal(await drawing.locator(".right .sum").evaluate(n=>getComputedStyle(n).opacity),"0");
+    await drawing.close();
 
     await page.locator(".portalCommandLauncher").waitFor();
     await page.keyboard.press("Control+k");
@@ -133,6 +161,7 @@ async function check() {
 
     const figures = page.locator(".media").filter({has:page.locator(".flowCanvas")});
     assert.equal(await figures.count(),2);
+    await page.locator("article .executionComparison img").evaluate(img=>img.decode());
     const first = figures.first();
     await first.getByRole("link",{name:"Multiplication receives the sum and c"}).click();
     await page.locator("#language").click();
@@ -217,7 +246,7 @@ async function check() {
     const staticPage = await noScript.newPage();
     await staticPage.goto(origin);
     await staticPage.locator('noscript a[href$="states.html"]').click();
-    assert.equal(await staticPage.locator("tbody tr").count(),4);
+    assert.match(await staticPage.locator("figure img").getAttribute("src"),/addition\.svg#still$/);
     for (const [lang, empty] of [["zh", "空"], ["en", "empty"]]) {
       await staticPage.goto(origin + "?page=wiki&id=information_8f7096e24c31&lang=" + lang);
       await staticPage.locator(`noscript a[href="./assets/addition-firing/frames.${lang}.html"]`).click();

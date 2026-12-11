@@ -1,7 +1,17 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据流与控制流 · Dataflow and control flow</title>
-<style>body{max-width:52rem;margin:8vh auto;padding:1rem;font:1rem/1.65 system-ui;color:#172f32}table{border-collapse:collapse}td,th{padding:.8rem;border-bottom:1px solid #ccd8d4;text-align:left}</style>
-<h1>2 + 3</h1><table><thead><tr><th>输入 / Input</th><th>数据流 / Dataflow</th><th>控制流 / Control flow</th></tr></thead><tbody>
-<tr><td>a = 2</td><td>等待 b / Wait for b</td><td>等待 b / Wait for b</td></tr>
-<tr><td>b = 3</td><td>执行加法 / Start addition</td><td>等待指令 / Wait for ADD</td></tr>
-<tr><td>PC → ADD</td><td>结果 / Result = 5</td><td>执行加法 / Start addition</td></tr>
-<tr><td>—</td><td>5</td><td>结果 / Result = 5</td></tr></tbody></table></html>
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据流与控制流 · Dataflow and control flow</title>
+<style>
+  body{max-width:52rem;margin:8vh auto;padding:1rem;background:white;color:#28282b;font:1rem/1.55 system-ui}
+  figure{margin:0}figcaption,p{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  figcaption{text-align:center;font-weight:650}img{display:block;width:100%;height:auto}
+</style>
+<figure>
+  <figcaption><span>数据流架构<br><span lang="en">Dataflow</span></span><span>控制流架构<br><span lang="en">Control flow</span></span></figcaption>
+  <img src="addition.svg#still" width="456" height="145" alt="左边两个数到达后算出 5。右边两个数已就绪，加法器等待 ADD 指令。">
+  <p><span>2 等待 3。两个数到齐，加法器算出 5。</span><span>2 和 3 已经到齐。ADD 指令到达后，加法器算出 5。</span></p>
+  <p lang="en"><span>2 waits for 3. When both have arrived, the adder produces 5.</span><span>2 and 3 are ready. The adder produces 5 when ADD arrives.</span></p>
+</figure>
+</html>
