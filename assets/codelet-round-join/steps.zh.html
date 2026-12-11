@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codelet 执行模型</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="split" aria-labelledby="title-split" tabindex="-1">
+    <h2 id="title-split">入口分叉</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>缺少事件数</dt><dd>2</dd></div></dl>
+    <p>本轮 k=0 的入口给 A、B 各一个事件。TP 为两个结果留独立位置。</p>
+    <nav><a href="#b">下一步</a></nav>
+  </section>
+  <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
+    <h2 id="title-b">B 完成</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>1</dd></div></dl>
+    <p>B 写入 3，再发完成事件。J 仍不能算和。</p>
+    <nav><a href="#a">下一步</a>
+<a href="#split">复位</a></nav>
+  </section>
+  <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
+    <h2 id="title-a">A 完成</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>0</dd></div></dl>
+    <p>A 写入 2，再发完成事件。J 已就绪，尚未执行。</p>
+    <nav><a href="#join">下一步</a>
+<a href="#split">复位</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">J 触发一次</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>缺少事件数</dt><dd>0</dd></div></dl>
+    <p>J 消耗两份事件，读本轮结果，输出 5。随后判断是否继续。</p>
+    <nav><a href="#next">下一步</a>
+<a href="#split">复位</a></nav>
+  </section>
+  <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
+    <h2 id="title-next">进入下一轮</h2>
+<dl><div><dt>k</dt><dd>1</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>缺少事件数</dt><dd>2</dd></div></dl>
+    <p>若继续，入口为 k=1 准备新一轮结果槽和依赖计数。若退出，则发送一次结束事件。</p>
+    <nav>
+<a href="#split">复位</a></nav>
+  </section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Codelet Execution Model</title>
+  <link rel="stylesheet" href="steps.css">
+</head>
+<body>
+  <section class="state" id="split" aria-labelledby="title-split" tabindex="-1">
+    <h2 id="title-split">Fork at entry</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>Events needed</dt><dd>2</dd></div></dl>
+    <p>The entry for round k=0 sends events to A and B. The TP has separate result locations.</p>
+    <nav><a href="#b">Next step</a></nav>
+  </section>
+  <section class="state" id="b" aria-labelledby="title-b" tabindex="-1">
+    <h2 id="title-b">B completes</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>1</dd></div></dl>
+    <p>B writes 3 before its completion event. J cannot yet sum the results.</p>
+    <nav><a href="#a">Next step</a>
+<a href="#split">Reset</a></nav>
+  </section>
+  <section class="state" id="a" aria-labelledby="title-a" tabindex="-1">
+    <h2 id="title-a">A completes</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>0</dd></div></dl>
+    <p>A writes 2 before its event. J is enabled but has not executed.</p>
+    <nav><a href="#join">Next step</a>
+<a href="#split">Reset</a></nav>
+  </section>
+  <section class="state" id="join" aria-labelledby="title-join" tabindex="-1">
+    <h2 id="title-join">J fires once</h2>
+<dl><div><dt>k</dt><dd>0</dd></div><div><dt>A</dt><dd>2</dd></div><div><dt>B</dt><dd>3</dd></div><div><dt>Events needed</dt><dd>0</dd></div></dl>
+    <p>J consumes both events, reads this round’s results and emits 5. A decision follows.</p>
+    <nav><a href="#next">Next step</a>
+<a href="#split">Reset</a></nav>
+  </section>
+  <section class="state" id="next" aria-labelledby="title-next" tabindex="-1">
+    <h2 id="title-next">Enter the next round</h2>
+<dl><div><dt>k</dt><dd>1</dd></div><div><dt>A</dt><dd>—</dd></div><div><dt>B</dt><dd>—</dd></div><div><dt>Events needed</dt><dd>2</dd></div></dl>
+    <p>On continue, the entry prepares slots and dependencies for k=1. On exit it sends one completion event.</p>
+    <nav>
+<a href="#split">Reset</a></nav>
+  </section>
+</body>
+</html>
