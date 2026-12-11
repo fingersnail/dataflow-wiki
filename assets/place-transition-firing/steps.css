@@ -29,3 +29,6 @@ body.moving .reading { display:none }
   [data-model=many] svg { aspect-ratio:330 / 136; height:auto; max-height:120px }
   .caption { min-height:0 }
 }
+
+.tokens circle.second { fill:white; stroke:#a65913; stroke-width:2.6 }
+nav a { display:inline-block; padding:.55rem .2rem }

@@ -13,10 +13,10 @@
   function display(model,time) {
     const {slot} = model;
     const dots = [];
-    const dot = (where, free=false) => dots.push({where,free});
-    const pair = () => { dot(P); dot(Q); };
+    const dot = (where, free=false, second=false) => dots.push({where,free,second});
+    const pair = () => { dot(P,false,true); dot(Q,false,true); };
     const consumePair = (progress) => {
-      dot(move(P,T,progress)); dot(move(Q,T,progress));
+      dot(move(P,T,progress),false,time>=7.4); dot(move(Q,T,progress),false,time>=7.4);
       if (slot) dot(move(F,T,progress),true);
     };
     let note;
@@ -36,7 +36,7 @@
         text("第一个结果进入 r。","The first result enters r.");
     } else if (time < 7.4) {
       dot(R);
-      for (const input of [P,Q]) dot(move([8,input[1]],input,(time-5.6)/.8));
+      for (const input of [P,Q]) dot(move([8,input[1]],input,(time-5.6)/.8),false,true);
       note = text("第二对输入到达，r 中还有上一个结果。","A second pair arrives while r still holds the first result.");
     } else if (!slot) {
       dot(time < 8.15 ? R : move(R,[257,73],(time-8.15)/.75));
@@ -56,7 +56,7 @@
       else dot(move(T,R,(time-13.65)/.8));
       note = text("有了空位，第二对输入终于能合并。第二个结果单独留在 r。","With a free slot, the second pair can finally join. Only the second result remains in r.");
     }
-    dots.forEach(({where,free},i) => {
+    dots.forEach(({where,free,second},i) => {
       if (!model.dots[i]) {
         model.dots[i] = document.createElementNS("http://www.w3.org/2000/svg","circle");
         model.dots[i].setAttribute("r","4.7");
@@ -65,6 +65,7 @@
       const node = model.dots[i];
       node.setAttribute("cx",where[0]); node.setAttribute("cy",where[1]);
       node.classList.toggle("free",free);
+      node.classList.toggle("second",second);
     });
     while (model.dots.length > dots.length) model.dots.pop().remove();
     if (model.caption.textContent !== note) model.caption.textContent = note;
@@ -90,7 +91,7 @@
     }
     document.body.classList.toggle("moving",!reduce.matches);
     if (restart) sample(now);
-    if (!reduce.matches && visible && !document.hidden) frame = requestAnimationFrame(loop);
+    if (!Object.hasOwn(offsets,location.hash.slice(1)) && !reduce.matches && visible && !document.hidden) frame = requestAnimationFrame(loop);
   }
   narrow.addEventListener("change",fit);
   reduce.addEventListener("change",()=>sync(true));
