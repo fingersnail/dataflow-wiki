@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesseract for Graph Processing</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>get · wait for reply</figcaption><div></div><noscript>The destination writes 9 and returns 9.</noscript></figure>
+  <figure><figcaption>put · keep scanning</figcaption><div></div><noscript>The destination writes 9 at the barrier. No value returns.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Add <select><option>2</option><option>4</option></select></label>
+  <button data-stop="3">Request</button><button data-stop="6">Barrier</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

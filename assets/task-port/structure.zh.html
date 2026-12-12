@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以 R 的行长参数为例，沿橙线从创建单元追到阵列。蓝色虚线表示确认、调度和槽位回收。</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<style>
+svg .track {fill:none;stroke:#a25d09;stroke-width:2;marker-end:url(#signal)}
+svg .ctl {fill:none;stroke:#2b638e;stroke-dasharray:4 2;stroke-width:1.3;marker-end:url(#ctl)}
+svg .edge {fill:none;stroke:#414956;stroke-width:1.3;marker-end:url(#edge)}
+svg text {text-anchor:middle}
+</style>
+</head>
+<body>
+<main class="comparison">
+<figure>
+<figcaption>任务创建与调度</figcaption>
+<svg role="img" viewBox="0 0 304 312">
+<title>任务创建与调度</title>
+<defs><marker id="signal" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#a25d09"/></marker><marker id="ctl" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#2b638e"/></marker><marker id="edge" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#414956"/></marker></defs>
+<rect x="7" y="12" width="125" height="30" fill="#ffe5af" stroke="#56616f"/>
+<text x="69.5" y="31">R · n = 2</text>
+<rect x="166" y="12" width="131" height="30" fill="#e6f0f8" stroke="#56616f"/>
+<text x="231.5" y="31">空闲表</text>
+<path d="M69 42V80" class="track"/>
+<path d="M229 42V58H133V80" class="ctl"/>
+<rect x="7" y="81" width="149" height="25" fill="#f3f5f7" stroke="#56616f"/>
+<text x="81.5" y="97.5">参数缓冲</text>
+<rect x="7" y="106" width="49" height="25" fill="#ffe5af" stroke="#56616f"/>
+<text x="31.5" y="122.5">R</text>
+<rect x="56" y="106" width="100" height="25" fill="#ffe5af" stroke="#56616f"/>
+<text x="106" y="122.5">n = 2</text>
+<rect x="172" y="81" width="125" height="50" fill="#e6f0f8" stroke="#56616f"/>
+<text x="234.5" y="110">确认缓冲</text>
+<path d="M232 131V150H185V164" class="ctl"/>
+<path d="M32 131V151H86V164" class="ctl"/>
+<rect x="82" y="165" width="120" height="25" fill="#e6f0f8" stroke="#56616f"/>
+<text x="142" y="181.5">就绪队列</text>
+<path d="M143 190V219" class="ctl"/>
+<path d="M106 131V140H9V232H81" class="track"/>
+<rect x="82" y="220" width="120" height="25" fill="#ffe5af" stroke="#56616f"/>
+<text x="142" y="236.5">发送参数</text>
+<path d="M202 232H301V53H284V43" class="ctl"/>
+<path d="M142 245V273" class="track"/>
+<rect x="58" y="274" width="168" height="27" fill="#ffe5af" stroke="#56616f"/>
+<text x="142" y="291.5">输入端口   n = 2</text>
+</svg>
+</figure>
+<figure>
+<figcaption>Delta 瓦片内的两种输入</figcaption>
+<svg role="img" viewBox="0 0 304 312">
+<title>Delta 瓦片内的两种输入</title>
+<rect x="5" y="14" width="136" height="27" fill="#f3f5f7" stroke="#56616f"/>
+<text x="73" y="31.5">本地暂存区</text>
+<rect x="151" y="14" width="148" height="27" fill="#f3f5f7" stroke="#56616f"/>
+<text x="225" y="31.5">共享缓存分片</text>
+<path d="M73 41V69" class="edge"/>
+<path d="M225 41V69" class="edge"/>
+<rect x="22" y="70" width="260" height="28" fill="#e6f0f8" stroke="#56616f"/>
+<text x="152" y="88">访存流控制器</text>
+<path d="M150 98V127" class="edge"/>
+<rect x="5" y="128" width="85" height="28" fill="#ffe5af" stroke="#56616f"/>
+<text x="47.5" y="146">n = 2</text>
+<rect x="90" y="128" width="119" height="28" fill="#f3f5f7" stroke="#56616f"/>
+<text x="149.5" y="146">访存数据</text>
+<rect x="209" y="128" width="90" height="28" fill="#ffe5af" stroke="#56616f"/>
+<text x="254" y="146">3, 5</text>
+<path d="M47 156V189" class="track"/>
+<path d="M254 156V189" class="track"/>
+<path d="M150 156V189" class="edge"/>
+<rect x="5" y="190" width="294" height="22" fill="#e6f0f8" stroke="#56616f"/>
+<text x="152" y="205">向量端口接口</text>
+<path d="M40 212V236" class="track"/>
+<rect x="8" y="237" width="64" height="26" fill="#ffe5af" stroke="#56616f"/>
+<text x="40" y="254">n</text>
+<path d="M114 212V236" class="edge"/>
+<rect x="82" y="237" width="64" height="26" fill="#f3f5f7" stroke="#56616f"/>
+<text x="114" y="254">·</text>
+<path d="M188 212V236" class="edge"/>
+<rect x="156" y="237" width="64" height="26" fill="#f3f5f7" stroke="#56616f"/>
+<text x="188" y="254">·</text>
+<path d="M262 212V236" class="track"/>
+<rect x="230" y="237" width="64" height="26" fill="#ffe5af" stroke="#56616f"/>
+<text x="262" y="254">Σ</text>
+<text x="151" y="293" class="letter">可重构计算阵列</text>
+</svg>
+</figure>
+</main>
+<script src="../figure-size.js"></script>
+</body>
+</html>

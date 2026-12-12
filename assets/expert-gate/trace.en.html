@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparsely Gated Mixture of Experts</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>C score after exp = 0.5</figcaption><div></div><noscript>A and B yield 4 and 8, giving 5.</noscript></figure>
+  <figure><figcaption>C score after exp = 2</figcaption><div></div><noscript>A and C yield 4 and 14, giving 8.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Expert input <select><option>2</option><option>4</option></select></label>
+  <button data-stop="3">Routing</button><button data-stop="6">Experts</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

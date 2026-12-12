@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buffet 缓冲区与数据复用</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>读完仍保留</figcaption><div></div><noscript>队首仍为 2，8 在入口等。</noscript></figure>
+  <figure><figcaption>读完执行 Shrink(1)</figcaption><div></div><noscript>5 成为队首，8 写入原来的槽 0。</noscript></figure>
+</main>
+<footer hidden>
+  <label>待写值 <select><option>8</option><option>6</option></select></label>
+  <button data-stop="3">看窗口和</button><button data-stop="6">看空位</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

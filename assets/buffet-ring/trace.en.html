@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buffets and Data Reuse</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Read and retain</figcaption><div></div><noscript>2 stays at the head. 8 waits.</noscript></figure>
+  <figure><figcaption>Read, then Shrink(1)</figcaption><div></div><noscript>5 becomes the head. 8 enters slot 0.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Next fill <select><option>8</option><option>6</option></select></label>
+  <button data-stop="3">Window sum</button><button data-stop="6">Credit</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesseract 图处理架构</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>get · 等待返回值</figcaption><div></div><noscript>目标核把 7 改成 9，源核收到 9。</noscript></figure>
+  <figure><figcaption>put · 继续扫描</figcaption><div></div><noscript>目标核在屏障处把 7 改成 9，源核不收返回值。</noscript></figure>
+</main>
+<footer hidden>
+  <label>增量 <select><option>2</option><option>4</option></select></label>
+  <button data-stop="3">看请求</button><button data-stop="6">看屏障</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

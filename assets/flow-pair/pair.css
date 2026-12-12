@@ -1,0 +1,10 @@
+footer:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin-top:.65rem }
+button,select { font:inherit; font-size:.925rem; color:#233747; background:white; border:1px solid #adb9c4; border-radius:.4rem; padding:.4rem .6rem; cursor:pointer; min-height:36px }
+button:hover,button[aria-pressed=true] { background:#edf4fa; border-color:#6085a8 }
+svg .wire.guide { stroke:#c5cbd2; stroke-dasharray:2 3 }
+svg .control { stroke:#37749d; stroke-dasharray:4 3 }
+svg .note { fill:#215d89 }
+svg .live { fill:#925000; font-weight:650 }
+svg .dim { fill:#616d78 }
+figcaption { min-height:2rem }
+@media(max-width:595px) {body {padding:.2rem} footer:not([hidden]) {position:sticky; bottom:0; background:white; padding:.3rem 0} }

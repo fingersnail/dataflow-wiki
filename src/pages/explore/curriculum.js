@@ -64,7 +64,7 @@ export const stops = {
   },
   tasks: {
     core: ids("3dbec617f3a8", "d778dcca2a51"),
-    cases: ids("5bb3e31e1f33", "fb15c8895d07", "1404ec9e0ebb", "7972964b9d93", "e772171c7efe", "fda20dda993d"),
+    cases: ids("5bb3e31e1f33", "fb15c8895d07", "1404ec9e0ebb", "7972964b9d93", "e772171c7efe", "fda20dda993d", "a4627dd3a38d"),
     next: ["services","algorithms"]
   },
   rates: {
@@ -74,12 +74,12 @@ export const stops = {
   },
   buffers: {
     core: ids("0efec724a735", "110200e78324"),
-    cases: ids("70ceb6861505"),
+    cases: ids("70ceb6861505", "d29d074116b4"),
     next: ["circuits","reuse"]
   },
   circuits: {
     core: ids("300c3a7f1b02", "e340c7a177fe"),
-    cases: ids("4b69f42b9ecb"),
+    cases: ids("4b69f42b9ecb", "a0b7ac4ed0dc"),
     next: ["placement"]
   },
   values: {
@@ -89,7 +89,7 @@ export const stops = {
   },
   algorithms: {
     core: ids("d05f39b18a0c", "9147be7884a3"),
-    cases: [],
+    cases: ids("2dfd775baf33"),
     next: ["services","tasks"]
   },
   services: {
@@ -104,12 +104,12 @@ export const stops = {
   },
   reuse: {
     core: ids("81ae033038de", "58c9ae604153"),
-    cases: ids("b1f86ec58c43", "fee78f936173", "8a257acdd926", "71909be1c8e5", "64bc74abec55"),
+    cases: ids("b1f86ec58c43", "fee78f936173", "8a257acdd926", "71909be1c8e5", "64bc74abec55", "dcaa735f7e61"),
     next: ["neural","buffers"]
   },
   neural: {
     core: ids("329704cadfc5", "fc453548e733"),
-    cases: ids("226eb9982177", "483597ea2254"),
+    cases: ids("226eb9982177", "483597ea2254", "d1a3bc3b3909"),
     next: ["services"]
   },
 };

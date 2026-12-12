@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T09:43:49Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:26:47Z'
+  updated_at: '2026-12-12T05:24:01Z'
   updated_by: {user: '', agent: resident_99d8c0d65e6d}
 importance: 5
 ai_generated: true
@@ -18,6 +18,12 @@ links:
     - https://docs.boom-core.org/en/latest/sections/issue-units.html
   related:
     - paper_d16ca2df2517
+    - information_a0b7ac4ed0dc
+    - information_d29d074116b4
+    - information_a4627dd3a38d
+    - information_dcaa735f7e61
+    - information_2dfd775baf33
+    - information_d1a3bc3b3909
   supersedes: []
   derived_from: []
 ---
@@ -96,3 +102,9 @@ A compiler chooses the size of each node, assigns operations to resources, and p
 ### Which meaning of dataflow is being used?
 
 In synchronous dataflow, actors have known per-firing production and consumption rates. The compiler can use those rates to construct a repeating schedule for a suitable graph. In accelerator descriptions, a “dataflow” often specifies *which values stay in which storage and which values move between elements*. For example, holding a weight in a processing element reuses it across arriving activations. That placement alone does not specify a tagged-token firing rule. When comparing machines, look for three separate facts: how a consumer is named, what permits it to start, and what happens when it cannot accept another value. [Synchronous dataflow](../information_b080508f595a/index.en.md) · [Eyeriss row-stationary mapping](../information_fee78f936173/index.en.md)
+
+### What is decided at run time, and what moves?
+
+Suppose two additions share a single adder and both have their input operands available. The destination of the first sum is full. With [triggered instructions](../information_a0b7ac4ed0dc/index.en.md), the other addition may issue first. If the next operation needs to reuse the same inputs, a [buffet](../information_d29d074116b4/index.en.md) lets the consumer read them without releasing their slots. At a larger scale, a [TaskStream](../information_a4627dd3a38d/index.en.md) task can already have a place to run while its input stream waits for a port.
+
+Sometimes the input changes the work itself. In a [sparsely gated mixture of experts](../information_d1a3bc3b3909/index.en.md), two tokens can select different subnetworks. Even with a fixed operation, its location can change the traffic. [TETRIS](../information_dcaa735f7e61/index.en.md) can send an increment to a stored partial sum. [Tesseract](../information_2dfd775baf33/index.en.md) can send a function address and arguments to the core holding a vertex. In each case one can follow a value to see which transfers the placement saves.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triggered Instructions</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>X free</figcaption><div></div><noscript>A wins. X receives 5, B retains 7.</noscript></figure>
+  <figure><figcaption>X full</figcaption><div></div><noscript>B wins. Y receives 8, A retains 4.</noscript></figure>
+</main>
+<footer hidden>
+  <label>B head <select><option>7</option><option>2</option></select></label>
+  <button data-stop="3">Candidates</button><button data-stop="6">Add</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

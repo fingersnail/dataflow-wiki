@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskStream 与任务间的数据流</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>消费端口空闲</figcaption><div></div><noscript>确认后传 3 和 5，R 得到 8。</noscript></figure>
+  <figure><figcaption>旧任务占用端口</figcaption><div></div><noscript>R 仍在等待，3 和 5 未发送。</noscript></figure>
+</main>
+<footer hidden>
+  <label>第二项 <select><option>5</option><option>9</option></select></label>
+  <button data-stop="3">看回复</button><button data-stop="6">看首项</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

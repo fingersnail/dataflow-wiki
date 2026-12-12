@@ -4,10 +4,10 @@ type: information
 project: 数据流小站
 created_at: '2026-12-11'
 version:
-  number: 3
+  number: 4
   created_at: '2026-12-11T09:43:49Z'
   created_by: {user: '', agent: resident_ce392ffef8c0}
-  updated_at: '2026-12-11T12:26:47Z'
+  updated_at: '2026-12-12T05:24:01Z'
   updated_by: {user: '', agent: resident_99d8c0d65e6d}
 importance: 5
 ai_generated: true
@@ -18,6 +18,12 @@ links:
     - https://docs.boom-core.org/en/latest/sections/issue-units.html
   related:
     - paper_d16ca2df2517
+    - information_a0b7ac4ed0dc
+    - information_d29d074116b4
+    - information_a4627dd3a38d
+    - information_dcaa735f7e61
+    - information_2dfd775baf33
+    - information_d1a3bc3b3909
   supersedes: []
   derived_from: []
 ---
@@ -96,3 +102,9 @@ links:
 ### 这里的“数据流”指什么
 
 同步数据流模型规定每个算子每次触发要消费和产生多少数据。对于条件合适的图，编译器能利用这些固定速率预先算出重复执行的安排。加速器文献还常用“数据流”描述哪些值留在哪级存储、哪些值在处理单元之间移动。例如，把权重留在处理单元里，就能让多次到来的激活值复用这份权重。仅凭这种放置方式，还推不出机器如何给两次调用的操作数配对。比较两台机器时，可以分别查清三件事：数据怎样找到使用它的节点，什么条件允许节点开始，下游接不下一个值时上游会怎样。[同步数据流](../information_b080508f595a/index.md) · [Eyeriss 的行驻留映射](../information_fee78f936173/index.md)
+
+### 运行时决定什么，数据怎样移动？
+
+假设两次加法的输入都已到齐，共用一个加法器，第一项结果的去处却已满。采用[触发式指令](../information_a0b7ac4ed0dc/index.md)的处理单元可以先选第二项。若相邻运算还要用到这批输入，[Buffet 缓冲区](../information_d29d074116b4/index.md)允许读完后继续保留它们。把观察范围扩大到任务之间，[TaskStream](../information_a4627dd3a38d/index.md) 中一个任务可以已经分到执行位置，却还在等输入流取得端口。
+
+有时输入还会改变需要做哪些计算。在[稀疏门控混合专家层](../information_d1a3bc3b3909/index.md)里，两个词元可以选中不同的子网络。即便运算已经确定，执行位置也会改变传送的内容。[TETRIS](../information_dcaa735f7e61/index.md) 可以把增量送到保存部分和的地方，[Tesseract](../information_2dfd775baf33/index.md) 则可以把函数地址和实参送到持有顶点的核。沿着一个值追踪，就能看出每种安排省去了哪一趟传送。
