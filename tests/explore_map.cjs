@@ -2,6 +2,29 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const {chromium} = require("playwright");
 
+async function checkMapLayout(page, index, lang, width) {
+  await page.setViewportSize({width, height:840});
+  const problems = await index.evaluate(async nav => {
+    await document.fonts.ready;
+    const errors = [];
+    if (document.documentElement.scrollWidth > innerWidth) errors.push("horizontal overflow");
+    const nodes = [...nav.querySelectorAll(".atlasNode")];
+    const boxes = nodes.map(a => a.getBoundingClientRect());
+    for (const [i, a] of nodes.entries()) {
+      const box = boxes[i];
+      const other = boxes.findIndex((b, j) => j > i &&
+        box.left < b.right && b.left < box.right && box.top < b.bottom && b.top < box.bottom);
+      if (other !== -1) errors.push(a.id + " overlaps " + nodes[other].id);
+      a.scrollIntoView({block:"center", behavior:"instant"});
+      const label = a.lastElementChild.getBoundingClientRect();
+      const hit = document.elementFromPoint(label.x + label.width/2, label.y + label.height/2);
+      if (!a.contains(hit)) errors.push(a.id + " cannot be selected");
+    }
+    return errors;
+  });
+  assert.deepEqual(problems.slice(0, 4), [], lang + " at " + width + "px");
+}
+
 async function check(origin) {
   const {foundations, routes, stops} = await import("../src/pages/explore/curriculum.js");
   const ids = fs.readdirSync("wiki").filter(id => fs.existsSync("wiki/" + id + "/index.md"));
@@ -44,7 +67,9 @@ async function check(origin) {
       assert.deepEqual(links.sort(),rows.map(r => [r["title_"+lang],"wiki",r.id,lang]).sort());
       assert.deepEqual((await page.locator("main").innerText()).split(/\n+/).map(t=>t.trim()).filter(Boolean).sort(),
         [lang==="en"?"Explore map":"探索地图",...rows.map(r=>r["title_"+lang])].sort());
-      assert.ok(await index.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const viewport = page.viewportSize();
+      for (const width of [1440, 768, 390, 320]) await checkMapLayout(page, index, lang, width);
+      await page.setViewportSize(viewport);
       const node = index.locator('[data-article="'+sample+'"]');
       await node.focus(); await page.keyboard.press("Enter");
       await page.locator(".reader h1").waitFor();

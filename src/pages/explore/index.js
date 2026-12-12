@@ -59,6 +59,8 @@ export function explore(main, rows) {
   routes.forEach((route, i) => {
     const lane = el("div", null, "atlasLane");
     lane.dataset.lane = i;
+    // Subgrids cannot add implicit rows. Reserve one track per group in this route.
+    lane.style.gridRow = `span ${route.length}`;
     network.append(lane);
     let tail = nodes.has(root) ? root : null;
     for (const key of route) {

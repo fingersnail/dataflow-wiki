@@ -19,7 +19,7 @@
 .atlasFoundation,.atlasRoutes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(.8rem,2vw,2rem);padding-inline:32px 0}
 .atlasFoundation {row-gap:2.25rem;margin-block:1.8rem 2.5rem}
 .atlasRoutes {row-gap:2.5rem}
-.atlasLane {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0}
+.atlasLane {display:grid;grid-template-rows:subgrid;row-gap:inherit;min-width:0}
 .atlasGroup {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .atlasNode {
   position:relative;display:inline-flex;align-items:baseline;align-self:start;justify-self:start;
