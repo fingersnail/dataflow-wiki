@@ -62,6 +62,20 @@ async function graphFigure(frame, url, id) {
   paint();
   return paint;
 }
+// A native fragment link updates :target and keyboard focus inside the figure.
+// Browsers may also align that target in the outer page, even in a full-height frame.
+function keepArticlePosition(event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link?.hash || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const {scrollX, scrollY} = window;
+  requestAnimationFrame(() => {
+    if (link.isConnected && link.ownerDocument.location.hash === link.hash) {
+      window.scrollTo({left:scrollX, top:scrollY, behavior:"instant"});
+    }
+  });
+}
+
 async function htmlFigure(frame, url, id, alt) {
   const doc = new DOMParser().parseFromString(await (await read(url)).text(),"text/html");
   const iframe = el("iframe");
@@ -91,8 +105,9 @@ async function htmlFigure(frame, url, id, alt) {
     const inner = iframe.contentWindow;
     if (!inner || !iframe.contentDocument) return;
     DataflowFigureSize.observe(iframe.contentDocument, height => fitFrame(iframe, height));
+    iframe.contentDocument.addEventListener("click", keepArticlePosition);
     inner.addEventListener("hashchange", () => {
-      if (ids.has(inner.location.hash.slice(1))) history.replaceState(null,"",stepPrefix(id)+inner.location.hash.slice(1));
+      if (ids.has(inner.location.hash.slice(1))) history.replaceState(history.state,"",stepPrefix(id)+inner.location.hash.slice(1));
     });
   });
   frame.append(iframe, status);

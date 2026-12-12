@@ -189,9 +189,18 @@ async function check() {
     await first.getByRole("button",{name:"恢复原例"}).click();
     assert.equal(await wire.getAttribute("d"),originalPath);
     const iframe = page.frameLocator("article iframe");
-    await iframe.getByRole("link",{name:"送入 a = 2"}).first().click();
-    await iframe.getByRole("link",{name:"送入 b = 3"}).first().click();
-    await page.waitForURL(/--ready$/);
+    const addition = page.locator("article iframe");
+    await addition.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 150));
+    const readingPosition = await page.evaluate(() => scrollY);
+    for (const step of ["left", "ready", "fired", "empty", "right", "ready"]) {
+      const action = iframe.locator(`a[href="#${step}"]:visible`);
+      await action.click();
+      await page.waitForURL(url => url.hash.endsWith("--" + step));
+      await iframe.locator("#" + step + ":target").waitFor();
+      const after = await page.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY)))));
+      assert.equal(after, readingPosition, "Article moved on figure step " + step);
+    }
     await page.locator("#language").click();
     await page.locator(".discussion").waitFor();
     await page.waitForFunction(()=>document.querySelector("article iframe").contentWindow.location.hash==="#ready");
