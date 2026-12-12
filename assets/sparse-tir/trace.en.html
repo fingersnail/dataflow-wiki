@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SparseTIR and Composable Sparse Formats</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Uniform row width</figcaption><div></div><noscript>Two rows of width four use eight slots.</noscript></figure>
+  <figure><figcaption>Group by length</figcaption><div></div><noscript>Separate widths use five slots.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Row 1 length <select><option>1</option><option>3</option></select></label>
+  <button data-stop="3">Lengths</button><button data-stop="6">Padding</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

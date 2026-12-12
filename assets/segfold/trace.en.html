@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folding Sparse Output Rows in SegFold</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>One physical row</figcaption><div></div><noscript>The fourth entry cannot fit.</noscript></figure>
+  <figure><figcaption>Spatial folding</figcaption><div></div><noscript>Place 4 below 3, then 5 on the left.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Entries <select><option>5</option><option>7</option></select></label>
+  <button data-stop="3">First three</button><button data-stop="6">Fold</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plaid 与粗粒度阵列的集体路由</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>一分为二</figcaption><div></div><noscript>先加一再分支，得到 8 和 3。</noscript></figure>
+  <figure><figcaption>两路汇合</figcaption><div></div><noscript>两支先算再求和，得到 8。</noscript></figure>
+</main>
+<footer hidden>
+  <label>输入 x <select><option>3</option><option>5</option></select></label>
+  <button data-stop="3">上游</button><button data-stop="6">传值</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

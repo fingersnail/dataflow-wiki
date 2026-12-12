@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBSP and Incremental View Maintenance</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Difference of snapshots</figcaption><div></div><noscript>3² to 5² gives 16.</noscript></figure>
+  <figure><figcaption>Incremental circuit</figcaption><div></div><noscript>2×3×2 + 2² = 16</noscript></figure>
+</main>
+<footer hidden>
+  <label>Change <select><option>+2</option><option>−1</option></select></label>
+  <button data-stop="3">Inputs</button><button data-stop="6">Terms</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

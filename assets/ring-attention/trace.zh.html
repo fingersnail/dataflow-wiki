@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>环形注意力（Ring Attention）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>仅在本地</figcaption><div></div><noscript>Q₀ 只见 V₀，输出 2。</noscript></figure>
+  <figure><figcaption>沿环发送 K、V</figcaption><div></div><noscript>Q₀ 看见 2、9、4，输出 5。</noscript></figure>
+</main>
+<footer hidden>
+  <label>V₂ <select><option>9</option><option>12</option></select></label>
+  <button data-stop="3">本地</button><button data-stop="6">第一跳</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

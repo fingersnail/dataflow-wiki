@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稀疏抽象机（SAM）与坐标流</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>坐标相交</figcaption><div></div><noscript>位置 3 上 4×5 得 20。</noscript></figure>
+  <figure><figcaption>坐标错开</figcaption><div></div><noscript>交集为空，点积为零。</noscript></figure>
+</main>
+<footer hidden>
+  <label>末值 <select><option>5</option><option>7</option></select></label>
+  <button data-stop="3">看坐标</button><button data-stop="6">看引用</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plaid and Collective Routing on CGRAs</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Fan-out</figcaption><div></div><noscript>Add one and fork to get 8 and 3.</noscript></figure>
+  <figure><figcaption>Fan-in</figcaption><div></div><noscript>Join the branches to get 8.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Input x <select><option>3</option><option>5</option></select></label>
+  <button data-stop="3">Upstream</button><button data-stop="6">Route</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

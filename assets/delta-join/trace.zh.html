@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双输入流的增量连接</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>漏算示范 · 只配旧表</figcaption><div></div><noscript>1 + 2 = 3，少一对。</noscript></figure>
+  <figure><figcaption>再匹配本批更新</figcaption><div></div><noscript>1 + 2 + 1 = 4 对。</noscript></figure>
+</main>
+<footer hidden>
+  <label>新右行 <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">看配对</button><button data-stop="6">看小计</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

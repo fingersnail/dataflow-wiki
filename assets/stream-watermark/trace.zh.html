@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事件时间与水位线</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>两个活跃分区</figcaption><div></div><noscript>水位线先停在 7。</noscript></figure>
+  <figure><figcaption>B 已标记空闲</figcaption><div></div><noscript>按 A 的 12 推进。</noscript></figure>
+</main>
+<footer hidden>
+  <label>B 再次报告 <select><option>11</option><option>8</option></select></label>
+  <button data-stop="3">初值</button><button data-stop="6">合流</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

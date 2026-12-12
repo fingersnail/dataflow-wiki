@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashAttention 与分块归一化</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>整行归一化</figcaption><div></div><noscript>权重为 1、2，输出 12。</noscript></figure>
+  <figure><figcaption>在线合并</figcaption><div></div><noscript>旧贡献乘二分之一后，18 除以 1.5 得 12。</noscript></figure>
+</main>
+<footer hidden>
+  <label>第二项分数 <select><option>ln 2</option><option>ln 4</option></select></label>
+  <button data-stop="3">首块</button><button data-stop="6">统一尺度</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

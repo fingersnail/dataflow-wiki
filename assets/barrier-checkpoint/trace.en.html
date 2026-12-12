@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aligned and Unaligned Checkpoints in Flink</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Aligned barriers</figcaption><div></div><noscript>State 5 with no replay.</noscript></figure>
+  <figure><figcaption>Save channel state</figcaption><div></div><noscript>Restore 2 and replay 3 to get 5.</noscript></figure>
+</main>
+<footer hidden>
+  <label>In flight <select><option>3</option><option>6</option></select></label>
+  <button data-stop="3">Barrier A</button><button data-stop="6">Barrier B</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

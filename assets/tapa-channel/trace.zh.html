@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAPA 流接口与事务边界</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>查看队首</figcaption><div></div><noscript>peek 后仍有 2、5、EoT。</noscript></figure>
+  <figure><figcaption>取走队首</figcaption><div></div><noscript>读取后队首变为 5。</noscript></figure>
+</main>
+<footer hidden>
+  <label>首项 <select><option>2</option><option>结束符</option></select></label>
+  <button data-stop="3">看队首</button><button data-stop="6">看操作</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

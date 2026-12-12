@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Permutation and Streaming in Stream-HLS</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Mismatched order</figcaption><div></div><noscript>FIFO offers b but c is next.</noscript></figure>
+  <figure><figcaption>Interchange producer loops</figcaption><div></div><noscript>Consume a, c, b, d in order.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Consumer <select><option>Columns</option><option>Rows</option></select></label>
+  <button data-stop="3">Writes</button><button data-stop="6">Second</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream-HLS 的循环置换与流化</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>次序不合</figcaption><div></div><noscript>FIFO 第二个是 b，需要 c。</noscript></figure>
+  <figure><figcaption>互换生产循环</figcaption><div></div><noscript>a、c、b、d 可顺序消费。</noscript></figure>
+</main>
+<footer hidden>
+  <label>消费者 <select><option>按列</option><option>按行</option></select></label>
+  <button data-stop="3">看写入</button><button data-stop="6">比第二项</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

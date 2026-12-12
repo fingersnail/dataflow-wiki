@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUPEA and Critical Load Placement</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Fast site for side load</figcaption><div></div><noscript>Dependent reads take 8.</noscript></figure>
+  <figure><figcaption>Fast site for recurrence</figcaption><div></div><noscript>Dependent reads take 4.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Slow delay <select><option>4</option><option>6</option></select></label>
+  <button data-stop="3">Placement</button><button data-stop="6">Next load</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

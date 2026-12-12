@@ -8,6 +8,7 @@ export const routes = [
     "tokens",
     "machines",
     "tasks",
+    "spatial",
     "routing",
     "issues"
   ],
@@ -15,6 +16,7 @@ export const routes = [
     "rates",
     "buffers",
     "circuits",
+    "synthesis",
     "tiles",
     "layout"
   ],
@@ -22,14 +24,18 @@ export const routes = [
     "values",
     "algorithms",
     "services",
+    "progress",
+    "views",
     "streaming",
     "branches"
   ],
   [
     "placement",
     "reuse",
+    "coordinates",
     "neural",
-    "sparse"
+    "sparse",
+    "attention"
   ]
 ];
 
@@ -72,7 +78,7 @@ export const stops = {
   tasks: {
     core: ids("3dbec617f3a8", "d778dcca2a51"),
     cases: ids("5bb3e31e1f33", "fb15c8895d07", "1404ec9e0ebb", "7972964b9d93", "e772171c7efe", "fda20dda993d", "a4627dd3a38d"),
-    next: ["routing","services","algorithms"]
+    next: ["spatial","services","algorithms"]
   },
   rates: {
     core: ids("f570fed075a0", "b080508f595a"),
@@ -87,7 +93,7 @@ export const stops = {
   circuits: {
     core: ids("300c3a7f1b02", "e340c7a177fe"),
     cases: ids("4b69f42b9ecb", "a0b7ac4ed0dc"),
-    next: ["tiles","placement"]
+    next: ["synthesis","placement"]
   },
   values: {
     core: ids("779ac944907a", "3d1ca20a6d0f"),
@@ -102,7 +108,7 @@ export const stops = {
   services: {
     core: ids("acd3babec60d", "a1a9f34055b5"),
     cases: ids("aea7d43d973b", "52a57bcafa29"),
-    next: ["streaming","reuse"]
+    next: ["progress","reuse"]
   },
   placement: {
     core: ids("cc296ca4cbba", "c19e14919cf8"),
@@ -112,7 +118,7 @@ export const stops = {
   reuse: {
     core: ids("81ae033038de", "58c9ae604153"),
     cases: ids("b1f86ec58c43", "fee78f936173", "8a257acdd926", "71909be1c8e5", "64bc74abec55", "dcaa735f7e61"),
-    next: ["neural","buffers"]
+    next: ["coordinates","buffers"]
   },
   neural: {
     core: ids("329704cadfc5", "fc453548e733"),
@@ -152,6 +158,36 @@ export const stops = {
   sparse: {
     core: ids("45fef6d4e5c9", "a1dbfc67403a"),
     cases: ids("72f9312417ec", "7209c1948d82"),
-    next: ["routing"]
+    next: ["attention","routing"]
+  },
+  spatial: {
+    core: ids("e1043f729809"),
+    cases: ids("6d99d8c9505b", "49d2d238abb0"),
+    next: ["placement","routing"]
+  },
+  synthesis: {
+    core: ids("7b2b359cc414", "4ca4c65ff73b"),
+    cases: ids("74995c4bad2f", "8eb9864c1e64", "3a7454831236"),
+    next: ["tiles","spatial"]
+  },
+  progress: {
+    core: ids("04d15eaa3f90"),
+    cases: ids("cdcb802e9ae5", "e571c53670bd", "d5f326149a79"),
+    next: ["views","rates"]
+  },
+  views: {
+    core: ids("78675d804b14", "f1cea02945ac"),
+    cases: ids("aa75fef6eaa0", "f9050db1cfb4"),
+    next: ["streaming","tasks"]
+  },
+  coordinates: {
+    core: ids("4c5632a06506"),
+    cases: ids("2b10b9262971", "529bfbf00a54", "c68fd87714a0"),
+    next: ["neural","layout"]
+  },
+  attention: {
+    core: ids("a38371dd1c71"),
+    cases: ids("443e777c7ab2", "9b0fa970d5af", "2a9c3947c21b"),
+    next: ["routing","tiles"]
   },
 };

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DBSP 与增量视图维护</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>完整状态求差</figcaption><div></div><noscript>3² → 5²，变化 16。</noscript></figure>
+  <figure><figcaption>直接更新</figcaption><div></div><noscript>2×3×2 + 2² = 16</noscript></figure>
+</main>
+<footer hidden>
+  <label>输入变化 <select><option>+2</option><option>−1</option></select></label>
+  <button data-stop="3">看输入</button><button data-stop="6">看分项</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

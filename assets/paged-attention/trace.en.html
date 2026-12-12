@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PagedAttention and Copy-on-Write</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Shared tail block</figcaption><div></div><noscript>Two references point to P7 with 2 and 5.</noscript></figure>
+  <figure><figcaption>Copy on write</figcaption><div></div><noscript>A appends to P2 while B reads P7.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Append to A <select><option>6</option><option>9</option></select></label>
+  <button data-stop="3">Map</button><button data-stop="6">Copy</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

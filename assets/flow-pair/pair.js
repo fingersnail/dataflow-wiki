@@ -34,10 +34,14 @@ function flowPair(draw) {
       base += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#333c48" stroke-width="1.5" fill="white"/>';
       text(x,y,v,'letter');
     };
-    function wire(path, mode='data') {
+    function wire(path, mode='data', visibleAt) {
       const key = id + '-' + serial++;
       base += '<path id="'+key+'" class="wire '+mode+'" d="'+path+'"'+
         (mode==='guide'?'':' marker-end="url(#'+id+')"')+'/>';
+      if (visibleAt) changes.push(svg => {
+        const edge = svg.querySelector('#'+key);
+        return t => { edge.style.visibility = visibleAt(t) ? 'visible' : 'hidden'; };
+      });
       return key;
     }
     const travel = (key,start,end,value,cool=false) => changes.push(svg => {

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allo 的可组合硬件调度</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>按连续块分组</figcaption><div></div><noscript>读 0、1 要两拍。</noscript></figure>
+  <figure><figcaption>循环交错分组</figcaption><div></div><noscript>读 0、1 只要一拍。</noscript></figure>
+</main>
+<footer hidden>
+  <label>第二个地址 <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">看布局</button><button data-stop="6">看冲突</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

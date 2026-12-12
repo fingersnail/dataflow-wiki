@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sparse Abstract Machine and Coordinate Streams</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>One match</figcaption><div></div><noscript>At index 3, 4×5 gives 20.</noscript></figure>
+  <figure><figcaption>No match</figcaption><div></div><noscript>Empty intersection gives zero.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Last value <select><option>5</option><option>7</option></select></label>
+  <button data-stop="3">Coordinates</button><button data-stop="6">References</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

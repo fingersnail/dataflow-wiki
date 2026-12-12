@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据流中的半格合并</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>集合并集</figcaption><div></div><noscript>两次收到 b 仍只有 a、b。</noscript></figure>
+  <figure><figcaption>直接累加</figcaption><div></div><noscript>2 + 3 + 3 = 8</noscript></figure>
+</main>
+<footer hidden>
+  <label>重发 <select><option>b</option><option>a</option></select></label>
+  <button data-stop="3">首批</button><button data-stop="6">合并</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

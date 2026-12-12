@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RapidStream IR 与跨区流水化</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>单段连线</figcaption><div></div><noscript>三项在第 3 拍送完。</noscript></figure>
+  <figure><figcaption>分段传送</figcaption><div></div><noscript>两级在第 4 拍送完。</noscript></figure>
+</main>
+<footer hidden>
+  <label>分段级数 <select><option>2</option><option>3</option></select></label>
+  <button data-stop="3">第 1 拍</button><button data-stop="6">第 3 拍</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

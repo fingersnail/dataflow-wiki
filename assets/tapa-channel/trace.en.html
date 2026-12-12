@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAPA Streams and Transaction Boundaries</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Peek at the head</figcaption><div></div><noscript>Peek leaves 2, 5, EoT.</noscript></figure>
+  <figure><figcaption>Consume the head</figcaption><div></div><noscript>Read advances to 5.</noscript></figure>
+</main>
+<footer hidden>
+  <label>First token <select><option>2</option><option>EoT</option></select></label>
+  <button data-stop="3">Head</button><button data-stop="6">Action</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

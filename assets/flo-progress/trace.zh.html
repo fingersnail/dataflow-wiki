@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flo 的流式进展与提前执行</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>逐项翻倍</figcaption><div></div><noscript>2 和 5 到达便输出 4 和 10。</noscript></figure>
+  <figure><figcaption>等到结束再求和</figcaption><div></div><noscript>结束后给出 7。</noscript></figure>
+</main>
+<footer hidden>
+  <label>输入结束 <select><option>已知</option><option>未知</option></select></label>
+  <button data-stop="3">首项</button><button data-stop="6">前缀</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Composable Hardware Schedules in Allo</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Block partition</figcaption><div></div><noscript>Read 0 and 1 in two cycles.</noscript></figure>
+  <figure><figcaption>Cyclic partition</figcaption><div></div><noscript>Read 0 and 1 in one cycle.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Second index <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">Layout</button><button data-stop="6">Conflict</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>
