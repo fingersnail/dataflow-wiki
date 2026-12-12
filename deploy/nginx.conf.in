@@ -15,11 +15,10 @@ http {
     server_tokens off;
     upstream dataflow_api { server "unix:@STATE@/api/http.sock"; }
     server {
-        listen @ADDRESS@:@PORT@ ssl;
-        server_name @ADDRESS@;
-        ssl_certificate "@STATE@/tls/cert.pem";
-        ssl_certificate_key "@STATE@/tls/key.pem";
-        ssl_protocols TLSv1.2 TLSv1.3;
+        listen "unix:@WIKI_SOCKET@";
+        server_name _;
+        set_real_ip_from unix:;
+        real_ip_header X-Real-IP;
         add_header X-Content-Type-Options nosniff always;
         client_max_body_size 16k;
         root "@RELEASE@";

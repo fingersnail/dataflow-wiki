@@ -1,0 +1,22 @@
+[Unit]
+Description=Dataflow Wiki HTTPS listener
+ReloadPropagatedFrom=nginx.service
+
+[Service]
+Type=exec
+RuntimeDirectory=dataflow-wiki-https
+ExecStartPre=/usr/sbin/nginx -e stderr -t -q -p /run/dataflow-wiki-https/ -c /etc/nginx/dataflow-wiki-https.conf
+ExecStart=/usr/sbin/nginx -e stderr -p /run/dataflow-wiki-https/ -c /etc/nginx/dataflow-wiki-https.conf -g "daemon off;"
+ExecReload=/usr/sbin/nginx -e stderr -t -q -p /run/dataflow-wiki-https/ -c /etc/nginx/dataflow-wiki-https.conf
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+KillSignal=SIGQUIT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=3
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

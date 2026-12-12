@@ -1,0 +1,31 @@
+user www-data;
+worker_processes 1;
+pid nginx.pid;
+error_log stderr warn;
+events { worker_connections 1024; }
+http {
+    access_log off;
+    server_tokens off;
+    client_body_temp_path client_body;
+    proxy_temp_path proxy;
+    fastcgi_temp_path fastcgi;
+    uwsgi_temp_path uwsgi;
+    scgi_temp_path scgi;
+    server {
+        listen 9443 ssl default_server;
+        listen [::]:9443 ssl default_server ipv6only=on;
+        server_name _;
+        ssl_certificate "@TLS_CERT@";
+        ssl_certificate_key "@TLS_KEY@";
+        ssl_protocols TLSv1.2 TLSv1.3;
+        client_max_body_size 16k;
+        location / {
+            proxy_pass "http://unix:@WIKI_SOCKET@:";
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_redirect off;
+        }
+    }
+}
