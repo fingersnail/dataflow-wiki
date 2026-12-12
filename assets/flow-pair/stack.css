@@ -1,0 +1,14 @@
+/* In a stacked pair keep the controls within one diagram of either view. */
+.comparison { row-gap: .75rem }
+.comparison footer:not([hidden]) {
+  grid-column: 1 / -1;
+  margin: 0;
+  position: static;
+}
+@media (max-width: 595px) {
+  .comparison footer:not([hidden]) {
+    grid-row: 2;
+    padding: .5rem 0;
+    border-block: 1px solid #d6d9de;
+  }
+}

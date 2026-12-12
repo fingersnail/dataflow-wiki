@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroGPR 多模态地点识别</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>传感器与计算平台</figcaption><div></div><noscript>相机、事件和惯性数据经 Xavier NX 送到天机芯。</noscript></figure>
+  <figure><figcaption>混合网络的特征流</figcaption><div></div><noscript>帧、事件、位置、方向和时间特征进入液态池，再读出地点。</noscript></figure>
+<footer hidden>
+  <label>追踪信号 <select><option>图像帧</option><option>视觉事件</option></select></label>
+  <button data-stop="3">采集</button><button data-stop="6">编码</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

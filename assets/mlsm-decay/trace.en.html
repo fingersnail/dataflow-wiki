@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiscale liquid state machines</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Fast decay · retain half</figcaption><div></div><noscript>Inputs 16, 0, 0 give 16, 8, 4.</noscript></figure>
+  <figure><figcaption>Slow decay · retain three quarters</figcaption><div></div><noscript>Inputs 16, 0, 0 give 16, 12, 9.</noscript></figure>
+<footer hidden>
+  <label>Second input <select><option>0</option><option>4</option></select></label>
+  <button data-stop="3">Tick 1</button><button data-stop="6">Tick 2</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

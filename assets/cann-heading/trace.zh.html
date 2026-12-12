@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连续吸引子网络与航向编码</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>环形航向距离</figcaption><div></div><noscript>航向 350° 距 0° 仅 10°，距 270° 为 80°。</noscript></figure>
+  <figure><figcaption>高斯群体编码</figcaption><div></div><noscript>四个偏好方向中，0° 的响应最高，约为 0.98。</noscript></figure>
+<footer hidden>
+  <label>航向 <select><option>350°</option><option>280°</option></select></label>
+  <button data-stop="3">定位</button><button data-stop="6">距离</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

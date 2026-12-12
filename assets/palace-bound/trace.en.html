@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Palace model and upstream supply limits</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Original mapping</figcaption><div></div><noscript>A supplies 3 bytes per tick. B can take at most 3.</noscript></figure>
+  <figure><figcaption>Double upstream supply</figcaption><div></div><noscript>Supply reaches 6. Compute limits B to 4 bytes per tick.</noscript></figure>
+<footer hidden>
+  <label>Ops per byte <select><option>4</option><option>2</option></select></label>
+  <button data-stop="3">Supply</button><button data-stop="6">Local bounds</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

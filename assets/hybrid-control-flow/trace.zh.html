@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>类脑计算中的控制流与数据流</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>数据到齐即计算</figcaption><div></div><noscript>输入 2、3 在第二拍到齐，得到 5。</noscript></figure>
+  <figure><figcaption>还需阶段许可</figcaption><div></div><noscript>许可在第三拍到，先保留两数，再产生 5。</noscript></figure>
+<footer hidden>
+  <label>许可 <select><option>第 3 拍</option><option>第 1 拍</option></select></label>
+  <button data-stop="3">第 1 拍</button><button data-stop="6">第 2 拍</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

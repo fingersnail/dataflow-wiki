@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimodal place recognition with NeuroGPR</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Sensors and processors</figcaption><div></div><noscript>Xavier NX passes camera, event and inertial data to Tianjic.</noscript></figure>
+  <figure><figcaption>Features in the hybrid network</figcaption><div></div><noscript>Frame, event, position, heading and time features enter the liquid pool before classification.</noscript></figure>
+<footer hidden>
+  <label>Trace <select><option>Frame</option><option>Event</option></select></label>
+  <button data-stop="3">Capture</button><button data-stop="6">Encode</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

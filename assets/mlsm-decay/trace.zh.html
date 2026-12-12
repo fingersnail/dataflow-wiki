@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多尺度液态状态机（MLSM）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>快衰减 · 保留一半</figcaption><div></div><noscript>输入 16、0、0，状态依次为 16、8、4。</noscript></figure>
+  <figure><figcaption>慢衰减 · 保留四分之三</figcaption><div></div><noscript>输入 16、0、0，状态依次为 16、12、9。</noscript></figure>
+<footer hidden>
+  <label>第二拍输入 <select><option>0</option><option>4</option></select></label>
+  <button data-stop="3">第 1 拍</button><button data-stop="6">第 2 拍</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

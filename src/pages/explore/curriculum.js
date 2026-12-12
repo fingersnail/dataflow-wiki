@@ -17,6 +17,7 @@ export const routes = [
     "buffers",
     "circuits",
     "synthesis",
+    "songCompiler",
     "tiles",
     "layout"
   ],
@@ -34,6 +35,9 @@ export const routes = [
     "reuse",
     "coordinates",
     "neural",
+    "brainInspired",
+    "elasticTasks",
+    "placeRecognition",
     "sparse",
     "attention"
   ]
@@ -123,6 +127,21 @@ export const stops = {
   neural: {
     core: ids("329704cadfc5", "fc453548e733"),
     cases: ids("226eb9982177", "483597ea2254", "d1a3bc3b3909"),
+    next: ["brainInspired","sparse","services"]
+  },
+  brainInspired: {
+    core: ids("0816bd0b4b24"),
+    cases: ids("ff9e250594e1", "a369ff2d7ed4"),
+    next: ["elasticTasks","songCompiler","placeRecognition"]
+  },
+  elasticTasks: {
+    core: ids("6fafbb572aa5"),
+    cases: ids("91e7152a9bee", "d50e77e7f060"),
+    next: ["placeRecognition","tasks"]
+  },
+  placeRecognition: {
+    core: ids("d85140e8b9c7"),
+    cases: ids("52673b947984", "9b050e4c91b3"),
     next: ["sparse","services"]
   },
   routing: {
@@ -168,7 +187,12 @@ export const stops = {
   synthesis: {
     core: ids("7b2b359cc414", "4ca4c65ff73b"),
     cases: ids("74995c4bad2f", "8eb9864c1e64", "3a7454831236"),
-    next: ["tiles","spatial"]
+    next: ["songCompiler","tiles","spatial"]
+  },
+  songCompiler: {
+    core: ids("6b51e08230af"),
+    cases: ids("40924d60e466", "a58b42e69154"),
+    next: ["tiles","neural"]
   },
   progress: {
     core: ids("04d15eaa3f90"),

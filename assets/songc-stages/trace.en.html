@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SongC for hybrid near-memory and in-memory computing</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Graphs at compile time</figcaption><div></div><noscript>Multiplication and rectification become tasks, then a two-core mapping and primitives.</noscript></figure>
+  <figure><figcaption>Runtime data path</figcaption><div></div><noscript>2×3 sends 6 over the network. Rectification gives 6.</noscript></figure>
+<footer hidden>
+  <label>Input x <select><option>3</option><option>−3</option></select></label>
+  <button data-stop="3">Tasks or product</button><button data-stop="6">Placement or delivery</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

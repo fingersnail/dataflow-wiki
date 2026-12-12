@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SongC 混合近存与存内计算编译器</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>编译时的图变换</figcaption><div></div><noscript>乘法与整流先成为任务，再分配到两核并生成原语。</noscript></figure>
+  <figure><figcaption>运行时的数据路径</figcaption><div></div><noscript>2×3 经网络送 6，整流后仍为 6。</noscript></figure>
+<footer hidden>
+  <label>输入 x <select><option>3</option><option>−3</option></select></label>
+  <button data-stop="3">任务或乘积</button><button data-stop="6">放置或送达</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual grouping and instant primitives in TianjicX</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Two levels of grouping</figcaption><div></div><noscript>Phase groups advance separately under a shared step trigger.</noscript></figure>
+  <figure><figcaption>Request, acknowledgment and execution</figcaption><div></div><noscript>Index 7 is queued and acknowledged. The controller then takes 7 for execution.</noscript></figure>
+<footer hidden>
+  <label>Primitive index <select><option>7</option><option>4</option></select></label>
+  <button data-stop="3">Enqueue</button><button data-stop="6">Acknowledge</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

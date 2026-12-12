@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encoding and processing errors in brain-inspired computing</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Round the input</figcaption><div></div><noscript>2.4 rounds to 2. Its square is 4, giving error 1.76.</noscript></figure>
+  <figure><figcaption>Replace the operation</figcaption><div></div><noscript>4x−4 gives 5.6, with error 0.16.</noscript></figure>
+<footer hidden>
+  <label>x <select><option>2.4</option><option>2.1</option></select></label>
+  <button data-stop="3">Encoding</button><button data-stop="6">Evaluate</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>
