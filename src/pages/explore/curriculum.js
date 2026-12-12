@@ -1,6 +1,8 @@
 // Reading order and junctions. The public catalog supplies all visible node titles.
 const ids = (...values) => values.map(value => "information_" + value);
 
+export const foundations = ["staticModel", "dynamicModel", "petri", "determinacy"];
+
 export const routes = [
   [
     "tokens",
@@ -26,9 +28,29 @@ export const routes = [
 
 export const stops = {
   start: {
-    core: ids("8f7096e24c31", "15c41029b68a"),
-    cases: ids("21ee02b49ada", "fa60f4415064"),
-    next: ["tokens","rates","values","placement"]
+    core: ids("8f7096e24c31"),
+    cases: [],
+    next: [...foundations, ...routes.map(route => route[0])]
+  },
+  staticModel: {
+    core: ids("15c41029b68a", "b0ee14ae2923"),
+    cases: [],
+    next: ["dynamicModel", "buffers"]
+  },
+  dynamicModel: {
+    core: ids("89cd81e8b711", "bbcd15c0fc5b"),
+    cases: [],
+    next: ["tokens", "machines"]
+  },
+  petri: {
+    core: ids("21ee02b49ada"),
+    cases: [],
+    next: ["determinacy", "rates"]
+  },
+  determinacy: {
+    core: ids("fa60f4415064"),
+    cases: [],
+    next: ["rates", "values"]
   },
   tokens: {
     core: ids("7dcd7d4b290e", "f3de81e4ae38"),
@@ -36,8 +58,8 @@ export const stops = {
     next: ["machines","values"]
   },
   machines: {
-    core: ids("b0ee14ae2923", "685084a79cbf", "8ea078700523"),
-    cases: ids("bbcd15c0fc5b", "3bc7ca5855eb", "1b8d03dfd49c", "a5fffd06289f", "1a7acc1e6979"),
+    core: ids("685084a79cbf", "8ea078700523"),
+    cases: ids("3bc7ca5855eb", "1b8d03dfd49c", "a5fffd06289f", "1a7acc1e6979"),
     next: ["tasks","placement"]
   },
   tasks: {

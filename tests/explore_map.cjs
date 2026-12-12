@@ -3,10 +3,10 @@ const fs = require("node:fs");
 const {chromium} = require("playwright");
 
 async function check(origin) {
-  const {routes, stops} = await import("../src/pages/explore/curriculum.js");
+  const {foundations, routes, stops} = await import("../src/pages/explore/curriculum.js");
   const ids = fs.readdirSync("wiki").filter(id => fs.existsSync("wiki/" + id + "/index.md"));
   assert.deepEqual(Object.values(stops).flatMap(s => [...s.core, ...s.cases]).sort(), ids.sort());
-  assert.deepEqual(routes.flat().sort(), Object.keys(stops).filter(k => k !== "start").sort());
+  assert.deepEqual([...foundations, ...routes.flat()].sort(), Object.keys(stops).filter(k => k !== "start").sort());
   for (const route of routes) {
     let previous = "start";
     for (const key of route) {
@@ -33,6 +33,10 @@ async function check(origin) {
         await page.locator("#language").click();
       }
       await index.locator("a").first().waitFor();
+      const originId = stops.start.core[0];
+      const branches = await index.locator(`path[data-source="${originId}"]`).evaluateAll(paths => paths.map(p => p.dataset.target));
+      assert.deepEqual(branches.sort(), [...foundations, ...routes.map(r => r[0])].map(key => stops[key].core[0]).sort());
+      assert.ok(branches.includes(stops.staticModel.core[0]) && branches.includes(stops.dynamicModel.core[0]));
       const links = await index.locator("a").evaluateAll(els => els.map(a => {
         const url = new URL(a.href);
         return [a.innerText, url.searchParams.get("page"), url.searchParams.get("id"), url.searchParams.get("lang")];

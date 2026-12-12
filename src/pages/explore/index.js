@@ -1,5 +1,5 @@
 import {el, link, t, pageUrl, resourceUrl, isWiki, title} from "../../site.js";
-import {routes, stops} from "./curriculum.js";
+import {foundations, routes, stops} from "./curriculum.js";
 
 const label = () => t("探索地图", "Explore map");
 const nodeId = id => "node-" + id;
@@ -38,15 +38,20 @@ export function explore(main, rows) {
     nodes.set(id, a);
   }
 
+  // The overview owns both rows. No individual model is a prerequisite for every path.
+  const root = stops.start.core[0];
+  node(root, "atlasOrigin", nav);
   const foundation = el("div", null, "atlasFoundation");
   nav.append(foundation);
-  const base = stops.start.core.filter(id => catalog.has(id));
-  base.forEach((id, i) => node(id, i === 0 ? "atlasOrigin" : "atlasMain", foundation));
-  const root = base[0], fork = base.at(-1);
-  if (root && root !== fork) edges.push([root, fork, "branch"]);
-  for (const id of stops.start.cases.filter(id => catalog.has(id))) {
-    node(id, "atlasSide", foundation);
-    if (root) edges.push([root, id, "branch"]);
+  for (const key of foundations) {
+    const group = el("div", null, "atlasGroup");
+    foundation.append(group);
+    const core = stops[key].core.filter(id => catalog.has(id));
+    core.forEach((id, i) => {
+      node(id, i ? "atlasSide" : "atlasMain", group);
+      if (i) edges.push([core[i - 1], id, "trunk"]);
+      else if (nodes.has(root)) edges.push([root, id, "branch"]);
+    });
   }
 
   const network = el("div", null, "atlasRoutes");
@@ -55,7 +60,7 @@ export function explore(main, rows) {
     const lane = el("div", null, "atlasLane");
     lane.dataset.lane = i;
     network.append(lane);
-    let tail = fork;
+    let tail = nodes.has(root) ? root : null;
     for (const key of route) {
       const stop = stops[key];
       const core = stop.core.filter(id => catalog.has(id));
@@ -66,7 +71,7 @@ export function explore(main, rows) {
       if (!articles.length) continue;
       const first = articles[0];
       junctions.set(key, {first, last:core.at(-1) || first});
-      if (tail) edges.push([tail, first, tail === fork ? "fork" : "trunk"]);
+      if (tail) edges.push([tail, first, tail === root ? "branch" : "trunk"]);
       for (const [j, id] of articles.entries()) {
         node(id, j === 0 ? "atlasHub" : core.includes(id) ? "atlasMain" : "atlasSide", group);
         if (j === 0) continue;
@@ -105,15 +110,16 @@ export function explore(main, rows) {
       if (kind === "transfer") {
         const gutter = mobile ? 3 : from.x - 14;
         d += ' H '+gutter+' V '+(to.y - 23)+' H '+to.x+' V '+to.y;
-      } else if (kind === "fork") {
-        d += ' H '+(points.get(fork).x - 12)+' V '+(to.y - 23)+' H '+to.x+' V '+to.y;
       } else if (kind === "branch" && !mobile) {
-        d += ' V '+((from.y + to.y) / 2)+' H '+to.x+' V '+to.y;
+        const bus = to.y - 21;
+        d += ' V '+bus+' H '+to.x+' V '+to.y;
       } else {
         d += ' V '+to.y+' H '+to.x;
       }
       const path = document.createElementNS(ns,"path");
       path.setAttribute("d",d);
+      path.dataset.source = source;
+      path.dataset.target = target;
       if (kind === "transfer") path.classList.add("atlasTransfer");
       else if (active === source || active === target) path.classList.add("atlasAdjacent");
       paths.append(path);

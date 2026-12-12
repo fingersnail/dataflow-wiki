@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>两次调用怎样共用减法</title>
+  <link rel="stylesheet" href="../figure-comparison/layout.css">
+  <link rel="stylesheet" href="calls.css">
+</head>
+<body>
+  <main class="comparison">
+    <figure>
+      <figcaption>单槽复用 · A 返回后放行 B</figcaption>
+      <div id="single"></div>
+      <p class="explanation">A 的左值 8 占着左口。B 的 11 和 4 等在入口，直到 A 收到 8 − 6 = 2。随后 B 得到 11 − 4 = 7。</p>
+    </figure>
+    <figure>
+      <figcaption>按实例配对 · A、B 各自等待</figcaption>
+      <div id="separate"></div>
+      <p class="explanation">A 的 8 留在 A 的左口。B 先配齐 11 和 4，收到 7。A 等到 6 才收到 2。</p>
+    </figure>
+  </main>
+  <div id="controls" hidden>
+    <label>先到的右值
+      <select>
+        <option value="B">B · 4</option>
+        <option value="A">A · 6</option>
+      </select>
+    </label>
+    <button data-time="3">看配对</button>
+    <button data-time="5">看首次返回</button>
+    <button data-time="11">看最终结果</button>
+    <button id="play">重播</button>
+  </div>
+  <script src="calls.js"></script>
+  <script src="../figure-size.js"></script>
+</body>
+</html>

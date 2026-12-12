@@ -16,10 +16,9 @@
 .atlasLines path {fill:none;stroke:var(--atlas-wire);stroke-width:1.25;stroke-linejoin:round}
 .atlasLines .atlasAdjacent,.atlasLines .atlasTransfer {stroke:var(--atlas-active);stroke-width:1.65}
 .atlasLines .atlasTransfer {stroke-dasharray:3 4}
-.atlasFoundation,.atlasRoutes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(.8rem,2vw,2rem);padding-inline:20px 0}
-.atlasFoundation {row-gap:1rem;margin-bottom:2.5rem}
-.atlasFoundation .atlasOrigin {grid-column:1/-1}
-.atlasRoutes {padding-left:36px;row-gap:2.5rem}
+.atlasFoundation,.atlasRoutes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(.8rem,2vw,2rem);padding-inline:32px 0}
+.atlasFoundation {row-gap:2.25rem;margin-block:1.8rem 2.5rem}
+.atlasRoutes {row-gap:2.5rem}
 .atlasLane {display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0}
 .atlasGroup {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .atlasNode {
@@ -46,16 +45,15 @@
 .atlasContinue a {justify-self:start}
 .atlasContinue a:first-child {font-weight:650}
 @media (min-width:640px) and (max-width:959px) {
-  .atlasFoundation {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .atlasRoutes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlasFoundation,.atlasRoutes {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:639px) {
   .atlas {padding:1.1rem .85rem 3.5rem 47px}
   .atlas h1 {margin-bottom:.8rem}
   .atlasFoundation,.atlasRoutes {grid-template-columns:minmax(0,1fr);row-gap:0}
-  .atlasFoundation {padding-left:14px;margin-bottom:1.7rem}
+  .atlasFoundation {padding-left:22px;margin-block:.7rem 1.7rem}
   .atlasFoundation .atlasSide {margin-left:18px}
-  .atlasRoutes {padding-left:34px;row-gap:2.1rem}
+  .atlasRoutes {padding-left:22px;row-gap:2.1rem}
   .atlasNode {padding:.52rem 0;font-size:.94rem}
   .atlasOrigin {font-size:1.13rem}
 }

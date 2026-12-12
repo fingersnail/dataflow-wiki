@@ -1,0 +1,38 @@
+body {max-width: 55rem}
+.comparison {gap: 1.4rem}
+figcaption {font-size: .94rem}
+figure svg {max-width: 25rem; margin: auto}
+svg text {text-anchor: middle; font-size: 14px}
+.port {stroke: #535d69; fill: white; stroke-width: 1.35}
+svg .dot text {font-size: 13px}
+.explanation {min-height: 3em; font-size: .94rem}
+#controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #e3e5e8;
+  padding-top: .65rem;
+  margin-top: .6rem;
+}
+button, select {
+  color: #304757;
+  background: white;
+  border: 1px solid #c9d0d6;
+  border-radius: .5rem;
+  padding: .45rem .7rem;
+  font: inherit;
+  min-height: 2.45rem;
+  cursor: pointer;
+}
+button:hover, select:hover {background: #f4f7fa}
+button[aria-pressed=true] {background: #e8eff6; border-color: #728da4}
+#controls label {font-size: .94rem; margin-inline-end: .35rem}
+@media(max-width: 720px) {
+  .comparison {grid-template-columns: 1fr; gap: .65rem}
+  body {max-width: 28rem}
+  .explanation {min-height: 0}
+  #controls:not([hidden]) {justify-content: flex-start}
+  button, select {font-size: .9rem; padding: .4rem .55rem}
+}
