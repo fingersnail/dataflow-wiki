@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active Router</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Space available</figcaption><div></div><noscript>Assign two tiles.</noscript></figure>
+  <figure><figcaption>Core full</figcaption><div></div><noscript>Exit until a new event.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Pending <select><option>2</option><option>3</option></select></label>
+  <button data-stop="3">Snapshot</button><button data-stop="6">Branch</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

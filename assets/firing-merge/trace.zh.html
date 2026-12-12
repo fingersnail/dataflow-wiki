@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共享权重的合并触发</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>不同权重</figcaption><div></div><noscript>B 不能加入 A。</noscript></figure>
+  <figure><figcaption>共用 W</figcaption><div></div><noscript>A、B 都能用 W。</noscript></figure>
+</main>
+<footer hidden>
+  <label>A 行数 <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">核对权重</button><button data-stop="6">看合并</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

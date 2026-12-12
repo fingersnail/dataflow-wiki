@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>核间调度与分段路由</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>单核绑定</figcaption><div></div><noscript>三行都在核 0。</noscript></figure>
+  <figure><figcaption>轮转分派</figcaption><div></div><noscript>核 0 两行，核 1 一行。</noscript></figure>
+</main>
+<footer hidden>
+  <label>行数 <select><option>3</option><option>4</option></select></label>
+  <button data-stop="3">看首行</button><button data-stop="6">看分派</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

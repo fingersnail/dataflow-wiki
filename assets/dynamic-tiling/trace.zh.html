@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态分块（Dynamic Tiling）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>固定长度 4</figcaption><div></div><noscript>五项分占八格。</noscript></figure>
+  <figure><figcaption>按实际长度</figcaption><div></div><noscript>五项分占五格。</noscript></figure>
+</main>
+<footer hidden>
+  <label>词元数 <select><option>5</option><option>7</option></select></label>
+  <button data-stop="3">看第一块</button><button data-stop="6">看尾块</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

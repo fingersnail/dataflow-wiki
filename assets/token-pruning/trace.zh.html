@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视觉词元剪枝</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>保留原槽</figcaption><div></div><noscript>五个槽中两个无效。</noscript></figure>
+  <figure><figcaption>压紧行</figcaption><div></div><noscript>只写三行。</noscript></figure>
+</main>
+<footer hidden>
+  <label>保留 <select><option>ACE</option><option>BDE</option></select></label>
+  <button data-stop="3">看选择</button><button data-stop="6">看搬运</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

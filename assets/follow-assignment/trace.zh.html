@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放置跟随分派</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>迁移</figcaption><div></div><noscript>原处释放，只留 Q。</noscript></figure>
+  <figure><figcaption>复制</figcaption><div></div><noscript>P 和 Q 都可读。</noscript></figure>
+</main>
+<footer hidden>
+  <label>权重值 <select><option>2</option><option>5</option></select></label>
+  <button data-stop="3">看传送</button><button data-stop="6">看登记</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

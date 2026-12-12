@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>放置流（Placement Flow）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>W 存在核 0</figcaption><div></div><noscript>W 跨核到达核 1。</noscript></figure>
+  <figure><figcaption>W 存在核 1</figcaption><div></div><noscript>核 1 本地读取 W。</noscript></figure>
+</main>
+<footer hidden>
+  <label>X <select><option>3</option><option>5</option></select></label>
+  <button data-stop="3">看来源</button><button data-stop="6">看运算</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

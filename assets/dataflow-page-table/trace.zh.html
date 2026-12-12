@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据流页表（DPT）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>权重已写完</figcaption><div></div><noscript>取走两块，写出两块。</noscript></figure>
+  <figure><figcaption>权重写入中</figcaption><div></div><noscript>输入保留，等待 W。</noscript></figure>
+</main>
+<footer hidden>
+  <label>输入块 <select><option>2</option><option>3</option></select></label>
+  <button data-stop="3">看表项</button><button data-stop="6">看阵列</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

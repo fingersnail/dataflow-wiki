@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The StreamTensor Compiler Framework</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Compiler passes</figcaption><div></div><noscript>Tile Linalg operations, form tasks and itensors, fuse and convert, allocate FIFOs and buffers, then emit hardware and host code.</noscript></figure>
+  <figure><figcaption>Swapping two items</figcaption><div></div><noscript>The converter maps row writes 1,2,3,4 to column reads 1,3,2,4.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Matrix <select><option>A</option><option>2A</option></select></label>
+  <button data-stop="3">Orders</button><button data-stop="6">Converter</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reassemble and EagerMerge</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Reassemble</figcaption><div></div><noscript>Selecting A then B yields 3, 4, S₂, 7, 8, S₂.</noscript></figure>
+  <figure><figcaption>EagerMerge</figcaption><div></div><noscript>With B first the output is 7, 8, S₁, 3, 4, S₁ and the selector stream is B, A.</noscript></figure>
+</main>
+<footer hidden>
+  <label>First <select><option>B</option><option>A</option></select></label>
+  <button data-stop="3">Arrival</button><button data-stop="6">Choice</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

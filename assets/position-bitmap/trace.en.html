@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packed Storage and Position Bitmaps</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Packed index</figcaption><div></div><noscript>A C E occupy 0,1,2.</noscript></figure>
+  <figure><figcaption>Source position</figcaption><div></div><noscript>Source indices are 0,2,4.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Keep <select><option>ACE</option><option>BDE</option></select></label>
+  <button data-stop="3">Bitmap</button><button data-stop="6">Writes</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

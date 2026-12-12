@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Token Pruning</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Keep slots</figcaption><div></div><noscript>Two of five slots are masked.</noscript></figure>
+  <figure><figcaption>Pack rows</figcaption><div></div><noscript>Write three rows.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Keep <select><option>ACE</option><option>BDE</option></select></label>
+  <button data-stop="3">Selection</button><button data-stop="6">Transfer</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor Stream Layout Converters</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Direct FIFO</figcaption><div></div><noscript>Second is 2.</noscript></figure>
+  <figure><figcaption>Reorder</figcaption><div></div><noscript>Second is 3.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Matrix <select><option>A</option><option>2A</option></select></label>
+  <button data-stop="3">Writes</button><button data-stop="6">Reads</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

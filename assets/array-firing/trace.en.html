@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Array Firings and Sample Batches</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>A alone</figcaption><div></div><noscript>A fills one row.</noscript></figure>
+  <figure><figcaption>Combine A and B</figcaption><div></div><noscript>All four rows run.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Rows in A <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">Inputs</button><button data-stop="6">Array</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

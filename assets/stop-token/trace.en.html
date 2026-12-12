@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop Tokens in STeP</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Two vectors</figcaption><div></div><noscript>Each vector ends at S₁.</noscript></figure>
+  <figure><figcaption>One matrix</figcaption><div></div><noscript>S₂ closes row and matrix.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Last <select><option>4</option><option>7</option></select></label>
+  <button data-stop="3">Row end</button><button data-stop="6">Last row</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

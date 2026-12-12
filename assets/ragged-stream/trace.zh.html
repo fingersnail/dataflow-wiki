@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>变长维度与不规则张量流</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>等长两行</figcaption><div></div><noscript>两行各两项。</noscript></figure>
+  <figure><figcaption>不等长两行</figcaption><div></div><noscript>两行分别为 1、3 项。</noscript></figure>
+</main>
+<footer hidden>
+  <label>总项数 <select><option>4</option><option>6</option></select></label>
+  <button data-stop="3">看首行</button><button data-stop="6">看次行</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

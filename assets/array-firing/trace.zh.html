@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阵列触发与样本批次</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>A 单独发射</figcaption><div></div><noscript>A 只占一行。</noscript></figure>
+  <figure><figcaption>A、B 合并</figcaption><div></div><noscript>四行都参加计算。</noscript></figure>
+</main>
+<footer hidden>
+  <label>A 的行数 <select><option>1</option><option>2</option></select></label>
+  <button data-stop="3">看输入</button><button data-stop="6">看阵列</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamTensor 编译框架</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>编译流程</figcaption><div></div><noscript>从 Linalg 选择分块，生成数据流任务与 itensor，进行融合和布局转换，分配 FIFO 与缓冲区，生成硬件代码和主机运行时。</noscript></figure>
+  <figure><figcaption>两项换序</figcaption><div></div><noscript>生产者写出 1、2、3、4。转换器让消费者按 1、3、2、4 读出。</noscript></figure>
+</main>
+<footer hidden>
+  <label>矩阵 <select><option>A</option><option>2A</option></select></label>
+  <button data-stop="3">比次序</button><button data-stop="6">看转换器</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

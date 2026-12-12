@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ragged Dimensions in Tensor Streams</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Regular rows</figcaption><div></div><noscript>Two items each.</noscript></figure>
+  <figure><figcaption>Ragged rows</figcaption><div></div><noscript>Lengths 1 and 3.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Items <select><option>4</option><option>6</option></select></label>
+  <button data-stop="3">First row</button><button data-stop="6">Second row</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

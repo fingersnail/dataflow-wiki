@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主动路由器（Active Router）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>目标核有空位</figcaption><div></div><noscript>向核发送两块分派。</noscript></figure>
+  <figure><figcaption>目标核已满</figcaption><div></div><noscript>退出并等待下一次就绪事件。</noscript></figure>
+</main>
+<footer hidden>
+  <label>待分派 <select><option>2</option><option>3</option></select></label>
+  <button data-stop="3">读快照</button><button data-stop="6">看分支</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

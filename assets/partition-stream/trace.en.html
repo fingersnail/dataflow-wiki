@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partition and Selector Streams in STeP</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>One output</figcaption><div></div><noscript>Only A receives the vector.</noscript></figure>
+  <figure><figcaption>Two outputs</figcaption><div></div><noscript>Both receive the vector.</noscript></figure>
+</main>
+<footer hidden>
+  <label>Last <select><option>5</option><option>8</option></select></label>
+  <button data-stop="3">Select</button><button data-stop="6">Route</button>
+  <button data-stop="9">Result</button><button id="replay">Replay</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

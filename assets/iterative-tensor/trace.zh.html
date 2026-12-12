@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迭代张量（itensor）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>按行发送</figcaption><div></div><noscript>1,2,3,4</noscript></figure>
+  <figure><figcaption>按列发送</figcaption><div></div><noscript>1,3,2,4</noscript></figure>
+</main>
+<footer hidden>
+  <label>矩阵 <select><option>A</option><option>2A</option></select></label>
+  <button data-stop="3">看首项</button><button data-stop="4.5">看第二项</button><button data-stop="6">看第三项</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

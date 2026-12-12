@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STeP 停止令牌</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>两个向量</figcaption><div></div><noscript>S₁ 结束各向量。</noscript></figure>
+  <figure><figcaption>一张矩阵</figcaption><div></div><noscript>末尾 S₂ 同时结束行和矩阵。</noscript></figure>
+</main>
+<footer hidden>
+  <label>末值 <select><option>4</option><option>7</option></select></label>
+  <button data-stop="3">看行末</button><button data-stop="6">看末行</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -7,22 +7,29 @@ export const routes = [
   [
     "tokens",
     "machines",
-    "tasks"
+    "tasks",
+    "routing",
+    "issues"
   ],
   [
     "rates",
     "buffers",
-    "circuits"
+    "circuits",
+    "tiles",
+    "layout"
   ],
   [
     "values",
     "algorithms",
-    "services"
+    "services",
+    "streaming",
+    "branches"
   ],
   [
     "placement",
     "reuse",
-    "neural"
+    "neural",
+    "sparse"
   ]
 ];
 
@@ -65,7 +72,7 @@ export const stops = {
   tasks: {
     core: ids("3dbec617f3a8", "d778dcca2a51"),
     cases: ids("5bb3e31e1f33", "fb15c8895d07", "1404ec9e0ebb", "7972964b9d93", "e772171c7efe", "fda20dda993d", "a4627dd3a38d"),
-    next: ["services","algorithms"]
+    next: ["routing","services","algorithms"]
   },
   rates: {
     core: ids("f570fed075a0", "b080508f595a"),
@@ -80,7 +87,7 @@ export const stops = {
   circuits: {
     core: ids("300c3a7f1b02", "e340c7a177fe"),
     cases: ids("4b69f42b9ecb", "a0b7ac4ed0dc"),
-    next: ["placement"]
+    next: ["tiles","placement"]
   },
   values: {
     core: ids("779ac944907a", "3d1ca20a6d0f"),
@@ -95,7 +102,7 @@ export const stops = {
   services: {
     core: ids("acd3babec60d", "a1a9f34055b5"),
     cases: ids("aea7d43d973b", "52a57bcafa29"),
-    next: ["reuse"]
+    next: ["streaming","reuse"]
   },
   placement: {
     core: ids("cc296ca4cbba", "c19e14919cf8"),
@@ -110,6 +117,41 @@ export const stops = {
   neural: {
     core: ids("329704cadfc5", "fc453548e733"),
     cases: ids("226eb9982177", "483597ea2254", "d1a3bc3b3909"),
-    next: ["services"]
+    next: ["sparse","services"]
+  },
+  routing: {
+    core: ids("a172410ea8a2", "40d04e54c2b2", "02aa54680063"),
+    cases: ids("2862064a06ea", "39cab41e639b", "c0938d36f479"),
+    next: ["issues","tiles"]
+  },
+  issues: {
+    core: ids("6410feffa920", "78eda4a1920c"),
+    cases: ids("2e039840a834", "f05cf9f62f25"),
+    next: ["branches"]
+  },
+  tiles: {
+    core: ids("688c231f2929", "8538a6c31149"),
+    cases: ids("8e7348fee21c", "4876c178d00e", "7b6504c0f6ed"),
+    next: ["layout"]
+  },
+  layout: {
+    core: ids("a1f6e680e66a", "be15d788bc11"),
+    cases: ids("dfdb344e1e87"),
+    next: ["streaming"]
+  },
+  streaming: {
+    core: ids("e76e8bc0d581", "98d33aadd2be"),
+    cases: ids("b51629eeef97", "78a72c53c3aa"),
+    next: ["branches"]
+  },
+  branches: {
+    core: ids("85e2c1bd916a", "ebf5ce83035d"),
+    cases: ids("3e0cd6eb3a3e", "357a50203364"),
+    next: ["sparse"]
+  },
+  sparse: {
+    core: ids("45fef6d4e5c9", "a1dbfc67403a"),
+    cases: ids("72f9312417ec", "7209c1948d82"),
+    next: ["routing"]
   },
 };

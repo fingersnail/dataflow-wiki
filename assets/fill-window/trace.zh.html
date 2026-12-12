@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阵列填充与限时等待</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>立即发射</figcaption><div></div><noscript>A 先执行。</noscript></figure>
+  <figure><figcaption>限时等候</figcaption><div></div><noscript>B 在 2 到则合发，10 到则拆开。</noscript></figure>
+</main>
+<footer hidden>
+  <label>B 到达时刻 <select><option>2</option><option>10</option></select></label>
+  <button data-stop="3">看首发</button><button data-stop="6">看完成</button>
+  <button data-stop="9">看结果</button><button id="replay">重播</button>
+</footer>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>
