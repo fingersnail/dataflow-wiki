@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时空反向传播与替代梯度</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>沿时间回传</figcaption><div></div><noscript>下一拍梯度 6 乘 0.5，回传 3。</noscript></figure>
+  <figure><figcaption>合并两条梯度路径</figcaption><div></div><noscript>空间贡献 2 加时间贡献 3，合计 5。</noscript></figure>
+  <footer hidden>
+    <label>替代斜率 <select><option>1</option><option>0</option></select></label>
+    <button data-stop="3">上游梯度</button><button data-stop="6">贡献</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loihi 2 上的 Sigma-Delta 神经网络</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>每次变化都传</figcaption><div></div><noscript>依次传 +4、+1、−3，恢复出 4、5、2。</noscript></figure>
+  <figure><figcaption>只传超过阈值的变化</figcaption><div></div><noscript>阈值 1，跳过 +1，再从 4 发送 −2，恢复 2。</noscript></figure>
+  <footer hidden>
+    <label>末值 <select><option>2</option><option>6</option></select></label>
+    <button data-stop="3">第一帧</button><button data-stop="6">第二帧</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIMCOMP 的权重复制与流水平衡</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>一份权重</figcaption><div></div><noscript>四个窗口依次完成，需四轮。</noscript></figure>
+  <figure><figcaption>两份权重</figcaption><div></div><noscript>两组阵列各处理两个窗口，需两轮。</noscript></figure>
+  <footer hidden>
+    <label>窗口数 <select><option>4</option><option>3</option></select></label>
+    <button data-stop="3">权重放置</button><button data-stop="6">第一轮</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

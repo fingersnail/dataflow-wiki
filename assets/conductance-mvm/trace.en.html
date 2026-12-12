@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrix-vector multiplication in resistive crossbars</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Row voltages and conductances</figcaption><div></div><noscript>Row voltages 2 and 1 drive conductance rows (1,3) and (4,2).</noscript></figure>
+  <figure><figcaption>Column currents and readout</figcaption><div></div><noscript>Column currents are 2+4=6 and 6+2=8.</noscript></figure>
+  <footer hidden>
+    <label>Row 2 voltage <select><option>1</option><option>0</option></select></label>
+    <button data-stop="3">Drive</button><button data-stop="6">Contributions</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

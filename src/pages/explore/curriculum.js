@@ -17,7 +17,9 @@ export const routes = [
     "buffers",
     "circuits",
     "synthesis",
+    "crossbar",
     "songCompiler",
+    "neuroCompiler",
     "tiles",
     "layout"
   ],
@@ -36,8 +38,12 @@ export const routes = [
     "coordinates",
     "neural",
     "brainInspired",
+    "spikeLearning",
+    "eventRouting",
     "elasticTasks",
+    "eventVision",
     "placeRecognition",
+    "spikePipeline",
     "sparse",
     "attention"
   ]
@@ -132,17 +138,37 @@ export const stops = {
   brainInspired: {
     core: ids("0816bd0b4b24"),
     cases: ids("ff9e250594e1", "a369ff2d7ed4"),
-    next: ["elasticTasks","songCompiler","placeRecognition"]
+    next: ["spikeLearning","elasticTasks","songCompiler","placeRecognition"]
+  },
+  spikeLearning: {
+    core: ids("9de42622389d"),
+    cases: ids("806889e2fe6f", "a5bacb9b24cd"),
+    next: ["eventRouting","neuroCompiler"]
+  },
+  eventRouting: {
+    core: ids("bef777e66226"),
+    cases: ids("2b451ba292da", "6073dc6bdb78"),
+    next: ["elasticTasks","routing"]
+  },
+  eventVision: {
+    core: ids("a474289bc0b5"),
+    cases: ids("97dae16657c0", "f74d676edad5"),
+    next: ["placeRecognition","streaming"]
+  },
+  spikePipeline: {
+    core: ids("4ffd73102ac4"),
+    cases: ids("e5eb156ae292", "70a8362ad307"),
+    next: ["sparse","buffers"]
   },
   elasticTasks: {
     core: ids("6fafbb572aa5"),
     cases: ids("91e7152a9bee", "d50e77e7f060"),
-    next: ["placeRecognition","tasks"]
+    next: ["eventVision","placeRecognition","tasks"]
   },
   placeRecognition: {
     core: ids("d85140e8b9c7"),
     cases: ids("52673b947984", "9b050e4c91b3"),
-    next: ["sparse","services"]
+    next: ["spikePipeline","sparse","services"]
   },
   routing: {
     core: ids("a172410ea8a2", "40d04e54c2b2", "02aa54680063"),
@@ -187,12 +213,22 @@ export const stops = {
   synthesis: {
     core: ids("7b2b359cc414", "4ca4c65ff73b"),
     cases: ids("74995c4bad2f", "8eb9864c1e64", "3a7454831236"),
-    next: ["songCompiler","tiles","spatial"]
+    next: ["crossbar","songCompiler","tiles","spatial"]
+  },
+  crossbar: {
+    core: ids("8c760cb2f165"),
+    cases: ids("4b0acd4f520c", "17edd8de12f5", "f061784cc361"),
+    next: ["songCompiler","neural"]
+  },
+  neuroCompiler: {
+    core: ids("bfa62e94f8ea"),
+    cases: ids("6f859ac9f5ab"),
+    next: ["tiles","spikeLearning"]
   },
   songCompiler: {
     core: ids("6b51e08230af"),
     cases: ids("40924d60e466", "a58b42e69154"),
-    next: ["tiles","neural"]
+    next: ["neuroCompiler","tiles","neural"]
   },
   progress: {
     core: ids("04d15eaa3f90"),

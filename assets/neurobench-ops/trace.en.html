@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effective synaptic operation counts in NeuroBench</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Dense count</figcaption><div></div><noscript>Two rows and three columns give six dense operations.</noscript></figure>
+  <figure><figcaption>Effective count</figcaption><div></div><noscript>For 101, two entries in column one and one in column three give three accumulations.</noscript></figure>
+  <footer hidden>
+    <label>Binary input <select><option>101</option><option>010</option></select></label>
+    <button data-stop="3">Input</button><button data-stop="6">Select connections</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+flowPair(({box,text,wire,travel,tr,op}, b, a) => {
+  const after = (s, v, before = '·') => t => t >= s ? v : before;
+  const together=b&&!a;
+  box(8,10,278,242,'','#f6f8fa');
+  text(147,28,tr('同一核 · 两个运算单元','One core · two MVM units'),'letter');
+  box(20,58,92,28,'x = 3');
+  box(182,58,92,28,a?'y = A':'y = 4');
+  box(20,132,92,34,'A · ×2');
+  box(182,132,92,34,'B · ×3');
+  travel(wire('M66 86V132'),3.15,4.1,3,true);
+  travel(wire('M66 166V207'),4.4,5.6,6);
+  box(30,207,72,28,after(5.6,6),'#fff3d8');
+  if(a)travel(wire('M102 221H147V72H182'),6.12,6.86,6,true);
+  const s=together?3.15:a?6.98:6.2;
+  travel(wire('M228 86V132'),s,s+.65,a?6:4,true);
+  travel(wire('M228 166V207'),together?4.4:7.75,together?5.6:8.7,a?18:12);
+  box(192,207,72,28,after(together?5.6:8.7,a?18:12),'#fff3d8');
+  text(147,276,after(2.4,together?tr('发射 1 轮','One issue round'):tr('发射 2 轮','Two issue rounds')),'note');
+  return 295;
+});

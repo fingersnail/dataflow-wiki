@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staged circuit generation in NIR2FPGA</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Discrete reference</figcaption><div></div><noscript>0.70 is below 0.72, so the reference is silent.</noscript></figure>
+  <figure><figcaption>Quantized execution</figcaption><div></div><noscript>Input on a quarter grid and threshold on a sixteenth grid both give 0.75, producing a spike.</noscript></figure>
+  <footer hidden>
+    <label>Input <select><option>0.70</option><option>0.60</option></select></label>
+    <button data-stop="3">Discrete</button><button data-stop="6">Operands</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

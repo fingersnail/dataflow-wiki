@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电阻交叉阵列的矩阵向量乘法</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>行电压与交点电导</figcaption><div></div><noscript>两行电压为 2 和 1，电导两行为 1、3 和 4、2。</noscript></figure>
+  <figure><figcaption>列电流与读出</figcaption><div></div><noscript>两列电流分别为 2+4=6 和 6+2=8。</noscript></figure>
+  <footer hidden>
+    <label>第二行电压 <select><option>1</option><option>0</option></select></label>
+    <button data-stop="3">驱动</button><button data-stop="6">单元贡献</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

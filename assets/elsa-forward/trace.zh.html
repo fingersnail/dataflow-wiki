@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELSA 的细粒度脉冲流水线</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>整层屏障</figcaption><div></div><noscript>A 在时刻 1 就绪，等 B 到时刻 3，时刻 4 才得到 A 的下游结果。</noscript></figure>
+  <figure><figcaption>逐项转交</figcaption><div></div><noscript>A 在时刻 1 交付下一层，时刻 2 得到结果。</noscript></figure>
+  <footer hidden>
+    <label>B 就绪 <select><option>t = 3</option><option>t = 4</option></select></label>
+    <button data-stop="3">A 就绪</button><button data-stop="6">B 就绪</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

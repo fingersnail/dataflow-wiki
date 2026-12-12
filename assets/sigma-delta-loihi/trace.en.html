@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sigma-delta networks on Loihi 2</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Send every change</figcaption><div></div><noscript>Send +4, +1, −3 to recover 4, 5, 2.</noscript></figure>
+  <figure><figcaption>Send above threshold</figcaption><div></div><noscript>At threshold 1 skip +1. A change of −2 from 4 restores 2.</noscript></figure>
+  <footer hidden>
+    <label>Last value <select><option>2</option><option>6</option></select></label>
+    <button data-stop="3">Frame 1</button><button data-stop="6">Frame 2</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

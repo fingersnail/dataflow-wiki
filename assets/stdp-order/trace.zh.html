@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脉冲时序依赖可塑性（STDP）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>突触前先发放</figcaption><div></div><noscript>相隔一拍，前迹从 4 降到 2，权重从 5 增到 7。</noscript></figure>
+  <figure><figcaption>突触后先发放</figcaption><div></div><noscript>后迹降到 2，权重从 5 减到 3。</noscript></figure>
+  <footer hidden>
+    <label>时间差 <select><option>1</option><option>2</option></select></label>
+    <button data-stop="3">首次发放</button><button data-stop="6">衰减</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

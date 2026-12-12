@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loihi 的轴突路由与突触展开</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>同核扇出</figcaption><div></div><noscript>一条消息在核 A 展开成两条突触，贡献 2 和 3。</noscript></figure>
+  <figure><figcaption>跨核扇出</figcaption><div></div><noscript>核 A 和 B 各收一条消息，各更新一个目标。</noscript></figure>
+  <footer hidden>
+    <label>第二个权重 <select><option>3</option><option>−1</option></select></label>
+    <button data-stop="3">路由</button><button data-stop="6">查表</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

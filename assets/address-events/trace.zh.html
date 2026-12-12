@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地址事件表示（AER）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>独立通道</figcaption><div></div><noscript>两个源分别占用一条线，接收端同时得到两个事件。</noscript></figure>
+  <figure><figcaption>共享地址链路</figcaption><div></div><noscript>地址 1 先占用链路，地址 3 等待，随后交付。</noscript></figure>
+  <footer hidden>
+    <label>优先源 <select><option>1</option><option>3</option></select></label>
+    <button data-stop="3">请求</button><button data-stop="6">第一次交付</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

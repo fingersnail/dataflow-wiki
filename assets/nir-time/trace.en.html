@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuromorphic Intermediate Representation (NIR)</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Forward Euler</figcaption><div></div><noscript>With half a time constant per step, 8 becomes 2 after two steps.</noscript></figure>
+  <figure><figcaption>Analytic decay</figcaption><div></div><noscript>At the same instant the analytic value is about 2.94.</noscript></figure>
+  <footer hidden>
+    <label>Δt ÷ τ <select><option>0.5</option><option>1</option></select></label>
+    <button data-stop="3">Initial</button><button data-stop="6">One step</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

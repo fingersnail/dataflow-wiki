@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic vision sensors (DVS)</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Log brightness at one pixel</figcaption><div></div><noscript>Log brightness goes from 0 to 1, 2 and 0.</noscript></figure>
+  <figure><figcaption>Reference and events</figcaption><div></div><noscript>With threshold 2 the pixel stays silent, then emits a positive and a negative event.</noscript></figure>
+  <footer hidden>
+    <label>Last value <select><option>0</option><option>2</option></select></label>
+    <button data-stop="3">First instant</button><button data-stop="6">Second instant</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态视觉传感器（DVS）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>像素的对数亮度</figcaption><div></div><noscript>对数亮度由 0 变为 1、2、0。</noscript></figure>
+  <figure><figcaption>参考值与事件</figcaption><div></div><noscript>阈值为 2，先不发，再发正、负事件。</noscript></figure>
+  <footer hidden>
+    <label>末值 <select><option>0</option><option>2</option></select></label>
+    <button data-stop="3">第一时刻</button><button data-stop="6">第二时刻</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

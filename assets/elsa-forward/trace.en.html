@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fine-grained spike pipelines in ELSA</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Layer barrier</figcaption><div></div><noscript>A waits from time 1 to 3 for B. Its downstream result arrives at 4.</noscript></figure>
+  <figure><figcaption>Forward on completion</figcaption><div></div><noscript>A reaches the next layer at 1. Its result arrives at 2.</noscript></figure>
+  <footer hidden>
+    <label>B ready <select><option>t = 3</option><option>t = 4</option></select></label>
+    <button data-stop="3">A ready</button><button data-stop="6">B ready</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

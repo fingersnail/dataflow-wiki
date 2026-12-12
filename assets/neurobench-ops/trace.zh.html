@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroBench 的有效突触操作计数</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>稠密计数</figcaption><div></div><noscript>两行三列，稠密计数为 6。</noscript></figure>
+  <figure><figcaption>有效计数</figcaption><div></div><noscript>输入 101 时，有效连接为首列两项与末列一项，共 3 次累加。</noscript></figure>
+  <footer hidden>
+    <label>二值输入 <select><option>101</option><option>010</option></select></label>
+    <button data-stop="3">输入</button><button data-stop="6">选择连接</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

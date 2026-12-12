@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神经形态中间表示（NIR）</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>前向欧拉法</figcaption><div></div><noscript>步长为半个时间常数，8 经过两步成为 2。</noscript></figure>
+  <figure><figcaption>解析衰减</figcaption><div></div><noscript>同一时刻的解析值约为 2.94。</noscript></figure>
+  <footer hidden>
+    <label>Δt ÷ τ <select><option>0.5</option><option>1</option></select></label>
+    <button data-stop="3">初值</button><button data-stop="6">一步</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

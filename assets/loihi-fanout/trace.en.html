@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axon routing and synaptic expansion on Loihi</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>Local fan-out</figcaption><div></div><noscript>One message at A expands to two synapses contributing 2 and 3.</noscript></figure>
+  <figure><figcaption>Fan-out across cores</figcaption><div></div><noscript>A and B each receive one message and update one target.</noscript></figure>
+  <footer hidden>
+    <label>Second weight <select><option>3</option><option>−1</option></select></label>
+    <button data-stop="3">Routing</button><button data-stop="6">Lookup</button>
+    <button data-stop="9">Result</button><button id="replay">Replay</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

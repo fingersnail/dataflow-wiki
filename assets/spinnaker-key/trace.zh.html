@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpiNNaker 的多播路由</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>特例优先</figcaption><div></div><noscript>1011 首先命中特例，只交付本地核。</noscript></figure>
+  <figure><figcaption>范围优先</figcaption><div></div><noscript>1011 先命中范围，交付本地核和邻片。</noscript></figure>
+  <footer hidden>
+    <label>包键 <select><option>1011</option><option>1001</option></select></label>
+    <button data-stop="3">输入键</button><button data-stop="6">选路</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>

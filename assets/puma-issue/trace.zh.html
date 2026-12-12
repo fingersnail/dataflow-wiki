@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUMA 的矩阵向量指令合并</title>
+<link rel="stylesheet" href="../figure-comparison/layout.css">
+<link rel="stylesheet" href="../flow-pair/pair.css">
+<link rel="stylesheet" href="../flow-pair/stack.css">
+</head>
+<body>
+<main class="comparison">
+  <figure><figcaption>分别发射</figcaption><div></div><noscript>两个独立运算分两轮发射，得 6 和 12。</noscript></figure>
+  <figure><figcaption>依赖检查后的发射</figcaption><div></div><noscript>在同一核的不同单元上，两项独立运算同轮发射。</noscript></figure>
+  <footer hidden>
+    <label>B 的输入 <select><option>4</option><option>A 的结果</option></select></label>
+    <button data-stop="3">依赖</button><button data-stop="6">第一轮</button>
+    <button data-stop="9">看结果</button><button id="replay">重播</button>
+  </footer>
+</main>
+<script src="../flow-pair/pair.js"></script>
+<script src="trace.js"></script>
+<script src="../figure-size.js"></script>
+</body>
+</html>
